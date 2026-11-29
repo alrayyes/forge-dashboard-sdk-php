@@ -351,7 +351,7 @@ class StartForgejoConnectionRequest implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets client_id
      *
-     * @param string|null $client_id The Client ID of a public OAuth client (Confidential client unticked, PKCE, no secret) the owner created on their own Forgejo. Required when the server has no Forgejo OAuth client configured. The id is public, and is kept so refreshes can name it.
+     * @param string|null $client_id The Client ID of a public OAuth client (Confidential client unticked, PKCE, no secret) the owner created on their own Forgejo. Required when the server has no Forgejo OAuth client configured, except when signing in again to the connected instance, which reuses the stored one. The id is public, and is kept so refreshes can name it.
      *
      * @return self
      */
