@@ -125,9 +125,11 @@ src/Model/SetupForgejo.php
 src/Model/SetupGitHub.php
 src/Model/SetupInstallation.php
 src/Model/SetupResponse.php
+src/Model/SignInReturnTo.php
 src/Model/StackPosition.php
 src/Model/StackRef.php
 src/Model/StartForgejoConnectionRequest.php
+src/Model/StartGitHubConnectionRequest.php
 src/Model/StreamDashboard200Response.php
 src/Model/StreamWatchRequest.php
 src/Model/ThemeRequest.php
