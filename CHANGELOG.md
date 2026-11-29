@@ -1,5 +1,17 @@
 # Changelog
 
+## [19.0.5](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v19.0.4...v19.0.5) (2026-11-29)
+
+
+### Bug Fixes
+
+* bump ergebnis/composer-normalize from 2.57.0 to 2.59.0 ([#622](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/622)) ([05a5583](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/05a5583f0fd45be1af162ae1e69683ae14c503ed))
+* bump guzzlehttp/guzzle from 8.5.2 to 8.6.0 ([#620](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/620)) ([3bb39a4](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/3bb39a416cdeb453768c8c6fcbd852ae38f555ec))
+* bump phpstan/phpstan from 2.3.6 to 2.3.7 ([#624](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/624)) ([ce49a1e](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/ce49a1e4c364e3fe672a0ad7d369ab61feeb7098))
+* bump phpstan/phpstan-phpunit from 2.1.1 to 2.1.3 ([#621](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/621)) ([36d0d59](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/36d0d591127bdc16b56bc3884698d0e2bdd6db46))
+* bump rector/rector from 2.8.5 to 2.9.2 ([#623](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/623)) ([08fd059](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/08fd05959fa9fdea8dc61a5e48400f9d03b9248a))
+* regenerate client from forge-dashboard openapi.yaml ([#625](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/625)) ([0103a81](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/0103a81c79b6e4ac99ead9390e48eac6851d732e))
+
 ## [19.0.4](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v19.0.3...v19.0.4) (2026-11-27)
 
 
