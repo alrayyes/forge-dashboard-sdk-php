@@ -4605,15 +4605,16 @@ class SettingsApi
      *
      * Start linking a GitHub account through the GitHub App
      *
+     * @param  \ForgeDashboard\Generated\Model\StartGitHubConnectionRequest|null $start_git_hub_connection_request start_git_hub_connection_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startGitHubConnection'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \ForgeDashboard\Generated\Model\ConnectionAuthorizeResponse|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error
      */
-    public function startGitHubConnection(string $contentType = self::contentTypes['startGitHubConnection'][0])
+    public function startGitHubConnection($start_git_hub_connection_request = null, string $contentType = self::contentTypes['startGitHubConnection'][0])
     {
-        list($response) = $this->startGitHubConnectionWithHttpInfo($contentType);
+        list($response) = $this->startGitHubConnectionWithHttpInfo($start_git_hub_connection_request, $contentType);
         return $response;
     }
 
@@ -4622,15 +4623,16 @@ class SettingsApi
      *
      * Start linking a GitHub account through the GitHub App
      *
+     * @param  \ForgeDashboard\Generated\Model\StartGitHubConnectionRequest|null $start_git_hub_connection_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startGitHubConnection'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \ForgeDashboard\Generated\Model\ConnectionAuthorizeResponse|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function startGitHubConnectionWithHttpInfo(string $contentType = self::contentTypes['startGitHubConnection'][0])
+    public function startGitHubConnectionWithHttpInfo($start_git_hub_connection_request = null, string $contentType = self::contentTypes['startGitHubConnection'][0])
     {
-        $request = $this->startGitHubConnectionRequest($contentType);
+        $request = $this->startGitHubConnectionRequest($start_git_hub_connection_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4734,14 +4736,15 @@ class SettingsApi
      *
      * Start linking a GitHub account through the GitHub App
      *
+     * @param  \ForgeDashboard\Generated\Model\StartGitHubConnectionRequest|null $start_git_hub_connection_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startGitHubConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function startGitHubConnectionAsync(string $contentType = self::contentTypes['startGitHubConnection'][0])
+    public function startGitHubConnectionAsync($start_git_hub_connection_request = null, string $contentType = self::contentTypes['startGitHubConnection'][0])
     {
-        return $this->startGitHubConnectionAsyncWithHttpInfo($contentType)
+        return $this->startGitHubConnectionAsyncWithHttpInfo($start_git_hub_connection_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4754,15 +4757,16 @@ class SettingsApi
      *
      * Start linking a GitHub account through the GitHub App
      *
+     * @param  \ForgeDashboard\Generated\Model\StartGitHubConnectionRequest|null $start_git_hub_connection_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startGitHubConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function startGitHubConnectionAsyncWithHttpInfo(string $contentType = self::contentTypes['startGitHubConnection'][0])
+    public function startGitHubConnectionAsyncWithHttpInfo($start_git_hub_connection_request = null, string $contentType = self::contentTypes['startGitHubConnection'][0])
     {
         $returnType = '\ForgeDashboard\Generated\Model\ConnectionAuthorizeResponse';
-        $request = $this->startGitHubConnectionRequest($contentType);
+        $request = $this->startGitHubConnectionRequest($start_git_hub_connection_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4803,13 +4807,15 @@ class SettingsApi
     /**
      * Create request for operation 'startGitHubConnection'
      *
+     * @param  \ForgeDashboard\Generated\Model\StartGitHubConnectionRequest|null $start_git_hub_connection_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['startGitHubConnection'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function startGitHubConnectionRequest(string $contentType = self::contentTypes['startGitHubConnection'][0])
+    public function startGitHubConnectionRequest($start_git_hub_connection_request = null, string $contentType = self::contentTypes['startGitHubConnection'][0])
     {
+
 
 
         $resourcePath = '/api/v1/connections/github';
@@ -4830,7 +4836,18 @@ class SettingsApi
         );
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($start_git_hub_connection_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($start_git_hub_connection_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $start_git_hub_connection_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

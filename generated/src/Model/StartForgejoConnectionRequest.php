@@ -58,6 +58,7 @@ class StartForgejoConnectionRequest implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $openAPITypes = [
         'instance_url' => 'string',
+        'return_to' => '\ForgeDashboard\Generated\Model\SignInReturnTo',
         'client_id' => 'string'
     ];
 
@@ -70,6 +71,7 @@ class StartForgejoConnectionRequest implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $openAPIFormats = [
         'instance_url' => 'uri',
+        'return_to' => null,
         'client_id' => null
     ];
 
@@ -80,6 +82,7 @@ class StartForgejoConnectionRequest implements ModelInterface, ArrayAccess, \Jso
      */
     protected static array $openAPINullables = [
         'instance_url' => false,
+        'return_to' => false,
         'client_id' => false
     ];
 
@@ -170,6 +173,7 @@ class StartForgejoConnectionRequest implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $attributeMap = [
         'instance_url' => 'instanceUrl',
+        'return_to' => 'returnTo',
         'client_id' => 'clientId'
     ];
 
@@ -180,6 +184,7 @@ class StartForgejoConnectionRequest implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $setters = [
         'instance_url' => 'setInstanceUrl',
+        'return_to' => 'setReturnTo',
         'client_id' => 'setClientId'
     ];
 
@@ -190,6 +195,7 @@ class StartForgejoConnectionRequest implements ModelInterface, ArrayAccess, \Jso
      */
     protected static $getters = [
         'instance_url' => 'getInstanceUrl',
+        'return_to' => 'getReturnTo',
         'client_id' => 'getClientId'
     ];
 
@@ -251,6 +257,7 @@ class StartForgejoConnectionRequest implements ModelInterface, ArrayAccess, \Jso
     public function __construct(?array $data = null)
     {
         $this->setIfExists('instance_url', $data ?? [], null);
+        $this->setIfExists('return_to', $data ?? [], null);
         $this->setIfExists('client_id', $data ?? [], null);
     }
 
@@ -334,6 +341,33 @@ class StartForgejoConnectionRequest implements ModelInterface, ArrayAccess, \Jso
         }
 
         $this->container['instance_url'] = $instance_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets return_to
+     *
+     * @return \ForgeDashboard\Generated\Model\SignInReturnTo|null
+     */
+    public function getReturnTo()
+    {
+        return $this->container['return_to'];
+    }
+
+    /**
+     * Sets return_to
+     *
+     * @param \ForgeDashboard\Generated\Model\SignInReturnTo|null $return_to return_to
+     *
+     * @return self
+     */
+    public function setReturnTo($return_to)
+    {
+        if (is_null($return_to)) {
+            throw new \InvalidArgumentException('non-nullable return_to cannot be null');
+        }
+        $this->container['return_to'] = $return_to;
 
         return $this;
     }
