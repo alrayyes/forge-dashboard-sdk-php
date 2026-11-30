@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * SettingsRequest Class Doc Comment
  *
  * @category Class
- * @description Replaces the signed-in user&#39;s saved GitHub/Forgejo configuration. A blank &#x60;githubToken&#x60; or &#x60;forgejoToken&#x60; keeps whatever token is already saved for that forge rather than clearing it — this is the only way to update the username fields without having to resubmit a token you don&#39;t want to re-paste. githubAppInstallationId is different: a plain replace like githubUsername, not coalesced — 0 or omitted really does disconnect the App. Rejected (400) if the server has no GitHub App configured (see SettingsResponse.githubAppConfigured). Theme isn&#39;t settable here at all — see PUT /api/v1/settings/theme.
+ * @description Replaces the signed-in user&#39;s saved GitHub/Forgejo configuration. A blank &#x60;githubToken&#x60; or &#x60;forgejoToken&#x60; keeps whatever token is already saved for that forge rather than clearing it — this is the only way to update the username fields without having to resubmit a token you don&#39;t want to re-paste. githubAppInstallationId is different: a plain replace like githubUsername, not coalesced — 0 or omitted really does disconnect the App. A new ID is rejected (400) if the server has no GitHub App configured (see SettingsResponse.githubAppConfigured). Theme isn&#39;t settable here at all — see PUT /api/v1/settings/theme.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -468,7 +468,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets github_app_installation_id
      *
-     * @param int|null $github_app_installation_id 0 means none. A negative or non-integer value is a 400 naming this field, as is any value on a server with no GitHub App configured.
+     * @param int|null $github_app_installation_id 0 means none. A negative or non-integer value is a 400 naming this field, as is a value other than 0 or the saved one on a server with no GitHub App configured.
      *
      * @return self
      */

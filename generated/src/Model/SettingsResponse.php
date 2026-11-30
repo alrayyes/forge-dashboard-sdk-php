@@ -598,7 +598,7 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets github_app_configured
      *
-     * @param bool $github_app_configured Whether this server has a GitHub App configured at all (server-wide GITHUB_APP_ID/GITHUB_APP_PRIVATE_KEY_BASE64 — not a saved setting). The Settings page uses this to explain why githubAppInstallationId can't be saved when it's false.
+     * @param bool $github_app_configured Whether this server has a GitHub App configured at all (server-wide GITHUB_APP_ID/GITHUB_APP_PRIVATE_KEY_BASE64 — not a saved setting). The Settings page uses this to explain why githubAppInstallationId can't be changed when it's false.
      *
      * @return self
      */
