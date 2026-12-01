@@ -63,7 +63,8 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked' => 'bool',
         'account' => 'string',
         'repository_count' => 'int',
-        'reachable' => 'bool'
+        'reachable' => 'bool',
+        'choices' => '\ForgeDashboard\Generated\Model\SetupForgejoChoices'
     ];
 
     /**
@@ -80,7 +81,8 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked' => null,
         'account' => null,
         'repository_count' => null,
-        'reachable' => null
+        'reachable' => null,
+        'choices' => null
     ];
 
     /**
@@ -95,7 +97,8 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked' => false,
         'account' => false,
         'repository_count' => false,
-        'reachable' => false
+        'reachable' => false,
+        'choices' => true
     ];
 
     /**
@@ -190,7 +193,8 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked' => 'linked',
         'account' => 'account',
         'repository_count' => 'repositoryCount',
-        'reachable' => 'reachable'
+        'reachable' => 'reachable',
+        'choices' => 'choices'
     ];
 
     /**
@@ -205,7 +209,8 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked' => 'setLinked',
         'account' => 'setAccount',
         'repository_count' => 'setRepositoryCount',
-        'reachable' => 'setReachable'
+        'reachable' => 'setReachable',
+        'choices' => 'setChoices'
     ];
 
     /**
@@ -220,7 +225,8 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked' => 'getLinked',
         'account' => 'getAccount',
         'repository_count' => 'getRepositoryCount',
-        'reachable' => 'getReachable'
+        'reachable' => 'getReachable',
+        'choices' => 'getChoices'
     ];
 
     /**
@@ -287,6 +293,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('account', $data ?? [], null);
         $this->setIfExists('repository_count', $data ?? [], null);
         $this->setIfExists('reachable', $data ?? [], null);
+        $this->setIfExists('choices', $data ?? [], null);
     }
 
     /**
@@ -340,6 +347,9 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if ($this->container['reachable'] === null) {
             $invalidProperties[] = "'reachable' can't be null";
+        }
+        if ($this->container['choices'] === null && !$this->isNullableSetToNull('choices')) {
+            $invalidProperties[] = "'choices' is required";
         }
         return $invalidProperties;
     }
@@ -545,6 +555,40 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable reachable cannot be null');
         }
         $this->container['reachable'] = $reachable;
+
+        return $this;
+    }
+
+    /**
+     * Gets choices
+     *
+     * @return \ForgeDashboard\Generated\Model\SetupForgejoChoices|null
+     */
+    public function getChoices()
+    {
+        return $this->container['choices'];
+    }
+
+    /**
+     * Sets choices
+     *
+     * @param \ForgeDashboard\Generated\Model\SetupForgejoChoices|null $choices Null when no Forgejo per-repository choices are stored. Otherwise some are, whether or not an account is linked.
+     *
+     * @return self
+     */
+    public function setChoices($choices)
+    {
+        if (is_null($choices)) {
+            array_push($this->openAPINullablesSetToNull, 'choices');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('choices', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['choices'] = $choices;
 
         return $this;
     }

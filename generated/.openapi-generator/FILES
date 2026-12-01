@@ -122,6 +122,7 @@ src/Model/SettingsRequest.php
 src/Model/SettingsResponse.php
 src/Model/SettingsSummary.php
 src/Model/SetupForgejo.php
+src/Model/SetupForgejoChoices.php
 src/Model/SetupGitHub.php
 src/Model/SetupInstallation.php
 src/Model/SetupResponse.php

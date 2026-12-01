@@ -284,6 +284,7 @@ Class | Method | HTTP request | Description
 - [SettingsResponse](docs/Model/SettingsResponse.md)
 - [SettingsSummary](docs/Model/SettingsSummary.md)
 - [SetupForgejo](docs/Model/SetupForgejo.md)
+- [SetupForgejoChoices](docs/Model/SetupForgejoChoices.md)
 - [SetupGitHub](docs/Model/SetupGitHub.md)
 - [SetupInstallation](docs/Model/SetupInstallation.md)
 - [SetupResponse](docs/Model/SetupResponse.md)
