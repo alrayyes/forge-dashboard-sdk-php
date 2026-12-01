@@ -571,7 +571,7 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets github_app_installation_id
      *
-     * @param int $github_app_installation_id The installation ID of the server's GitHub App that this user has connected, or 0 if none. Not a secret — it's an opaque integer GitHub already shows the user on its own installation settings page — so, unlike githubTokenSet, this round-trips as a plain value. Takes precedence over a saved githubToken whenever both are set and the server has an App configured (see githubAppConfigured).
+     * @param int $github_app_installation_id The first enabled installation of the server's GitHub App that this user has saved, or 0 if none is enabled. Not a secret — it's an opaque integer GitHub already shows the user on its own installation settings page — so, unlike githubTokenSet, this round-trips as a plain value. Takes precedence over a saved githubToken whenever both are set and the server has an App configured (see githubAppConfigured).
      *
      * @return self
      */
