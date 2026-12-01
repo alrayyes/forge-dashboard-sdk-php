@@ -59,7 +59,8 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $openAPITypes = [
         'id' => 'int',
         'account_login' => 'string',
-        'saved' => 'bool'
+        'saved' => 'bool',
+        'suspended' => 'bool'
     ];
 
     /**
@@ -72,7 +73,8 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $openAPIFormats = [
         'id' => 'int64',
         'account_login' => null,
-        'saved' => null
+        'saved' => null,
+        'suspended' => null
     ];
 
     /**
@@ -83,7 +85,8 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static array $openAPINullables = [
         'id' => false,
         'account_login' => false,
-        'saved' => false
+        'saved' => false,
+        'suspended' => false
     ];
 
     /**
@@ -174,7 +177,8 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $attributeMap = [
         'id' => 'id',
         'account_login' => 'accountLogin',
-        'saved' => 'saved'
+        'saved' => 'saved',
+        'suspended' => 'suspended'
     ];
 
     /**
@@ -185,7 +189,8 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $setters = [
         'id' => 'setId',
         'account_login' => 'setAccountLogin',
-        'saved' => 'setSaved'
+        'saved' => 'setSaved',
+        'suspended' => 'setSuspended'
     ];
 
     /**
@@ -196,7 +201,8 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $getters = [
         'id' => 'getId',
         'account_login' => 'getAccountLogin',
-        'saved' => 'getSaved'
+        'saved' => 'getSaved',
+        'suspended' => 'getSuspended'
     ];
 
     /**
@@ -259,6 +265,7 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('account_login', $data ?? [], null);
         $this->setIfExists('saved', $data ?? [], null);
+        $this->setIfExists('suspended', $data ?? [], null);
     }
 
     /**
@@ -296,6 +303,9 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
         if ($this->container['saved'] === null) {
             $invalidProperties[] = "'saved' can't be null";
+        }
+        if ($this->container['suspended'] === null) {
+            $invalidProperties[] = "'suspended' can't be null";
         }
         return $invalidProperties;
     }
@@ -352,7 +362,7 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets account_login
      *
-     * @param string $account_login account_login
+     * @param string $account_login The account or organization the App is installed on. It can be empty when `installationsUnavailable` is true, for an installation saved without its account name.
      *
      * @return self
      */
@@ -379,7 +389,7 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets saved
      *
-     * @param bool $saved Whether this installation is the one the board reads.
+     * @param bool $saved Whether this server has saved the installation.
      *
      * @return self
      */
@@ -389,6 +399,33 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable saved cannot be null');
         }
         $this->container['saved'] = $saved;
+
+        return $this;
+    }
+
+    /**
+     * Gets suspended
+     *
+     * @return bool
+     */
+    public function getSuspended()
+    {
+        return $this->container['suspended'];
+    }
+
+    /**
+     * Sets suspended
+     *
+     * @param bool $suspended Whether GitHub has the installation suspended, as GitHub lists it on this read. When `installationsUnavailable` is true, it is what this server last stored.
+     *
+     * @return self
+     */
+    public function setSuspended($suspended)
+    {
+        if (is_null($suspended)) {
+            throw new \InvalidArgumentException('non-nullable suspended cannot be null');
+        }
+        $this->container['suspended'] = $suspended;
 
         return $this;
     }
