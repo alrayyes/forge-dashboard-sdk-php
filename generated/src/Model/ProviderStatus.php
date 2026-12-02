@@ -347,7 +347,7 @@ class ProviderStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets indicator
      *
-     * @param string $indicator The status page's overall level. It covers every GitHub component, including ones the dashboard doesn't use, so read incidents and components for what concerns this service.
+     * @param string $indicator The status page's overall level. It covers every GitHub component, including ones the dashboard doesn't use, so read incidents and components for what concerns this service. A word the page sends that isn't listed here is reported as `minor`.
      *
      * @return self
      */
