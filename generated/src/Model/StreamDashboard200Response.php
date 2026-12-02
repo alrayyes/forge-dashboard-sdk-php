@@ -61,6 +61,8 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'auto_merged' => '\ForgeDashboard\Generated\Model\AutoMergedPullRequest[]',
         'open_issue_count' => 'int',
         'settings_hidden_issue_count' => 'int',
+        'hide_dependency_dashboard' => 'bool',
+        'ignored_titles_set' => 'bool',
         'first_refresh_done' => 'bool',
         'nav_counts' => '\ForgeDashboard\Generated\Model\NavCounts',
         'main_branch_page' => '\ForgeDashboard\Generated\Model\MainBranches',
@@ -104,6 +106,8 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'auto_merged' => null,
         'open_issue_count' => null,
         'settings_hidden_issue_count' => null,
+        'hide_dependency_dashboard' => null,
+        'ignored_titles_set' => null,
         'first_refresh_done' => null,
         'nav_counts' => null,
         'main_branch_page' => null,
@@ -145,6 +149,8 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'auto_merged' => false,
         'open_issue_count' => false,
         'settings_hidden_issue_count' => false,
+        'hide_dependency_dashboard' => false,
+        'ignored_titles_set' => false,
         'first_refresh_done' => false,
         'nav_counts' => false,
         'main_branch_page' => false,
@@ -266,6 +272,8 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'auto_merged' => 'autoMerged',
         'open_issue_count' => 'openIssueCount',
         'settings_hidden_issue_count' => 'settingsHiddenIssueCount',
+        'hide_dependency_dashboard' => 'hideDependencyDashboard',
+        'ignored_titles_set' => 'ignoredTitlesSet',
         'first_refresh_done' => 'firstRefreshDone',
         'nav_counts' => 'navCounts',
         'main_branch_page' => 'mainBranchPage',
@@ -307,6 +315,8 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'auto_merged' => 'setAutoMerged',
         'open_issue_count' => 'setOpenIssueCount',
         'settings_hidden_issue_count' => 'setSettingsHiddenIssueCount',
+        'hide_dependency_dashboard' => 'setHideDependencyDashboard',
+        'ignored_titles_set' => 'setIgnoredTitlesSet',
         'first_refresh_done' => 'setFirstRefreshDone',
         'nav_counts' => 'setNavCounts',
         'main_branch_page' => 'setMainBranchPage',
@@ -348,6 +358,8 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'auto_merged' => 'getAutoMerged',
         'open_issue_count' => 'getOpenIssueCount',
         'settings_hidden_issue_count' => 'getSettingsHiddenIssueCount',
+        'hide_dependency_dashboard' => 'getHideDependencyDashboard',
+        'ignored_titles_set' => 'getIgnoredTitlesSet',
         'first_refresh_done' => 'getFirstRefreshDone',
         'nav_counts' => 'getNavCounts',
         'main_branch_page' => 'getMainBranchPage',
@@ -455,6 +467,8 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('auto_merged', $data ?? [], null);
         $this->setIfExists('open_issue_count', $data ?? [], null);
         $this->setIfExists('settings_hidden_issue_count', $data ?? [], null);
+        $this->setIfExists('hide_dependency_dashboard', $data ?? [], null);
+        $this->setIfExists('ignored_titles_set', $data ?? [], null);
         $this->setIfExists('first_refresh_done', $data ?? [], null);
         $this->setIfExists('nav_counts', $data ?? [], null);
         $this->setIfExists('main_branch_page', $data ?? [], null);
@@ -526,6 +540,12 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
             $invalidProperties[] = "invalid value for 'settings_hidden_issue_count', must be bigger than or equal to 0.";
         }
 
+        if ($this->container['hide_dependency_dashboard'] === null) {
+            $invalidProperties[] = "'hide_dependency_dashboard' can't be null";
+        }
+        if ($this->container['ignored_titles_set'] === null) {
+            $invalidProperties[] = "'ignored_titles_set' can't be null";
+        }
         if ($this->container['first_refresh_done'] === null) {
             $invalidProperties[] = "'first_refresh_done' can't be null";
         }
@@ -731,6 +751,60 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         }
 
         $this->container['settings_hidden_issue_count'] = $settings_hidden_issue_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets hide_dependency_dashboard
+     *
+     * @return bool
+     */
+    public function getHideDependencyDashboard()
+    {
+        return $this->container['hide_dependency_dashboard'];
+    }
+
+    /**
+     * Sets hide_dependency_dashboard
+     *
+     * @param bool $hide_dependency_dashboard The signed-in user's own `hideDependencyDashboard` setting, so a client knows whether the Dependency Dashboard issue is left out of `issues` without reading GET /api/v1/settings. Always present.
+     *
+     * @return self
+     */
+    public function setHideDependencyDashboard($hide_dependency_dashboard)
+    {
+        if (is_null($hide_dependency_dashboard)) {
+            throw new \InvalidArgumentException('non-nullable hide_dependency_dashboard cannot be null');
+        }
+        $this->container['hide_dependency_dashboard'] = $hide_dependency_dashboard;
+
+        return $this;
+    }
+
+    /**
+     * Gets ignored_titles_set
+     *
+     * @return bool
+     */
+    public function getIgnoredTitlesSet()
+    {
+        return $this->container['ignored_titles_set'];
+    }
+
+    /**
+     * Sets ignored_titles_set
+     *
+     * @param bool $ignored_titles_set True when the signed-in user's ignored-titles list has at least one pattern, whether or not a pattern matches anything. Always present.
+     *
+     * @return self
+     */
+    public function setIgnoredTitlesSet($ignored_titles_set)
+    {
+        if (is_null($ignored_titles_set)) {
+            throw new \InvalidArgumentException('non-nullable ignored_titles_set cannot be null');
+        }
+        $this->container['ignored_titles_set'] = $ignored_titles_set;
 
         return $this;
     }
