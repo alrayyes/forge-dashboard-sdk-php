@@ -12,7 +12,9 @@
 - [lefthook](https://github.com/evilmartians/lefthook) and
   [bun](https://bun.sh) (for commitlint). `bun install` then
   `lefthook install` once, after cloning.
-- [gitleaks](https://github.com/gitleaks/gitleaks) on your `PATH`. The
+- [Docker](https://www.docker.com/), for gitleaks: the hooks run it from the image
+  pinned in `.github/workflows/gitleaks.yml` through `scripts/hook-tool.sh`, so
+  nothing else is installed and the hook fails if Docker is missing. The
   pre-commit hook scans the staged changes, the pre-push hook scans the
   history, and CI scans it again on every pull request.
 
@@ -86,7 +88,7 @@ vendor/bin/pint --test     # formatting check
 composer rector:lint       # mechanical-upgrade check, dry run
 composer normalize:lint
 composer audit
-gitleaks git --redact --no-banner   # whole history, as CI does
+scripts/hook-tool.sh gitleaks git --redact --no-banner   # whole history, as CI does
 ```
 
 `lefthook run pre-push` runs the same set except `composer audit`, which CI owns,
