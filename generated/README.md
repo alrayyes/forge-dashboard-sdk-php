@@ -289,6 +289,7 @@ Class | Method | HTTP request | Description
 - [SetupGitHub](docs/Model/SetupGitHub.md)
 - [SetupInstallation](docs/Model/SetupInstallation.md)
 - [SetupResponse](docs/Model/SetupResponse.md)
+- [SharedFailure](docs/Model/SharedFailure.md)
 - [SignInReturnTo](docs/Model/SignInReturnTo.md)
 - [StackPosition](docs/Model/StackPosition.md)
 - [StackRef](docs/Model/StackRef.md)

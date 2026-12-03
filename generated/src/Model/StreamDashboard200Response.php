@@ -73,6 +73,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'hidden_drafts_by_page' => '\ForgeDashboard\Generated\Model\HiddenDraftCounts',
         'hidden_pull_requests' => 'int',
         'forges' => '\ForgeDashboard\Generated\Model\ForgeHealth[]',
+        'shared_failure' => '\ForgeDashboard\Generated\Model\SharedFailure',
         'pull_requests' => '\ForgeDashboard\Generated\Model\PullRequest[]',
         'issues' => '\ForgeDashboard\Generated\Model\Issue[]',
         'repos' => '\ForgeDashboard\Generated\Model\RepoStatus[]',
@@ -118,6 +119,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'hidden_drafts_by_page' => null,
         'hidden_pull_requests' => null,
         'forges' => null,
+        'shared_failure' => null,
         'pull_requests' => null,
         'issues' => null,
         'repos' => null,
@@ -161,6 +163,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'hidden_drafts_by_page' => false,
         'hidden_pull_requests' => false,
         'forges' => false,
+        'shared_failure' => false,
         'pull_requests' => false,
         'issues' => false,
         'repos' => false,
@@ -284,6 +287,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'hidden_drafts_by_page' => 'hiddenDraftsByPage',
         'hidden_pull_requests' => 'hiddenPullRequests',
         'forges' => 'forges',
+        'shared_failure' => 'sharedFailure',
         'pull_requests' => 'pullRequests',
         'issues' => 'issues',
         'repos' => 'repos',
@@ -327,6 +331,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'hidden_drafts_by_page' => 'setHiddenDraftsByPage',
         'hidden_pull_requests' => 'setHiddenPullRequests',
         'forges' => 'setForges',
+        'shared_failure' => 'setSharedFailure',
         'pull_requests' => 'setPullRequests',
         'issues' => 'setIssues',
         'repos' => 'setRepos',
@@ -370,6 +375,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'hidden_drafts_by_page' => 'getHiddenDraftsByPage',
         'hidden_pull_requests' => 'getHiddenPullRequests',
         'forges' => 'getForges',
+        'shared_failure' => 'getSharedFailure',
         'pull_requests' => 'getPullRequests',
         'issues' => 'getIssues',
         'repos' => 'getRepos',
@@ -479,6 +485,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('hidden_drafts_by_page', $data ?? [], null);
         $this->setIfExists('hidden_pull_requests', $data ?? [], null);
         $this->setIfExists('forges', $data ?? [], null);
+        $this->setIfExists('shared_failure', $data ?? [], null);
         $this->setIfExists('pull_requests', $data ?? [], null);
         $this->setIfExists('issues', $data ?? [], null);
         $this->setIfExists('repos', $data ?? [], null);
@@ -1087,6 +1094,33 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable forges cannot be null');
         }
         $this->container['forges'] = $forges;
+
+        return $this;
+    }
+
+    /**
+     * Gets shared_failure
+     *
+     * @return \ForgeDashboard\Generated\Model\SharedFailure|null
+     */
+    public function getSharedFailure()
+    {
+        return $this->container['shared_failure'];
+    }
+
+    /**
+     * Sets shared_failure
+     *
+     * @param \ForgeDashboard\Generated\Model\SharedFailure|null $shared_failure Present only while every configured forge carries a `failure`, and those failures were recorded within three minutes of each other. It says whether that looks like this server's own fault (its network, DNS or resources) and not the forges'. Omitted otherwise, including while one forge still works. The page words it; the server only reports the facts.
+     *
+     * @return self
+     */
+    public function setSharedFailure($shared_failure)
+    {
+        if (is_null($shared_failure)) {
+            throw new \InvalidArgumentException('non-nullable shared_failure cannot be null');
+        }
+        $this->container['shared_failure'] = $shared_failure;
 
         return $this;
     }
