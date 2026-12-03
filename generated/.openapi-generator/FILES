@@ -62,6 +62,7 @@ src/Model/ForgeApiBudget.php
 src/Model/ForgeApiStats.php
 src/Model/ForgeCapabilities.php
 src/Model/ForgeErrorKind.php
+src/Model/ForgeFailure.php
 src/Model/ForgeHealth.php
 src/Model/ForgejoInstanceCheck.php
 src/Model/GetPullRequestRerunnable200Response.php

@@ -66,6 +66,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => 'string',
         'error_kind' => '\ForgeDashboard\Generated\Model\ForgeErrorKind',
         'upstream_status' => 'int',
+        'failure' => '\ForgeDashboard\Generated\Model\ForgeFailure',
         'repo_count' => 'int',
         'rate_limit_graph_ql' => '\ForgeDashboard\Generated\Model\RateLimit',
         'rate_limit_rest' => '\ForgeDashboard\Generated\Model\RateLimit',
@@ -93,6 +94,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => null,
         'error_kind' => null,
         'upstream_status' => null,
+        'failure' => null,
         'repo_count' => null,
         'rate_limit_graph_ql' => null,
         'rate_limit_rest' => null,
@@ -118,6 +120,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => false,
         'error_kind' => false,
         'upstream_status' => false,
+        'failure' => false,
         'repo_count' => false,
         'rate_limit_graph_ql' => false,
         'rate_limit_rest' => false,
@@ -223,6 +226,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => 'error',
         'error_kind' => 'errorKind',
         'upstream_status' => 'upstreamStatus',
+        'failure' => 'failure',
         'repo_count' => 'repoCount',
         'rate_limit_graph_ql' => 'rateLimitGraphQL',
         'rate_limit_rest' => 'rateLimitREST',
@@ -248,6 +252,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => 'setError',
         'error_kind' => 'setErrorKind',
         'upstream_status' => 'setUpstreamStatus',
+        'failure' => 'setFailure',
         'repo_count' => 'setRepoCount',
         'rate_limit_graph_ql' => 'setRateLimitGraphQl',
         'rate_limit_rest' => 'setRateLimitRest',
@@ -273,6 +278,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => 'getError',
         'error_kind' => 'getErrorKind',
         'upstream_status' => 'getUpstreamStatus',
+        'failure' => 'getFailure',
         'repo_count' => 'getRepoCount',
         'rate_limit_graph_ql' => 'getRateLimitGraphQl',
         'rate_limit_rest' => 'getRateLimitRest',
@@ -364,6 +370,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('error_kind', $data ?? [], null);
         $this->setIfExists('upstream_status', $data ?? [], null);
+        $this->setIfExists('failure', $data ?? [], null);
         $this->setIfExists('repo_count', $data ?? [], null);
         $this->setIfExists('rate_limit_graph_ql', $data ?? [], null);
         $this->setIfExists('rate_limit_rest', $data ?? [], null);
@@ -705,6 +712,33 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['upstream_status'] = $upstream_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets failure
+     *
+     * @return \ForgeDashboard\Generated\Model\ForgeFailure|null
+     */
+    public function getFailure()
+    {
+        return $this->container['failure'];
+    }
+
+    /**
+     * Sets failure
+     *
+     * @param \ForgeDashboard\Generated\Model\ForgeFailure|null $failure How the last refresh that asked or missed this forge failed. Present from the first such failure, including while the rows are still held and `reachable` is true. The next full read that answers removes it. A webhook refresh doesn't, since it says nothing about the full refresh, so it can be present on a forge that reads as reachable again. A refresh a person asked for that is still waiting, and a pass that doesn't ask the forge to save its rate limit, leave it as it was. Omitted otherwise.
+     *
+     * @return self
+     */
+    public function setFailure($failure)
+    {
+        if (is_null($failure)) {
+            throw new \InvalidArgumentException('non-nullable failure cannot be null');
+        }
+        $this->container['failure'] = $failure;
 
         return $this;
     }
