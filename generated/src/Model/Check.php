@@ -72,6 +72,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'started_at' => '\DateTime',
         'completed_at' => '\DateTime',
         'run_attempt' => 'int',
+        'job_attempt' => 'int',
         'failed_step' => 'string',
         'excerpt' => 'string',
         'not_reported' => 'bool'
@@ -99,6 +100,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'started_at' => 'date-time',
         'completed_at' => 'date-time',
         'run_attempt' => null,
+        'job_attempt' => null,
         'failed_step' => null,
         'excerpt' => null,
         'not_reported' => null
@@ -124,6 +126,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'started_at' => false,
         'completed_at' => false,
         'run_attempt' => false,
+        'job_attempt' => false,
         'failed_step' => false,
         'excerpt' => false,
         'not_reported' => false
@@ -229,6 +232,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'started_at' => 'startedAt',
         'completed_at' => 'completedAt',
         'run_attempt' => 'runAttempt',
+        'job_attempt' => 'jobAttempt',
         'failed_step' => 'failedStep',
         'excerpt' => 'excerpt',
         'not_reported' => 'notReported'
@@ -254,6 +258,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'started_at' => 'setStartedAt',
         'completed_at' => 'setCompletedAt',
         'run_attempt' => 'setRunAttempt',
+        'job_attempt' => 'setJobAttempt',
         'failed_step' => 'setFailedStep',
         'excerpt' => 'setExcerpt',
         'not_reported' => 'setNotReported'
@@ -279,6 +284,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'started_at' => 'getStartedAt',
         'completed_at' => 'getCompletedAt',
         'run_attempt' => 'getRunAttempt',
+        'job_attempt' => 'getJobAttempt',
         'failed_step' => 'getFailedStep',
         'excerpt' => 'getExcerpt',
         'not_reported' => 'getNotReported'
@@ -370,6 +376,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('started_at', $data ?? [], null);
         $this->setIfExists('completed_at', $data ?? [], null);
         $this->setIfExists('run_attempt', $data ?? [], null);
+        $this->setIfExists('job_attempt', $data ?? [], null);
         $this->setIfExists('failed_step', $data ?? [], null);
         $this->setIfExists('excerpt', $data ?? [], null);
         $this->setIfExists('not_reported', $data ?? [], null);
@@ -434,6 +441,10 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['run_attempt']) && ($this->container['run_attempt'] < 1)) {
             $invalidProperties[] = "invalid value for 'run_attempt', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['job_attempt']) && ($this->container['job_attempt'] < 1)) {
+            $invalidProperties[] = "invalid value for 'job_attempt', must be bigger than or equal to 1.";
         }
 
         return $invalidProperties;
@@ -837,7 +848,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets run_attempt
      *
-     * @param int|null $run_attempt Which attempt of its workflow run the job belongs to. Both forges keep a run's id when it is retried, and Forgejo keeps the job's id and page too, so this is what tells a retry's output from the first attempt's. On GitHub it is absent for a check that isn't an Actions job, and when neither the job's page address nor the lookup of the commit's runs gives one.
+     * @param int|null $run_attempt Which attempt of its workflow run the job belongs to, on a forge that numbers attempts per run. GitHub does, and keeps a run's id when it is retried, so this is what tells a retry's output from the first attempt's. Jobs are grouped into runs by it, and a later attempt replaces an earlier one. Absent on Forgejo (see jobAttempt), and on GitHub for a check that isn't an Actions job and when neither the job's page address nor the lookup of the commit's runs gives one.
      *
      * @return self
      */
@@ -851,6 +862,37 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['run_attempt'] = $run_attempt;
+
+        return $this;
+    }
+
+    /**
+     * Gets job_attempt
+     *
+     * @return int|null
+     */
+    public function getJobAttempt()
+    {
+        return $this->container['job_attempt'];
+    }
+
+    /**
+     * Sets job_attempt
+     *
+     * @param int|null $job_attempt Which attempt of this job alone it is, on a forge that numbers attempts per job. Forgejo does: a rerun bumps only the job asked for and those that need it, and keeps their ids and pages, so this is what tells a rerun's output from the first attempt's. It says nothing about the run: jobs of one run can differ, and none replaces another. Absent on other forges.
+     *
+     * @return self
+     */
+    public function setJobAttempt($job_attempt)
+    {
+        if (is_null($job_attempt)) {
+            throw new \InvalidArgumentException('non-nullable job_attempt cannot be null');
+        }
+        if (($job_attempt < 1)) {
+            throw new \InvalidArgumentException('invalid value for $job_attempt when calling Check., must be bigger than or equal to 1.');
+        }
+
+        $this->container['job_attempt'] = $job_attempt;
 
         return $this;
     }
