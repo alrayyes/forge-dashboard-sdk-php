@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * SettingsRequest Class Doc Comment
  *
  * @category Class
- * @description Replaces the signed-in user&#39;s saved GitHub/Forgejo configuration. A blank &#x60;githubToken&#x60; or &#x60;forgejoToken&#x60; keeps whatever token is already saved for that forge rather than clearing it — this is the only way to update the username fields without having to resubmit a token you don&#39;t want to re-paste. githubAppInstallationId is different: not coalesced. 0 or omitted removes the installation that SettingsResponse reports and no other, so with another enabled one saved the response reports that next one. A new ID is rejected (400) if the server has no GitHub App configured (see SettingsResponse.githubAppConfigured). Theme isn&#39;t settable here at all — see PUT /api/v1/settings/theme.
+ * @description Replaces the signed-in user&#39;s saved GitHub/Forgejo configuration. A blank &#x60;githubToken&#x60; or &#x60;forgejoToken&#x60; keeps whatever token is already saved for that forge rather than clearing it — this is the only way to update the username fields without having to resubmit a token you don&#39;t want to re-paste. A user can have several GitHub App installations saved, and a client may not have read the latest list, so a save says what it changes: previousGithubAppInstallationId is the ID the client last saw saved, and githubAppInstallationId the one it wants in its place. When the two are equal, an omitted one counting as 0, no installation changes. When they differ, the previous one is removed, if it is still saved, and no other. Then the new one, unless it is 0 or already saved, enabled or suspended, is added as the first. Sending the same save again changes nothing more. Adding an installation is rejected (400) if the server has no GitHub App configured (see SettingsResponse.githubAppConfigured). Theme isn&#39;t settable here at all — see PUT /api/v1/settings/theme.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -61,6 +61,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_token' => 'string',
         'github_username' => 'string',
         'github_app_installation_id' => 'int',
+        'previous_github_app_installation_id' => 'int',
         'forgejo_url' => 'string',
         'forgejo_token' => 'string',
         'forgejo_username' => 'string',
@@ -81,6 +82,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_token' => null,
         'github_username' => null,
         'github_app_installation_id' => 'int64',
+        'previous_github_app_installation_id' => 'int64',
         'forgejo_url' => null,
         'forgejo_token' => null,
         'forgejo_username' => null,
@@ -99,6 +101,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_token' => false,
         'github_username' => false,
         'github_app_installation_id' => false,
+        'previous_github_app_installation_id' => false,
         'forgejo_url' => false,
         'forgejo_token' => false,
         'forgejo_username' => false,
@@ -197,6 +200,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_token' => 'githubToken',
         'github_username' => 'githubUsername',
         'github_app_installation_id' => 'githubAppInstallationId',
+        'previous_github_app_installation_id' => 'previousGithubAppInstallationId',
         'forgejo_url' => 'forgejoUrl',
         'forgejo_token' => 'forgejoToken',
         'forgejo_username' => 'forgejoUsername',
@@ -215,6 +219,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_token' => 'setGithubToken',
         'github_username' => 'setGithubUsername',
         'github_app_installation_id' => 'setGithubAppInstallationId',
+        'previous_github_app_installation_id' => 'setPreviousGithubAppInstallationId',
         'forgejo_url' => 'setForgejoUrl',
         'forgejo_token' => 'setForgejoToken',
         'forgejo_username' => 'setForgejoUsername',
@@ -233,6 +238,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_token' => 'getGithubToken',
         'github_username' => 'getGithubUsername',
         'github_app_installation_id' => 'getGithubAppInstallationId',
+        'previous_github_app_installation_id' => 'getPreviousGithubAppInstallationId',
         'forgejo_url' => 'getForgejoUrl',
         'forgejo_token' => 'getForgejoToken',
         'forgejo_username' => 'getForgejoUsername',
@@ -302,6 +308,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('github_token', $data ?? [], null);
         $this->setIfExists('github_username', $data ?? [], null);
         $this->setIfExists('github_app_installation_id', $data ?? [], null);
+        $this->setIfExists('previous_github_app_installation_id', $data ?? [], null);
         $this->setIfExists('forgejo_url', $data ?? [], null);
         $this->setIfExists('forgejo_token', $data ?? [], null);
         $this->setIfExists('forgejo_username', $data ?? [], null);
@@ -352,6 +359,14 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['github_app_installation_id']) && ($this->container['github_app_installation_id'] < 0)) {
             $invalidProperties[] = "invalid value for 'github_app_installation_id', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['previous_github_app_installation_id']) && ($this->container['previous_github_app_installation_id'] > 9007199254740991)) {
+            $invalidProperties[] = "invalid value for 'previous_github_app_installation_id', must be smaller than or equal to 9007199254740991.";
+        }
+
+        if (!is_null($this->container['previous_github_app_installation_id']) && ($this->container['previous_github_app_installation_id'] < 0)) {
+            $invalidProperties[] = "invalid value for 'previous_github_app_installation_id', must be bigger than or equal to 0.";
         }
 
         if (!is_null($this->container['forgejo_url']) && (mb_strlen($this->container['forgejo_url']) > 2048)) {
@@ -468,7 +483,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets github_app_installation_id
      *
-     * @param int|null $github_app_installation_id 0 removes the reported installation. A negative or non-integer value is a 400 naming this field, as is a value other than 0 or the saved one on a server with no GitHub App configured.
+     * @param int|null $github_app_installation_id The installation wanted in place of previousGithubAppInstallationId, 0 or omitted for none. On its own 0 removes nothing. A negative or non-integer value is a 400 naming this field, as is one that would add an installation on a server with no GitHub App configured.
      *
      * @return self
      */
@@ -485,6 +500,40 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['github_app_installation_id'] = $github_app_installation_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets previous_github_app_installation_id
+     *
+     * @return int|null
+     */
+    public function getPreviousGithubAppInstallationId()
+    {
+        return $this->container['previous_github_app_installation_id'];
+    }
+
+    /**
+     * Sets previous_github_app_installation_id
+     *
+     * @param int|null $previous_github_app_installation_id The installation ID the client last saw saved, as SettingsResponse.githubAppInstallationId reported it when the client's value was set, 0 or omitted for none. It is the only installation this save can remove, and only when githubAppInstallationId differs from it. A negative or non-integer value is a 400 naming this field.
+     *
+     * @return self
+     */
+    public function setPreviousGithubAppInstallationId($previous_github_app_installation_id)
+    {
+        if (is_null($previous_github_app_installation_id)) {
+            throw new \InvalidArgumentException('non-nullable previous_github_app_installation_id cannot be null');
+        }
+        if (($previous_github_app_installation_id > 9007199254740991)) {
+            throw new \InvalidArgumentException('invalid value for $previous_github_app_installation_id when calling SettingsRequest., must be smaller than or equal to 9007199254740991.');
+        }
+        if (($previous_github_app_installation_id < 0)) {
+            throw new \InvalidArgumentException('invalid value for $previous_github_app_installation_id when calling SettingsRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['previous_github_app_installation_id'] = $previous_github_app_installation_id;
 
         return $this;
     }
