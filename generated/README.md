@@ -225,6 +225,7 @@ Class | Method | HTTP request | Description
 - [ForgeApiStats](docs/Model/ForgeApiStats.md)
 - [ForgeCapabilities](docs/Model/ForgeCapabilities.md)
 - [ForgeErrorKind](docs/Model/ForgeErrorKind.md)
+- [ForgeFailure](docs/Model/ForgeFailure.md)
 - [ForgeHealth](docs/Model/ForgeHealth.md)
 - [ForgejoInstanceCheck](docs/Model/ForgejoInstanceCheck.md)
 - [GetPullRequestRerunnable200Response](docs/Model/GetPullRequestRerunnable200Response.md)
