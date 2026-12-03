@@ -63,6 +63,8 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'cause' => 'string',
         'rows_read_at' => '\DateTime',
         'stale_since' => '\DateTime',
+        'stale_repo_count' => 'int',
+        'freshest_read_at' => '\DateTime',
         'error' => 'string',
         'error_kind' => '\ForgeDashboard\Generated\Model\ForgeErrorKind',
         'upstream_status' => 'int',
@@ -91,6 +93,8 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'cause' => null,
         'rows_read_at' => 'date-time',
         'stale_since' => 'date-time',
+        'stale_repo_count' => null,
+        'freshest_read_at' => 'date-time',
         'error' => null,
         'error_kind' => null,
         'upstream_status' => null,
@@ -117,6 +121,8 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'cause' => false,
         'rows_read_at' => false,
         'stale_since' => false,
+        'stale_repo_count' => false,
+        'freshest_read_at' => false,
         'error' => false,
         'error_kind' => false,
         'upstream_status' => false,
@@ -223,6 +229,8 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'cause' => 'cause',
         'rows_read_at' => 'rowsReadAt',
         'stale_since' => 'staleSince',
+        'stale_repo_count' => 'staleRepoCount',
+        'freshest_read_at' => 'freshestReadAt',
         'error' => 'error',
         'error_kind' => 'errorKind',
         'upstream_status' => 'upstreamStatus',
@@ -249,6 +257,8 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'cause' => 'setCause',
         'rows_read_at' => 'setRowsReadAt',
         'stale_since' => 'setStaleSince',
+        'stale_repo_count' => 'setStaleRepoCount',
+        'freshest_read_at' => 'setFreshestReadAt',
         'error' => 'setError',
         'error_kind' => 'setErrorKind',
         'upstream_status' => 'setUpstreamStatus',
@@ -275,6 +285,8 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'cause' => 'getCause',
         'rows_read_at' => 'getRowsReadAt',
         'stale_since' => 'getStaleSince',
+        'stale_repo_count' => 'getStaleRepoCount',
+        'freshest_read_at' => 'getFreshestReadAt',
         'error' => 'getError',
         'error_kind' => 'getErrorKind',
         'upstream_status' => 'getUpstreamStatus',
@@ -367,6 +379,8 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('cause', $data ?? [], null);
         $this->setIfExists('rows_read_at', $data ?? [], null);
         $this->setIfExists('stale_since', $data ?? [], null);
+        $this->setIfExists('stale_repo_count', $data ?? [], null);
+        $this->setIfExists('freshest_read_at', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('error_kind', $data ?? [], null);
         $this->setIfExists('upstream_status', $data ?? [], null);
@@ -421,6 +435,10 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
                 $this->container['cause'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        if (!is_null($this->container['stale_repo_count']) && ($this->container['stale_repo_count'] < 1)) {
+            $invalidProperties[] = "invalid value for 'stale_repo_count', must be bigger than or equal to 1.";
         }
 
         if (!is_null($this->container['upstream_status']) && ($this->container['upstream_status'] > 599)) {
@@ -624,6 +642,64 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable stale_since cannot be null');
         }
         $this->container['stale_since'] = $stale_since;
+
+        return $this;
+    }
+
+    /**
+     * Gets stale_repo_count
+     *
+     * @return int|null
+     */
+    public function getStaleRepoCount()
+    {
+        return $this->container['stale_repo_count'];
+    }
+
+    /**
+     * Sets stale_repo_count
+     *
+     * @param int|null $stale_repo_count How many of the forge's repositories still show an earlier answer (those whose own `staleSince` is set), while `staleSince` is set. The rest were read since, by a webhook refresh. Omitted with `staleSince`, so it never reads 0.
+     *
+     * @return self
+     */
+    public function setStaleRepoCount($stale_repo_count)
+    {
+        if (is_null($stale_repo_count)) {
+            throw new \InvalidArgumentException('non-nullable stale_repo_count cannot be null');
+        }
+        if (($stale_repo_count < 1)) {
+            throw new \InvalidArgumentException('invalid value for $stale_repo_count when calling ForgeHealth., must be bigger than or equal to 1.');
+        }
+
+        $this->container['stale_repo_count'] = $stale_repo_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets freshest_read_at
+     *
+     * @return \DateTime|null
+     */
+    public function getFreshestReadAt()
+    {
+        return $this->container['freshest_read_at'];
+    }
+
+    /**
+     * Sets freshest_read_at
+     *
+     * @param \DateTime|null $freshest_read_at When anything of the forge last read fine: the newest of `staleSince` and the last read of a single repository since, by a webhook refresh. It is `staleSince` itself when no repository has been read since. Set with `staleRepoCount`, and omitted with it. With both a client can say \"3 of 40 repositories are from 11:00, the rest are current\". Worked out from a repository's read, never from an error.
+     *
+     * @return self
+     */
+    public function setFreshestReadAt($freshest_read_at)
+    {
+        if (is_null($freshest_read_at)) {
+            throw new \InvalidArgumentException('non-nullable freshest_read_at cannot be null');
+        }
+        $this->container['freshest_read_at'] = $freshest_read_at;
 
         return $this;
     }
