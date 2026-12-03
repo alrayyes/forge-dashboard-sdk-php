@@ -61,7 +61,9 @@ class ForgeFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'path' => 'string',
         'at' => '\DateTime',
         'consecutive' => 'int',
-        'last_read_at' => '\DateTime'
+        'last_read_at' => '\DateTime',
+        'request' => 'string',
+        'fault' => 'string'
     ];
 
     /**
@@ -75,7 +77,9 @@ class ForgeFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'path' => null,
         'at' => 'date-time',
         'consecutive' => null,
-        'last_read_at' => 'date-time'
+        'last_read_at' => 'date-time',
+        'request' => null,
+        'fault' => null
     ];
 
     /**
@@ -87,7 +91,9 @@ class ForgeFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'path' => false,
         'at' => false,
         'consecutive' => false,
-        'last_read_at' => false
+        'last_read_at' => false,
+        'request' => false,
+        'fault' => false
     ];
 
     /**
@@ -179,7 +185,9 @@ class ForgeFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'path' => 'path',
         'at' => 'at',
         'consecutive' => 'consecutive',
-        'last_read_at' => 'lastReadAt'
+        'last_read_at' => 'lastReadAt',
+        'request' => 'request',
+        'fault' => 'fault'
     ];
 
     /**
@@ -191,7 +199,9 @@ class ForgeFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'path' => 'setPath',
         'at' => 'setAt',
         'consecutive' => 'setConsecutive',
-        'last_read_at' => 'setLastReadAt'
+        'last_read_at' => 'setLastReadAt',
+        'request' => 'setRequest',
+        'fault' => 'setFault'
     ];
 
     /**
@@ -203,7 +213,9 @@ class ForgeFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'path' => 'getPath',
         'at' => 'getAt',
         'consecutive' => 'getConsecutive',
-        'last_read_at' => 'getLastReadAt'
+        'last_read_at' => 'getLastReadAt',
+        'request' => 'getRequest',
+        'fault' => 'getFault'
     ];
 
     /**
@@ -250,6 +262,15 @@ class ForgeFailure implements ModelInterface, ArrayAccess, \JsonSerializable
     public const PATH_ERROR = 'error';
     public const PATH_DEADLINE = 'deadline';
     public const PATH_SKIPPED = 'skipped';
+    public const REQUEST_LISTING = 'listing';
+    public const REQUEST_QUERYING = 'querying';
+    public const REQUEST_REFRESH = 'refresh';
+    public const FAULT_TIMEOUT = 'timeout';
+    public const FAULT_DNS = 'dns';
+    public const FAULT_REFUSED = 'refused';
+    public const FAULT_RESET = 'reset';
+    public const FAULT_TLS = 'tls';
+    public const FAULT_RESOURCES = 'resources';
 
     /**
      * Gets allowable values of the enum
@@ -262,6 +283,37 @@ class ForgeFailure implements ModelInterface, ArrayAccess, \JsonSerializable
             self::PATH_ERROR,
             self::PATH_DEADLINE,
             self::PATH_SKIPPED,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getRequestAllowableValues()
+    {
+        return [
+            self::REQUEST_LISTING,
+            self::REQUEST_QUERYING,
+            self::REQUEST_REFRESH,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getFaultAllowableValues()
+    {
+        return [
+            self::FAULT_TIMEOUT,
+            self::FAULT_DNS,
+            self::FAULT_REFUSED,
+            self::FAULT_RESET,
+            self::FAULT_TLS,
+            self::FAULT_RESOURCES,
         ];
     }
 
@@ -284,6 +336,8 @@ class ForgeFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('at', $data ?? [], null);
         $this->setIfExists('consecutive', $data ?? [], null);
         $this->setIfExists('last_read_at', $data ?? [], null);
+        $this->setIfExists('request', $data ?? [], null);
+        $this->setIfExists('fault', $data ?? [], null);
     }
 
     /**
@@ -333,6 +387,27 @@ class ForgeFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if (($this->container['consecutive'] < 1)) {
             $invalidProperties[] = "invalid value for 'consecutive', must be bigger than or equal to 1.";
+        }
+
+        if ($this->container['request'] === null) {
+            $invalidProperties[] = "'request' can't be null";
+        }
+        $allowedValues = $this->getRequestAllowableValues();
+        if (!is_null($this->container['request']) && !in_array($this->container['request'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'request', must be one of '%s'",
+                $this->container['request'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getFaultAllowableValues();
+        if (!is_null($this->container['fault']) && !in_array($this->container['fault'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'fault', must be one of '%s'",
+                $this->container['fault'],
+                implode("', '", $allowedValues)
+            );
         }
 
         return $invalidProperties;
@@ -427,7 +502,7 @@ class ForgeFailure implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets consecutive
      *
-     * @param int $consecutive How many refreshes in a row have failed or missed, this one included. It starts again after a full read that answers, and after a restart.
+     * @param int $consecutive How many refreshes in a row have failed or missed, this one included. It starts again after a full read that answers. A restart or a change of settings rebuilds the aggregator, which clears both the count and `failure` until the next failed refresh.
      *
      * @return self
      */
@@ -468,6 +543,80 @@ class ForgeFailure implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable last_read_at cannot be null');
         }
         $this->container['last_read_at'] = $last_read_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets request
+     *
+     * @return string
+     */
+    public function getRequest()
+    {
+        return $this->container['request'];
+    }
+
+    /**
+     * Sets request
+     *
+     * @param string $request What was being asked. \"listing\": which repositories the forge has. \"querying\": the repositories themselves. \"refresh\": the whole refresh, when no single request is known, which is always so for a \"deadline\" or a \"skipped\" pass.
+     *
+     * @return self
+     */
+    public function setRequest($request)
+    {
+        if (is_null($request)) {
+            throw new \InvalidArgumentException('non-nullable request cannot be null');
+        }
+        $allowedValues = $this->getRequestAllowableValues();
+        if (!in_array($request, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'request', must be one of '%s'",
+                    $request,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['request'] = $request;
+
+        return $this;
+    }
+
+    /**
+     * Gets fault
+     *
+     * @return string|null
+     */
+    public function getFault()
+    {
+        return $this->container['fault'];
+    }
+
+    /**
+     * Sets fault
+     *
+     * @param string|null $fault For a request that got no response, how it came to none: \"timeout\" (no answer in time), \"dns\" (the name did not resolve), \"refused\" (nothing listening), \"reset\" (the connection was dropped), \"tls\" (the secure handshake failed) or \"resources\" (this host ran out of file handles, memory, buffers or local ports). Omitted when the forge answered, when the failure is a \"deadline\" or a \"skipped\" pass, and when none of these can be told. It is a class read from the transport error, never the error's text, so it carries no address or URL.
+     *
+     * @return self
+     */
+    public function setFault($fault)
+    {
+        if (is_null($fault)) {
+            throw new \InvalidArgumentException('non-nullable fault cannot be null');
+        }
+        $allowedValues = $this->getFaultAllowableValues();
+        if (!in_array($fault, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'fault', must be one of '%s'",
+                    $fault,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['fault'] = $fault;
 
         return $this;
     }
