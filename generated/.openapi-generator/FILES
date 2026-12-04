@@ -69,6 +69,12 @@ src/Model/ForgeFailure.php
 src/Model/ForgeHealth.php
 src/Model/ForgejoInstanceCheck.php
 src/Model/GetPullRequestRerunnable200Response.php
+src/Model/GitHubApp.php
+src/Model/GitHubAppChange.php
+src/Model/GitHubAppFallback.php
+src/Model/GitHubAppPermission.php
+src/Model/GitHubAppStatus.php
+src/Model/GitHubAppStatusUrls.php
 src/Model/Health.php
 src/Model/HiddenDraftCounts.php
 src/Model/Issue.php
@@ -94,6 +100,7 @@ src/Model/NavCounts.php
 src/Model/NavIssueCount.php
 src/Model/NavPullRequestCount.php
 src/Model/Person.php
+src/Model/PollCost.php
 src/Model/PresenceAnswer.php
 src/Model/PresenceReport.php
 src/Model/ProviderStatus.php

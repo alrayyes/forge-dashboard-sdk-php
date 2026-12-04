@@ -162,12 +162,14 @@ Class | Method | HTTP request | Description
 *SettingsApi* | [**finishGitHubConnection**](docs/Api/SettingsApi.md#finishgithubconnection) | **GET** /api/v1/connections/github/callback | GitHub&#39;s redirect back after consent
 *SettingsApi* | [**finishGitHubInstallation**](docs/Api/SettingsApi.md#finishgithubinstallation) | **GET** /api/v1/connections/github/installed | GitHub&#39;s redirect back after the App is installed or changed
 *SettingsApi* | [**getFilterState**](docs/Api/SettingsApi.md#getfilterstate) | **GET** /api/v1/settings/filter-state | The signed-in user&#39;s own saved dashboard/Insights filter state
+*SettingsApi* | [**getGitHubApp**](docs/Api/SettingsApi.md#getgithubapp) | **GET** /api/v1/connections/github/app | The GitHub App in effect
 *SettingsApi* | [**getSettings**](docs/Api/SettingsApi.md#getsettings) | **GET** /api/v1/settings | The signed-in user&#39;s own forge configuration
 *SettingsApi* | [**getSettingsSummary**](docs/Api/SettingsApi.md#getsettingssummary) | **GET** /api/v1/settings/summary | The signed-in user&#39;s settings, read without side effects
 *SettingsApi* | [**getSetup**](docs/Api/SettingsApi.md#getsetup) | **GET** /api/v1/setup | What the first-login setup page needs to draw itself
 *SettingsApi* | [**getTheme**](docs/Api/SettingsApi.md#gettheme) | **GET** /api/v1/settings/theme | The signed-in user&#39;s own saved theme preference
 *SettingsApi* | [**getTimezone**](docs/Api/SettingsApi.md#gettimezone) | **GET** /api/v1/settings/timezone | The signed-in user&#39;s own saved time zone
 *SettingsApi* | [**putSettings**](docs/Api/SettingsApi.md#putsettings) | **PUT** /api/v1/settings | Save the signed-in user&#39;s forge configuration
+*SettingsApi* | [**removeGitHubApp**](docs/Api/SettingsApi.md#removegithubapp) | **DELETE** /api/v1/connections/github/app | Remove the app saved in the board
 *SettingsApi* | [**setFilterState**](docs/Api/SettingsApi.md#setfilterstate) | **PUT** /api/v1/settings/filter-state | Save the signed-in user&#39;s own dashboard/Insights filter state
 *SettingsApi* | [**setTheme**](docs/Api/SettingsApi.md#settheme) | **PUT** /api/v1/settings/theme | Save the signed-in user&#39;s own theme preference
 *SettingsApi* | [**setTimezone**](docs/Api/SettingsApi.md#settimezone) | **PUT** /api/v1/settings/timezone | Save the signed-in user&#39;s own time zone
@@ -232,6 +234,12 @@ Class | Method | HTTP request | Description
 - [ForgeHealth](docs/Model/ForgeHealth.md)
 - [ForgejoInstanceCheck](docs/Model/ForgejoInstanceCheck.md)
 - [GetPullRequestRerunnable200Response](docs/Model/GetPullRequestRerunnable200Response.md)
+- [GitHubApp](docs/Model/GitHubApp.md)
+- [GitHubAppChange](docs/Model/GitHubAppChange.md)
+- [GitHubAppFallback](docs/Model/GitHubAppFallback.md)
+- [GitHubAppPermission](docs/Model/GitHubAppPermission.md)
+- [GitHubAppStatus](docs/Model/GitHubAppStatus.md)
+- [GitHubAppStatusUrls](docs/Model/GitHubAppStatusUrls.md)
 - [Health](docs/Model/Health.md)
 - [HiddenDraftCounts](docs/Model/HiddenDraftCounts.md)
 - [Issue](docs/Model/Issue.md)
@@ -256,6 +264,7 @@ Class | Method | HTTP request | Description
 - [NavIssueCount](docs/Model/NavIssueCount.md)
 - [NavPullRequestCount](docs/Model/NavPullRequestCount.md)
 - [Person](docs/Model/Person.md)
+- [PollCost](docs/Model/PollCost.md)
 - [PresenceAnswer](docs/Model/PresenceAnswer.md)
 - [PresenceReport](docs/Model/PresenceReport.md)
 - [ProviderStatus](docs/Model/ProviderStatus.md)
