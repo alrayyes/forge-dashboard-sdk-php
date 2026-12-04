@@ -946,6 +946,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
      * Gets dependabot_commands_blocked
      *
      * @return string|null
+     * @deprecated
      */
     public function getDependabotCommandsBlocked()
     {
@@ -955,9 +956,10 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets dependabot_commands_blocked
      *
-     * @param string|null $dependabot_commands_blocked Why a \"@dependabot\" comment sent through this forge's credential would be refused. Dependabot only honours commands from a user with push access and ignores GitHub App accounts whatever permissions the App holds. Set only for GitHub when the connected credential is an App with no personal access token saved to send commands as. The Dependabot buttons lock with this text, auto-update-branch skips Dependabot pull requests, and the dependabot-action endpoint answers 409 with it. Omitted when commands work.
+     * @param string|null $dependabot_commands_blocked Deprecated: read the `dependabot_unavailable` block on a pull request's `dependabot_rebase` and `dependabot_recreate` in `allowedActions`. Why a \"@dependabot\" comment sent through this forge's credential would be refused. Dependabot only honours commands from a user with push access and ignores GitHub App accounts whatever permissions the App holds. Set only for GitHub when the connected credential is an App with no personal access token saved to send commands as. The Dependabot buttons lock with this text, auto-update-branch skips Dependabot pull requests, and the dependabot-action endpoint answers 409 with it. Omitted when commands work.
      *
      * @return self
+     * @deprecated
      */
     public function setDependabotCommandsBlocked($dependabot_commands_blocked)
     {
@@ -973,6 +975,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
      * Gets rerun_checks_blocked
      *
      * @return string|null
+     * @deprecated
      */
     public function getRerunChecksBlocked()
     {
@@ -982,9 +985,10 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets rerun_checks_blocked
      *
-     * @param string|null $rerun_checks_blocked Why this forge can't rerun checks. Set only for a Forgejo whose version is 7 to 16, which has no API route for it. A version below 7 is left to the forge, because a Gitea numbers itself that way. The version is read in the background, read again after an hour while it blocks, and retried after a failed read or one that gives no number. A block that has gone stale is dropped when the read fails. Rerun failed checks is not offered for the forge, and the page shows this text where the button would be. Omitted when rerunning works or the version could not be read.
+     * @param string|null $rerun_checks_blocked Deprecated: read the `rerun_unsupported` block on a pull request's `rerun_checks` in `allowedActions`. Why this forge can't rerun checks. Set only for a Forgejo whose version is 7 to 16, which has no API route for it. A version below 7 is left to the forge, because a Gitea numbers itself that way. The version is read in the background, read again after an hour while it blocks, and retried after a failed read or one that gives no number. A block that has gone stale is dropped when the read fails. Rerun failed checks is not offered for the forge, and the page shows this text where the button would be. Omitted when rerunning works or the version could not be read.
      *
      * @return self
+     * @deprecated
      */
     public function setRerunChecksBlocked($rerun_checks_blocked)
     {
