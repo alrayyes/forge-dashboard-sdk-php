@@ -90,6 +90,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'requested_reviewer_logins' => 'string[]',
         'awaiting_workflow_approval' => 'bool',
         'run_awaiting_approval' => '\ForgeDashboard\Generated\Model\ApprovalWait',
+        'rechecking' => 'bool',
         'checks_incomplete' => 'bool',
         'pending_checks' => 'string[]',
         'review_comments' => 'int',
@@ -161,6 +162,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'requested_reviewer_logins' => null,
         'awaiting_workflow_approval' => null,
         'run_awaiting_approval' => null,
+        'rechecking' => null,
         'checks_incomplete' => null,
         'pending_checks' => null,
         'review_comments' => null,
@@ -230,6 +232,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'requested_reviewer_logins' => false,
         'awaiting_workflow_approval' => false,
         'run_awaiting_approval' => false,
+        'rechecking' => false,
         'checks_incomplete' => false,
         'pending_checks' => false,
         'review_comments' => false,
@@ -379,6 +382,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'requested_reviewer_logins' => 'requestedReviewerLogins',
         'awaiting_workflow_approval' => 'awaitingWorkflowApproval',
         'run_awaiting_approval' => 'runAwaitingApproval',
+        'rechecking' => 'rechecking',
         'checks_incomplete' => 'checksIncomplete',
         'pending_checks' => 'pendingChecks',
         'review_comments' => 'reviewComments',
@@ -448,6 +452,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'requested_reviewer_logins' => 'setRequestedReviewerLogins',
         'awaiting_workflow_approval' => 'setAwaitingWorkflowApproval',
         'run_awaiting_approval' => 'setRunAwaitingApproval',
+        'rechecking' => 'setRechecking',
         'checks_incomplete' => 'setChecksIncomplete',
         'pending_checks' => 'setPendingChecks',
         'review_comments' => 'setReviewComments',
@@ -517,6 +522,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'requested_reviewer_logins' => 'getRequestedReviewerLogins',
         'awaiting_workflow_approval' => 'getAwaitingWorkflowApproval',
         'run_awaiting_approval' => 'getRunAwaitingApproval',
+        'rechecking' => 'getRechecking',
         'checks_incomplete' => 'getChecksIncomplete',
         'pending_checks' => 'getPendingChecks',
         'review_comments' => 'getReviewComments',
@@ -654,6 +660,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('requested_reviewer_logins', $data ?? [], null);
         $this->setIfExists('awaiting_workflow_approval', $data ?? [], null);
         $this->setIfExists('run_awaiting_approval', $data ?? [], null);
+        $this->setIfExists('rechecking', $data ?? [], null);
         $this->setIfExists('checks_incomplete', $data ?? [], null);
         $this->setIfExists('pending_checks', $data ?? [], null);
         $this->setIfExists('review_comments', $data ?? [], null);
@@ -1826,6 +1833,33 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable run_awaiting_approval cannot be null');
         }
         $this->container['run_awaiting_approval'] = $run_awaiting_approval;
+
+        return $this;
+    }
+
+    /**
+     * Gets rechecking
+     *
+     * @return bool|null
+     */
+    public function getRechecking()
+    {
+        return $this->container['rechecking'];
+    }
+
+    /**
+     * Sets rechecking
+     *
+     * @param bool|null $rechecking True while `checks`, `ci` and `mergeStatus` were read before a check delivery the server trusts said they moved, and the pull request is being read again. Those values are not guessed from the delivery; a client shouldn't present them as final. A fact only; the client decides how to say it. Left out when false, and ends when the read arrives or five minutes after the first delivery.
+     *
+     * @return self
+     */
+    public function setRechecking($rechecking)
+    {
+        if (is_null($rechecking)) {
+            throw new \InvalidArgumentException('non-nullable rechecking cannot be null');
+        }
+        $this->container['rechecking'] = $rechecking;
 
         return $this;
     }
