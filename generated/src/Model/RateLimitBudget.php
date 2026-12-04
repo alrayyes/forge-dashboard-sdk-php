@@ -62,7 +62,8 @@ class RateLimitBudget implements ModelInterface, ArrayAccess, \JsonSerializable
         'limit' => 'int',
         'remaining' => 'int',
         'resets_at' => '\DateTime',
-        'help_url' => 'string'
+        'help_url' => 'string',
+        'poll_cost' => '\ForgeDashboard\Generated\Model\PollCost'
     ];
 
     /**
@@ -77,7 +78,8 @@ class RateLimitBudget implements ModelInterface, ArrayAccess, \JsonSerializable
         'limit' => null,
         'remaining' => null,
         'resets_at' => 'date-time',
-        'help_url' => 'uri'
+        'help_url' => 'uri',
+        'poll_cost' => null
     ];
 
     /**
@@ -90,7 +92,8 @@ class RateLimitBudget implements ModelInterface, ArrayAccess, \JsonSerializable
         'limit' => false,
         'remaining' => false,
         'resets_at' => false,
-        'help_url' => false
+        'help_url' => false,
+        'poll_cost' => false
     ];
 
     /**
@@ -183,7 +186,8 @@ class RateLimitBudget implements ModelInterface, ArrayAccess, \JsonSerializable
         'limit' => 'limit',
         'remaining' => 'remaining',
         'resets_at' => 'resetsAt',
-        'help_url' => 'helpUrl'
+        'help_url' => 'helpUrl',
+        'poll_cost' => 'pollCost'
     ];
 
     /**
@@ -196,7 +200,8 @@ class RateLimitBudget implements ModelInterface, ArrayAccess, \JsonSerializable
         'limit' => 'setLimit',
         'remaining' => 'setRemaining',
         'resets_at' => 'setResetsAt',
-        'help_url' => 'setHelpUrl'
+        'help_url' => 'setHelpUrl',
+        'poll_cost' => 'setPollCost'
     ];
 
     /**
@@ -209,7 +214,8 @@ class RateLimitBudget implements ModelInterface, ArrayAccess, \JsonSerializable
         'limit' => 'getLimit',
         'remaining' => 'getRemaining',
         'resets_at' => 'getResetsAt',
-        'help_url' => 'getHelpUrl'
+        'help_url' => 'getHelpUrl',
+        'poll_cost' => 'getPollCost'
     ];
 
     /**
@@ -289,6 +295,7 @@ class RateLimitBudget implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('remaining', $data ?? [], null);
         $this->setIfExists('resets_at', $data ?? [], null);
         $this->setIfExists('help_url', $data ?? [], null);
+        $this->setIfExists('poll_cost', $data ?? [], null);
     }
 
     /**
@@ -511,6 +518,33 @@ class RateLimitBudget implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable help_url cannot be null');
         }
         $this->container['help_url'] = $help_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets poll_cost
+     *
+     * @return \ForgeDashboard\Generated\Model\PollCost|null
+     */
+    public function getPollCost()
+    {
+        return $this->container['poll_cost'];
+    }
+
+    /**
+     * Sets poll_cost
+     *
+     * @param \ForgeDashboard\Generated\Model\PollCost|null $poll_cost What one poll of this budget costs. Sent for the `graphql` budget only; a `rest` request is one point and carries none.
+     *
+     * @return self
+     */
+    public function setPollCost($poll_cost)
+    {
+        if (is_null($poll_cost)) {
+            throw new \InvalidArgumentException('non-nullable poll_cost cannot be null');
+        }
+        $this->container['poll_cost'] = $poll_cost;
 
         return $this;
     }
