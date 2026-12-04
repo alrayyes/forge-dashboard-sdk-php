@@ -75,7 +75,8 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => 'string',
         'image_hosts' => 'string[]',
         'avatar_hosts' => 'string[]',
-        'signed_attachment_prefix' => 'string'
+        'signed_attachment_prefix' => 'string',
+        'badge_tone' => 'string'
     ];
 
     /**
@@ -103,7 +104,8 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => null,
         'image_hosts' => null,
         'avatar_hosts' => null,
-        'signed_attachment_prefix' => null
+        'signed_attachment_prefix' => null,
+        'badge_tone' => null
     ];
 
     /**
@@ -129,7 +131,8 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => false,
         'image_hosts' => false,
         'avatar_hosts' => false,
-        'signed_attachment_prefix' => false
+        'signed_attachment_prefix' => false,
+        'badge_tone' => false
     ];
 
     /**
@@ -235,7 +238,8 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => 'label',
         'image_hosts' => 'imageHosts',
         'avatar_hosts' => 'avatarHosts',
-        'signed_attachment_prefix' => 'signedAttachmentPrefix'
+        'signed_attachment_prefix' => 'signedAttachmentPrefix',
+        'badge_tone' => 'badgeTone'
     ];
 
     /**
@@ -261,7 +265,8 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => 'setLabel',
         'image_hosts' => 'setImageHosts',
         'avatar_hosts' => 'setAvatarHosts',
-        'signed_attachment_prefix' => 'setSignedAttachmentPrefix'
+        'signed_attachment_prefix' => 'setSignedAttachmentPrefix',
+        'badge_tone' => 'setBadgeTone'
     ];
 
     /**
@@ -287,7 +292,8 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => 'getLabel',
         'image_hosts' => 'getImageHosts',
         'avatar_hosts' => 'getAvatarHosts',
-        'signed_attachment_prefix' => 'getSignedAttachmentPrefix'
+        'signed_attachment_prefix' => 'getSignedAttachmentPrefix',
+        'badge_tone' => 'getBadgeTone'
     ];
 
     /**
@@ -331,6 +337,25 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         return self::$openAPIModelName;
     }
 
+    public const BADGE_TONE_SLATE = 'slate';
+    public const BADGE_TONE_ORANGE = 'orange';
+    public const BADGE_TONE_NONE = 'none';
+    public const BADGE_TONE_UNKNOWN = 'unknown';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getBadgeToneAllowableValues()
+    {
+        return [
+            self::BADGE_TONE_SLATE,
+            self::BADGE_TONE_ORANGE,
+            self::BADGE_TONE_NONE,
+            self::BADGE_TONE_UNKNOWN,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -365,6 +390,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('image_hosts', $data ?? [], null);
         $this->setIfExists('avatar_hosts', $data ?? [], null);
         $this->setIfExists('signed_attachment_prefix', $data ?? [], null);
+        $this->setIfExists('badge_tone', $data ?? [], null);
     }
 
     /**
@@ -448,6 +474,18 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         if ($this->container['signed_attachment_prefix'] === null) {
             $invalidProperties[] = "'signed_attachment_prefix' can't be null";
         }
+        if ($this->container['badge_tone'] === null) {
+            $invalidProperties[] = "'badge_tone' can't be null";
+        }
+        $allowedValues = $this->getBadgeToneAllowableValues();
+        if (!is_null($this->container['badge_tone']) && !in_array($this->container['badge_tone'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'badge_tone', must be one of '%s'",
+                $this->container['badge_tone'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -945,6 +983,43 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable signed_attachment_prefix cannot be null');
         }
         $this->container['signed_attachment_prefix'] = $signed_attachment_prefix;
+
+        return $this;
+    }
+
+    /**
+     * Gets badge_tone
+     *
+     * @return string
+     */
+    public function getBadgeTone()
+    {
+        return $this->container['badge_tone'];
+    }
+
+    /**
+     * Sets badge_tone
+     *
+     * @param string $badge_tone The tone the forge's badge takes, from a short fixed set. `slate` and `orange` are two tones that pass the 4.5:1 contrast floor in light and dark, each with its own text and background colour in the client's palette. `none` says the forge takes no tone, so its badge is neutral and still names the forge. `unknown` says the server has no answer for this forge, which is not the same as `none`; a client treats it like `none` and does not guess from the forge's identifier. A later release may add a tone, and a client that doesn't know one shows the neutral badge.
+     *
+     * @return self
+     */
+    public function setBadgeTone($badge_tone)
+    {
+        if (is_null($badge_tone)) {
+            throw new \InvalidArgumentException('non-nullable badge_tone cannot be null');
+        }
+        $allowedValues = $this->getBadgeToneAllowableValues();
+        if (!in_array($badge_tone, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'badge_tone', must be one of '%s'",
+                    $badge_tone,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['badge_tone'] = $badge_tone;
 
         return $this;
     }
