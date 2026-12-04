@@ -59,6 +59,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $openAPITypes = [
         'auto_merge_held_by_app' => 'bool',
+        'auto_merge_manager' => 'string',
         'serves_running_log' => 'bool',
         'server_log_excerpts' => 'bool',
         'approval_gated_runs' => 'bool',
@@ -88,6 +89,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $openAPIFormats = [
         'auto_merge_held_by_app' => null,
+        'auto_merge_manager' => null,
         'serves_running_log' => null,
         'server_log_excerpts' => null,
         'approval_gated_runs' => null,
@@ -115,6 +117,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static array $openAPINullables = [
         'auto_merge_held_by_app' => false,
+        'auto_merge_manager' => false,
         'serves_running_log' => false,
         'server_log_excerpts' => false,
         'approval_gated_runs' => false,
@@ -222,6 +225,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $attributeMap = [
         'auto_merge_held_by_app' => 'autoMergeHeldByApp',
+        'auto_merge_manager' => 'autoMergeManager',
         'serves_running_log' => 'servesRunningLog',
         'server_log_excerpts' => 'serverLogExcerpts',
         'approval_gated_runs' => 'approvalGatedRuns',
@@ -249,6 +253,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $setters = [
         'auto_merge_held_by_app' => 'setAutoMergeHeldByApp',
+        'auto_merge_manager' => 'setAutoMergeManager',
         'serves_running_log' => 'setServesRunningLog',
         'server_log_excerpts' => 'setServerLogExcerpts',
         'approval_gated_runs' => 'setApprovalGatedRuns',
@@ -276,6 +281,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $getters = [
         'auto_merge_held_by_app' => 'getAutoMergeHeldByApp',
+        'auto_merge_manager' => 'getAutoMergeManager',
         'serves_running_log' => 'getServesRunningLog',
         'server_log_excerpts' => 'getServerLogExcerpts',
         'approval_gated_runs' => 'getApprovalGatedRuns',
@@ -373,6 +379,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function __construct(?array $data = null)
     {
         $this->setIfExists('auto_merge_held_by_app', $data ?? [], null);
+        $this->setIfExists('auto_merge_manager', $data ?? [], null);
         $this->setIfExists('serves_running_log', $data ?? [], null);
         $this->setIfExists('server_log_excerpts', $data ?? [], null);
         $this->setIfExists('approval_gated_runs', $data ?? [], null);
@@ -422,6 +429,9 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
 
         if ($this->container['auto_merge_held_by_app'] === null) {
             $invalidProperties[] = "'auto_merge_held_by_app' can't be null";
+        }
+        if ($this->container['auto_merge_manager'] === null) {
+            $invalidProperties[] = "'auto_merge_manager' can't be null";
         }
         if ($this->container['serves_running_log'] === null) {
             $invalidProperties[] = "'serves_running_log' can't be null";
@@ -505,6 +515,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      * Gets auto_merge_held_by_app
      *
      * @return bool
+     * @deprecated
      */
     public function getAutoMergeHeldByApp()
     {
@@ -514,9 +525,10 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets auto_merge_held_by_app
      *
-     * @param bool $auto_merge_held_by_app True when this app holds an armed auto-merge and merges the pull request itself once its checks pass. False when the forge holds it and merges on its own.
+     * @param bool $auto_merge_held_by_app True when this app holds an armed auto-merge and merges the pull request itself once its checks pass. False when the forge holds it and merges on its own. Deprecated: read `autoMergeManager`, which can also say it doesn't know, where this flag can only say no.
      *
      * @return self
+     * @deprecated
      */
     public function setAutoMergeHeldByApp($auto_merge_held_by_app)
     {
@@ -524,6 +536,33 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable auto_merge_held_by_app cannot be null');
         }
         $this->container['auto_merge_held_by_app'] = $auto_merge_held_by_app;
+
+        return $this;
+    }
+
+    /**
+     * Gets auto_merge_manager
+     *
+     * @return string
+     */
+    public function getAutoMergeManager()
+    {
+        return $this->container['auto_merge_manager'];
+    }
+
+    /**
+     * Sets auto_merge_manager
+     *
+     * @param string $auto_merge_manager Who manages auto-merge on this forge, for wording that has no pull request at hand (the group callout, the Settings cards). `app` means this app stores the intent and merges the pull request itself. `forge` means the forge's own auto-merge does it. `unknown` says the server has no answer for this forge, which is not the same as `forge`: a client keeps cautious wording, never says auto-merge is unavailable, and doesn't guess from the forge's identifier. A client treats a value it doesn't know like `unknown`. For one pull request, read its `autoMergeManager`.
+     *
+     * @return self
+     */
+    public function setAutoMergeManager($auto_merge_manager)
+    {
+        if (is_null($auto_merge_manager)) {
+            throw new \InvalidArgumentException('non-nullable auto_merge_manager cannot be null');
+        }
+        $this->container['auto_merge_manager'] = $auto_merge_manager;
 
         return $this;
     }
