@@ -70,6 +70,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'upstream_status' => 'int',
         'failure' => '\ForgeDashboard\Generated\Model\ForgeFailure',
         'repo_count' => 'int',
+        'rate_limits' => '\ForgeDashboard\Generated\Model\RateLimitBudget[]',
         'rate_limit_graph_ql' => '\ForgeDashboard\Generated\Model\RateLimit',
         'rate_limit_rest' => '\ForgeDashboard\Generated\Model\RateLimit',
         'dependabot_commands_blocked' => 'string',
@@ -100,6 +101,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'upstream_status' => null,
         'failure' => null,
         'repo_count' => null,
+        'rate_limits' => null,
         'rate_limit_graph_ql' => null,
         'rate_limit_rest' => null,
         'dependabot_commands_blocked' => null,
@@ -128,6 +130,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'upstream_status' => false,
         'failure' => false,
         'repo_count' => false,
+        'rate_limits' => false,
         'rate_limit_graph_ql' => false,
         'rate_limit_rest' => false,
         'dependabot_commands_blocked' => false,
@@ -236,6 +239,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'upstream_status' => 'upstreamStatus',
         'failure' => 'failure',
         'repo_count' => 'repoCount',
+        'rate_limits' => 'rateLimits',
         'rate_limit_graph_ql' => 'rateLimitGraphQL',
         'rate_limit_rest' => 'rateLimitREST',
         'dependabot_commands_blocked' => 'dependabotCommandsBlocked',
@@ -264,6 +268,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'upstream_status' => 'setUpstreamStatus',
         'failure' => 'setFailure',
         'repo_count' => 'setRepoCount',
+        'rate_limits' => 'setRateLimits',
         'rate_limit_graph_ql' => 'setRateLimitGraphQl',
         'rate_limit_rest' => 'setRateLimitRest',
         'dependabot_commands_blocked' => 'setDependabotCommandsBlocked',
@@ -292,6 +297,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'upstream_status' => 'getUpstreamStatus',
         'failure' => 'getFailure',
         'repo_count' => 'getRepoCount',
+        'rate_limits' => 'getRateLimits',
         'rate_limit_graph_ql' => 'getRateLimitGraphQl',
         'rate_limit_rest' => 'getRateLimitRest',
         'dependabot_commands_blocked' => 'getDependabotCommandsBlocked',
@@ -386,6 +392,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('upstream_status', $data ?? [], null);
         $this->setIfExists('failure', $data ?? [], null);
         $this->setIfExists('repo_count', $data ?? [], null);
+        $this->setIfExists('rate_limits', $data ?? [], null);
         $this->setIfExists('rate_limit_graph_ql', $data ?? [], null);
         $this->setIfExists('rate_limit_rest', $data ?? [], null);
         $this->setIfExists('dependabot_commands_blocked', $data ?? [], null);
@@ -851,9 +858,37 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets rate_limits
+     *
+     * @return \ForgeDashboard\Generated\Model\RateLimitBudget[]|null
+     */
+    public function getRateLimits()
+    {
+        return $this->container['rate_limits'];
+    }
+
+    /**
+     * Sets rate_limits
+     *
+     * @param \ForgeDashboard\Generated\Model\RateLimitBudget[]|null $rate_limits The request budgets this forge reported on the last refresh, each named, so the page shows one entry per budget without knowing which forge has which. Omitted when none was reported. Replaces `rateLimitGraphQL` and `rateLimitREST`, which stay for now.
+     *
+     * @return self
+     */
+    public function setRateLimits($rate_limits)
+    {
+        if (is_null($rate_limits)) {
+            throw new \InvalidArgumentException('non-nullable rate_limits cannot be null');
+        }
+        $this->container['rate_limits'] = $rate_limits;
+
+        return $this;
+    }
+
+    /**
      * Gets rate_limit_graph_ql
      *
      * @return \ForgeDashboard\Generated\Model\RateLimit|null
+     * @deprecated
      */
     public function getRateLimitGraphQl()
     {
@@ -863,9 +898,10 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets rate_limit_graph_ql
      *
-     * @param \ForgeDashboard\Generated\Model\RateLimit|null $rate_limit_graph_ql GitHub's GraphQL budget — a completely separate 5000/hour allowance from rateLimitREST, populated from the rateLimit block GitHub embeds in every GraphQL response. Never set for a forge with no GraphQL API (Forgejo).
+     * @param \ForgeDashboard\Generated\Model\RateLimit|null $rate_limit_graph_ql Deprecated: read `rateLimits`. GitHub's GraphQL budget — a completely separate 5000/hour allowance from rateLimitREST, populated from the rateLimit block GitHub embeds in every GraphQL response. Never set for a forge with no GraphQL API (Forgejo).
      *
      * @return self
+     * @deprecated
      */
     public function setRateLimitGraphQl($rate_limit_graph_ql)
     {
@@ -881,6 +917,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
      * Gets rate_limit_rest
      *
      * @return \ForgeDashboard\Generated\Model\RateLimit|null
+     * @deprecated
      */
     public function getRateLimitRest()
     {
@@ -890,9 +927,10 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets rate_limit_rest
      *
-     * @param \ForgeDashboard\Generated\Model\RateLimit|null $rate_limit_rest The forge's REST budget, from real X-RateLimit-* response headers. For GitHub, this is checkWebhooks and every write action (merge, update branch, comment, label) — a different 5000/hour allowance from rateLimitGraphQL, not a duplicate of it. Omitted on a poll that made no REST call at all (no webhook path configured). For Forgejo, or any forge reached through GenericSource, this is the only budget there is to report — GenericSource makes exclusively REST-style calls.
+     * @param \ForgeDashboard\Generated\Model\RateLimit|null $rate_limit_rest Deprecated: read `rateLimits`. The forge's REST budget, from real X-RateLimit-* response headers. For GitHub, this is checkWebhooks and every write action (merge, update branch, comment, label) — a different 5000/hour allowance from rateLimitGraphQL, not a duplicate of it. Omitted on a poll that made no REST call at all (no webhook path configured). For Forgejo, or any forge reached through GenericSource, this is the only budget there is to report — GenericSource makes exclusively REST-style calls.
      *
      * @return self
+     * @deprecated
      */
     public function setRateLimitRest($rate_limit_rest)
     {

@@ -89,6 +89,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'queued' => '\ForgeDashboard\Generated\Model\QueuedAction',
         'requested_reviewer_logins' => 'string[]',
         'awaiting_workflow_approval' => 'bool',
+        'run_awaiting_approval' => '\ForgeDashboard\Generated\Model\ApprovalWait',
         'checks_incomplete' => 'bool',
         'pending_checks' => 'string[]',
         'review_comments' => 'int',
@@ -102,6 +103,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'empty' => 'bool',
         'auto_merge_enabled' => 'bool',
         'auto_merge_held_by' => 'string',
+        'auto_merge_manager' => 'string',
         'base_requires_up_to_date' => 'bool',
         'auto_merge_allowed' => 'bool',
         'review' => '\ForgeDashboard\Generated\Model\ReviewState',
@@ -158,6 +160,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'queued' => null,
         'requested_reviewer_logins' => null,
         'awaiting_workflow_approval' => null,
+        'run_awaiting_approval' => null,
         'checks_incomplete' => null,
         'pending_checks' => null,
         'review_comments' => null,
@@ -171,6 +174,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'empty' => null,
         'auto_merge_enabled' => null,
         'auto_merge_held_by' => null,
+        'auto_merge_manager' => null,
         'base_requires_up_to_date' => null,
         'auto_merge_allowed' => null,
         'review' => null,
@@ -225,6 +229,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'queued' => true,
         'requested_reviewer_logins' => false,
         'awaiting_workflow_approval' => false,
+        'run_awaiting_approval' => false,
         'checks_incomplete' => false,
         'pending_checks' => false,
         'review_comments' => false,
@@ -238,6 +243,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'empty' => false,
         'auto_merge_enabled' => false,
         'auto_merge_held_by' => false,
+        'auto_merge_manager' => false,
         'base_requires_up_to_date' => false,
         'auto_merge_allowed' => false,
         'review' => false,
@@ -372,6 +378,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'queued' => 'queued',
         'requested_reviewer_logins' => 'requestedReviewerLogins',
         'awaiting_workflow_approval' => 'awaitingWorkflowApproval',
+        'run_awaiting_approval' => 'runAwaitingApproval',
         'checks_incomplete' => 'checksIncomplete',
         'pending_checks' => 'pendingChecks',
         'review_comments' => 'reviewComments',
@@ -385,6 +392,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'empty' => 'empty',
         'auto_merge_enabled' => 'autoMergeEnabled',
         'auto_merge_held_by' => 'autoMergeHeldBy',
+        'auto_merge_manager' => 'autoMergeManager',
         'base_requires_up_to_date' => 'baseRequiresUpToDate',
         'auto_merge_allowed' => 'autoMergeAllowed',
         'review' => 'review',
@@ -439,6 +447,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'queued' => 'setQueued',
         'requested_reviewer_logins' => 'setRequestedReviewerLogins',
         'awaiting_workflow_approval' => 'setAwaitingWorkflowApproval',
+        'run_awaiting_approval' => 'setRunAwaitingApproval',
         'checks_incomplete' => 'setChecksIncomplete',
         'pending_checks' => 'setPendingChecks',
         'review_comments' => 'setReviewComments',
@@ -452,6 +461,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'empty' => 'setEmpty',
         'auto_merge_enabled' => 'setAutoMergeEnabled',
         'auto_merge_held_by' => 'setAutoMergeHeldBy',
+        'auto_merge_manager' => 'setAutoMergeManager',
         'base_requires_up_to_date' => 'setBaseRequiresUpToDate',
         'auto_merge_allowed' => 'setAutoMergeAllowed',
         'review' => 'setReview',
@@ -506,6 +516,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'queued' => 'getQueued',
         'requested_reviewer_logins' => 'getRequestedReviewerLogins',
         'awaiting_workflow_approval' => 'getAwaitingWorkflowApproval',
+        'run_awaiting_approval' => 'getRunAwaitingApproval',
         'checks_incomplete' => 'getChecksIncomplete',
         'pending_checks' => 'getPendingChecks',
         'review_comments' => 'getReviewComments',
@@ -519,6 +530,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'empty' => 'getEmpty',
         'auto_merge_enabled' => 'getAutoMergeEnabled',
         'auto_merge_held_by' => 'getAutoMergeHeldBy',
+        'auto_merge_manager' => 'getAutoMergeManager',
         'base_requires_up_to_date' => 'getBaseRequiresUpToDate',
         'auto_merge_allowed' => 'getAutoMergeAllowed',
         'review' => 'getReview',
@@ -641,6 +653,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('queued', $data ?? [], null);
         $this->setIfExists('requested_reviewer_logins', $data ?? [], null);
         $this->setIfExists('awaiting_workflow_approval', $data ?? [], null);
+        $this->setIfExists('run_awaiting_approval', $data ?? [], null);
         $this->setIfExists('checks_incomplete', $data ?? [], null);
         $this->setIfExists('pending_checks', $data ?? [], null);
         $this->setIfExists('review_comments', $data ?? [], null);
@@ -654,6 +667,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('empty', $data ?? [], null);
         $this->setIfExists('auto_merge_enabled', $data ?? [], null);
         $this->setIfExists('auto_merge_held_by', $data ?? [], null);
+        $this->setIfExists('auto_merge_manager', $data ?? [], null);
         $this->setIfExists('base_requires_up_to_date', $data ?? [], null);
         $this->setIfExists('auto_merge_allowed', $data ?? [], null);
         $this->setIfExists('review', $data ?? [], null);
@@ -786,6 +800,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['awaiting_workflow_approval'] === null) {
             $invalidProperties[] = "'awaiting_workflow_approval' can't be null";
+        }
+        if ($this->container['run_awaiting_approval'] === null) {
+            $invalidProperties[] = "'run_awaiting_approval' can't be null";
         }
         if ($this->container['checks_incomplete'] === null) {
             $invalidProperties[] = "'checks_incomplete' can't be null";
@@ -1787,6 +1804,33 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets run_awaiting_approval
+     *
+     * @return \ForgeDashboard\Generated\Model\ApprovalWait
+     */
+    public function getRunAwaitingApproval()
+    {
+        return $this->container['run_awaiting_approval'];
+    }
+
+    /**
+     * Sets run_awaiting_approval
+     *
+     * @param \ForgeDashboard\Generated\Model\ApprovalWait $run_awaiting_approval run_awaiting_approval
+     *
+     * @return self
+     */
+    public function setRunAwaitingApproval($run_awaiting_approval)
+    {
+        if (is_null($run_awaiting_approval)) {
+            throw new \InvalidArgumentException('non-nullable run_awaiting_approval cannot be null');
+        }
+        $this->container['run_awaiting_approval'] = $run_awaiting_approval;
+
+        return $this;
+    }
+
+    /**
      * Gets checks_incomplete
      *
      * @return bool
@@ -2161,6 +2205,33 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable auto_merge_held_by cannot be null');
         }
         $this->container['auto_merge_held_by'] = $auto_merge_held_by;
+
+        return $this;
+    }
+
+    /**
+     * Gets auto_merge_manager
+     *
+     * @return string|null
+     */
+    public function getAutoMergeManager()
+    {
+        return $this->container['auto_merge_manager'];
+    }
+
+    /**
+     * Sets auto_merge_manager
+     *
+     * @param string|null $auto_merge_manager Who manages auto-merge on this pull request, whether or not it is armed, so a client words the control without knowing the forge. `dashboard` means this app stores the intent and performs the merge itself (Forgejo). `forge` means the forge's own auto-merge does it (GitHub). Omitted means unknown: a client must not guess it from the forge's name, must not say auto-merge is unavailable, and should treat a value it doesn't know like an omitted one. Unlike `autoMergeHeldBy`, it is not limited to an armed pull request.
+     *
+     * @return self
+     */
+    public function setAutoMergeManager($auto_merge_manager)
+    {
+        if (is_null($auto_merge_manager)) {
+            throw new \InvalidArgumentException('non-nullable auto_merge_manager cannot be null');
+        }
+        $this->container['auto_merge_manager'] = $auto_merge_manager;
 
         return $this;
     }

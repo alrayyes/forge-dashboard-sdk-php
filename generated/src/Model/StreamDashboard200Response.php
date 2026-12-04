@@ -80,8 +80,14 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'webhook_origin_problem' => 'string',
         'kind' => 'string',
         'forge' => 'string',
-        'full_name' => 'string',
+        'repo' => 'string',
         'number' => 'int',
+        'branch' => 'string',
+        'removed' => 'bool',
+        'pull_request' => '\ForgeDashboard\Generated\Model\PullRequest',
+        'issue' => '\ForgeDashboard\Generated\Model\Issue',
+        'main_branch' => '\ForgeDashboard\Generated\Model\MainBranch',
+        'full_name' => 'string',
         'key' => 'string',
         'run_id' => 'int',
         'run_attempt' => 'int',
@@ -126,8 +132,14 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'webhook_origin_problem' => null,
         'kind' => null,
         'forge' => null,
-        'full_name' => null,
+        'repo' => null,
         'number' => null,
+        'branch' => null,
+        'removed' => null,
+        'pull_request' => null,
+        'issue' => null,
+        'main_branch' => null,
+        'full_name' => null,
         'key' => null,
         'run_id' => 'int64',
         'run_attempt' => 'int64',
@@ -170,8 +182,14 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'webhook_origin_problem' => false,
         'kind' => false,
         'forge' => false,
-        'full_name' => false,
+        'repo' => false,
         'number' => false,
+        'branch' => false,
+        'removed' => false,
+        'pull_request' => false,
+        'issue' => false,
+        'main_branch' => false,
+        'full_name' => false,
         'key' => false,
         'run_id' => false,
         'run_attempt' => false,
@@ -294,8 +312,14 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'webhook_origin_problem' => 'webhookOriginProblem',
         'kind' => 'kind',
         'forge' => 'forge',
-        'full_name' => 'fullName',
+        'repo' => 'repo',
         'number' => 'number',
+        'branch' => 'branch',
+        'removed' => 'removed',
+        'pull_request' => 'pullRequest',
+        'issue' => 'issue',
+        'main_branch' => 'mainBranch',
+        'full_name' => 'fullName',
         'key' => 'key',
         'run_id' => 'runId',
         'run_attempt' => 'runAttempt',
@@ -338,8 +362,14 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'webhook_origin_problem' => 'setWebhookOriginProblem',
         'kind' => 'setKind',
         'forge' => 'setForge',
-        'full_name' => 'setFullName',
+        'repo' => 'setRepo',
         'number' => 'setNumber',
+        'branch' => 'setBranch',
+        'removed' => 'setRemoved',
+        'pull_request' => 'setPullRequest',
+        'issue' => 'setIssue',
+        'main_branch' => 'setMainBranch',
+        'full_name' => 'setFullName',
         'key' => 'setKey',
         'run_id' => 'setRunId',
         'run_attempt' => 'setRunAttempt',
@@ -382,8 +412,14 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'webhook_origin_problem' => 'getWebhookOriginProblem',
         'kind' => 'getKind',
         'forge' => 'getForge',
-        'full_name' => 'getFullName',
+        'repo' => 'getRepo',
         'number' => 'getNumber',
+        'branch' => 'getBranch',
+        'removed' => 'getRemoved',
+        'pull_request' => 'getPullRequest',
+        'issue' => 'getIssue',
+        'main_branch' => 'getMainBranch',
+        'full_name' => 'getFullName',
         'key' => 'getKey',
         'run_id' => 'getRunId',
         'run_attempt' => 'getRunAttempt',
@@ -492,8 +528,14 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('webhook_origin_problem', $data ?? [], null);
         $this->setIfExists('kind', $data ?? [], null);
         $this->setIfExists('forge', $data ?? [], null);
-        $this->setIfExists('full_name', $data ?? [], null);
+        $this->setIfExists('repo', $data ?? [], null);
         $this->setIfExists('number', $data ?? [], null);
+        $this->setIfExists('branch', $data ?? [], null);
+        $this->setIfExists('removed', $data ?? [], null);
+        $this->setIfExists('pull_request', $data ?? [], null);
+        $this->setIfExists('issue', $data ?? [], null);
+        $this->setIfExists('main_branch', $data ?? [], null);
+        $this->setIfExists('full_name', $data ?? [], null);
         $this->setIfExists('key', $data ?? [], null);
         $this->setIfExists('run_id', $data ?? [], null);
         $this->setIfExists('run_attempt', $data ?? [], null);
@@ -543,7 +585,10 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         if ($this->container['open_issue_count'] === null) {
             $invalidProperties[] = "'open_issue_count' can't be null";
         }
-        if (!is_null($this->container['settings_hidden_issue_count']) && ($this->container['settings_hidden_issue_count'] < 0)) {
+        if ($this->container['settings_hidden_issue_count'] === null) {
+            $invalidProperties[] = "'settings_hidden_issue_count' can't be null";
+        }
+        if (($this->container['settings_hidden_issue_count'] < 0)) {
             $invalidProperties[] = "invalid value for 'settings_hidden_issue_count', must be bigger than or equal to 0.";
         }
 
@@ -585,7 +630,10 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         if ($this->container['hidden_drafts_by_page'] === null) {
             $invalidProperties[] = "'hidden_drafts_by_page' can't be null";
         }
-        if (!is_null($this->container['hidden_pull_requests']) && ($this->container['hidden_pull_requests'] < 0)) {
+        if ($this->container['hidden_pull_requests'] === null) {
+            $invalidProperties[] = "'hidden_pull_requests' can't be null";
+        }
+        if (($this->container['hidden_pull_requests'] < 0)) {
             $invalidProperties[] = "invalid value for 'hidden_pull_requests', must be bigger than or equal to 0.";
         }
 
@@ -624,15 +672,21 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
             $invalidProperties[] = "invalid value for 'forge', the character length must be smaller than or equal to 32.";
         }
 
+        if ($this->container['repo'] === null) {
+            $invalidProperties[] = "'repo' can't be null";
+        }
+        if (!is_null($this->container['number']) && ($this->container['number'] > 2147483647)) {
+            $invalidProperties[] = "invalid value for 'number', must be smaller than or equal to 2147483647.";
+        }
+
+        if ($this->container['removed'] === null) {
+            $invalidProperties[] = "'removed' can't be null";
+        }
         if ($this->container['full_name'] === null) {
             $invalidProperties[] = "'full_name' can't be null";
         }
         if ((mb_strlen($this->container['full_name']) > 256)) {
             $invalidProperties[] = "invalid value for 'full_name', the character length must be smaller than or equal to 256.";
-        }
-
-        if (!is_null($this->container['number']) && ($this->container['number'] > 2147483647)) {
-            $invalidProperties[] = "invalid value for 'number', must be smaller than or equal to 2147483647.";
         }
 
         return $invalidProperties;
@@ -734,7 +788,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets settings_hidden_issue_count
      *
-     * @return int|null
+     * @return int
      */
     public function getSettingsHiddenIssueCount()
     {
@@ -744,7 +798,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets settings_hidden_issue_count
      *
-     * @param int|null $settings_hidden_issue_count How many open issues the user's own settings (`hideDependencyDashboard` and `ignoredTitles`) left out of `issues`, so a client can say \"N hidden by your settings\" and link to Settings; it cannot work that out, the issues are not sent. Always present once the server applies the settings; 0 when none are hidden.
+     * @param int $settings_hidden_issue_count How many open issues the user's own settings (`hideDependencyDashboard` and `ignoredTitles`) left out of `issues`, so a client can say \"N hidden by your settings\" and link to Settings; it cannot work that out, the issues are not sent. Always present once the server applies the settings; 0 when none are hidden.
      *
      * @return self
      */
@@ -1026,7 +1080,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets hidden_drafts_by_page
      *
-     * @param \ForgeDashboard\Generated\Model\HiddenDraftCounts $hidden_drafts_by_page `hiddenDrafts` split by the page that lists each draft, so a page reads its own number and never shows a Show drafts button for drafts that belong on another page.
+     * @param \ForgeDashboard\Generated\Model\HiddenDraftCounts $hidden_drafts_by_page hidden_drafts_by_page
      *
      * @return self
      */
@@ -1043,7 +1097,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets hidden_pull_requests
      *
-     * @return int|null
+     * @return int
      */
     public function getHiddenPullRequests()
     {
@@ -1053,7 +1107,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets hidden_pull_requests
      *
-     * @param int|null $hidden_pull_requests How many pull requests the user hid that are still open and not expired. Always present, so a client can render \"Hidden (N)\" without a special case. With `includeHidden=true` they are in `pullRequests`, marked `hidden`, and this still counts them.
+     * @param int $hidden_pull_requests How many pull requests the user hid that are still open and not expired. Always present, so a client can render \"Hidden (N)\" without a special case. With `includeHidden=true` they are in `pullRequests`, marked `hidden`, and this still counts them.
      *
      * @return self
      */
@@ -1306,32 +1360,28 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
     }
 
     /**
-     * Gets full_name
+     * Gets repo
      *
      * @return string
      */
-    public function getFullName()
+    public function getRepo()
     {
-        return $this->container['full_name'];
+        return $this->container['repo'];
     }
 
     /**
-     * Sets full_name
+     * Sets repo
      *
-     * @param string $full_name The repository, as `owner/repo`.
+     * @param string $repo The repository, as `owner/repo`.
      *
      * @return self
      */
-    public function setFullName($full_name)
+    public function setRepo($repo)
     {
-        if (is_null($full_name)) {
-            throw new \InvalidArgumentException('non-nullable full_name cannot be null');
+        if (is_null($repo)) {
+            throw new \InvalidArgumentException('non-nullable repo cannot be null');
         }
-        if ((mb_strlen($full_name) > 256)) {
-            throw new \InvalidArgumentException('invalid length for $full_name when calling StreamDashboard200Response., must be smaller than or equal to 256.');
-        }
-
-        $this->container['full_name'] = $full_name;
+        $this->container['repo'] = $repo;
 
         return $this;
     }
@@ -1363,6 +1413,172 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         }
 
         $this->container['number'] = $number;
+
+        return $this;
+    }
+
+    /**
+     * Gets branch
+     *
+     * @return string|null
+     */
+    public function getBranch()
+    {
+        return $this->container['branch'];
+    }
+
+    /**
+     * Sets branch
+     *
+     * @param string|null $branch The branch name. Present for a main branch only.
+     *
+     * @return self
+     */
+    public function setBranch($branch)
+    {
+        if (is_null($branch)) {
+            throw new \InvalidArgumentException('non-nullable branch cannot be null');
+        }
+        $this->container['branch'] = $branch;
+
+        return $this;
+    }
+
+    /**
+     * Gets removed
+     *
+     * @return bool
+     */
+    public function getRemoved()
+    {
+        return $this->container['removed'];
+    }
+
+    /**
+     * Sets removed
+     *
+     * @param bool $removed True when the subject is no longer in the list this connection would get from GET /api/v1/dashboard, because it was closed, merged or deleted, or because it stopped matching `includeDrafts` or `includeHidden` or the user's settings. The data fields are then absent.
+     *
+     * @return self
+     */
+    public function setRemoved($removed)
+    {
+        if (is_null($removed)) {
+            throw new \InvalidArgumentException('non-nullable removed cannot be null');
+        }
+        $this->container['removed'] = $removed;
+
+        return $this;
+    }
+
+    /**
+     * Gets pull_request
+     *
+     * @return \ForgeDashboard\Generated\Model\PullRequest|null
+     */
+    public function getPullRequest()
+    {
+        return $this->container['pull_request'];
+    }
+
+    /**
+     * Sets pull_request
+     *
+     * @param \ForgeDashboard\Generated\Model\PullRequest|null $pull_request pull_request
+     *
+     * @return self
+     */
+    public function setPullRequest($pull_request)
+    {
+        if (is_null($pull_request)) {
+            throw new \InvalidArgumentException('non-nullable pull_request cannot be null');
+        }
+        $this->container['pull_request'] = $pull_request;
+
+        return $this;
+    }
+
+    /**
+     * Gets issue
+     *
+     * @return \ForgeDashboard\Generated\Model\Issue|null
+     */
+    public function getIssue()
+    {
+        return $this->container['issue'];
+    }
+
+    /**
+     * Sets issue
+     *
+     * @param \ForgeDashboard\Generated\Model\Issue|null $issue issue
+     *
+     * @return self
+     */
+    public function setIssue($issue)
+    {
+        if (is_null($issue)) {
+            throw new \InvalidArgumentException('non-nullable issue cannot be null');
+        }
+        $this->container['issue'] = $issue;
+
+        return $this;
+    }
+
+    /**
+     * Gets main_branch
+     *
+     * @return \ForgeDashboard\Generated\Model\MainBranch|null
+     */
+    public function getMainBranch()
+    {
+        return $this->container['main_branch'];
+    }
+
+    /**
+     * Sets main_branch
+     *
+     * @param \ForgeDashboard\Generated\Model\MainBranch|null $main_branch main_branch
+     *
+     * @return self
+     */
+    public function setMainBranch($main_branch)
+    {
+        if (is_null($main_branch)) {
+            throw new \InvalidArgumentException('non-nullable main_branch cannot be null');
+        }
+        $this->container['main_branch'] = $main_branch;
+
+        return $this;
+    }
+
+    /**
+     * Gets full_name
+     *
+     * @return string
+     */
+    public function getFullName()
+    {
+        return $this->container['full_name'];
+    }
+
+    /**
+     * Sets full_name
+     *
+     * @param string $full_name The repository, as `owner/repo`.
+     *
+     * @return self
+     */
+    public function setFullName($full_name)
+    {
+        if (is_null($full_name)) {
+            throw new \InvalidArgumentException('non-nullable full_name cannot be null');
+        }
+        if ((mb_strlen($full_name) > 256)) {
+            throw new \InvalidArgumentException('invalid length for $full_name when calling StreamDashboard200Response., must be smaller than or equal to 256.');
+        }
+
+        $this->container['full_name'] = $full_name;
 
         return $this;
     }

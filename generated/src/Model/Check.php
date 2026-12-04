@@ -75,6 +75,8 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'job_attempt' => 'int',
         'failed_step' => 'string',
         'excerpt' => 'string',
+        'log_available' => '\ForgeDashboard\Generated\Model\CheckLogAvailability',
+        'excerpt_url' => 'string',
         'not_reported' => 'bool'
     ];
 
@@ -103,6 +105,8 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'job_attempt' => null,
         'failed_step' => null,
         'excerpt' => null,
+        'log_available' => null,
+        'excerpt_url' => null,
         'not_reported' => null
     ];
 
@@ -129,6 +133,8 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'job_attempt' => false,
         'failed_step' => false,
         'excerpt' => false,
+        'log_available' => false,
+        'excerpt_url' => false,
         'not_reported' => false
     ];
 
@@ -235,6 +241,8 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'job_attempt' => 'jobAttempt',
         'failed_step' => 'failedStep',
         'excerpt' => 'excerpt',
+        'log_available' => 'logAvailable',
+        'excerpt_url' => 'excerptUrl',
         'not_reported' => 'notReported'
     ];
 
@@ -261,6 +269,8 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'job_attempt' => 'setJobAttempt',
         'failed_step' => 'setFailedStep',
         'excerpt' => 'setExcerpt',
+        'log_available' => 'setLogAvailable',
+        'excerpt_url' => 'setExcerptUrl',
         'not_reported' => 'setNotReported'
     ];
 
@@ -287,6 +297,8 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'job_attempt' => 'getJobAttempt',
         'failed_step' => 'getFailedStep',
         'excerpt' => 'getExcerpt',
+        'log_available' => 'getLogAvailable',
+        'excerpt_url' => 'getExcerptUrl',
         'not_reported' => 'getNotReported'
     ];
 
@@ -379,6 +391,8 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('job_attempt', $data ?? [], null);
         $this->setIfExists('failed_step', $data ?? [], null);
         $this->setIfExists('excerpt', $data ?? [], null);
+        $this->setIfExists('log_available', $data ?? [], null);
+        $this->setIfExists('excerpt_url', $data ?? [], null);
         $this->setIfExists('not_reported', $data ?? [], null);
     }
 
@@ -947,6 +961,60 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable excerpt cannot be null');
         }
         $this->container['excerpt'] = $excerpt;
+
+        return $this;
+    }
+
+    /**
+     * Gets log_available
+     *
+     * @return \ForgeDashboard\Generated\Model\CheckLogAvailability|null
+     */
+    public function getLogAvailable()
+    {
+        return $this->container['log_available'];
+    }
+
+    /**
+     * Sets log_available
+     *
+     * @param \ForgeDashboard\Generated\Model\CheckLogAvailability|null $log_available log_available
+     *
+     * @return self
+     */
+    public function setLogAvailable($log_available)
+    {
+        if (is_null($log_available)) {
+            throw new \InvalidArgumentException('non-nullable log_available cannot be null');
+        }
+        $this->container['log_available'] = $log_available;
+
+        return $this;
+    }
+
+    /**
+     * Gets excerpt_url
+     *
+     * @return string|null
+     */
+    public function getExcerptUrl()
+    {
+        return $this->container['excerpt_url'];
+    }
+
+    /**
+     * Sets excerpt_url
+     *
+     * @param string|null $excerpt_url Where to read a failed job's excerpt from, as a path on this API (GET /api/v1/checks/log with `excerpt=true`, its parameters already filled in). Present only for a failed or timed-out job whose list doesn't carry the `excerpt` itself, so a client asks for it without choosing by forge. Absent otherwise, which means there is nothing to ask for, not that the excerpt is missing. A newer field, so a client treats a missing one as absent.
+     *
+     * @return self
+     */
+    public function setExcerptUrl($excerpt_url)
+    {
+        if (is_null($excerpt_url)) {
+            throw new \InvalidArgumentException('non-nullable excerpt_url cannot be null');
+        }
+        $this->container['excerpt_url'] = $excerpt_url;
 
         return $this;
     }
