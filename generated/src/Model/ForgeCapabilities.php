@@ -59,12 +59,11 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $openAPITypes = [
         'auto_merge_held_by_app' => 'bool',
-        'checks_via_webhook' => 'bool',
         'serves_running_log' => 'bool',
         'server_log_excerpts' => 'bool',
         'approval_gated_runs' => 'bool',
-        'dependabot_commands' => 'bool',
         'advisory_source' => 'string',
+        'advisory_source_label' => 'string',
         'advisory_unknown_needs_reason' => 'bool',
         'reports_repo_permissions' => 'bool',
         'status_page_url' => 'string',
@@ -73,6 +72,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'issue_ref_syntax' => 'string',
         'pull_request_path_segment' => 'string',
         'label' => 'string',
+        'brand_mark' => 'string',
         'image_hosts' => 'string[]',
         'avatar_hosts' => 'string[]',
         'signed_attachment_prefix' => 'string',
@@ -88,12 +88,11 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $openAPIFormats = [
         'auto_merge_held_by_app' => null,
-        'checks_via_webhook' => null,
         'serves_running_log' => null,
         'server_log_excerpts' => null,
         'approval_gated_runs' => null,
-        'dependabot_commands' => null,
         'advisory_source' => null,
+        'advisory_source_label' => null,
         'advisory_unknown_needs_reason' => null,
         'reports_repo_permissions' => null,
         'status_page_url' => null,
@@ -102,6 +101,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'issue_ref_syntax' => null,
         'pull_request_path_segment' => null,
         'label' => null,
+        'brand_mark' => null,
         'image_hosts' => null,
         'avatar_hosts' => null,
         'signed_attachment_prefix' => null,
@@ -115,12 +115,11 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static array $openAPINullables = [
         'auto_merge_held_by_app' => false,
-        'checks_via_webhook' => false,
         'serves_running_log' => false,
         'server_log_excerpts' => false,
         'approval_gated_runs' => false,
-        'dependabot_commands' => false,
         'advisory_source' => false,
+        'advisory_source_label' => false,
         'advisory_unknown_needs_reason' => false,
         'reports_repo_permissions' => false,
         'status_page_url' => false,
@@ -129,6 +128,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'issue_ref_syntax' => false,
         'pull_request_path_segment' => false,
         'label' => false,
+        'brand_mark' => true,
         'image_hosts' => false,
         'avatar_hosts' => false,
         'signed_attachment_prefix' => false,
@@ -222,12 +222,11 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $attributeMap = [
         'auto_merge_held_by_app' => 'autoMergeHeldByApp',
-        'checks_via_webhook' => 'checksViaWebhook',
         'serves_running_log' => 'servesRunningLog',
         'server_log_excerpts' => 'serverLogExcerpts',
         'approval_gated_runs' => 'approvalGatedRuns',
-        'dependabot_commands' => 'dependabotCommands',
         'advisory_source' => 'advisorySource',
+        'advisory_source_label' => 'advisorySourceLabel',
         'advisory_unknown_needs_reason' => 'advisoryUnknownNeedsReason',
         'reports_repo_permissions' => 'reportsRepoPermissions',
         'status_page_url' => 'statusPageUrl',
@@ -236,6 +235,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'issue_ref_syntax' => 'issueRefSyntax',
         'pull_request_path_segment' => 'pullRequestPathSegment',
         'label' => 'label',
+        'brand_mark' => 'brandMark',
         'image_hosts' => 'imageHosts',
         'avatar_hosts' => 'avatarHosts',
         'signed_attachment_prefix' => 'signedAttachmentPrefix',
@@ -249,12 +249,11 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $setters = [
         'auto_merge_held_by_app' => 'setAutoMergeHeldByApp',
-        'checks_via_webhook' => 'setChecksViaWebhook',
         'serves_running_log' => 'setServesRunningLog',
         'server_log_excerpts' => 'setServerLogExcerpts',
         'approval_gated_runs' => 'setApprovalGatedRuns',
-        'dependabot_commands' => 'setDependabotCommands',
         'advisory_source' => 'setAdvisorySource',
+        'advisory_source_label' => 'setAdvisorySourceLabel',
         'advisory_unknown_needs_reason' => 'setAdvisoryUnknownNeedsReason',
         'reports_repo_permissions' => 'setReportsRepoPermissions',
         'status_page_url' => 'setStatusPageUrl',
@@ -263,6 +262,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'issue_ref_syntax' => 'setIssueRefSyntax',
         'pull_request_path_segment' => 'setPullRequestPathSegment',
         'label' => 'setLabel',
+        'brand_mark' => 'setBrandMark',
         'image_hosts' => 'setImageHosts',
         'avatar_hosts' => 'setAvatarHosts',
         'signed_attachment_prefix' => 'setSignedAttachmentPrefix',
@@ -276,12 +276,11 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $getters = [
         'auto_merge_held_by_app' => 'getAutoMergeHeldByApp',
-        'checks_via_webhook' => 'getChecksViaWebhook',
         'serves_running_log' => 'getServesRunningLog',
         'server_log_excerpts' => 'getServerLogExcerpts',
         'approval_gated_runs' => 'getApprovalGatedRuns',
-        'dependabot_commands' => 'getDependabotCommands',
         'advisory_source' => 'getAdvisorySource',
+        'advisory_source_label' => 'getAdvisorySourceLabel',
         'advisory_unknown_needs_reason' => 'getAdvisoryUnknownNeedsReason',
         'reports_repo_permissions' => 'getReportsRepoPermissions',
         'status_page_url' => 'getStatusPageUrl',
@@ -290,6 +289,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'issue_ref_syntax' => 'getIssueRefSyntax',
         'pull_request_path_segment' => 'getPullRequestPathSegment',
         'label' => 'getLabel',
+        'brand_mark' => 'getBrandMark',
         'image_hosts' => 'getImageHosts',
         'avatar_hosts' => 'getAvatarHosts',
         'signed_attachment_prefix' => 'getSignedAttachmentPrefix',
@@ -373,12 +373,11 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function __construct(?array $data = null)
     {
         $this->setIfExists('auto_merge_held_by_app', $data ?? [], null);
-        $this->setIfExists('checks_via_webhook', $data ?? [], null);
         $this->setIfExists('serves_running_log', $data ?? [], null);
         $this->setIfExists('server_log_excerpts', $data ?? [], null);
         $this->setIfExists('approval_gated_runs', $data ?? [], null);
-        $this->setIfExists('dependabot_commands', $data ?? [], null);
         $this->setIfExists('advisory_source', $data ?? [], null);
+        $this->setIfExists('advisory_source_label', $data ?? [], null);
         $this->setIfExists('advisory_unknown_needs_reason', $data ?? [], null);
         $this->setIfExists('reports_repo_permissions', $data ?? [], null);
         $this->setIfExists('status_page_url', $data ?? [], null);
@@ -387,6 +386,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('issue_ref_syntax', $data ?? [], null);
         $this->setIfExists('pull_request_path_segment', $data ?? [], null);
         $this->setIfExists('label', $data ?? [], null);
+        $this->setIfExists('brand_mark', $data ?? [], null);
         $this->setIfExists('image_hosts', $data ?? [], null);
         $this->setIfExists('avatar_hosts', $data ?? [], null);
         $this->setIfExists('signed_attachment_prefix', $data ?? [], null);
@@ -423,9 +423,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         if ($this->container['auto_merge_held_by_app'] === null) {
             $invalidProperties[] = "'auto_merge_held_by_app' can't be null";
         }
-        if ($this->container['checks_via_webhook'] === null) {
-            $invalidProperties[] = "'checks_via_webhook' can't be null";
-        }
         if ($this->container['serves_running_log'] === null) {
             $invalidProperties[] = "'serves_running_log' can't be null";
         }
@@ -435,11 +432,11 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         if ($this->container['approval_gated_runs'] === null) {
             $invalidProperties[] = "'approval_gated_runs' can't be null";
         }
-        if ($this->container['dependabot_commands'] === null) {
-            $invalidProperties[] = "'dependabot_commands' can't be null";
-        }
         if ($this->container['advisory_source'] === null) {
             $invalidProperties[] = "'advisory_source' can't be null";
+        }
+        if ($this->container['advisory_source_label'] === null) {
+            $invalidProperties[] = "'advisory_source_label' can't be null";
         }
         if ($this->container['advisory_unknown_needs_reason'] === null) {
             $invalidProperties[] = "'advisory_unknown_needs_reason' can't be null";
@@ -464,6 +461,9 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
         if ($this->container['label'] === null) {
             $invalidProperties[] = "'label' can't be null";
+        }
+        if ($this->container['brand_mark'] === null && !$this->isNullableSetToNull('brand_mark')) {
+            $invalidProperties[] = "'brand_mark' is required";
         }
         if ($this->container['image_hosts'] === null) {
             $invalidProperties[] = "'image_hosts' can't be null";
@@ -524,33 +524,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable auto_merge_held_by_app cannot be null');
         }
         $this->container['auto_merge_held_by_app'] = $auto_merge_held_by_app;
-
-        return $this;
-    }
-
-    /**
-     * Gets checks_via_webhook
-     *
-     * @return bool
-     */
-    public function getChecksViaWebhook()
-    {
-        return $this->container['checks_via_webhook'];
-    }
-
-    /**
-     * Sets checks_via_webhook
-     *
-     * @param bool $checks_via_webhook True when the forge reports check results by webhook, so a pending run is polled only when no event arrived. False when results are found by polling.
-     *
-     * @return self
-     */
-    public function setChecksViaWebhook($checks_via_webhook)
-    {
-        if (is_null($checks_via_webhook)) {
-            throw new \InvalidArgumentException('non-nullable checks_via_webhook cannot be null');
-        }
-        $this->container['checks_via_webhook'] = $checks_via_webhook;
 
         return $this;
     }
@@ -637,33 +610,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
     }
 
     /**
-     * Gets dependabot_commands
-     *
-     * @return bool
-     */
-    public function getDependabotCommands()
-    {
-        return $this->container['dependabot_commands'];
-    }
-
-    /**
-     * Sets dependabot_commands
-     *
-     * @param bool $dependabot_commands True when a `@dependabot` comment does anything on this forge.
-     *
-     * @return self
-     */
-    public function setDependabotCommands($dependabot_commands)
-    {
-        if (is_null($dependabot_commands)) {
-            throw new \InvalidArgumentException('non-nullable dependabot_commands cannot be null');
-        }
-        $this->container['dependabot_commands'] = $dependabot_commands;
-
-        return $this;
-    }
-
-    /**
      * Gets advisory_source
      *
      * @return string
@@ -686,6 +632,33 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable advisory_source cannot be null');
         }
         $this->container['advisory_source'] = $advisory_source;
+
+        return $this;
+    }
+
+    /**
+     * Gets advisory_source_label
+     *
+     * @return string
+     */
+    public function getAdvisorySourceLabel()
+    {
+        return $this->container['advisory_source_label'];
+    }
+
+    /**
+     * Sets advisory_source_label
+     *
+     * @param string $advisory_source_label The advisory source's name as a person reads it, such as `Dependabot` or `OSV`. A client names the source with it and needs no change for a new one. Empty when the server does not know the forge, which says nothing about its advisories: a client shows no source name and never reads it as no advisories.
+     *
+     * @return self
+     */
+    public function setAdvisorySourceLabel($advisory_source_label)
+    {
+        if (is_null($advisory_source_label)) {
+            throw new \InvalidArgumentException('non-nullable advisory_source_label cannot be null');
+        }
+        $this->container['advisory_source_label'] = $advisory_source_label;
 
         return $this;
     }
@@ -721,6 +694,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      * Gets reports_repo_permissions
      *
      * @return bool
+     * @deprecated
      */
     public function getReportsRepoPermissions()
     {
@@ -730,9 +704,10 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets reports_repo_permissions
      *
-     * @param bool $reports_repo_permissions True when the forge sends the signed-in user's permissions with each repo it lists, so a repo that arrives without them is the forge's omission and says nothing about the user's role. False when the dashboard finds out by trying the endpoint instead.
+     * @param bool $reports_repo_permissions Deprecated: no client should read it, and a later release removes it. True when the forge sends the signed-in user's permissions with each repo it lists, so a repo that arrives without them is the forge's omission and says nothing about the user's role. False when the dashboard finds out by trying the endpoint instead.
      *
      * @return self
+     * @deprecated
      */
     public function setReportsRepoPermissions($reports_repo_permissions)
     {
@@ -902,6 +877,40 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable label cannot be null');
         }
         $this->container['label'] = $label;
+
+        return $this;
+    }
+
+    /**
+     * Gets brand_mark
+     *
+     * @return string|null
+     */
+    public function getBrandMark()
+    {
+        return $this->container['brand_mark'];
+    }
+
+    /**
+     * Sets brand_mark
+     *
+     * @param string|null $brand_mark Which logo the forge has, as a stable slug. Open-ended, so a new mark is not a breaking change; today `github` and `forgejo`. A client draws the mark it has for the slug and shows none for a slug it doesn't know. Null when the forge has no known mark. It is a different fact from the forge's name, so a client keys its logo by this value, not by the forge's id or `label`.
+     *
+     * @return self
+     */
+    public function setBrandMark($brand_mark)
+    {
+        if (is_null($brand_mark)) {
+            array_push($this->openAPINullablesSetToNull, 'brand_mark');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('brand_mark', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['brand_mark'] = $brand_mark;
 
         return $this;
     }

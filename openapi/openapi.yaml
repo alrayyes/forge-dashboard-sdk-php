@@ -522,6 +522,17 @@ paths:
         response holds what is saved afterwards, as a following
         `GET /api/v1/settings` reports it, so `githubAppInstallationId` can
         differ from the one sent.
+
+        Saving a `forgejoUrl` that names another instance than the one the
+        Forgejo choices were made on deletes those choices: the repositories
+        ignored or set to auto-update, the armed auto-merges, the queued
+        actions, and the hidden pull requests and webhook deliveries kept per
+        repository. They are keyed by `owner/repo`, so they would otherwise
+        act on a same-named repository of the new instance. The delete and
+        the save are one transaction: a save that fails changes neither. The
+        same address in another spelling (case, a default port, a trailing
+        slash) keeps them, and so does a token refresh. GitHub's choices are
+        never touched.
       tags: [settings]
       security: [{ bearerAuth: [] }]
       requestBody:
@@ -3454,6 +3465,27 @@ paths:
         one, which is what turns that into a live update instead of
         something only the next scheduled refresh picks up.
 
+        The whole snapshot is the first message on every connection, so a
+        client that connects or reconnects starts from the full board. After
+        each snapshot, the stream sends what changed as named events, in the
+        shape GET /api/v1/dashboard lists the same things in:
+
+        - A `subject` event for each pull request, issue or main branch that
+          is new, changed, or no longer listed (`removed`). One event changes
+          one subject, so a change to several sends several. A subject that
+          stops matching this connection's `includeDrafts` or
+          `includeHidden` is sent as removed, and one that starts matching
+          is sent as changed.
+        - A `board` event when something that belongs to no single subject
+          changed: forge health, counts, repositories, rate limits, queued
+          actions, auto-merged pull requests.
+
+        Each connection is told what differs from what it was last sent, not
+        from the previous snapshot. A client that reads slowly may miss whole
+        snapshots, but never a change: the next events carry every difference.
+        The default message stays, so a client that listens only for it keeps
+        working; it can stop doing so once a client follows the named events.
+
         The frontend's own 30-second poll against GET /api/v1/dashboard
         keeps running unconditionally, connected or not — a browser or
         proxy that can't hold an SSE connection open just never
@@ -3491,13 +3523,16 @@ paths:
           description: |
             An SSE stream. Each event's `data` field is a JSON-encoded
             snapshot, identical in shape to GET /api/v1/dashboard's
-            response body. A named `run` event carries a `RunEvent`
-            instead.
+            response body. A named `subject` event carries a
+            `SubjectEvent`, a `board` event `BoardFacts` and a `run` event a
+            `RunEvent` instead.
           content:
             text/event-stream:
               schema:
-                oneOf:
+                anyOf:
                   - $ref: "#/components/schemas/Dashboard"
+                  - $ref: "#/components/schemas/SubjectEvent"
+                  - $ref: "#/components/schemas/BoardFacts"
                   - $ref: "#/components/schemas/RunEvent"
         "401":
           description: No valid session cookie was presented.
@@ -5888,6 +5923,17 @@ components:
             when none are. A newer field, so a client treats a missing one as
             0.
 
+    CheckLogAvailability:
+      type: string
+      enum: ["yes", "no", "unknown"]
+      description: |
+        Whether a check's log can be read now. "yes" is a log the forge serves
+        for it. "no" is one it doesn't: the check has no job to read (a legacy
+        commit status, a workflow held for approval), hasn't started, was
+        skipped, or runs on a forge that serves a log only once the job
+        finishes. "unknown" is the server not knowing, and must never be shown
+        as "no". A newer field, so a client treats a missing one as "unknown".
+
     CheckStatus:
       type: string
       enum: [queued, in_progress, completed, waiting, unknown]
@@ -6058,6 +6104,18 @@ components:
             while the list is built: ask for it through
             GET /api/v1/checks/log with `excerpt=true`. The whole output is read
             through GET /api/v1/checks/log.
+        logAvailable:
+          $ref: "#/components/schemas/CheckLogAvailability"
+        excerptUrl:
+          type: string
+          description: |
+            Where to read a failed job's excerpt from, as a path on this API
+            (GET /api/v1/checks/log with `excerpt=true`, its parameters already
+            filled in). Present only for a failed or timed-out job whose list
+            doesn't carry the `excerpt` itself, so a client asks for it without
+            choosing by forge. Absent otherwise, which means there is nothing
+            to ask for, not that the excerpt is missing. A newer field, so a
+            client treats a missing one as absent.
         notReported:
           type: boolean
           description: |
@@ -6572,6 +6630,15 @@ components:
             - type: "null"
             - $ref: "#/components/schemas/Person"
           description: Who opened it. Null for a deleted account.
+        url:
+          type: string
+          maxLength: 2048
+          description: |
+            The pull request's own web address on the forge, built here so the
+            page needs no forge's path segment. Absent when the server can't
+            tell where the forge's web UI lives (the board holds no item of
+            that forge yet): unknown, never a guess. A client then keeps the
+            address it already has.
 
     CheckSubject:
       type: object
@@ -6592,6 +6659,109 @@ components:
           type: integer
           maximum: 2147483647
           description: The pull request number. Required for `pull_request`.
+
+    SubjectEvent:
+      type: object
+      description: |
+        The `data` of a `subject` event on the dashboard stream: one pull
+        request, issue or main branch as GET /api/v1/dashboard lists it, or
+        the news that it is no longer listed. A later event for the same
+        subject replaces the earlier one. A subject is named by `kind`,
+        `forge`, `repo` and `number` (a main branch by `branch` instead).
+      required: [kind, forge, repo, removed]
+      properties:
+        kind:
+          type: string
+          enum: [pullRequest, issue, mainBranch]
+        forge:
+          type: string
+        repo:
+          type: string
+          description: The repository, as `owner/repo`.
+        number:
+          type: integer
+          description: The pull request or issue number. Absent for a main branch.
+        branch:
+          type: string
+          description: The branch name. Present for a main branch only.
+        removed:
+          type: boolean
+          description: |
+            True when the subject is no longer in the list this connection
+            would get from GET /api/v1/dashboard, because it was closed,
+            merged or deleted, or because it stopped matching `includeDrafts`
+            or `includeHidden` or the user's settings. The data fields are
+            then absent.
+        pullRequest:
+          $ref: "#/components/schemas/PullRequest"
+        issue:
+          $ref: "#/components/schemas/Issue"
+        mainBranch:
+          $ref: "#/components/schemas/MainBranch"
+
+    BoardFacts:
+      type: object
+      description: |
+        The `data` of a `board` event on the dashboard stream: every field of
+        GET /api/v1/dashboard that belongs to no single pull request, issue
+        or main branch. It carries the whole set each time, and a client
+        replaces what it holds.
+      required:
+        [
+          generatedAt,
+          forges,
+          firstRefreshDone,
+          openIssueCount,
+          settingsHiddenIssueCount,
+          hideDependencyDashboard,
+          ignoredTitlesSet,
+          navCounts,
+          repos,
+          hiddenDrafts,
+          hiddenDraftsByPage,
+          hiddenPullRequests,
+          autoMerged,
+          queuedActions,
+          readIntervalSeconds,
+          recentlyStarted,
+        ]
+      properties:
+        generatedAt:
+          $ref: "#/components/schemas/Dashboard/properties/generatedAt"
+        forges:
+          $ref: "#/components/schemas/Dashboard/properties/forges"
+        sharedFailure:
+          $ref: "#/components/schemas/Dashboard/properties/sharedFailure"
+        firstRefreshDone:
+          $ref: "#/components/schemas/Dashboard/properties/firstRefreshDone"
+        openIssueCount:
+          $ref: "#/components/schemas/Dashboard/properties/openIssueCount"
+        settingsHiddenIssueCount:
+          $ref: "#/components/schemas/Dashboard/properties/settingsHiddenIssueCount"
+        hideDependencyDashboard:
+          $ref: "#/components/schemas/Dashboard/properties/hideDependencyDashboard"
+        ignoredTitlesSet:
+          $ref: "#/components/schemas/Dashboard/properties/ignoredTitlesSet"
+        navCounts:
+          $ref: "#/components/schemas/NavCounts"
+        repos:
+          $ref: "#/components/schemas/Dashboard/properties/repos"
+        webhookOriginProblem:
+          $ref: "#/components/schemas/Dashboard/properties/webhookOriginProblem"
+        hiddenDrafts:
+          $ref: "#/components/schemas/Dashboard/properties/hiddenDrafts"
+        hiddenDraftsByPage:
+          $ref: "#/components/schemas/HiddenDraftCounts"
+        hiddenPullRequests:
+          $ref: "#/components/schemas/Dashboard/properties/hiddenPullRequests"
+        autoMerged:
+          $ref: "#/components/schemas/Dashboard/properties/autoMerged"
+        queuedActions:
+          $ref: "#/components/schemas/Dashboard/properties/queuedActions"
+        readIntervalSeconds:
+          $ref: "#/components/schemas/Dashboard/properties/readIntervalSeconds"
+        recentlyStarted:
+          $ref: "#/components/schemas/Dashboard/properties/recentlyStarted"
 
     StreamWatchRequest:
       type: object
@@ -6895,19 +7065,30 @@ components:
           type: integer
           minimum: 0
           description: Repositories with write access this forge reported.
+        rateLimits:
+          type: array
+          items:
+            $ref: "#/components/schemas/RateLimitBudget"
+          description: >-
+            The request budgets this forge reported on the last refresh, each
+            named, so the page shows one entry per budget without knowing which
+            forge has which. Omitted when none was reported. Replaces
+            `rateLimitGraphQL` and `rateLimitREST`, which stay for now.
         rateLimitGraphQL:
+          deprecated: true
           allOf:
             - $ref: "#/components/schemas/RateLimit"
           description: >-
-            GitHub's GraphQL budget — a completely separate
+            Deprecated: read `rateLimits`. GitHub's GraphQL budget — a completely separate
             5000/hour allowance from rateLimitREST, populated from the
             rateLimit block GitHub embeds in every GraphQL response.
             Never set for a forge with no GraphQL API (Forgejo).
         rateLimitREST:
+          deprecated: true
           allOf:
             - $ref: "#/components/schemas/RateLimit"
           description: >-
-            The forge's REST budget, from real X-RateLimit-* response
+            Deprecated: read `rateLimits`. The forge's REST budget, from real X-RateLimit-* response
             headers. For GitHub, this is checkWebhooks and every write
             action (merge, update branch, comment, label) — a different
             5000/hour allowance from rateLimitGraphQL, not a duplicate of
@@ -7075,12 +7256,11 @@ components:
         values here, so a client that reads these needs no change for it.
       required:
         - autoMergeHeldByApp
-        - checksViaWebhook
         - servesRunningLog
         - serverLogExcerpts
         - approvalGatedRuns
-        - dependabotCommands
         - advisorySource
+        - advisorySourceLabel
         - advisoryUnknownNeedsReason
         - reportsRepoPermissions
         - statusPageUrl
@@ -7089,6 +7269,7 @@ components:
         - issueRefSyntax
         - pullRequestPathSegment
         - label
+        - brandMark
         - imageHosts
         - avatarHosts
         - signedAttachmentPrefix
@@ -7100,12 +7281,6 @@ components:
             True when this app holds an armed auto-merge and merges the pull
             request itself once its checks pass. False when the forge holds it
             and merges on its own.
-        checksViaWebhook:
-          type: boolean
-          description: >-
-            True when the forge reports check results by webhook, so a pending
-            run is polled only when no event arrived. False when results are
-            found by polling.
         servesRunningLog:
           type: boolean
           description: True when a job's log can be read while the job runs.
@@ -7117,9 +7292,6 @@ components:
         approvalGatedRuns:
           type: boolean
           description: True when a run can be held until a person approves it.
-        dependabotCommands:
-          type: boolean
-          description: True when a `@dependabot` comment does anything on this forge.
         advisorySource:
           type: string
           description: >-
@@ -7128,6 +7300,14 @@ components:
             client keys its advisory wording (notice text, unreadable reasons)
             by this value, not by the forge's name, and says something neutral
             for a source it has no words for.
+        advisorySourceLabel:
+          type: string
+          description: >-
+            The advisory source's name as a person reads it, such as
+            `Dependabot` or `OSV`. A client names the source with it and needs
+            no change for a new one. Empty when the server does not know the
+            forge, which says nothing about its advisories: a client shows no
+            source name and never reads it as no advisories.
         advisoryUnknownNeedsReason:
           type: boolean
           description: >-
@@ -7137,8 +7317,10 @@ components:
             read.
         reportsRepoPermissions:
           type: boolean
+          deprecated: true
           description: >-
-            True when the forge sends the signed-in user's permissions with
+            Deprecated: no client should read it, and a later release removes
+            it. True when the forge sends the signed-in user's permissions with
             each repo it lists, so a repo that arrives without them is the
             forge's omission and says nothing about the user's role. False
             when the dashboard finds out by trying the endpoint instead.
@@ -7172,6 +7354,15 @@ components:
         label:
           type: string
           description: The forge's name as a person reads it, such as `GitHub`.
+        brandMark:
+          type: [string, "null"]
+          description: >-
+            Which logo the forge has, as a stable slug. Open-ended, so a new
+            mark is not a breaking change; today `github` and `forgejo`. A
+            client draws the mark it has for the slug and shows none for a
+            slug it doesn't know. Null when the forge has no known mark. It is
+            a different fact from the forge's name, so a client keys its logo
+            by this value, not by the forge's id or `label`.
         imageHosts:
           type: array
           items:
@@ -7316,6 +7507,36 @@ components:
             - $ref: "#/components/schemas/RateLimit"
           description: The forge's REST budget as last reported; absent when not reported.
 
+    RateLimitBudget:
+      type: object
+      required: [name, limit, remaining, resetsAt]
+      description: >-
+        One named request budget of a forge. The name is an identifier the
+        page words, not display text.
+      properties:
+        name:
+          type: string
+          enum: [graphql, rest]
+          description: Which budget this is.
+        limit:
+          type: integer
+          minimum: 0
+          description: Requests allowed per window.
+        remaining:
+          type: integer
+          minimum: 0
+          description: Requests left in the current window.
+        resetsAt:
+          type: string
+          format: date-time
+          description: When the window resets and remaining goes back to limit.
+        helpUrl:
+          type: string
+          format: uri
+          description: >-
+            The forge's published rules for this budget. Omitted when the
+            forge has none.
+
     RateLimit:
       type: object
       required: [limit, remaining, resetsAt]
@@ -7383,6 +7604,7 @@ components:
           mentionsIssues,
           unresolvedThreads,
           awaitingWorkflowApproval,
+          runAwaitingApproval,
           checksIncomplete,
           reviewRequestedFromMe,
           empty,
@@ -7589,6 +7811,8 @@ components:
             `ci` is pending (other runs are going) or failing for another
             reason too. Always present; false on Forgejo, which has no
             such state.
+        runAwaitingApproval:
+          $ref: "#/components/schemas/ApprovalWait"
         checksIncomplete:
           type: boolean
           description: |
@@ -7779,6 +8003,19 @@ components:
             Cancel clears both. Omitted means unknown: a client must not
             guess it from other fields, and should treat a value it doesn't
             know like an omitted one.
+        autoMergeManager:
+          type: string
+          x-extensible-enum: [dashboard, forge]
+          description: |
+            Who manages auto-merge on this pull request, whether or not it
+            is armed, so a client words the control without knowing the
+            forge. `dashboard` means this app stores the intent and performs
+            the merge itself (Forgejo). `forge` means the forge's own
+            auto-merge does it (GitHub). Omitted means unknown: a client
+            must not guess it from the forge's name, must not say auto-merge
+            is unavailable, and should treat a value it doesn't know like an
+            omitted one. Unlike `autoMergeHeldBy`, it is not limited to an
+            armed pull request.
         baseRequiresUpToDate:
           type: boolean
           description: |
@@ -8926,6 +9163,19 @@ components:
             It is when the forge was read. Absent when no list is kept, and
             the dashboard then reads one when the dialog opens. The advisory
             text itself is never part of the stream.
+
+    ApprovalWait:
+      type: string
+      enum: [waiting, not_waiting, unknown]
+      description: |
+        Whether a workflow run on a pull request's head commit waits for
+        someone to approve it. "waiting" and "not_waiting" are answers;
+        "unknown" is no answer (the forge's rollup was of an earlier commit,
+        or was not read), and a client must show it as neither waiting nor
+        approved. Always present. Forgejo has no such state and says
+        "not_waiting". The server sends no text: the client words it.
+        `awaitingWorkflowApproval` is the older boolean and reads false for
+        "unknown".
 
     AdvisoryState:
       type: string

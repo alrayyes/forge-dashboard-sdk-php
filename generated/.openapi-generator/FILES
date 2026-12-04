@@ -34,10 +34,12 @@ src/Model/AdvisoryState.php
 src/Model/AdvisoryWeakness.php
 src/Model/AllowedAction.php
 src/Model/AllowedActionBlocked.php
+src/Model/ApprovalWait.php
 src/Model/AutoMergeStatus.php
 src/Model/AutoMergedPullRequest.php
 src/Model/AutoUpdate.php
 src/Model/AutoUpdateUnavailable.php
+src/Model/BoardFacts.php
 src/Model/BotRequest.php
 src/Model/BranchDeletion.php
 src/Model/CIStatus.php
@@ -45,6 +47,7 @@ src/Model/CancelRunRequest.php
 src/Model/Check.php
 src/Model/CheckCounts.php
 src/Model/CheckLog.php
+src/Model/CheckLogAvailability.php
 src/Model/CheckStatus.php
 src/Model/CheckSubject.php
 src/Model/ClosingIssue.php
@@ -106,6 +109,7 @@ src/Model/PullRequestStatus.php
 src/Model/QueuedAction.php
 src/Model/QueuedActionRequest.php
 src/Model/RateLimit.php
+src/Model/RateLimitBudget.php
 src/Model/RateLimitedError.php
 src/Model/Reaction.php
 src/Model/Reactions.php
@@ -135,6 +139,7 @@ src/Model/StartForgejoConnectionRequest.php
 src/Model/StartGitHubConnectionRequest.php
 src/Model/StreamDashboard200Response.php
 src/Model/StreamWatchRequest.php
+src/Model/SubjectEvent.php
 src/Model/ThemeRequest.php
 src/Model/ThemeResponse.php
 src/Model/TimezoneRequest.php

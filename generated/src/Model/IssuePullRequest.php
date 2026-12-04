@@ -60,7 +60,8 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'title' => 'string',
         'state' => 'string',
-        'author' => '\ForgeDashboard\Generated\Model\Person'
+        'author' => '\ForgeDashboard\Generated\Model\Person',
+        'url' => 'string'
     ];
 
     /**
@@ -73,7 +74,8 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'title' => null,
         'state' => null,
-        'author' => null
+        'author' => null,
+        'url' => null
     ];
 
     /**
@@ -84,7 +86,8 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'title' => false,
         'state' => false,
-        'author' => true
+        'author' => true,
+        'url' => false
     ];
 
     /**
@@ -175,7 +178,8 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'title' => 'title',
         'state' => 'state',
-        'author' => 'author'
+        'author' => 'author',
+        'url' => 'url'
     ];
 
     /**
@@ -186,7 +190,8 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'title' => 'setTitle',
         'state' => 'setState',
-        'author' => 'setAuthor'
+        'author' => 'setAuthor',
+        'url' => 'setUrl'
     ];
 
     /**
@@ -197,7 +202,8 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'title' => 'getTitle',
         'state' => 'getState',
-        'author' => 'getAuthor'
+        'author' => 'getAuthor',
+        'url' => 'getUrl'
     ];
 
     /**
@@ -277,6 +283,7 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('title', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('author', $data ?? [], null);
+        $this->setIfExists('url', $data ?? [], null);
     }
 
     /**
@@ -324,6 +331,10 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['author'] === null && !$this->isNullableSetToNull('author')) {
             $invalidProperties[] = "'author' is required";
         }
+        if (!is_null($this->container['url']) && (mb_strlen($this->container['url']) > 2048)) {
+            $invalidProperties[] = "invalid value for 'url', the character length must be smaller than or equal to 2048.";
+        }
+
         return $invalidProperties;
     }
 
@@ -433,6 +444,37 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['author'] = $author;
+
+        return $this;
+    }
+
+    /**
+     * Gets url
+     *
+     * @return string|null
+     */
+    public function getUrl()
+    {
+        return $this->container['url'];
+    }
+
+    /**
+     * Sets url
+     *
+     * @param string|null $url The pull request's own web address on the forge, built here so the page needs no forge's path segment. Absent when the server can't tell where the forge's web UI lives (the board holds no item of that forge yet): unknown, never a guess. A client then keeps the address it already has.
+     *
+     * @return self
+     */
+    public function setUrl($url)
+    {
+        if (is_null($url)) {
+            throw new \InvalidArgumentException('non-nullable url cannot be null');
+        }
+        if ((mb_strlen($url) > 2048)) {
+            throw new \InvalidArgumentException('invalid length for $url when calling IssuePullRequest., must be smaller than or equal to 2048.');
+        }
+
+        $this->container['url'] = $url;
 
         return $this;
     }

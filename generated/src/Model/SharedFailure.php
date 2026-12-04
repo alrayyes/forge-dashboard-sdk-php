@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * SharedFailure Class Doc Comment
  *
  * @category Class
- * @description What every forge failing together says about where the fault is (Dashboard.sharedFailure). Facts only, read from each forge&#39;s &#x60;failure&#x60; and never from error text.
+ * @description Present only while every configured forge carries a &#x60;failure&#x60;, and those failures were recorded within three minutes of each other. It says whether that looks like this server&#39;s own fault (its network, DNS or resources) and not the forges&#39;. Omitted otherwise, including while one forge still works. The page words it; the server only reports the facts.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -50,7 +50,7 @@ class SharedFailure implements ModelInterface, ArrayAccess, \JsonSerializable
      *
      * @var string
      */
-    protected static $openAPIModelName = 'SharedFailure';
+    protected static $openAPIModelName = 'sharedFailure';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
