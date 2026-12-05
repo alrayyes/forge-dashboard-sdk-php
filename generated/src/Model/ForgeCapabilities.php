@@ -60,8 +60,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $openAPITypes = [
         'auto_merge_held_by_app' => 'bool',
         'auto_merge_manager' => 'string',
-        'serves_running_log' => 'bool',
-        'server_log_excerpts' => 'bool',
         'approval_gated_runs' => 'bool',
         'advisory_source' => 'string',
         'advisory_source_label' => 'string',
@@ -89,8 +87,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $openAPIFormats = [
         'auto_merge_held_by_app' => null,
         'auto_merge_manager' => null,
-        'serves_running_log' => null,
-        'server_log_excerpts' => null,
         'approval_gated_runs' => null,
         'advisory_source' => null,
         'advisory_source_label' => null,
@@ -116,8 +112,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static array $openAPINullables = [
         'auto_merge_held_by_app' => false,
         'auto_merge_manager' => false,
-        'serves_running_log' => false,
-        'server_log_excerpts' => false,
         'approval_gated_runs' => false,
         'advisory_source' => false,
         'advisory_source_label' => false,
@@ -223,8 +217,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $attributeMap = [
         'auto_merge_held_by_app' => 'autoMergeHeldByApp',
         'auto_merge_manager' => 'autoMergeManager',
-        'serves_running_log' => 'servesRunningLog',
-        'server_log_excerpts' => 'serverLogExcerpts',
         'approval_gated_runs' => 'approvalGatedRuns',
         'advisory_source' => 'advisorySource',
         'advisory_source_label' => 'advisorySourceLabel',
@@ -250,8 +242,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $setters = [
         'auto_merge_held_by_app' => 'setAutoMergeHeldByApp',
         'auto_merge_manager' => 'setAutoMergeManager',
-        'serves_running_log' => 'setServesRunningLog',
-        'server_log_excerpts' => 'setServerLogExcerpts',
         'approval_gated_runs' => 'setApprovalGatedRuns',
         'advisory_source' => 'setAdvisorySource',
         'advisory_source_label' => 'setAdvisorySourceLabel',
@@ -277,8 +267,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $getters = [
         'auto_merge_held_by_app' => 'getAutoMergeHeldByApp',
         'auto_merge_manager' => 'getAutoMergeManager',
-        'serves_running_log' => 'getServesRunningLog',
-        'server_log_excerpts' => 'getServerLogExcerpts',
         'approval_gated_runs' => 'getApprovalGatedRuns',
         'advisory_source' => 'getAdvisorySource',
         'advisory_source_label' => 'getAdvisorySourceLabel',
@@ -374,8 +362,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
     {
         $this->setIfExists('auto_merge_held_by_app', $data ?? [], null);
         $this->setIfExists('auto_merge_manager', $data ?? [], null);
-        $this->setIfExists('serves_running_log', $data ?? [], null);
-        $this->setIfExists('server_log_excerpts', $data ?? [], null);
         $this->setIfExists('approval_gated_runs', $data ?? [], null);
         $this->setIfExists('advisory_source', $data ?? [], null);
         $this->setIfExists('advisory_source_label', $data ?? [], null);
@@ -425,12 +411,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
         if ($this->container['auto_merge_manager'] === null) {
             $invalidProperties[] = "'auto_merge_manager' can't be null";
-        }
-        if ($this->container['serves_running_log'] === null) {
-            $invalidProperties[] = "'serves_running_log' can't be null";
-        }
-        if ($this->container['server_log_excerpts'] === null) {
-            $invalidProperties[] = "'server_log_excerpts' can't be null";
         }
         if ($this->container['approval_gated_runs'] === null) {
             $invalidProperties[] = "'approval_gated_runs' can't be null";
@@ -553,60 +533,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable auto_merge_manager cannot be null');
         }
         $this->container['auto_merge_manager'] = $auto_merge_manager;
-
-        return $this;
-    }
-
-    /**
-     * Gets serves_running_log
-     *
-     * @return bool
-     */
-    public function getServesRunningLog()
-    {
-        return $this->container['serves_running_log'];
-    }
-
-    /**
-     * Sets serves_running_log
-     *
-     * @param bool $serves_running_log True when a job's log can be read while the job runs.
-     *
-     * @return self
-     */
-    public function setServesRunningLog($serves_running_log)
-    {
-        if (is_null($serves_running_log)) {
-            throw new \InvalidArgumentException('non-nullable serves_running_log cannot be null');
-        }
-        $this->container['serves_running_log'] = $serves_running_log;
-
-        return $this;
-    }
-
-    /**
-     * Gets server_log_excerpts
-     *
-     * @return bool
-     */
-    public function getServerLogExcerpts()
-    {
-        return $this->container['server_log_excerpts'];
-    }
-
-    /**
-     * Sets server_log_excerpts
-     *
-     * @param bool $server_log_excerpts True when a failed job's excerpt is read from the log endpoint (`excerpt=true`). False when the check list already carries it.
-     *
-     * @return self
-     */
-    public function setServerLogExcerpts($server_log_excerpts)
-    {
-        if (is_null($server_log_excerpts)) {
-            throw new \InvalidArgumentException('non-nullable server_log_excerpts cannot be null');
-        }
-        $this->container['server_log_excerpts'] = $server_log_excerpts;
 
         return $this;
     }
