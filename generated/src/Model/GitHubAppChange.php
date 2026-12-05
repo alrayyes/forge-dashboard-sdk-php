@@ -352,7 +352,7 @@ class GitHubAppChange implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets sign_in_removed
      *
-     * @param bool $sign_in_removed The app ID changed, so the linked sign-in and installations were removed.
+     * @param bool $sign_in_removed A linked sign-in existed and was removed with the old app's installations.
      *
      * @return self
      */
@@ -379,7 +379,7 @@ class GitHubAppChange implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets revoked
      *
-     * @param bool|null $revoked Whether the old grant was revoked; null when there was nothing to revoke.
+     * @param bool|null $revoked Whether the old grant was revoked; null when no revocation was tried.
      *
      * @return self
      */

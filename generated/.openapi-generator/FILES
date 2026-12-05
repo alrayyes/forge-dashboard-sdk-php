@@ -126,6 +126,7 @@ src/Model/ReleaseDetails.php
 src/Model/RenameCredentialRequest.php
 src/Model/RepoIgnoreRequest.php
 src/Model/RepoStatus.php
+src/Model/RestartingEvent.php
 src/Model/ReviewState.php
 src/Model/RunEvent.php
 src/Model/SessionUser.php
