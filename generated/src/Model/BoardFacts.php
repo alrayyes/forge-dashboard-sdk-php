@@ -540,7 +540,7 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets shared_failure
      *
-     * @param \ForgeDashboard\Generated\Model\SharedFailure|null $shared_failure Present only while every configured forge carries a `failure`, and those failures were recorded within three minutes of each other. It says whether that looks like this server's own fault (its network, DNS or resources) and not the forges'. Omitted otherwise, including while one forge still works. The page words it; the server only reports the facts.
+     * @param \ForgeDashboard\Generated\Model\SharedFailure|null $shared_failure shared_failure
      *
      * @return self
      */
