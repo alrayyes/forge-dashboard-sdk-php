@@ -283,7 +283,6 @@ Class | Method | HTTP request | Description
 - [PullRequestStatus](docs/Model/PullRequestStatus.md)
 - [QueuedAction](docs/Model/QueuedAction.md)
 - [QueuedActionRequest](docs/Model/QueuedActionRequest.md)
-- [RateLimit](docs/Model/RateLimit.md)
 - [RateLimitBudget](docs/Model/RateLimitBudget.md)
 - [RateLimitedError](docs/Model/RateLimitedError.md)
 - [Reaction](docs/Model/Reaction.md)
