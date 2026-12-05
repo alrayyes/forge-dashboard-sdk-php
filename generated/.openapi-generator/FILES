@@ -67,6 +67,7 @@ src/Model/ForgeCapabilities.php
 src/Model/ForgeErrorKind.php
 src/Model/ForgeFailure.php
 src/Model/ForgeHealth.php
+src/Model/ForgeHealthBlocksInner.php
 src/Model/ForgejoInstanceCheck.php
 src/Model/GetPullRequestRerunnable200Response.php
 src/Model/GitHubApp.php

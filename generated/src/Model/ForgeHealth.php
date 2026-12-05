@@ -73,6 +73,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'rate_limits' => '\ForgeDashboard\Generated\Model\RateLimitBudget[]',
         'rate_limit_graph_ql' => '\ForgeDashboard\Generated\Model\RateLimit',
         'rate_limit_rest' => '\ForgeDashboard\Generated\Model\RateLimit',
+        'blocks' => '\ForgeDashboard\Generated\Model\ForgeHealthBlocksInner[]',
         'dependabot_commands_blocked' => 'string',
         'rerun_checks_blocked' => 'string',
         'provider_status' => '\ForgeDashboard\Generated\Model\ProviderStatus',
@@ -104,6 +105,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'rate_limits' => null,
         'rate_limit_graph_ql' => null,
         'rate_limit_rest' => null,
+        'blocks' => null,
         'dependabot_commands_blocked' => null,
         'rerun_checks_blocked' => null,
         'provider_status' => null,
@@ -133,6 +135,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'rate_limits' => false,
         'rate_limit_graph_ql' => false,
         'rate_limit_rest' => false,
+        'blocks' => false,
         'dependabot_commands_blocked' => false,
         'rerun_checks_blocked' => false,
         'provider_status' => false,
@@ -242,6 +245,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'rate_limits' => 'rateLimits',
         'rate_limit_graph_ql' => 'rateLimitGraphQL',
         'rate_limit_rest' => 'rateLimitREST',
+        'blocks' => 'blocks',
         'dependabot_commands_blocked' => 'dependabotCommandsBlocked',
         'rerun_checks_blocked' => 'rerunChecksBlocked',
         'provider_status' => 'providerStatus',
@@ -271,6 +275,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'rate_limits' => 'setRateLimits',
         'rate_limit_graph_ql' => 'setRateLimitGraphQl',
         'rate_limit_rest' => 'setRateLimitRest',
+        'blocks' => 'setBlocks',
         'dependabot_commands_blocked' => 'setDependabotCommandsBlocked',
         'rerun_checks_blocked' => 'setRerunChecksBlocked',
         'provider_status' => 'setProviderStatus',
@@ -300,6 +305,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'rate_limits' => 'getRateLimits',
         'rate_limit_graph_ql' => 'getRateLimitGraphQl',
         'rate_limit_rest' => 'getRateLimitRest',
+        'blocks' => 'getBlocks',
         'dependabot_commands_blocked' => 'getDependabotCommandsBlocked',
         'rerun_checks_blocked' => 'getRerunChecksBlocked',
         'provider_status' => 'getProviderStatus',
@@ -395,6 +401,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('rate_limits', $data ?? [], null);
         $this->setIfExists('rate_limit_graph_ql', $data ?? [], null);
         $this->setIfExists('rate_limit_rest', $data ?? [], null);
+        $this->setIfExists('blocks', $data ?? [], null);
         $this->setIfExists('dependabot_commands_blocked', $data ?? [], null);
         $this->setIfExists('rerun_checks_blocked', $data ?? [], null);
         $this->setIfExists('provider_status', $data ?? [], null);
@@ -938,6 +945,33 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable rate_limit_rest cannot be null');
         }
         $this->container['rate_limit_rest'] = $rate_limit_rest;
+
+        return $this;
+    }
+
+    /**
+     * Gets blocks
+     *
+     * @return \ForgeDashboard\Generated\Model\ForgeHealthBlocksInner[]|null
+     */
+    public function getBlocks()
+    {
+        return $this->container['blocks'];
+    }
+
+    /**
+     * Sets blocks
+     *
+     * @param \ForgeDashboard\Generated\Model\ForgeHealthBlocksInner[]|null $blocks What this forge's credential can't do, whether or not a pull request is on the board. `dependabot_unavailable` is listed when a \"@dependabot\" comment sent through the credential would be refused (a GitHub App with no personal access token saved), with the same `message` as the block on a pull request's `dependabot_rebase` and `dependabot_recreate`. Each host carries its own, and it reflects the credential, not whether the forge answered. Omitted when there is none.
+     *
+     * @return self
+     */
+    public function setBlocks($blocks)
+    {
+        if (is_null($blocks)) {
+            throw new \InvalidArgumentException('non-nullable blocks cannot be null');
+        }
+        $this->container['blocks'] = $blocks;
 
         return $this;
     }
