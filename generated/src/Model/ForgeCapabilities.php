@@ -71,9 +71,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => 'string',
         'short_label' => 'string',
         'brand_mark' => 'string',
-        'image_hosts' => 'string[]',
-        'avatar_hosts' => 'string[]',
-        'signed_attachment_prefix' => 'string',
         'badge_tone' => 'string'
     ];
 
@@ -98,9 +95,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => null,
         'short_label' => null,
         'brand_mark' => null,
-        'image_hosts' => null,
-        'avatar_hosts' => null,
-        'signed_attachment_prefix' => null,
         'badge_tone' => null
     ];
 
@@ -123,9 +117,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => false,
         'short_label' => false,
         'brand_mark' => true,
-        'image_hosts' => false,
-        'avatar_hosts' => false,
-        'signed_attachment_prefix' => false,
         'badge_tone' => false
     ];
 
@@ -228,9 +219,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => 'label',
         'short_label' => 'shortLabel',
         'brand_mark' => 'brandMark',
-        'image_hosts' => 'imageHosts',
-        'avatar_hosts' => 'avatarHosts',
-        'signed_attachment_prefix' => 'signedAttachmentPrefix',
         'badge_tone' => 'badgeTone'
     ];
 
@@ -253,9 +241,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => 'setLabel',
         'short_label' => 'setShortLabel',
         'brand_mark' => 'setBrandMark',
-        'image_hosts' => 'setImageHosts',
-        'avatar_hosts' => 'setAvatarHosts',
-        'signed_attachment_prefix' => 'setSignedAttachmentPrefix',
         'badge_tone' => 'setBadgeTone'
     ];
 
@@ -278,9 +263,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => 'getLabel',
         'short_label' => 'getShortLabel',
         'brand_mark' => 'getBrandMark',
-        'image_hosts' => 'getImageHosts',
-        'avatar_hosts' => 'getAvatarHosts',
-        'signed_attachment_prefix' => 'getSignedAttachmentPrefix',
         'badge_tone' => 'getBadgeTone'
     ];
 
@@ -373,9 +355,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('label', $data ?? [], null);
         $this->setIfExists('short_label', $data ?? [], null);
         $this->setIfExists('brand_mark', $data ?? [], null);
-        $this->setIfExists('image_hosts', $data ?? [], null);
-        $this->setIfExists('avatar_hosts', $data ?? [], null);
-        $this->setIfExists('signed_attachment_prefix', $data ?? [], null);
         $this->setIfExists('badge_tone', $data ?? [], null);
     }
 
@@ -441,15 +420,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
         if ($this->container['brand_mark'] === null && !$this->isNullableSetToNull('brand_mark')) {
             $invalidProperties[] = "'brand_mark' is required";
-        }
-        if ($this->container['image_hosts'] === null) {
-            $invalidProperties[] = "'image_hosts' can't be null";
-        }
-        if ($this->container['avatar_hosts'] === null) {
-            $invalidProperties[] = "'avatar_hosts' can't be null";
-        }
-        if ($this->container['signed_attachment_prefix'] === null) {
-            $invalidProperties[] = "'signed_attachment_prefix' can't be null";
         }
         if ($this->container['badge_tone'] === null) {
             $invalidProperties[] = "'badge_tone' can't be null";
@@ -832,87 +802,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
             }
         }
         $this->container['brand_mark'] = $brand_mark;
-
-        return $this;
-    }
-
-    /**
-     * Gets image_hosts
-     *
-     * @return string[]
-     */
-    public function getImageHosts()
-    {
-        return $this->container['image_hosts'];
-    }
-
-    /**
-     * Sets image_hosts
-     *
-     * @param string[] $image_hosts The fixed public hosts an image embedded in the forge's text may come from, each matched by its exact name, over https on the default port. Empty means the forge's own saved instance. See `GET /api/v1/images`.
-     *
-     * @return self
-     */
-    public function setImageHosts($image_hosts)
-    {
-        if (is_null($image_hosts)) {
-            throw new \InvalidArgumentException('non-nullable image_hosts cannot be null');
-        }
-        $this->container['image_hosts'] = $image_hosts;
-
-        return $this;
-    }
-
-    /**
-     * Gets avatar_hosts
-     *
-     * @return string[]
-     */
-    public function getAvatarHosts()
-    {
-        return $this->container['avatar_hosts'];
-    }
-
-    /**
-     * Sets avatar_hosts
-     *
-     * @param string[] $avatar_hosts Further fixed hosts that only avatars and repository logos load from. Empty when they live on the forge's own instance.
-     *
-     * @return self
-     */
-    public function setAvatarHosts($avatar_hosts)
-    {
-        if (is_null($avatar_hosts)) {
-            throw new \InvalidArgumentException('non-nullable avatar_hosts cannot be null');
-        }
-        $this->container['avatar_hosts'] = $avatar_hosts;
-
-        return $this;
-    }
-
-    /**
-     * Gets signed_attachment_prefix
-     *
-     * @return string
-     */
-    public function getSignedAttachmentPrefix()
-    {
-        return $this->container['signed_attachment_prefix'];
-    }
-
-    /**
-     * Sets signed_attachment_prefix
-     *
-     * @param string $signed_attachment_prefix The address prefix of an attachment the forge serves only at a signed link found in the item's rendered body, such as `https://github.com/user-attachments/`. Empty when the forge has no such links. Passing `fullName` with the item then lets the server find the signed link.
-     *
-     * @return self
-     */
-    public function setSignedAttachmentPrefix($signed_attachment_prefix)
-    {
-        if (is_null($signed_attachment_prefix)) {
-            throw new \InvalidArgumentException('non-nullable signed_attachment_prefix cannot be null');
-        }
-        $this->container['signed_attachment_prefix'] = $signed_attachment_prefix;
 
         return $this;
     }
