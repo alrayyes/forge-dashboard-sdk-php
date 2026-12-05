@@ -159,6 +159,7 @@ Class | Method | HTTP request | Description
 *SettingsApi* | [**disconnectForgejo**](docs/Api/SettingsApi.md#disconnectforgejo) | **DELETE** /api/v1/connections/forgejo | Unlink the Forgejo account
 *SettingsApi* | [**disconnectGitHub**](docs/Api/SettingsApi.md#disconnectgithub) | **DELETE** /api/v1/connections/github | Unlink the GitHub account
 *SettingsApi* | [**finishForgejoConnection**](docs/Api/SettingsApi.md#finishforgejoconnection) | **GET** /api/v1/connections/forgejo/callback | Forgejo&#39;s redirect back after consent
+*SettingsApi* | [**finishGitHubAppManifest**](docs/Api/SettingsApi.md#finishgithubappmanifest) | **GET** /api/v1/connections/github/app/created | GitHub&#39;s redirect back after the app is created
 *SettingsApi* | [**finishGitHubConnection**](docs/Api/SettingsApi.md#finishgithubconnection) | **GET** /api/v1/connections/github/callback | GitHub&#39;s redirect back after consent
 *SettingsApi* | [**finishGitHubInstallation**](docs/Api/SettingsApi.md#finishgithubinstallation) | **GET** /api/v1/connections/github/installed | GitHub&#39;s redirect back after the App is installed or changed
 *SettingsApi* | [**getFilterState**](docs/Api/SettingsApi.md#getfilterstate) | **GET** /api/v1/settings/filter-state | The signed-in user&#39;s own saved dashboard/Insights filter state
@@ -175,6 +176,7 @@ Class | Method | HTTP request | Description
 *SettingsApi* | [**setTheme**](docs/Api/SettingsApi.md#settheme) | **PUT** /api/v1/settings/theme | Save the signed-in user&#39;s own theme preference
 *SettingsApi* | [**setTimezone**](docs/Api/SettingsApi.md#settimezone) | **PUT** /api/v1/settings/timezone | Save the signed-in user&#39;s own time zone
 *SettingsApi* | [**startForgejoConnection**](docs/Api/SettingsApi.md#startforgejoconnection) | **POST** /api/v1/connections/forgejo | Start linking a Forgejo account with OAuth
+*SettingsApi* | [**startGitHubAppManifest**](docs/Api/SettingsApi.md#startgithubappmanifest) | **POST** /api/v1/connections/github/app/manifest | Start creating the GitHub App with GitHub&#39;s manifest flow
 *SettingsApi* | [**startGitHubConnection**](docs/Api/SettingsApi.md#startgithubconnection) | **POST** /api/v1/connections/github | Start linking a GitHub account through the GitHub App
 *SettingsApi* | [**verifyForgejoInstance**](docs/Api/SettingsApi.md#verifyforgejoinstance) | **POST** /api/v1/setup/forgejo-instance | Check that an address is a reachable Forgejo
 *TokensApi* | [**createAPIToken**](docs/Api/TokensApi.md#createapitoken) | **POST** /api/v1/tokens | Generate a new personal API token
@@ -240,6 +242,8 @@ Class | Method | HTTP request | Description
 - [GitHubAppChange](docs/Model/GitHubAppChange.md)
 - [GitHubAppFallback](docs/Model/GitHubAppFallback.md)
 - [GitHubAppInput](docs/Model/GitHubAppInput.md)
+- [GitHubAppManifestRequest](docs/Model/GitHubAppManifestRequest.md)
+- [GitHubAppManifestStart](docs/Model/GitHubAppManifestStart.md)
 - [GitHubAppPermission](docs/Model/GitHubAppPermission.md)
 - [GitHubAppStatus](docs/Model/GitHubAppStatus.md)
 - [GitHubAppStatusUrls](docs/Model/GitHubAppStatusUrls.md)
