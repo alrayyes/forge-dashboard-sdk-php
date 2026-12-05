@@ -118,7 +118,6 @@ src/Model/PullRequestMergeResult.php
 src/Model/PullRequestStatus.php
 src/Model/QueuedAction.php
 src/Model/QueuedActionRequest.php
-src/Model/RateLimit.php
 src/Model/RateLimitBudget.php
 src/Model/RateLimitedError.php
 src/Model/Reaction.php

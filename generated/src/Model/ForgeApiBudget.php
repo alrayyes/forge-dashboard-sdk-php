@@ -58,9 +58,7 @@ class ForgeApiBudget implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPITypes = [
         'forge' => '\ForgeDashboard\Generated\Model\Forge',
-        'rate_limits' => '\ForgeDashboard\Generated\Model\RateLimitBudget[]',
-        'rate_limit_graph_ql' => '\ForgeDashboard\Generated\Model\RateLimit',
-        'rate_limit_rest' => '\ForgeDashboard\Generated\Model\RateLimit'
+        'rate_limits' => '\ForgeDashboard\Generated\Model\RateLimitBudget[]'
     ];
 
     /**
@@ -72,9 +70,7 @@ class ForgeApiBudget implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPIFormats = [
         'forge' => null,
-        'rate_limits' => null,
-        'rate_limit_graph_ql' => null,
-        'rate_limit_rest' => null
+        'rate_limits' => null
     ];
 
     /**
@@ -84,9 +80,7 @@ class ForgeApiBudget implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static array $openAPINullables = [
         'forge' => false,
-        'rate_limits' => false,
-        'rate_limit_graph_ql' => false,
-        'rate_limit_rest' => false
+        'rate_limits' => false
     ];
 
     /**
@@ -176,9 +170,7 @@ class ForgeApiBudget implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'forge' => 'forge',
-        'rate_limits' => 'rateLimits',
-        'rate_limit_graph_ql' => 'rateLimitGraphQL',
-        'rate_limit_rest' => 'rateLimitREST'
+        'rate_limits' => 'rateLimits'
     ];
 
     /**
@@ -188,9 +180,7 @@ class ForgeApiBudget implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'forge' => 'setForge',
-        'rate_limits' => 'setRateLimits',
-        'rate_limit_graph_ql' => 'setRateLimitGraphQl',
-        'rate_limit_rest' => 'setRateLimitRest'
+        'rate_limits' => 'setRateLimits'
     ];
 
     /**
@@ -200,9 +190,7 @@ class ForgeApiBudget implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'forge' => 'getForge',
-        'rate_limits' => 'getRateLimits',
-        'rate_limit_graph_ql' => 'getRateLimitGraphQl',
-        'rate_limit_rest' => 'getRateLimitRest'
+        'rate_limits' => 'getRateLimits'
     ];
 
     /**
@@ -264,8 +252,6 @@ class ForgeApiBudget implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('forge', $data ?? [], null);
         $this->setIfExists('rate_limits', $data ?? [], null);
-        $this->setIfExists('rate_limit_graph_ql', $data ?? [], null);
-        $this->setIfExists('rate_limit_rest', $data ?? [], null);
     }
 
     /**
@@ -366,64 +352,6 @@ class ForgeApiBudget implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable rate_limits cannot be null');
         }
         $this->container['rate_limits'] = $rate_limits;
-
-        return $this;
-    }
-
-    /**
-     * Gets rate_limit_graph_ql
-     *
-     * @return \ForgeDashboard\Generated\Model\RateLimit|null
-     * @deprecated
-     */
-    public function getRateLimitGraphQl()
-    {
-        return $this->container['rate_limit_graph_ql'];
-    }
-
-    /**
-     * Sets rate_limit_graph_ql
-     *
-     * @param \ForgeDashboard\Generated\Model\RateLimit|null $rate_limit_graph_ql Deprecated: read the `graphql` entry of `rateLimits`. The forge's GraphQL budget as last reported; absent when it has none.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setRateLimitGraphQl($rate_limit_graph_ql)
-    {
-        if (is_null($rate_limit_graph_ql)) {
-            throw new \InvalidArgumentException('non-nullable rate_limit_graph_ql cannot be null');
-        }
-        $this->container['rate_limit_graph_ql'] = $rate_limit_graph_ql;
-
-        return $this;
-    }
-
-    /**
-     * Gets rate_limit_rest
-     *
-     * @return \ForgeDashboard\Generated\Model\RateLimit|null
-     * @deprecated
-     */
-    public function getRateLimitRest()
-    {
-        return $this->container['rate_limit_rest'];
-    }
-
-    /**
-     * Sets rate_limit_rest
-     *
-     * @param \ForgeDashboard\Generated\Model\RateLimit|null $rate_limit_rest Deprecated: read the `rest` entry of `rateLimits`. The forge's REST budget as last reported; absent when not reported.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setRateLimitRest($rate_limit_rest)
-    {
-        if (is_null($rate_limit_rest)) {
-            throw new \InvalidArgumentException('non-nullable rate_limit_rest cannot be null');
-        }
-        $this->container['rate_limit_rest'] = $rate_limit_rest;
 
         return $this;
     }

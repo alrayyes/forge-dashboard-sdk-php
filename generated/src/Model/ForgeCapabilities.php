@@ -58,7 +58,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $openAPITypes = [
-        'auto_merge_held_by_app' => 'bool',
         'auto_merge_manager' => 'string',
         'approval_gated_runs' => 'bool',
         'advisory_source' => 'string',
@@ -85,7 +84,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'auto_merge_held_by_app' => null,
         'auto_merge_manager' => null,
         'approval_gated_runs' => null,
         'advisory_source' => null,
@@ -110,7 +108,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'auto_merge_held_by_app' => false,
         'auto_merge_manager' => false,
         'approval_gated_runs' => false,
         'advisory_source' => false,
@@ -215,7 +212,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $attributeMap = [
-        'auto_merge_held_by_app' => 'autoMergeHeldByApp',
         'auto_merge_manager' => 'autoMergeManager',
         'approval_gated_runs' => 'approvalGatedRuns',
         'advisory_source' => 'advisorySource',
@@ -240,7 +236,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $setters = [
-        'auto_merge_held_by_app' => 'setAutoMergeHeldByApp',
         'auto_merge_manager' => 'setAutoMergeManager',
         'approval_gated_runs' => 'setApprovalGatedRuns',
         'advisory_source' => 'setAdvisorySource',
@@ -265,7 +260,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @var string[]
      */
     protected static $getters = [
-        'auto_merge_held_by_app' => 'getAutoMergeHeldByApp',
         'auto_merge_manager' => 'getAutoMergeManager',
         'approval_gated_runs' => 'getApprovalGatedRuns',
         'advisory_source' => 'getAdvisorySource',
@@ -360,7 +354,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('auto_merge_held_by_app', $data ?? [], null);
         $this->setIfExists('auto_merge_manager', $data ?? [], null);
         $this->setIfExists('approval_gated_runs', $data ?? [], null);
         $this->setIfExists('advisory_source', $data ?? [], null);
@@ -406,9 +399,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
     {
         $invalidProperties = [];
 
-        if ($this->container['auto_merge_held_by_app'] === null) {
-            $invalidProperties[] = "'auto_merge_held_by_app' can't be null";
-        }
         if ($this->container['auto_merge_manager'] === null) {
             $invalidProperties[] = "'auto_merge_manager' can't be null";
         }
@@ -480,35 +470,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets auto_merge_held_by_app
-     *
-     * @return bool
-     * @deprecated
-     */
-    public function getAutoMergeHeldByApp()
-    {
-        return $this->container['auto_merge_held_by_app'];
-    }
-
-    /**
-     * Sets auto_merge_held_by_app
-     *
-     * @param bool $auto_merge_held_by_app True when this app holds an armed auto-merge and merges the pull request itself once its checks pass. False when the forge holds it and merges on its own. Deprecated: read `autoMergeManager`, which can also say it doesn't know, where this flag can only say no.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setAutoMergeHeldByApp($auto_merge_held_by_app)
-    {
-        if (is_null($auto_merge_held_by_app)) {
-            throw new \InvalidArgumentException('non-nullable auto_merge_held_by_app cannot be null');
-        }
-        $this->container['auto_merge_held_by_app'] = $auto_merge_held_by_app;
-
-        return $this;
-    }
 
     /**
      * Gets auto_merge_manager

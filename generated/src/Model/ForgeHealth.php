@@ -71,11 +71,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'failure' => '\ForgeDashboard\Generated\Model\ForgeFailure',
         'repo_count' => 'int',
         'rate_limits' => '\ForgeDashboard\Generated\Model\RateLimitBudget[]',
-        'rate_limit_graph_ql' => '\ForgeDashboard\Generated\Model\RateLimit',
-        'rate_limit_rest' => '\ForgeDashboard\Generated\Model\RateLimit',
         'blocks' => '\ForgeDashboard\Generated\Model\ForgeHealthBlocksInner[]',
-        'dependabot_commands_blocked' => 'string',
-        'rerun_checks_blocked' => 'string',
         'provider_status' => '\ForgeDashboard\Generated\Model\ProviderStatus',
         'failed_installations' => '\ForgeDashboard\Generated\Model\FailedInstallation[]',
         'capabilities' => '\ForgeDashboard\Generated\Model\ForgeCapabilities'
@@ -103,11 +99,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'failure' => null,
         'repo_count' => null,
         'rate_limits' => null,
-        'rate_limit_graph_ql' => null,
-        'rate_limit_rest' => null,
         'blocks' => null,
-        'dependabot_commands_blocked' => null,
-        'rerun_checks_blocked' => null,
         'provider_status' => null,
         'failed_installations' => null,
         'capabilities' => null
@@ -133,11 +125,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'failure' => false,
         'repo_count' => false,
         'rate_limits' => false,
-        'rate_limit_graph_ql' => false,
-        'rate_limit_rest' => false,
         'blocks' => false,
-        'dependabot_commands_blocked' => false,
-        'rerun_checks_blocked' => false,
         'provider_status' => false,
         'failed_installations' => false,
         'capabilities' => false
@@ -243,11 +231,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'failure' => 'failure',
         'repo_count' => 'repoCount',
         'rate_limits' => 'rateLimits',
-        'rate_limit_graph_ql' => 'rateLimitGraphQL',
-        'rate_limit_rest' => 'rateLimitREST',
         'blocks' => 'blocks',
-        'dependabot_commands_blocked' => 'dependabotCommandsBlocked',
-        'rerun_checks_blocked' => 'rerunChecksBlocked',
         'provider_status' => 'providerStatus',
         'failed_installations' => 'failedInstallations',
         'capabilities' => 'capabilities'
@@ -273,11 +257,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'failure' => 'setFailure',
         'repo_count' => 'setRepoCount',
         'rate_limits' => 'setRateLimits',
-        'rate_limit_graph_ql' => 'setRateLimitGraphQl',
-        'rate_limit_rest' => 'setRateLimitRest',
         'blocks' => 'setBlocks',
-        'dependabot_commands_blocked' => 'setDependabotCommandsBlocked',
-        'rerun_checks_blocked' => 'setRerunChecksBlocked',
         'provider_status' => 'setProviderStatus',
         'failed_installations' => 'setFailedInstallations',
         'capabilities' => 'setCapabilities'
@@ -303,11 +283,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'failure' => 'getFailure',
         'repo_count' => 'getRepoCount',
         'rate_limits' => 'getRateLimits',
-        'rate_limit_graph_ql' => 'getRateLimitGraphQl',
-        'rate_limit_rest' => 'getRateLimitRest',
         'blocks' => 'getBlocks',
-        'dependabot_commands_blocked' => 'getDependabotCommandsBlocked',
-        'rerun_checks_blocked' => 'getRerunChecksBlocked',
         'provider_status' => 'getProviderStatus',
         'failed_installations' => 'getFailedInstallations',
         'capabilities' => 'getCapabilities'
@@ -399,11 +375,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('failure', $data ?? [], null);
         $this->setIfExists('repo_count', $data ?? [], null);
         $this->setIfExists('rate_limits', $data ?? [], null);
-        $this->setIfExists('rate_limit_graph_ql', $data ?? [], null);
-        $this->setIfExists('rate_limit_rest', $data ?? [], null);
         $this->setIfExists('blocks', $data ?? [], null);
-        $this->setIfExists('dependabot_commands_blocked', $data ?? [], null);
-        $this->setIfExists('rerun_checks_blocked', $data ?? [], null);
         $this->setIfExists('provider_status', $data ?? [], null);
         $this->setIfExists('failed_installations', $data ?? [], null);
         $this->setIfExists('capabilities', $data ?? [], null);
@@ -877,7 +849,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets rate_limits
      *
-     * @param \ForgeDashboard\Generated\Model\RateLimitBudget[]|null $rate_limits The request budgets this forge reported on the last refresh, each named, so the page shows one entry per budget without knowing which forge has which. Omitted when none was reported. Replaces `rateLimitGraphQL` and `rateLimitREST`, which stay for now.
+     * @param \ForgeDashboard\Generated\Model\RateLimitBudget[]|null $rate_limits The request budgets this forge reported on the last refresh, each named, so the page shows one entry per budget without knowing which forge has which. Omitted when none was reported.
      *
      * @return self
      */
@@ -887,64 +859,6 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable rate_limits cannot be null');
         }
         $this->container['rate_limits'] = $rate_limits;
-
-        return $this;
-    }
-
-    /**
-     * Gets rate_limit_graph_ql
-     *
-     * @return \ForgeDashboard\Generated\Model\RateLimit|null
-     * @deprecated
-     */
-    public function getRateLimitGraphQl()
-    {
-        return $this->container['rate_limit_graph_ql'];
-    }
-
-    /**
-     * Sets rate_limit_graph_ql
-     *
-     * @param \ForgeDashboard\Generated\Model\RateLimit|null $rate_limit_graph_ql Deprecated: read `rateLimits`. GitHub's GraphQL budget — a completely separate 5000/hour allowance from rateLimitREST, populated from the rateLimit block GitHub embeds in every GraphQL response. Never set for a forge with no GraphQL API (Forgejo).
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setRateLimitGraphQl($rate_limit_graph_ql)
-    {
-        if (is_null($rate_limit_graph_ql)) {
-            throw new \InvalidArgumentException('non-nullable rate_limit_graph_ql cannot be null');
-        }
-        $this->container['rate_limit_graph_ql'] = $rate_limit_graph_ql;
-
-        return $this;
-    }
-
-    /**
-     * Gets rate_limit_rest
-     *
-     * @return \ForgeDashboard\Generated\Model\RateLimit|null
-     * @deprecated
-     */
-    public function getRateLimitRest()
-    {
-        return $this->container['rate_limit_rest'];
-    }
-
-    /**
-     * Sets rate_limit_rest
-     *
-     * @param \ForgeDashboard\Generated\Model\RateLimit|null $rate_limit_rest Deprecated: read `rateLimits`. The forge's REST budget, from real X-RateLimit-* response headers. For GitHub, this is checkWebhooks and every write action (merge, update branch, comment, label) — a different 5000/hour allowance from rateLimitGraphQL, not a duplicate of it. Omitted on a poll that made no REST call at all (no webhook path configured). For Forgejo, or any forge reached through GenericSource, this is the only budget there is to report — GenericSource makes exclusively REST-style calls.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setRateLimitRest($rate_limit_rest)
-    {
-        if (is_null($rate_limit_rest)) {
-            throw new \InvalidArgumentException('non-nullable rate_limit_rest cannot be null');
-        }
-        $this->container['rate_limit_rest'] = $rate_limit_rest;
 
         return $this;
     }
@@ -972,64 +886,6 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable blocks cannot be null');
         }
         $this->container['blocks'] = $blocks;
-
-        return $this;
-    }
-
-    /**
-     * Gets dependabot_commands_blocked
-     *
-     * @return string|null
-     * @deprecated
-     */
-    public function getDependabotCommandsBlocked()
-    {
-        return $this->container['dependabot_commands_blocked'];
-    }
-
-    /**
-     * Sets dependabot_commands_blocked
-     *
-     * @param string|null $dependabot_commands_blocked Deprecated: read the `dependabot_unavailable` block on a pull request's `dependabot_rebase` and `dependabot_recreate` in `allowedActions`. Why a \"@dependabot\" comment sent through this forge's credential would be refused. Dependabot only honours commands from a user with push access and ignores GitHub App accounts whatever permissions the App holds. Set only for GitHub when the connected credential is an App with no personal access token saved to send commands as. The Dependabot buttons lock with this text, auto-update-branch skips Dependabot pull requests, and the dependabot-action endpoint answers 409 with it. Omitted when commands work.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setDependabotCommandsBlocked($dependabot_commands_blocked)
-    {
-        if (is_null($dependabot_commands_blocked)) {
-            throw new \InvalidArgumentException('non-nullable dependabot_commands_blocked cannot be null');
-        }
-        $this->container['dependabot_commands_blocked'] = $dependabot_commands_blocked;
-
-        return $this;
-    }
-
-    /**
-     * Gets rerun_checks_blocked
-     *
-     * @return string|null
-     * @deprecated
-     */
-    public function getRerunChecksBlocked()
-    {
-        return $this->container['rerun_checks_blocked'];
-    }
-
-    /**
-     * Sets rerun_checks_blocked
-     *
-     * @param string|null $rerun_checks_blocked Deprecated: read the `rerun_unsupported` block on a pull request's `rerun_checks` in `allowedActions`. Why this forge can't rerun checks. Set only for a Forgejo whose version is 7 to 16, which has no API route for it. A version below 7 is left to the forge, because a Gitea numbers itself that way. The version is read in the background, read again after an hour while it blocks, and retried after a failed read or one that gives no number. A block that has gone stale is dropped when the read fails. Rerun failed checks is not offered for the forge, and the page shows this text where the button would be. Omitted when rerunning works or the version could not be read.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setRerunChecksBlocked($rerun_checks_blocked)
-    {
-        if (is_null($rerun_checks_blocked)) {
-            throw new \InvalidArgumentException('non-nullable rerun_checks_blocked cannot be null');
-        }
-        $this->container['rerun_checks_blocked'] = $rerun_checks_blocked;
 
         return $this;
     }
