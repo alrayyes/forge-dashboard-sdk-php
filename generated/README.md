@@ -170,6 +170,7 @@ Class | Method | HTTP request | Description
 *SettingsApi* | [**getTimezone**](docs/Api/SettingsApi.md#gettimezone) | **GET** /api/v1/settings/timezone | The signed-in user&#39;s own saved time zone
 *SettingsApi* | [**putSettings**](docs/Api/SettingsApi.md#putsettings) | **PUT** /api/v1/settings | Save the signed-in user&#39;s forge configuration
 *SettingsApi* | [**removeGitHubApp**](docs/Api/SettingsApi.md#removegithubapp) | **DELETE** /api/v1/connections/github/app | Remove the app saved in the board
+*SettingsApi* | [**saveGitHubApp**](docs/Api/SettingsApi.md#savegithubapp) | **PUT** /api/v1/connections/github/app | Save a GitHub App entered by hand
 *SettingsApi* | [**setFilterState**](docs/Api/SettingsApi.md#setfilterstate) | **PUT** /api/v1/settings/filter-state | Save the signed-in user&#39;s own dashboard/Insights filter state
 *SettingsApi* | [**setTheme**](docs/Api/SettingsApi.md#settheme) | **PUT** /api/v1/settings/theme | Save the signed-in user&#39;s own theme preference
 *SettingsApi* | [**setTimezone**](docs/Api/SettingsApi.md#settimezone) | **PUT** /api/v1/settings/timezone | Save the signed-in user&#39;s own time zone
@@ -238,6 +239,7 @@ Class | Method | HTTP request | Description
 - [GitHubApp](docs/Model/GitHubApp.md)
 - [GitHubAppChange](docs/Model/GitHubAppChange.md)
 - [GitHubAppFallback](docs/Model/GitHubAppFallback.md)
+- [GitHubAppInput](docs/Model/GitHubAppInput.md)
 - [GitHubAppPermission](docs/Model/GitHubAppPermission.md)
 - [GitHubAppStatus](docs/Model/GitHubAppStatus.md)
 - [GitHubAppStatusUrls](docs/Model/GitHubAppStatusUrls.md)

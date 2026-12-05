@@ -73,6 +73,7 @@ src/Model/GetPullRequestRerunnable200Response.php
 src/Model/GitHubApp.php
 src/Model/GitHubAppChange.php
 src/Model/GitHubAppFallback.php
+src/Model/GitHubAppInput.php
 src/Model/GitHubAppPermission.php
 src/Model/GitHubAppStatus.php
 src/Model/GitHubAppStatusUrls.php
