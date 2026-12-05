@@ -1,5 +1,25 @@
 # Changelog
 
+## [22.0.0](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v21.0.2...v22.0.0) (2026-12-05)
+
+
+### ⚠ BREAKING CHANGES
+
+* regenerate client from forge-dashboard openapi.yaml ([#696](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/696))
+
+### Bug Fixes
+
+* bump guzzlehttp/guzzle from 8.6.0 to 8.6.2 ([#691](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/691)) ([f852c77](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/f852c775f451bbc11389334921af6f98d1c4e957))
+* bump phpstan/phpstan-phpunit from 2.1.3 to 2.1.6 ([#692](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/692)) ([d606004](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/d606004a2eebce8afd9e9f30dba95a7f09499431))
+* bump symfony/config ([#695](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/695)) ([8c70023](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/8c70023674f7920619f41accf400208c3de8407d))
+* regenerate client from forge-dashboard openapi.yaml ([#696](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/696)) ([abb3bdf](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/abb3bdf5e871d63d5dd071b07b70e0a7b4279c1d))
+
+
+### Miscellaneous Chores
+
+* bump @commitlint/cli from 21.2.4 to 21.3.0 ([#693](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/693)) ([96369f9](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/96369f9cdac262d49d03b6a7bd4674028f5aba3f))
+* bump @commitlint/config-conventional from 21.2.4 to 21.3.0 ([#694](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/694)) ([2219d43](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/2219d43bc43e18f9c28aa075a1675920641b26c4))
+
 ## [21.0.2](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v21.0.1...v21.0.2) (2026-12-04)
 
 
