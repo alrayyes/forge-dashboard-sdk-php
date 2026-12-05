@@ -98,7 +98,8 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'checks' => '\ForgeDashboard\Generated\Model\Check[]',
         'gone' => 'bool',
         'final' => 'bool',
-        'error' => 'string'
+        'error' => 'string',
+        'restarting' => 'bool'
     ];
 
     /**
@@ -150,7 +151,8 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'checks' => null,
         'gone' => null,
         'final' => null,
-        'error' => null
+        'error' => null,
+        'restarting' => null
     ];
 
     /**
@@ -200,7 +202,8 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'checks' => false,
         'gone' => false,
         'final' => false,
-        'error' => false
+        'error' => false,
+        'restarting' => false
     ];
 
     /**
@@ -330,7 +333,8 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'checks' => 'checks',
         'gone' => 'gone',
         'final' => 'final',
-        'error' => 'error'
+        'error' => 'error',
+        'restarting' => 'restarting'
     ];
 
     /**
@@ -380,7 +384,8 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'checks' => 'setChecks',
         'gone' => 'setGone',
         'final' => 'setFinal',
-        'error' => 'setError'
+        'error' => 'setError',
+        'restarting' => 'setRestarting'
     ];
 
     /**
@@ -430,7 +435,8 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'checks' => 'getChecks',
         'gone' => 'getGone',
         'final' => 'getFinal',
-        'error' => 'getError'
+        'error' => 'getError',
+        'restarting' => 'getRestarting'
     ];
 
     /**
@@ -476,6 +482,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
 
     public const KIND_PULL_REQUEST = 'pull_request';
     public const KIND_MAIN_BRANCH = 'main_branch';
+    public const RESTARTING_TRUE = 'true';
 
     /**
      * Gets allowable values of the enum
@@ -487,6 +494,18 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         return [
             self::KIND_PULL_REQUEST,
             self::KIND_MAIN_BRANCH,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getRestartingAllowableValues()
+    {
+        return [
+            self::RESTARTING_TRUE,
         ];
     }
 
@@ -547,6 +566,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('gone', $data ?? [], null);
         $this->setIfExists('final', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
+        $this->setIfExists('restarting', $data ?? [], null);
     }
 
     /**
@@ -687,6 +707,18 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         }
         if ((mb_strlen($this->container['full_name']) > 256)) {
             $invalidProperties[] = "invalid value for 'full_name', the character length must be smaller than or equal to 256.";
+        }
+
+        if ($this->container['restarting'] === null) {
+            $invalidProperties[] = "'restarting' can't be null";
+        }
+        $allowedValues = $this->getRestartingAllowableValues();
+        if (!is_null($this->container['restarting']) && !in_array($this->container['restarting'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'restarting', must be one of '%s'",
+                $this->container['restarting'],
+                implode("', '", $allowedValues)
+            );
         }
 
         return $invalidProperties;
@@ -1876,6 +1908,43 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable error cannot be null');
         }
         $this->container['error'] = $error;
+
+        return $this;
+    }
+
+    /**
+     * Gets restarting
+     *
+     * @return bool
+     */
+    public function getRestarting()
+    {
+        return $this->container['restarting'];
+    }
+
+    /**
+     * Sets restarting
+     *
+     * @param bool $restarting restarting
+     *
+     * @return self
+     */
+    public function setRestarting($restarting)
+    {
+        if (is_null($restarting)) {
+            throw new \InvalidArgumentException('non-nullable restarting cannot be null');
+        }
+        $allowedValues = $this->getRestartingAllowableValues();
+        if (!in_array($restarting, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'restarting', must be one of '%s'",
+                    $restarting,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['restarting'] = $restarting;
 
         return $this;
     }

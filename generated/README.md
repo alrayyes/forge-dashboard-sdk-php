@@ -290,6 +290,7 @@ Class | Method | HTTP request | Description
 - [RenameCredentialRequest](docs/Model/RenameCredentialRequest.md)
 - [RepoIgnoreRequest](docs/Model/RepoIgnoreRequest.md)
 - [RepoStatus](docs/Model/RepoStatus.md)
+- [RestartingEvent](docs/Model/RestartingEvent.md)
 - [ReviewState](docs/Model/ReviewState.md)
 - [RunEvent](docs/Model/RunEvent.md)
 - [SessionUser](docs/Model/SessionUser.md)

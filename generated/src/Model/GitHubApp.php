@@ -492,7 +492,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets active
      *
-     * @param bool $active Whether the running board reads with this app. A saved app applies at the next start, so it is false until then.
+     * @param bool $active Whether the running board reads with this app now. Saving or removing an app applies at once, so a saved app is active as soon as it is saved.
      *
      * @return self
      */
