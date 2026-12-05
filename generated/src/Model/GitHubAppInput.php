@@ -57,6 +57,7 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
+        'webhook' => 'bool',
         'app_id' => 'int',
         'client_id' => 'string',
         'client_secret' => 'string',
@@ -71,6 +72,7 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'webhook' => null,
         'app_id' => 'int64',
         'client_id' => null,
         'client_secret' => null,
@@ -83,6 +85,7 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'webhook' => false,
         'app_id' => false,
         'client_id' => false,
         'client_secret' => false,
@@ -175,6 +178,7 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'webhook' => 'webhook',
         'app_id' => 'appId',
         'client_id' => 'clientId',
         'client_secret' => 'clientSecret',
@@ -187,6 +191,7 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'webhook' => 'setWebhook',
         'app_id' => 'setAppId',
         'client_id' => 'setClientId',
         'client_secret' => 'setClientSecret',
@@ -199,6 +204,7 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'webhook' => 'getWebhook',
         'app_id' => 'getAppId',
         'client_id' => 'getClientId',
         'client_secret' => 'getClientSecret',
@@ -262,6 +268,7 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('webhook', $data ?? [], false);
         $this->setIfExists('app_id', $data ?? [], null);
         $this->setIfExists('client_id', $data ?? [], null);
         $this->setIfExists('client_secret', $data ?? [], null);
@@ -341,6 +348,33 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets webhook
+     *
+     * @return bool|null
+     */
+    public function getWebhook()
+    {
+        return $this->container['webhook'];
+    }
+
+    /**
+     * Sets webhook
+     *
+     * @param bool|null $webhook Whether to point the app's webhook at this board (`PATCH /app/hook/config`) with the board's own webhook secret. Left out or false, nothing changes on GitHub. With a board address GitHub can't reach (`publicAddress` false) nothing is sent and the app reports `webhook: not_set`. The app's \"Active\" switch is not part of that API: the person ticks it on GitHub.
+     *
+     * @return self
+     */
+    public function setWebhook($webhook)
+    {
+        if (is_null($webhook)) {
+            throw new \InvalidArgumentException('non-nullable webhook cannot be null');
+        }
+        $this->container['webhook'] = $webhook;
+
+        return $this;
+    }
 
     /**
      * Gets app_id
