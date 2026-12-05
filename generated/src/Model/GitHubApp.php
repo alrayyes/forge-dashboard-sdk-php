@@ -715,7 +715,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets missing_permissions
      *
-     * @param \ForgeDashboard\Generated\Model\GitHubAppPermission[]|null $missing_permissions Null means they could not be checked.
+     * @param \ForgeDashboard\Generated\Model\GitHubAppPermission[]|null $missing_permissions Null means they could not be checked; an empty list means nothing is missing.
      *
      * @return self
      */
