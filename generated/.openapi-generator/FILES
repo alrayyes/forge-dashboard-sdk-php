@@ -85,6 +85,7 @@ src/Model/IssueCommentRequest.php
 src/Model/IssueDetails.php
 src/Model/IssuePullRequest.php
 src/Model/IssueRelation.php
+src/Model/IssueState.php
 src/Model/ItemReference.php
 src/Model/Label.php
 src/Model/LinkedPullRequest.php
