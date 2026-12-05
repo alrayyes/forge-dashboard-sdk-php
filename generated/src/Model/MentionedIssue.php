@@ -59,6 +59,7 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPITypes = [
         'relation' => '\ForgeDashboard\Generated\Model\IssueRelation',
+        'state' => '\ForgeDashboard\Generated\Model\IssueState',
         'repo' => 'string',
         'number' => 'int',
         'url' => 'string',
@@ -76,6 +77,7 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPIFormats = [
         'relation' => null,
+        'state' => null,
         'repo' => null,
         'number' => null,
         'url' => 'uri',
@@ -91,6 +93,7 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static array $openAPINullables = [
         'relation' => false,
+        'state' => false,
         'repo' => false,
         'number' => false,
         'url' => false,
@@ -186,6 +189,7 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'relation' => 'relation',
+        'state' => 'state',
         'repo' => 'repo',
         'number' => 'number',
         'url' => 'url',
@@ -201,6 +205,7 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'relation' => 'setRelation',
+        'state' => 'setState',
         'repo' => 'setRepo',
         'number' => 'setNumber',
         'url' => 'setUrl',
@@ -216,6 +221,7 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'relation' => 'getRelation',
+        'state' => 'getState',
         'repo' => 'getRepo',
         'number' => 'getNumber',
         'url' => 'getUrl',
@@ -282,6 +288,7 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('relation', $data ?? [], null);
+        $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('repo', $data ?? [], null);
         $this->setIfExists('number', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
@@ -319,6 +326,9 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if ($this->container['relation'] === null) {
             $invalidProperties[] = "'relation' can't be null";
+        }
+        if ($this->container['state'] === null) {
+            $invalidProperties[] = "'state' can't be null";
         }
         if ($this->container['repo'] === null) {
             $invalidProperties[] = "'repo' can't be null";
@@ -377,6 +387,33 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable relation cannot be null');
         }
         $this->container['relation'] = $relation;
+
+        return $this;
+    }
+
+    /**
+     * Gets state
+     *
+     * @return \ForgeDashboard\Generated\Model\IssueState
+     */
+    public function getState()
+    {
+        return $this->container['state'];
+    }
+
+    /**
+     * Sets state
+     *
+     * @param \ForgeDashboard\Generated\Model\IssueState $state state
+     *
+     * @return self
+     */
+    public function setState($state)
+    {
+        if (is_null($state)) {
+            throw new \InvalidArgumentException('non-nullable state cannot be null');
+        }
+        $this->container['state'] = $state;
 
         return $this;
     }
