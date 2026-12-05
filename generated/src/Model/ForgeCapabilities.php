@@ -69,6 +69,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'issue_ref_syntax' => 'string',
         'pull_request_path_segment' => 'string',
         'label' => 'string',
+        'short_label' => 'string',
         'brand_mark' => 'string',
         'image_hosts' => 'string[]',
         'avatar_hosts' => 'string[]',
@@ -95,6 +96,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'issue_ref_syntax' => null,
         'pull_request_path_segment' => null,
         'label' => null,
+        'short_label' => null,
         'brand_mark' => null,
         'image_hosts' => null,
         'avatar_hosts' => null,
@@ -119,6 +121,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'issue_ref_syntax' => false,
         'pull_request_path_segment' => false,
         'label' => false,
+        'short_label' => false,
         'brand_mark' => true,
         'image_hosts' => false,
         'avatar_hosts' => false,
@@ -223,6 +226,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'issue_ref_syntax' => 'issueRefSyntax',
         'pull_request_path_segment' => 'pullRequestPathSegment',
         'label' => 'label',
+        'short_label' => 'shortLabel',
         'brand_mark' => 'brandMark',
         'image_hosts' => 'imageHosts',
         'avatar_hosts' => 'avatarHosts',
@@ -247,6 +251,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'issue_ref_syntax' => 'setIssueRefSyntax',
         'pull_request_path_segment' => 'setPullRequestPathSegment',
         'label' => 'setLabel',
+        'short_label' => 'setShortLabel',
         'brand_mark' => 'setBrandMark',
         'image_hosts' => 'setImageHosts',
         'avatar_hosts' => 'setAvatarHosts',
@@ -271,6 +276,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'issue_ref_syntax' => 'getIssueRefSyntax',
         'pull_request_path_segment' => 'getPullRequestPathSegment',
         'label' => 'getLabel',
+        'short_label' => 'getShortLabel',
         'brand_mark' => 'getBrandMark',
         'image_hosts' => 'getImageHosts',
         'avatar_hosts' => 'getAvatarHosts',
@@ -365,6 +371,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('issue_ref_syntax', $data ?? [], null);
         $this->setIfExists('pull_request_path_segment', $data ?? [], null);
         $this->setIfExists('label', $data ?? [], null);
+        $this->setIfExists('short_label', $data ?? [], null);
         $this->setIfExists('brand_mark', $data ?? [], null);
         $this->setIfExists('image_hosts', $data ?? [], null);
         $this->setIfExists('avatar_hosts', $data ?? [], null);
@@ -764,6 +771,33 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable label cannot be null');
         }
         $this->container['label'] = $label;
+
+        return $this;
+    }
+
+    /**
+     * Gets short_label
+     *
+     * @return string|null
+     */
+    public function getShortLabel()
+    {
+        return $this->container['short_label'];
+    }
+
+    /**
+     * Sets short_label
+     *
+     * @param string|null $short_label The forge's abbreviation for a tight header, such as `GH`. Empty when the server does not know the forge: a client then shows `label` and never derives an abbreviation from the forge's identifier. Optional so a client written before it still reads the object; the server always sends it.
+     *
+     * @return self
+     */
+    public function setShortLabel($short_label)
+    {
+        if (is_null($short_label)) {
+            throw new \InvalidArgumentException('non-nullable short_label cannot be null');
+        }
+        $this->container['short_label'] = $short_label;
 
         return $this;
     }
