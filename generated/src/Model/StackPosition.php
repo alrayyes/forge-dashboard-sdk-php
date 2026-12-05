@@ -58,7 +58,13 @@ class StackPosition implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPITypes = [
         'position' => 'int',
-        'size' => 'int'
+        'size' => 'int',
+        'id' => 'string',
+        'members' => 'int[]',
+        'state' => '\ForgeDashboard\Generated\Model\CIStatus',
+        'checks' => '\ForgeDashboard\Generated\Model\CheckCounts',
+        'total' => 'int',
+        'merged' => 'int'
     ];
 
     /**
@@ -70,7 +76,13 @@ class StackPosition implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPIFormats = [
         'position' => null,
-        'size' => null
+        'size' => null,
+        'id' => null,
+        'members' => null,
+        'state' => null,
+        'checks' => null,
+        'total' => null,
+        'merged' => null
     ];
 
     /**
@@ -80,7 +92,13 @@ class StackPosition implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static array $openAPINullables = [
         'position' => false,
-        'size' => false
+        'size' => false,
+        'id' => false,
+        'members' => false,
+        'state' => false,
+        'checks' => false,
+        'total' => false,
+        'merged' => false
     ];
 
     /**
@@ -170,7 +188,13 @@ class StackPosition implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'position' => 'position',
-        'size' => 'size'
+        'size' => 'size',
+        'id' => 'id',
+        'members' => 'members',
+        'state' => 'state',
+        'checks' => 'checks',
+        'total' => 'total',
+        'merged' => 'merged'
     ];
 
     /**
@@ -180,7 +204,13 @@ class StackPosition implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'position' => 'setPosition',
-        'size' => 'setSize'
+        'size' => 'setSize',
+        'id' => 'setId',
+        'members' => 'setMembers',
+        'state' => 'setState',
+        'checks' => 'setChecks',
+        'total' => 'setTotal',
+        'merged' => 'setMerged'
     ];
 
     /**
@@ -190,7 +220,13 @@ class StackPosition implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'position' => 'getPosition',
-        'size' => 'getSize'
+        'size' => 'getSize',
+        'id' => 'getId',
+        'members' => 'getMembers',
+        'state' => 'getState',
+        'checks' => 'getChecks',
+        'total' => 'getTotal',
+        'merged' => 'getMerged'
     ];
 
     /**
@@ -252,6 +288,12 @@ class StackPosition implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('position', $data ?? [], null);
         $this->setIfExists('size', $data ?? [], null);
+        $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('members', $data ?? [], null);
+        $this->setIfExists('state', $data ?? [], null);
+        $this->setIfExists('checks', $data ?? [], null);
+        $this->setIfExists('total', $data ?? [], null);
+        $this->setIfExists('merged', $data ?? [], null);
     }
 
     /**
@@ -293,6 +335,23 @@ class StackPosition implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if (($this->container['size'] < 2)) {
             $invalidProperties[] = "invalid value for 'size', must be bigger than or equal to 2.";
+        }
+
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['members'] === null) {
+            $invalidProperties[] = "'members' can't be null";
+        }
+        if ($this->container['state'] === null) {
+            $invalidProperties[] = "'state' can't be null";
+        }
+        if (!is_null($this->container['total']) && ($this->container['total'] < 3)) {
+            $invalidProperties[] = "invalid value for 'total', must be bigger than or equal to 3.";
+        }
+
+        if (!is_null($this->container['merged']) && ($this->container['merged'] < 1)) {
+            $invalidProperties[] = "invalid value for 'merged', must be bigger than or equal to 1.";
         }
 
         return $invalidProperties;
@@ -368,6 +427,176 @@ class StackPosition implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['size'] = $size;
+
+        return $this;
+    }
+
+    /**
+     * Gets id
+     *
+     * @return string
+     */
+    public function getId()
+    {
+        return $this->container['id'];
+    }
+
+    /**
+     * Sets id
+     *
+     * @param string $id Always given. Names the stack. Opaque: a client compares it, never parses it. It is the same on every member of the stack in the same payload, and can change when the stack's lowest open pull request merges.
+     *
+     * @return self
+     */
+    public function setId($id)
+    {
+        if (is_null($id)) {
+            throw new \InvalidArgumentException('non-nullable id cannot be null');
+        }
+        $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets members
+     *
+     * @return int[]
+     */
+    public function getMembers()
+    {
+        return $this->container['members'];
+    }
+
+    /**
+     * Sets members
+     *
+     * @param int[] $members Always given. The numbers of the open pull requests of the stack, bottom to top (a branch with several children lists them by number). The same list on every member.
+     *
+     * @return self
+     */
+    public function setMembers($members)
+    {
+        if (is_null($members)) {
+            throw new \InvalidArgumentException('non-nullable members cannot be null');
+        }
+        $this->container['members'] = $members;
+
+        return $this;
+    }
+
+    /**
+     * Gets state
+     *
+     * @return \ForgeDashboard\Generated\Model\CIStatus
+     */
+    public function getState()
+    {
+        return $this->container['state'];
+    }
+
+    /**
+     * Sets state
+     *
+     * @param \ForgeDashboard\Generated\Model\CIStatus $state The worst CI state among the members, in the order `failure`, `pending`, `cancelled`, `none`, `success`. Always given. The same on every member.
+     *
+     * @return self
+     */
+    public function setState($state)
+    {
+        if (is_null($state)) {
+            throw new \InvalidArgumentException('non-nullable state cannot be null');
+        }
+        $this->container['state'] = $state;
+
+        return $this;
+    }
+
+    /**
+     * Gets checks
+     *
+     * @return \ForgeDashboard\Generated\Model\CheckCounts|null
+     */
+    public function getChecks()
+    {
+        return $this->container['checks'];
+    }
+
+    /**
+     * Sets checks
+     *
+     * @param \ForgeDashboard\Generated\Model\CheckCounts|null $checks The members' check counts added up. Left out when any member's counts are not reliable (the forge has not listed every check yet, or the pull request is being read again), so a sum never understates a stack. `state` is still given then. The same on every member.
+     *
+     * @return self
+     */
+    public function setChecks($checks)
+    {
+        if (is_null($checks)) {
+            throw new \InvalidArgumentException('non-nullable checks cannot be null');
+        }
+        $this->container['checks'] = $checks;
+
+        return $this;
+    }
+
+    /**
+     * Gets total
+     *
+     * @return int|null
+     */
+    public function getTotal()
+    {
+        return $this->container['total'];
+    }
+
+    /**
+     * Sets total
+     *
+     * @param int|null $total How many pull requests the stack had: the open ones and the ones that merged out of it while a child stayed open. Best effort: the server keeps what merged in memory, so it is left out after a restart, and when nothing is known to have merged. Always given with `merged`, never alone. Kept for as long as one child is open.
+     *
+     * @return self
+     */
+    public function setTotal($total)
+    {
+        if (is_null($total)) {
+            throw new \InvalidArgumentException('non-nullable total cannot be null');
+        }
+        if (($total < 3)) {
+            throw new \InvalidArgumentException('invalid value for $total when calling StackPosition., must be bigger than or equal to 3.');
+        }
+
+        $this->container['total'] = $total;
+
+        return $this;
+    }
+
+    /**
+     * Gets merged
+     *
+     * @return int|null
+     */
+    public function getMerged()
+    {
+        return $this->container['merged'];
+    }
+
+    /**
+     * Sets merged
+     *
+     * @param int|null $merged How many of the stack's pull requests merged. Best effort, as `total` is, and left out together with it. A client without them says how many are open.
+     *
+     * @return self
+     */
+    public function setMerged($merged)
+    {
+        if (is_null($merged)) {
+            throw new \InvalidArgumentException('non-nullable merged cannot be null');
+        }
+        if (($merged < 1)) {
+            throw new \InvalidArgumentException('invalid value for $merged when calling StackPosition., must be bigger than or equal to 1.');
+        }
+
+        $this->container['merged'] = $merged;
 
         return $this;
     }
