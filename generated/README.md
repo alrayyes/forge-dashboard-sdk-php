@@ -232,6 +232,7 @@ Class | Method | HTTP request | Description
 - [ForgeErrorKind](docs/Model/ForgeErrorKind.md)
 - [ForgeFailure](docs/Model/ForgeFailure.md)
 - [ForgeHealth](docs/Model/ForgeHealth.md)
+- [ForgeHealthBlocksInner](docs/Model/ForgeHealthBlocksInner.md)
 - [ForgejoInstanceCheck](docs/Model/ForgejoInstanceCheck.md)
 - [GetPullRequestRerunnable200Response](docs/Model/GetPullRequestRerunnable200Response.md)
 - [GitHubApp](docs/Model/GitHubApp.md)
