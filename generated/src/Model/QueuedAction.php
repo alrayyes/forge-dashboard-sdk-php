@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * QueuedAction Class Doc Comment
  *
  * @category Class
- * @description A safe action queued to run when a rate-limited forge resets. A client shows a &#x60;queued&#x60; one as \&quot;Update branch queued for 14:32\&quot; with Cancel, and a final one in its Activity list.
+ * @description A safe action queued to run when a rate-limited forge resets. A client shows a &#x60;queued&#x60; one as \&quot;Update branch queued for 14:32\&quot; with Cancel, and a final one as a toast.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
