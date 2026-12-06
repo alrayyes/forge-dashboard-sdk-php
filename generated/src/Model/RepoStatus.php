@@ -62,6 +62,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'full_name' => 'string',
         'url' => 'string',
         'logo_url' => 'string',
+        'visibility' => 'string',
         'ignored' => 'bool',
         'ignored_prs' => 'bool',
         'ignored_issues' => 'bool',
@@ -90,6 +91,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'full_name' => null,
         'url' => 'uri',
         'logo_url' => 'uri',
+        'visibility' => null,
         'ignored' => null,
         'ignored_prs' => null,
         'ignored_issues' => null,
@@ -116,6 +118,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'full_name' => false,
         'url' => false,
         'logo_url' => false,
+        'visibility' => false,
         'ignored' => false,
         'ignored_prs' => false,
         'ignored_issues' => false,
@@ -222,6 +225,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'full_name' => 'fullName',
         'url' => 'url',
         'logo_url' => 'logoUrl',
+        'visibility' => 'visibility',
         'ignored' => 'ignored',
         'ignored_prs' => 'ignoredPRs',
         'ignored_issues' => 'ignoredIssues',
@@ -248,6 +252,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'full_name' => 'setFullName',
         'url' => 'setUrl',
         'logo_url' => 'setLogoUrl',
+        'visibility' => 'setVisibility',
         'ignored' => 'setIgnored',
         'ignored_prs' => 'setIgnoredPrs',
         'ignored_issues' => 'setIgnoredIssues',
@@ -274,6 +279,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'full_name' => 'getFullName',
         'url' => 'getUrl',
         'logo_url' => 'getLogoUrl',
+        'visibility' => 'getVisibility',
         'ignored' => 'getIgnored',
         'ignored_prs' => 'getIgnoredPrs',
         'ignored_issues' => 'getIgnoredIssues',
@@ -331,6 +337,23 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const VISIBILITY__PUBLIC = 'public';
+    public const VISIBILITY__PRIVATE = 'private';
+    public const VISIBILITY_INTERNAL = 'internal';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getVisibilityAllowableValues()
+    {
+        return [
+            self::VISIBILITY__PUBLIC,
+            self::VISIBILITY__PRIVATE,
+            self::VISIBILITY_INTERNAL,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -351,6 +374,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('full_name', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('logo_url', $data ?? [], null);
+        $this->setIfExists('visibility', $data ?? [], null);
         $this->setIfExists('ignored', $data ?? [], null);
         $this->setIfExists('ignored_prs', $data ?? [], null);
         $this->setIfExists('ignored_issues', $data ?? [], null);
@@ -403,6 +427,15 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['url'] === null) {
             $invalidProperties[] = "'url' can't be null";
         }
+        $allowedValues = $this->getVisibilityAllowableValues();
+        if (!is_null($this->container['visibility']) && !in_array($this->container['visibility'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'visibility', must be one of '%s'",
+                $this->container['visibility'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['ignored'] === null) {
             $invalidProperties[] = "'ignored' can't be null";
         }
@@ -543,6 +576,43 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable logo_url cannot be null');
         }
         $this->container['logo_url'] = $logo_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets visibility
+     *
+     * @return string|null
+     */
+    public function getVisibility()
+    {
+        return $this->container['visibility'];
+    }
+
+    /**
+     * Sets visibility
+     *
+     * @param string|null $visibility Who can see the repository on its forge, as the forge states it. `internal` exists on GitHub (organisation members only) and on Forgejo (signed-in users only); a Forgejo repository that is neither private nor internal is `public`, and so is one on an old server that sends no `internal` field. Forgejo always answers, so only a GitHub repository whose listing carried no visibility has none: absent, and a client must not read absence as `public`.
+     *
+     * @return self
+     */
+    public function setVisibility($visibility)
+    {
+        if (is_null($visibility)) {
+            throw new \InvalidArgumentException('non-nullable visibility cannot be null');
+        }
+        $allowedValues = $this->getVisibilityAllowableValues();
+        if (!in_array($visibility, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'visibility', must be one of '%s'",
+                    $visibility,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['visibility'] = $visibility;
 
         return $this;
     }
