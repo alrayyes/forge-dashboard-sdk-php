@@ -757,7 +757,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets upstream_status
      *
-     * @param int|null $upstream_status The 5xx status the forge answered with, set only when errorKind is upstream_error. The forge is not shown as down until three fetches in a row have failed, whatever the cause, with the latest a 5xx; one failure among healthy ones changes nothing.
+     * @param int|null $upstream_status The 5xx status the forge answered with, set only when errorKind is upstream_error. The forge is not shown as down until three fetches in a row have failed, whatever the cause, with the latest a 5xx, a timeout, a reset or a host resource fault; one failure among healthy ones changes nothing.
      *
      * @return self
      */
