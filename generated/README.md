@@ -123,6 +123,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**getIssueDetails**](docs/Api/DashboardApi.md#getissuedetails) | **GET** /api/v1/issues/details | Read an issue&#39;s description, comments and reactions, on demand
 *DashboardApi* | [**getMainBranches**](docs/Api/DashboardApi.md#getmainbranches) | **GET** /api/v1/main-branches | The CI status of every tracked repository&#39;s default branch
 *DashboardApi* | [**getReleaseDetails**](docs/Api/DashboardApi.md#getreleasedetails) | **GET** /api/v1/releases/details | Read a published release&#39;s title and notes, on demand
+*DashboardApi* | [**getWebhookFactStats**](docs/Api/DashboardApi.md#getwebhookfactstats) | **GET** /api/v1/stats/webhook-facts | How often reads agreed and differed with webhook facts
 *DashboardApi* | [**ignoreRepo**](docs/Api/DashboardApi.md#ignorerepo) | **POST** /api/v1/repos/ignore | Hide one tracked repo&#39;s pull requests, issues, or both from the dashboard and Insights
 *DashboardApi* | [**listAdvisories**](docs/Api/DashboardApi.md#listadvisories) | **GET** /api/v1/main-branches/advisories | List a repository&#39;s open dependency advisories in full, on demand
 *DashboardApi* | [**refreshDashboard**](docs/Api/DashboardApi.md#refreshdashboard) | **POST** /api/v1/dashboard/refresh | Trigger an immediate refresh of the signed-in user&#39;s own dashboard
@@ -327,6 +328,9 @@ Class | Method | HTTP request | Description
 - [VerifyForgejoInstanceRequest](docs/Model/VerifyForgejoInstanceRequest.md)
 - [Version](docs/Model/Version.md)
 - [WebhookEnsureRequest](docs/Model/WebhookEnsureRequest.md)
+- [WebhookFactComparison](docs/Model/WebhookFactComparison.md)
+- [WebhookFactFieldDifference](docs/Model/WebhookFactFieldDifference.md)
+- [WebhookFactStats](docs/Model/WebhookFactStats.md)
 
 ## Authorization
 

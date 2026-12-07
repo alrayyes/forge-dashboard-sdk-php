@@ -160,4 +160,7 @@ src/Model/UpdateRequest.php
 src/Model/VerifyForgejoInstanceRequest.php
 src/Model/Version.php
 src/Model/WebhookEnsureRequest.php
+src/Model/WebhookFactComparison.php
+src/Model/WebhookFactFieldDifference.php
+src/Model/WebhookFactStats.php
 src/ObjectSerializer.php
