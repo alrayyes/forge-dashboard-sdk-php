@@ -640,7 +640,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets finished_at
      *
-     * @param \DateTime|null $finished_at When the pipeline's last job finished. Null while anything is running or waiting, even when `status` is already \"failed\", or when the forge didn't say.
+     * @param \DateTime|null $finished_at When the pipeline's last job finished. Null while anything is running or waiting, even when `status` is already \"failed\", or when the forge didn't say. On GitHub that includes an unfinished Actions run with no check yet, such as one waiting on its concurrency group, which `status` and `checks` don't count.
      *
      * @return self
      */
