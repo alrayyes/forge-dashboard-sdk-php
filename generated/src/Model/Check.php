@@ -951,7 +951,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets excerpt
      *
-     * @param string|null $excerpt The tail of the failed job's log as plain text: the last lines, with per-line timestamps and colour codes removed, at most 2,000 characters. Never markup, and a client must render it as text. Whatever the forge already masks stays masked. Absent when the log can't be read or has expired. GitHub fills it for at most the first five failed jobs of a list, in the list's order. Forgejo never fills it in a list, since that would read a log while the list is built: ask for it through GET /api/v1/checks/log with `excerpt=true`. The whole output is read through GET /api/v1/checks/log.
+     * @param string|null $excerpt Part of the failed job's log as plain text: up to 20 lines, with per-line timestamps and colour codes removed, at most 2,000 characters. They lead up to the runner's last error line before post-job cleanup (or its last one anywhere, if only the cleanup failed), with the rest of a multi-line error after it; with no error line they end where cleanup starts. Never markup, and a client must render it as text. Whatever the forge already masks stays masked. Absent when the log can't be read or has expired. GitHub fills it for at most the first five failed jobs of a list, in the list's order. Forgejo never fills it in a list, since that would read a log while the list is built: ask for it through GET /api/v1/checks/log with `excerpt=true`. The whole output is read through GET /api/v1/checks/log.
      *
      * @return self
      */
