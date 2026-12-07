@@ -68,6 +68,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'run_id' => 'int',
         'run_name' => 'string',
         'run_number' => 'int',
+        'workflow' => 'string',
         'required' => 'bool',
         'started_at' => '\DateTime',
         'completed_at' => '\DateTime',
@@ -98,6 +99,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'run_id' => null,
         'run_name' => null,
         'run_number' => null,
+        'workflow' => null,
         'required' => null,
         'started_at' => 'date-time',
         'completed_at' => 'date-time',
@@ -126,6 +128,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'run_id' => false,
         'run_name' => false,
         'run_number' => false,
+        'workflow' => false,
         'required' => false,
         'started_at' => false,
         'completed_at' => false,
@@ -234,6 +237,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'run_id' => 'runId',
         'run_name' => 'runName',
         'run_number' => 'runNumber',
+        'workflow' => 'workflow',
         'required' => 'required',
         'started_at' => 'startedAt',
         'completed_at' => 'completedAt',
@@ -262,6 +266,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'run_id' => 'setRunId',
         'run_name' => 'setRunName',
         'run_number' => 'setRunNumber',
+        'workflow' => 'setWorkflow',
         'required' => 'setRequired',
         'started_at' => 'setStartedAt',
         'completed_at' => 'setCompletedAt',
@@ -290,6 +295,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'run_id' => 'getRunId',
         'run_name' => 'getRunName',
         'run_number' => 'getRunNumber',
+        'workflow' => 'getWorkflow',
         'required' => 'getRequired',
         'started_at' => 'getStartedAt',
         'completed_at' => 'getCompletedAt',
@@ -384,6 +390,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('run_id', $data ?? [], null);
         $this->setIfExists('run_name', $data ?? [], null);
         $this->setIfExists('run_number', $data ?? [], null);
+        $this->setIfExists('workflow', $data ?? [], null);
         $this->setIfExists('required', $data ?? [], null);
         $this->setIfExists('started_at', $data ?? [], null);
         $this->setIfExists('completed_at', $data ?? [], null);
@@ -764,6 +771,33 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['run_number'] = $run_number;
+
+        return $this;
+    }
+
+    /**
+     * Gets workflow
+     *
+     * @return string|null
+     */
+    public function getWorkflow()
+    {
+        return $this->container['workflow'];
+    }
+
+    /**
+     * Sets workflow
+     *
+     * @param string|null $workflow The workflow the check belongs to, for a client to tell two checks of one name apart. GitHub sends the workflow's name; Forgejo sends its file without the extension (\"ci\" for ci.yaml). Unlike `runName`, it is never a run's own title. Absent for a check with no workflow (another app's check, a commit status, a required check nothing reported), and when the forge didn't say.
+     *
+     * @return self
+     */
+    public function setWorkflow($workflow)
+    {
+        if (is_null($workflow)) {
+            throw new \InvalidArgumentException('non-nullable workflow cannot be null');
+        }
+        $this->container['workflow'] = $workflow;
 
         return $this;
     }
