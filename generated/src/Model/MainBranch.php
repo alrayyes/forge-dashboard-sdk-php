@@ -640,7 +640,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets finished_at
      *
-     * @param \DateTime|null $finished_at When the pipeline's last job finished. Null while it runs, or when the forge didn't say.
+     * @param \DateTime|null $finished_at When the pipeline's last job finished. Null while anything is running or waiting, even when `status` is already \"failed\", or when the forge didn't say.
      *
      * @return self
      */
@@ -674,7 +674,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets duration_seconds
      *
-     * @param int|null $duration_seconds How long the pipeline ran, from its first job starting to its last finishing. On GitHub it is the run that finished last, alone, since a commit's workflows run on their own schedules and days can pass between two of them. Null while it runs, or when the forge didn't say.
+     * @param int|null $duration_seconds How long the pipeline ran, from its first job starting to its last finishing. On GitHub it is the run that finished last, alone, since a commit's workflows run on their own schedules and days can pass between two of them. Null while anything is running or waiting, or when the forge didn't say.
      *
      * @return self
      */
