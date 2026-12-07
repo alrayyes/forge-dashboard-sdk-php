@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * SettingsRequest Class Doc Comment
  *
  * @category Class
- * @description Replaces the signed-in user&#39;s saved GitHub/Forgejo configuration. A blank &#x60;githubToken&#x60; or &#x60;forgejoToken&#x60; keeps whatever token is already saved for that forge rather than clearing it — this is the only way to update the username fields without having to resubmit a token you don&#39;t want to re-paste. A user can have several GitHub App installations saved, and a client may not have read the latest list, so a save says what it changes: previousGithubAppInstallationId is the ID the client last saw saved, and githubAppInstallationId the one it wants in its place. When the two are equal, an omitted one counting as 0, no installation changes. When they differ, the previous one is removed, if it is still saved, and no other. Then the new one, unless it is 0 or already saved, enabled or suspended, is added as the first. Sending the same save again changes nothing more. Adding an installation is rejected (400) if the server has no GitHub App configured (see SettingsResponse.githubAppConfigured). Theme isn&#39;t settable here at all — see PUT /api/v1/settings/theme.
+ * @description Replaces the signed-in user&#39;s saved GitHub/Forgejo configuration. A blank &#x60;githubToken&#x60; or &#x60;forgejoToken&#x60; keeps whatever token is already saved for that forge rather than clearing it — this is the only way to update the username fields without having to resubmit a token you don&#39;t want to re-paste. An omitted &#x60;renovateAuthors&#x60; keeps the saved list too. A user can have several GitHub App installations saved, and a client may not have read the latest list, so a save says what it changes: previousGithubAppInstallationId is the ID the client last saw saved, and githubAppInstallationId the one it wants in its place. When the two are equal, an omitted one counting as 0, no installation changes. When they differ, the previous one is removed, if it is still saved, and no other. Then the new one, unless it is 0 or already saved, enabled or suspended, is added as the first. Sending the same save again changes nothing more. Adding an installation is rejected (400) if the server has no GitHub App configured (see SettingsResponse.githubAppConfigured). Theme isn&#39;t settable here at all — see PUT /api/v1/settings/theme.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -675,7 +675,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets renovate_authors
      *
-     * @param string[]|null $renovate_authors Replaces the saved list. Entries are trimmed; blanks and repeats (ignoring case) are dropped. Omitted or empty clears it.
+     * @param string[]|null $renovate_authors Replaces the saved list; an empty one clears it, and omitting the property keeps it. Entries are trimmed; blanks and repeats (ignoring case) are dropped.
      *
      * @return self
      */
@@ -705,7 +705,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets hide_dependency_dashboard
      *
-     * @param bool|null $hide_dependency_dashboard Replaces the saved choice; omitted means false, like `renovateAuthors`, so a form sends it on every save. See SettingsResponse.hideDependencyDashboard.
+     * @param bool|null $hide_dependency_dashboard Replaces the saved choice; omitted means false, so a form sends it on every save. See SettingsResponse.hideDependencyDashboard.
      *
      * @return self
      */
