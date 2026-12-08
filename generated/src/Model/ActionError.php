@@ -63,7 +63,9 @@ class ActionError implements ModelInterface, ArrayAccess, \JsonSerializable
         'message' => 'string',
         'resets_at' => '\DateTime',
         'upstream_status' => 'int',
-        'request_id' => 'string'
+        'request_id' => 'string',
+        'merged_by' => 'string',
+        'merged_at' => '\DateTime'
     ];
 
     /**
@@ -79,7 +81,9 @@ class ActionError implements ModelInterface, ArrayAccess, \JsonSerializable
         'message' => null,
         'resets_at' => 'date-time',
         'upstream_status' => null,
-        'request_id' => null
+        'request_id' => null,
+        'merged_by' => null,
+        'merged_at' => 'date-time'
     ];
 
     /**
@@ -93,7 +97,9 @@ class ActionError implements ModelInterface, ArrayAccess, \JsonSerializable
         'message' => false,
         'resets_at' => false,
         'upstream_status' => false,
-        'request_id' => false
+        'request_id' => false,
+        'merged_by' => false,
+        'merged_at' => false
     ];
 
     /**
@@ -187,7 +193,9 @@ class ActionError implements ModelInterface, ArrayAccess, \JsonSerializable
         'message' => 'message',
         'resets_at' => 'resetsAt',
         'upstream_status' => 'upstreamStatus',
-        'request_id' => 'requestId'
+        'request_id' => 'requestId',
+        'merged_by' => 'mergedBy',
+        'merged_at' => 'mergedAt'
     ];
 
     /**
@@ -201,7 +209,9 @@ class ActionError implements ModelInterface, ArrayAccess, \JsonSerializable
         'message' => 'setMessage',
         'resets_at' => 'setResetsAt',
         'upstream_status' => 'setUpstreamStatus',
-        'request_id' => 'setRequestId'
+        'request_id' => 'setRequestId',
+        'merged_by' => 'setMergedBy',
+        'merged_at' => 'setMergedAt'
     ];
 
     /**
@@ -215,7 +225,9 @@ class ActionError implements ModelInterface, ArrayAccess, \JsonSerializable
         'message' => 'getMessage',
         'resets_at' => 'getResetsAt',
         'upstream_status' => 'getUpstreamStatus',
-        'request_id' => 'getRequestId'
+        'request_id' => 'getRequestId',
+        'merged_by' => 'getMergedBy',
+        'merged_at' => 'getMergedAt'
     ];
 
     /**
@@ -281,6 +293,8 @@ class ActionError implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('resets_at', $data ?? [], null);
         $this->setIfExists('upstream_status', $data ?? [], null);
         $this->setIfExists('request_id', $data ?? [], null);
+        $this->setIfExists('merged_by', $data ?? [], null);
+        $this->setIfExists('merged_at', $data ?? [], null);
     }
 
     /**
@@ -507,6 +521,60 @@ class ActionError implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable request_id cannot be null');
         }
         $this->container['request_id'] = $request_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets merged_by
+     *
+     * @return string|null
+     */
+    public function getMergedBy()
+    {
+        return $this->container['merged_by'];
+    }
+
+    /**
+     * Sets merged_by
+     *
+     * @param string|null $merged_by Only with `already_merged`, and only when the forge said. The login of whoever merged the pull request, from the same re-read that answered the code.
+     *
+     * @return self
+     */
+    public function setMergedBy($merged_by)
+    {
+        if (is_null($merged_by)) {
+            throw new \InvalidArgumentException('non-nullable merged_by cannot be null');
+        }
+        $this->container['merged_by'] = $merged_by;
+
+        return $this;
+    }
+
+    /**
+     * Gets merged_at
+     *
+     * @return \DateTime|null
+     */
+    public function getMergedAt()
+    {
+        return $this->container['merged_at'];
+    }
+
+    /**
+     * Sets merged_at
+     *
+     * @param \DateTime|null $merged_at Only with `already_merged`, and only when the forge said. When the pull request was merged. Either of `mergedBy` and `mergedAt` can come without the other, and `message` names neither.
+     *
+     * @return self
+     */
+    public function setMergedAt($merged_at)
+    {
+        if (is_null($merged_at)) {
+            throw new \InvalidArgumentException('non-nullable merged_at cannot be null');
+        }
+        $this->container['merged_at'] = $merged_at;
 
         return $this;
     }
