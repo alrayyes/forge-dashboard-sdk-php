@@ -61,6 +61,8 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'title' => 'string',
         'state' => 'string',
         'author' => '\ForgeDashboard\Generated\Model\Person',
+        'review_comment_count' => 'int',
+        'review_comments_truncated' => 'bool',
         'url' => 'string'
     ];
 
@@ -75,6 +77,8 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'title' => null,
         'state' => null,
         'author' => null,
+        'review_comment_count' => null,
+        'review_comments_truncated' => null,
         'url' => null
     ];
 
@@ -87,6 +91,8 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'title' => false,
         'state' => false,
         'author' => true,
+        'review_comment_count' => false,
+        'review_comments_truncated' => false,
         'url' => false
     ];
 
@@ -179,6 +185,8 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'title' => 'title',
         'state' => 'state',
         'author' => 'author',
+        'review_comment_count' => 'reviewCommentCount',
+        'review_comments_truncated' => 'reviewCommentsTruncated',
         'url' => 'url'
     ];
 
@@ -191,6 +199,8 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'title' => 'setTitle',
         'state' => 'setState',
         'author' => 'setAuthor',
+        'review_comment_count' => 'setReviewCommentCount',
+        'review_comments_truncated' => 'setReviewCommentsTruncated',
         'url' => 'setUrl'
     ];
 
@@ -203,6 +213,8 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'title' => 'getTitle',
         'state' => 'getState',
         'author' => 'getAuthor',
+        'review_comment_count' => 'getReviewCommentCount',
+        'review_comments_truncated' => 'getReviewCommentsTruncated',
         'url' => 'getUrl'
     ];
 
@@ -283,6 +295,8 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('title', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('author', $data ?? [], null);
+        $this->setIfExists('review_comment_count', $data ?? [], null);
+        $this->setIfExists('review_comments_truncated', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
     }
 
@@ -330,6 +344,16 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if ($this->container['author'] === null && !$this->isNullableSetToNull('author')) {
             $invalidProperties[] = "'author' is required";
+        }
+        if ($this->container['review_comment_count'] === null) {
+            $invalidProperties[] = "'review_comment_count' can't be null";
+        }
+        if (($this->container['review_comment_count'] < 0)) {
+            $invalidProperties[] = "invalid value for 'review_comment_count', must be bigger than or equal to 0.";
+        }
+
+        if ($this->container['review_comments_truncated'] === null) {
+            $invalidProperties[] = "'review_comments_truncated' can't be null";
         }
         if (!is_null($this->container['url']) && (mb_strlen($this->container['url']) > 2048)) {
             $invalidProperties[] = "invalid value for 'url', the character length must be smaller than or equal to 2048.";
@@ -444,6 +468,64 @@ class IssuePullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['author'] = $author;
+
+        return $this;
+    }
+
+    /**
+     * Gets review_comment_count
+     *
+     * @return int
+     */
+    public function getReviewCommentCount()
+    {
+        return $this->container['review_comment_count'];
+    }
+
+    /**
+     * Sets review_comment_count
+     *
+     * @param int $review_comment_count The review comments on lines of code, which `comments` leaves out, replies and the ones in resolved threads included; the same count as `PullRequestDetails.reviewCommentCount`. A review's own body is not one.
+     *
+     * @return self
+     */
+    public function setReviewCommentCount($review_comment_count)
+    {
+        if (is_null($review_comment_count)) {
+            throw new \InvalidArgumentException('non-nullable review_comment_count cannot be null');
+        }
+        if (($review_comment_count < 0)) {
+            throw new \InvalidArgumentException('invalid value for $review_comment_count when calling IssuePullRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['review_comment_count'] = $review_comment_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets review_comments_truncated
+     *
+     * @return bool
+     */
+    public function getReviewCommentsTruncated()
+    {
+        return $this->container['review_comments_truncated'];
+    }
+
+    /**
+     * Sets review_comments_truncated
+     *
+     * @param bool $review_comments_truncated True when the forge has more review threads than were counted, so `reviewCommentCount` is a lower bound. GitHub only, past the first 100 threads.
+     *
+     * @return self
+     */
+    public function setReviewCommentsTruncated($review_comments_truncated)
+    {
+        if (is_null($review_comments_truncated)) {
+            throw new \InvalidArgumentException('non-nullable review_comments_truncated cannot be null');
+        }
+        $this->container['review_comments_truncated'] = $review_comments_truncated;
 
         return $this;
     }
