@@ -70,6 +70,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_avatar_url' => 'string',
         'author_url' => 'string',
         'labels' => '\ForgeDashboard\Generated\Model\Label[]',
+        'milestone' => '\ForgeDashboard\Generated\Model\Milestone',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime'
     ];
@@ -95,6 +96,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_avatar_url' => null,
         'author_url' => null,
         'labels' => null,
+        'milestone' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time'
     ];
@@ -118,6 +120,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_avatar_url' => false,
         'author_url' => false,
         'labels' => false,
+        'milestone' => true,
         'created_at' => false,
         'updated_at' => false
     ];
@@ -221,6 +224,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_avatar_url' => 'authorAvatarUrl',
         'author_url' => 'authorUrl',
         'labels' => 'labels',
+        'milestone' => 'milestone',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt'
     ];
@@ -244,6 +248,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_avatar_url' => 'setAuthorAvatarUrl',
         'author_url' => 'setAuthorUrl',
         'labels' => 'setLabels',
+        'milestone' => 'setMilestone',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt'
     ];
@@ -267,6 +272,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_avatar_url' => 'getAuthorAvatarUrl',
         'author_url' => 'getAuthorUrl',
         'labels' => 'getLabels',
+        'milestone' => 'getMilestone',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt'
     ];
@@ -341,6 +347,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('author_avatar_url', $data ?? [], null);
         $this->setIfExists('author_url', $data ?? [], null);
         $this->setIfExists('labels', $data ?? [], null);
+        $this->setIfExists('milestone', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
@@ -410,6 +417,9 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['labels'] === null) {
             $invalidProperties[] = "'labels' can't be null";
+        }
+        if ($this->container['milestone'] === null && !$this->isNullableSetToNull('milestone')) {
+            $invalidProperties[] = "'milestone' is required";
         }
         if ($this->container['created_at'] === null) {
             $invalidProperties[] = "'created_at' can't be null";
@@ -779,6 +789,40 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable labels cannot be null');
         }
         $this->container['labels'] = $labels;
+
+        return $this;
+    }
+
+    /**
+     * Gets milestone
+     *
+     * @return \ForgeDashboard\Generated\Model\Milestone|null
+     */
+    public function getMilestone()
+    {
+        return $this->container['milestone'];
+    }
+
+    /**
+     * Sets milestone
+     *
+     * @param \ForgeDashboard\Generated\Model\Milestone|null $milestone The milestone the issue is in, or null when it is in none. It comes with the issue list, so it costs the forge no request per issue.
+     *
+     * @return self
+     */
+    public function setMilestone($milestone)
+    {
+        if (is_null($milestone)) {
+            array_push($this->openAPINullablesSetToNull, 'milestone');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('milestone', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['milestone'] = $milestone;
 
         return $this;
     }

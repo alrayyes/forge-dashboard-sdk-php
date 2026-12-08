@@ -100,6 +100,7 @@ src/Model/MainBranchStatus.php
 src/Model/MainBranches.php
 src/Model/MentionedIssue.php
 src/Model/MergeStatus.php
+src/Model/Milestone.php
 src/Model/ModelInterface.php
 src/Model/NavCounts.php
 src/Model/NavIssueCount.php
