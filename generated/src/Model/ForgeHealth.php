@@ -74,7 +74,8 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'blocks' => '\ForgeDashboard\Generated\Model\ForgeHealthBlocksInner[]',
         'provider_status' => '\ForgeDashboard\Generated\Model\ProviderStatus',
         'failed_installations' => '\ForgeDashboard\Generated\Model\FailedInstallation[]',
-        'capabilities' => '\ForgeDashboard\Generated\Model\ForgeCapabilities'
+        'capabilities' => '\ForgeDashboard\Generated\Model\ForgeCapabilities',
+        'action_lock' => '\ForgeDashboard\Generated\Model\ActionLock'
     ];
 
     /**
@@ -102,7 +103,8 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'blocks' => null,
         'provider_status' => null,
         'failed_installations' => null,
-        'capabilities' => null
+        'capabilities' => null,
+        'action_lock' => null
     ];
 
     /**
@@ -128,7 +130,8 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'blocks' => false,
         'provider_status' => false,
         'failed_installations' => false,
-        'capabilities' => false
+        'capabilities' => false,
+        'action_lock' => false
     ];
 
     /**
@@ -234,7 +237,8 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'blocks' => 'blocks',
         'provider_status' => 'providerStatus',
         'failed_installations' => 'failedInstallations',
-        'capabilities' => 'capabilities'
+        'capabilities' => 'capabilities',
+        'action_lock' => 'actionLock'
     ];
 
     /**
@@ -260,7 +264,8 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'blocks' => 'setBlocks',
         'provider_status' => 'setProviderStatus',
         'failed_installations' => 'setFailedInstallations',
-        'capabilities' => 'setCapabilities'
+        'capabilities' => 'setCapabilities',
+        'action_lock' => 'setActionLock'
     ];
 
     /**
@@ -286,7 +291,8 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'blocks' => 'getBlocks',
         'provider_status' => 'getProviderStatus',
         'failed_installations' => 'getFailedInstallations',
-        'capabilities' => 'getCapabilities'
+        'capabilities' => 'getCapabilities',
+        'action_lock' => 'getActionLock'
     ];
 
     /**
@@ -379,6 +385,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('provider_status', $data ?? [], null);
         $this->setIfExists('failed_installations', $data ?? [], null);
         $this->setIfExists('capabilities', $data ?? [], null);
+        $this->setIfExists('action_lock', $data ?? [], null);
     }
 
     /**
@@ -967,6 +974,33 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable capabilities cannot be null');
         }
         $this->container['capabilities'] = $capabilities;
+
+        return $this;
+    }
+
+    /**
+     * Gets action_lock
+     *
+     * @return \ForgeDashboard\Generated\Model\ActionLock|null
+     */
+    public function getActionLock()
+    {
+        return $this->container['action_lock'];
+    }
+
+    /**
+     * Sets action_lock
+     *
+     * @param \ForgeDashboard\Generated\Model\ActionLock|null $action_lock action_lock
+     *
+     * @return self
+     */
+    public function setActionLock($action_lock)
+    {
+        if (is_null($action_lock)) {
+            throw new \InvalidArgumentException('non-nullable action_lock cannot be null');
+        }
+        $this->container['action_lock'] = $action_lock;
 
         return $this;
     }
