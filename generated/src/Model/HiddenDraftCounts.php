@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * HiddenDraftCounts Class Doc Comment
  *
  * @category Class
- * @description How many draft pull requests the board left out, per page that lists them: release pull requests under &#x60;releases&#x60;, Dependabot and Renovate under &#x60;bots&#x60;, the rest under &#x60;pullRequests&#x60;, the same split as &#x60;navCounts&#x60;. A page shows its Show drafts button only when its own number is above zero, so the button never appears on a page where it would reveal nothing. Always present, with zeros when there is nothing hidden or the request set &#x60;includeDrafts&#x3D;true&#x60;.
+ * @description &#x60;hiddenDraftsByKind&#x60; under older names, kept while an open page still reads them. A new client reads &#x60;hiddenDraftsByKind&#x60;.  How many draft pull requests the board left out, per page that lists them: release pull requests under &#x60;releases&#x60;, Dependabot and Renovate under &#x60;bots&#x60;, the rest under &#x60;pullRequests&#x60;, the same split as &#x60;navCounts&#x60;. A page shows its Show drafts button only when its own number is above zero, so the button never appears on a page where it would reveal nothing. Always present, with zeros when there is nothing hidden or the request set &#x60;includeDrafts&#x3D;true&#x60;.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

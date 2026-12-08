@@ -65,12 +65,15 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'ignored_titles_set' => 'bool',
         'first_refresh_done' => 'bool',
         'nav_counts' => '\ForgeDashboard\Generated\Model\NavCounts',
+        'counts_by_kind' => '\ForgeDashboard\Generated\Model\CountsByKind',
         'main_branch_page' => '\ForgeDashboard\Generated\Model\MainBranches',
+        'main_branches' => '\ForgeDashboard\Generated\Model\MainBranches',
         'generated_at' => '\DateTime',
         'recently_started' => 'bool',
         'read_interval_seconds' => 'int',
         'hidden_drafts' => 'int',
         'hidden_drafts_by_page' => '\ForgeDashboard\Generated\Model\HiddenDraftCounts',
+        'hidden_drafts_by_kind' => '\ForgeDashboard\Generated\Model\HiddenDraftsByKind',
         'hidden_pull_requests' => 'int',
         'forges' => '\ForgeDashboard\Generated\Model\ForgeHealth[]',
         'shared_failure' => '\ForgeDashboard\Generated\Model\SharedFailure',
@@ -96,12 +99,15 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'ignored_titles_set' => null,
         'first_refresh_done' => null,
         'nav_counts' => null,
+        'counts_by_kind' => null,
         'main_branch_page' => null,
+        'main_branches' => null,
         'generated_at' => 'date-time',
         'recently_started' => null,
         'read_interval_seconds' => null,
         'hidden_drafts' => null,
         'hidden_drafts_by_page' => null,
+        'hidden_drafts_by_kind' => null,
         'hidden_pull_requests' => null,
         'forges' => null,
         'shared_failure' => null,
@@ -125,12 +131,15 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'ignored_titles_set' => false,
         'first_refresh_done' => false,
         'nav_counts' => false,
+        'counts_by_kind' => false,
         'main_branch_page' => false,
+        'main_branches' => false,
         'generated_at' => false,
         'recently_started' => false,
         'read_interval_seconds' => false,
         'hidden_drafts' => false,
         'hidden_drafts_by_page' => false,
+        'hidden_drafts_by_kind' => false,
         'hidden_pull_requests' => false,
         'forges' => false,
         'shared_failure' => false,
@@ -234,12 +243,15 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'ignored_titles_set' => 'ignoredTitlesSet',
         'first_refresh_done' => 'firstRefreshDone',
         'nav_counts' => 'navCounts',
+        'counts_by_kind' => 'countsByKind',
         'main_branch_page' => 'mainBranchPage',
+        'main_branches' => 'mainBranches',
         'generated_at' => 'generatedAt',
         'recently_started' => 'recentlyStarted',
         'read_interval_seconds' => 'readIntervalSeconds',
         'hidden_drafts' => 'hiddenDrafts',
         'hidden_drafts_by_page' => 'hiddenDraftsByPage',
+        'hidden_drafts_by_kind' => 'hiddenDraftsByKind',
         'hidden_pull_requests' => 'hiddenPullRequests',
         'forges' => 'forges',
         'shared_failure' => 'sharedFailure',
@@ -263,12 +275,15 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'ignored_titles_set' => 'setIgnoredTitlesSet',
         'first_refresh_done' => 'setFirstRefreshDone',
         'nav_counts' => 'setNavCounts',
+        'counts_by_kind' => 'setCountsByKind',
         'main_branch_page' => 'setMainBranchPage',
+        'main_branches' => 'setMainBranches',
         'generated_at' => 'setGeneratedAt',
         'recently_started' => 'setRecentlyStarted',
         'read_interval_seconds' => 'setReadIntervalSeconds',
         'hidden_drafts' => 'setHiddenDrafts',
         'hidden_drafts_by_page' => 'setHiddenDraftsByPage',
+        'hidden_drafts_by_kind' => 'setHiddenDraftsByKind',
         'hidden_pull_requests' => 'setHiddenPullRequests',
         'forges' => 'setForges',
         'shared_failure' => 'setSharedFailure',
@@ -292,12 +307,15 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'ignored_titles_set' => 'getIgnoredTitlesSet',
         'first_refresh_done' => 'getFirstRefreshDone',
         'nav_counts' => 'getNavCounts',
+        'counts_by_kind' => 'getCountsByKind',
         'main_branch_page' => 'getMainBranchPage',
+        'main_branches' => 'getMainBranches',
         'generated_at' => 'getGeneratedAt',
         'recently_started' => 'getRecentlyStarted',
         'read_interval_seconds' => 'getReadIntervalSeconds',
         'hidden_drafts' => 'getHiddenDrafts',
         'hidden_drafts_by_page' => 'getHiddenDraftsByPage',
+        'hidden_drafts_by_kind' => 'getHiddenDraftsByKind',
         'hidden_pull_requests' => 'getHiddenPullRequests',
         'forges' => 'getForges',
         'shared_failure' => 'getSharedFailure',
@@ -372,12 +390,15 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('ignored_titles_set', $data ?? [], null);
         $this->setIfExists('first_refresh_done', $data ?? [], null);
         $this->setIfExists('nav_counts', $data ?? [], null);
+        $this->setIfExists('counts_by_kind', $data ?? [], null);
         $this->setIfExists('main_branch_page', $data ?? [], null);
+        $this->setIfExists('main_branches', $data ?? [], null);
         $this->setIfExists('generated_at', $data ?? [], null);
         $this->setIfExists('recently_started', $data ?? [], null);
         $this->setIfExists('read_interval_seconds', $data ?? [], null);
         $this->setIfExists('hidden_drafts', $data ?? [], null);
         $this->setIfExists('hidden_drafts_by_page', $data ?? [], null);
+        $this->setIfExists('hidden_drafts_by_kind', $data ?? [], null);
         $this->setIfExists('hidden_pull_requests', $data ?? [], null);
         $this->setIfExists('forges', $data ?? [], null);
         $this->setIfExists('shared_failure', $data ?? [], null);
@@ -717,6 +738,33 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets counts_by_kind
+     *
+     * @return \ForgeDashboard\Generated\Model\CountsByKind|null
+     */
+    public function getCountsByKind()
+    {
+        return $this->container['counts_by_kind'];
+    }
+
+    /**
+     * Sets counts_by_kind
+     *
+     * @param \ForgeDashboard\Generated\Model\CountsByKind|null $counts_by_kind counts_by_kind
+     *
+     * @return self
+     */
+    public function setCountsByKind($counts_by_kind)
+    {
+        if (is_null($counts_by_kind)) {
+            throw new \InvalidArgumentException('non-nullable counts_by_kind cannot be null');
+        }
+        $this->container['counts_by_kind'] = $counts_by_kind;
+
+        return $this;
+    }
+
+    /**
      * Gets main_branch_page
      *
      * @return \ForgeDashboard\Generated\Model\MainBranches
@@ -729,7 +777,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets main_branch_page
      *
-     * @param \ForgeDashboard\Generated\Model\MainBranches $main_branch_page What `GET /api/v1/main-branches` answers, from the same snapshot and with the same ignore list, so the Main branches page redraws from the message every other page reads. It reads the endpoint itself only while the stream is down or just back. Always present.
+     * @param \ForgeDashboard\Generated\Model\MainBranches $main_branch_page `mainBranches` under an older name, kept while an open page still reads it. A new client reads `mainBranches`. The MCP `get_dashboard` tool leaves it out.
      *
      * @return self
      */
@@ -739,6 +787,33 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable main_branch_page cannot be null');
         }
         $this->container['main_branch_page'] = $main_branch_page;
+
+        return $this;
+    }
+
+    /**
+     * Gets main_branches
+     *
+     * @return \ForgeDashboard\Generated\Model\MainBranches|null
+     */
+    public function getMainBranches()
+    {
+        return $this->container['main_branches'];
+    }
+
+    /**
+     * Sets main_branches
+     *
+     * @param \ForgeDashboard\Generated\Model\MainBranches|null $main_branches What `GET /api/v1/main-branches` answers, from the same snapshot and with the same ignore list, so the Main branches page redraws from the message every other page reads. It reads the endpoint itself only while the stream is down or just back. Always present.
+     *
+     * @return self
+     */
+    public function setMainBranches($main_branches)
+    {
+        if (is_null($main_branches)) {
+            throw new \InvalidArgumentException('non-nullable main_branches cannot be null');
+        }
+        $this->container['main_branches'] = $main_branches;
 
         return $this;
     }
@@ -882,6 +957,33 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable hidden_drafts_by_page cannot be null');
         }
         $this->container['hidden_drafts_by_page'] = $hidden_drafts_by_page;
+
+        return $this;
+    }
+
+    /**
+     * Gets hidden_drafts_by_kind
+     *
+     * @return \ForgeDashboard\Generated\Model\HiddenDraftsByKind|null
+     */
+    public function getHiddenDraftsByKind()
+    {
+        return $this->container['hidden_drafts_by_kind'];
+    }
+
+    /**
+     * Sets hidden_drafts_by_kind
+     *
+     * @param \ForgeDashboard\Generated\Model\HiddenDraftsByKind|null $hidden_drafts_by_kind `hiddenDrafts` split by pull request `kind`, so a client works out where each draft would show.
+     *
+     * @return self
+     */
+    public function setHiddenDraftsByKind($hidden_drafts_by_kind)
+    {
+        if (is_null($hidden_drafts_by_kind)) {
+            throw new \InvalidArgumentException('non-nullable hidden_drafts_by_kind cannot be null');
+        }
+        $this->container['hidden_drafts_by_kind'] = $hidden_drafts_by_kind;
 
         return $this;
     }
