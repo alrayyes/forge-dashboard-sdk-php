@@ -61,7 +61,8 @@ class PullRequestMergeRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'forge' => '\ForgeDashboard\Generated\Model\Forge',
         'full_name' => 'string',
         'number' => 'int',
-        'delete_branch' => 'bool'
+        'delete_branch' => 'bool',
+        'expected_head_sha' => 'string'
     ];
 
     /**
@@ -75,7 +76,8 @@ class PullRequestMergeRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'forge' => null,
         'full_name' => null,
         'number' => null,
-        'delete_branch' => null
+        'delete_branch' => null,
+        'expected_head_sha' => null
     ];
 
     /**
@@ -87,7 +89,8 @@ class PullRequestMergeRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'forge' => false,
         'full_name' => false,
         'number' => false,
-        'delete_branch' => false
+        'delete_branch' => false,
+        'expected_head_sha' => false
     ];
 
     /**
@@ -179,7 +182,8 @@ class PullRequestMergeRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'forge' => 'forge',
         'full_name' => 'fullName',
         'number' => 'number',
-        'delete_branch' => 'deleteBranch'
+        'delete_branch' => 'deleteBranch',
+        'expected_head_sha' => 'expectedHeadSha'
     ];
 
     /**
@@ -191,7 +195,8 @@ class PullRequestMergeRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'forge' => 'setForge',
         'full_name' => 'setFullName',
         'number' => 'setNumber',
-        'delete_branch' => 'setDeleteBranch'
+        'delete_branch' => 'setDeleteBranch',
+        'expected_head_sha' => 'setExpectedHeadSha'
     ];
 
     /**
@@ -203,7 +208,8 @@ class PullRequestMergeRequest implements ModelInterface, ArrayAccess, \JsonSeria
         'forge' => 'getForge',
         'full_name' => 'getFullName',
         'number' => 'getNumber',
-        'delete_branch' => 'getDeleteBranch'
+        'delete_branch' => 'getDeleteBranch',
+        'expected_head_sha' => 'getExpectedHeadSha'
     ];
 
     /**
@@ -267,6 +273,7 @@ class PullRequestMergeRequest implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('full_name', $data ?? [], null);
         $this->setIfExists('number', $data ?? [], null);
         $this->setIfExists('delete_branch', $data ?? [], false);
+        $this->setIfExists('expected_head_sha', $data ?? [], null);
     }
 
     /**
@@ -311,6 +318,10 @@ class PullRequestMergeRequest implements ModelInterface, ArrayAccess, \JsonSeria
         }
         if (($this->container['number'] > 2147483647)) {
             $invalidProperties[] = "invalid value for 'number', must be smaller than or equal to 2147483647.";
+        }
+
+        if (!is_null($this->container['expected_head_sha']) && (mb_strlen($this->container['expected_head_sha']) > 64)) {
+            $invalidProperties[] = "invalid value for 'expected_head_sha', the character length must be smaller than or equal to 64.";
         }
 
         return $invalidProperties;
@@ -440,6 +451,37 @@ class PullRequestMergeRequest implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable delete_branch cannot be null');
         }
         $this->container['delete_branch'] = $delete_branch;
+
+        return $this;
+    }
+
+    /**
+     * Gets expected_head_sha
+     *
+     * @return string|null
+     */
+    public function getExpectedHeadSha()
+    {
+        return $this->container['expected_head_sha'];
+    }
+
+    /**
+     * Sets expected_head_sha
+     *
+     * @param string|null $expected_head_sha The `PullRequest.headSha` the caller looked at, in full. When the head is a different commit, nothing is merged and the answer is 409 `head_moved`. Left out or empty, the current head is merged.
+     *
+     * @return self
+     */
+    public function setExpectedHeadSha($expected_head_sha)
+    {
+        if (is_null($expected_head_sha)) {
+            throw new \InvalidArgumentException('non-nullable expected_head_sha cannot be null');
+        }
+        if ((mb_strlen($expected_head_sha) > 64)) {
+            throw new \InvalidArgumentException('invalid length for $expected_head_sha when calling PullRequestMergeRequest., must be smaller than or equal to 64.');
+        }
+
+        $this->container['expected_head_sha'] = $expected_head_sha;
 
         return $this;
     }

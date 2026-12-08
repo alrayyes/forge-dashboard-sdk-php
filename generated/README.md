@@ -269,6 +269,7 @@ Class | Method | HTTP request | Description
 - [MainBranches](docs/Model/MainBranches.md)
 - [MentionedIssue](docs/Model/MentionedIssue.md)
 - [MergeStatus](docs/Model/MergeStatus.md)
+- [Milestone](docs/Model/Milestone.md)
 - [NavCounts](docs/Model/NavCounts.md)
 - [NavIssueCount](docs/Model/NavIssueCount.md)
 - [NavPullRequestCount](docs/Model/NavPullRequestCount.md)
