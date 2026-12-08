@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * CheckCounts Class Doc Comment
  *
  * @category Class
- * @description How many checks are in each state, so a client can say how far a pipeline is without opening it. It is on every pull request and on every default branch, for a passed, a failed and a running pipeline alike. The server tallies them from what it already reads to work out the overall state, so they cost no request. Always present, all zero when there are no checks.  &#x60;waiting&#x60; is a check that has not started: queued, or pending where the forge doesn&#39;t tell queued from running. A failed pipeline can still have checks running or waiting, and says so. A pull request&#39;s counts agree with its &#x60;ci&#x60;: one whose &#x60;ci&#x60; is &#x60;pending&#x60; has &#x60;failed&#x60; at 0, and one whose &#x60;ci&#x60; is &#x60;success&#x60; has nothing running, waiting or failed. On a pull request or branch a cancelled run and a run held for approval have counts of their own, &#x60;cancelled&#x60; and &#x60;held&#x60;, and are never in &#x60;failed&#x60;: a push or a concurrency group superseded a cancelled run, and the overall state does not read it as a failure while others still run. On a GitHub pull request, a cancelled run is in no count and not in the pipeline&#39;s list when a later run of the same workflow, started by the same event, has a check of the same name that passed, failed or is not finished. A held run is also said by &#x60;awaitingWorkflowApproval&#x60;. Every check the pipeline lists is in exactly one count, so the counts add up to the jobs the pipeline lists, on a pull request and a default branch alike. A failed branch can have a &#x60;failed&#x60; of 0 when a held or cancelled run is what failed it. A timed-out or stale check counts as &#x60;failed&#x60;, a skipped, neutral or bare completed one as &#x60;passed&#x60;, on Forgejo too.  &#x60;unknown&#x60; is how many checks are in a state the server cannot grade: a status or conclusion the forge added after the server was written. It is none of the others, so a check nobody can name is not hidden in a count that means something. A pull request or branch whose only odd check is unknown is neither failing nor passing: a branch that would read &#x60;passed&#x60; reads &#x60;running&#x60; while one is present. The server always sends it; a client that may talk to an older server reads a missing one as zero.  &#x60;skipped&#x60; is a newer field and says how many of the &#x60;passed&#x60; checks were skipped. It never exceeds &#x60;passed&#x60;: it is inside &#x60;passed&#x60;, not beside it, so &#x60;passed&#x60; still counts every check that needs nothing more and the counts still add up to the checks the pipeline lists, on a pull request and a default branch alike. The server always sends it, which is why it is required; a client that may talk to an older server may read a missing one as zero. A neutral or bare completed check is passed without being skipped. A client that draws the two side by side must subtract &#x60;skipped&#x60; from &#x60;passed&#x60; for the passed figure, or a skipped check is counted twice, and a pipeline where every passed check was skipped can read as skipped.  On GitHub the counts come from the same rollup as the overall state, for a pull request and a branch alike; on Forgejo a pull request counts the statuses of the combined commit status, which only say pending, and takes the running ones out of the pending count by reading the jobs of the commit&#39;s runs that are still going. A pending status of a job in a run that has failed is no wait: its needs failed, so Forgejo leaves it blocked and nothing will start it, and it counts as &#x60;notStarted&#x60;, not &#x60;waiting&#x60;. A default branch counts the jobs of the workflow runs of the newest commit that has one, where a running job is &#x60;running&#x60;, a queued one &#x60;waiting&#x60;, and a blocked one &#x60;waiting&#x60; unless its run has failed. A run whose jobs can&#39;t be read counts as one check by its own status. Forgejo answers the statuses a page at a time, and when the server can&#39;t read them all (a page fails, or there are more pages than it will walk) a pull request&#39;s counts start from zero rather than an undercount of the statuses. Jobs of a running run that have no status are still added, so the result can be zero or a small partial count. When GitHub&#39;s rollup of a pull request is of an earlier commit than the head (a push still being processed), the counts are zero too. GitHub&#39;s unauthenticated fallback has no such counts, so there they are all zero.  So the total is not always the number of checks the head has. It can be zero or too small while checks exist. It can also grow during a run, on both forges, as checks that did not exist yet appear: GitHub&#39;s rollup says nothing about checks still to be created. Only Forgejo flags this, with &#x60;checksIncomplete&#x60;; GitHub&#39;s is always false. A client shows the counts as numbers, such as \&quot;12 of 44 checks done\&quot;, and doesn&#39;t turn them into a percentage or a progress bar that could move backwards or sit at zero.
+ * @description How many checks are in each state, so a client can say how far a pipeline is without opening it. It is on every pull request and on every default branch, for a passed, a failed and a running pipeline alike. The server tallies them from what it already reads to work out the overall state, so they cost no request. Always present, all zero when there are no checks.  &#x60;waiting&#x60; is a check that has not started: queued, or pending where the forge doesn&#39;t tell queued from running. A failed pipeline can still have checks running or waiting, and says so. A pull request&#39;s counts agree with its &#x60;ci&#x60;: one whose &#x60;ci&#x60; is &#x60;pending&#x60; has &#x60;failed&#x60; at 0, and one whose &#x60;ci&#x60; is &#x60;success&#x60; has nothing running, waiting or failed. On a pull request or branch a cancelled run and a run held for approval have counts of their own, &#x60;cancelled&#x60; and &#x60;held&#x60;, and are never in &#x60;failed&#x60;: a push or a concurrency group superseded a cancelled run, and the overall state does not read it as a failure while others still run. On a GitHub pull request, a cancelled run is in no count and not in the pipeline&#39;s list when a later run of the same workflow, started by the same event, has a check of the same name that passed, failed or is not finished. A held run is also said by &#x60;awaitingWorkflowApproval&#x60;. Every check the pipeline lists is in exactly one count, so the counts add up to the jobs the pipeline lists, on a pull request and a default branch alike. A failed branch can have a &#x60;failed&#x60; of 0 when a held or cancelled run is what failed it. A timed-out or stale check counts as &#x60;failed&#x60;, a skipped, neutral or bare completed one as &#x60;passed&#x60;, on Forgejo too.  &#x60;unknown&#x60; is how many checks are in a state the server cannot grade: a status or conclusion the forge added after the server was written. It is none of the others, so a check nobody can name is not hidden in a count that means something. A pull request or branch whose only odd check is unknown is neither failing nor passing: a branch that would read &#x60;passed&#x60; reads &#x60;running&#x60; while one is present. The server always sends it; a client that may talk to an older server reads a missing one as zero.  &#x60;skipped&#x60; is a newer field and says how many of the &#x60;passed&#x60; checks were skipped. It never exceeds &#x60;passed&#x60;: it is inside &#x60;passed&#x60;, not beside it, so &#x60;passed&#x60; still counts every check that needs nothing more and the counts still add up to the checks the pipeline lists, on a pull request and a default branch alike. The server always sends it, which is why it is required; a client that may talk to an older server may read a missing one as zero. A neutral or bare completed check is passed without being skipped. A client that draws the two side by side must subtract &#x60;skipped&#x60; from &#x60;passed&#x60; for the passed figure, or a skipped check is counted twice, and a pipeline where every passed check was skipped can read as skipped.  &#x60;queued&#x60; says how many of the &#x60;waiting&#x60; checks are known not to have started. It never exceeds &#x60;waiting&#x60;: it is inside &#x60;waiting&#x60;, as &#x60;skipped&#x60; is inside &#x60;passed&#x60;, so it adds nothing to the total. A waiting check outside it may be queued or running, and a required check nothing has reported is never in it. On GitHub it counts check runs that are queued, pending, waiting or requested, not pending or expected commit statuses. On Forgejo it counts the jobs that their own status, or their run&#39;s, says are waiting or blocked, not a pending status from external CI or a job that can&#39;t be read.  On GitHub the counts come from the same rollup as the overall state, for a pull request and a branch alike; on Forgejo a pull request counts the statuses of the combined commit status, which only say pending, and takes the running ones out of the pending count by reading the jobs of the commit&#39;s runs that are still going. A pending status of a job in a run that has failed is no wait: its needs failed, so Forgejo leaves it blocked and nothing will start it, and it counts as &#x60;notStarted&#x60;, not &#x60;waiting&#x60;. A default branch counts the jobs of the workflow runs of the newest commit that has one, where a running job is &#x60;running&#x60;, a queued one &#x60;waiting&#x60;, and a blocked one &#x60;waiting&#x60; unless its run has failed. A run whose jobs can&#39;t be read counts as one check by its own status. Forgejo answers the statuses a page at a time, and when the server can&#39;t read them all (a page fails, or there are more pages than it will walk) a pull request&#39;s counts start from zero rather than an undercount of the statuses. Jobs of a running run that have no status are still added, so the result can be zero or a small partial count. When GitHub&#39;s rollup of a pull request is of an earlier commit than the head (a push still being processed), the counts are zero too. GitHub&#39;s unauthenticated fallback has no such counts, so there they are all zero.  So the total is not always the number of checks the head has. It can be zero or too small while checks exist. It can also grow during a run, on both forges, as checks that did not exist yet appear: GitHub&#39;s rollup says nothing about checks still to be created. Only Forgejo flags this, with &#x60;checksIncomplete&#x60;; GitHub&#39;s is always false. A client shows the counts as numbers, such as \&quot;12 of 44 checks done\&quot;, and doesn&#39;t turn them into a percentage or a progress bar that could move backwards or sit at zero.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -62,6 +62,7 @@ class CheckCounts implements ModelInterface, ArrayAccess, \JsonSerializable
         'running' => 'int',
         'waiting' => 'int',
         'failed' => 'int',
+        'queued' => 'int',
         'skipped' => 'int',
         'unknown' => 'int',
         'cancelled' => 'int',
@@ -81,6 +82,7 @@ class CheckCounts implements ModelInterface, ArrayAccess, \JsonSerializable
         'running' => null,
         'waiting' => null,
         'failed' => null,
+        'queued' => null,
         'skipped' => null,
         'unknown' => null,
         'cancelled' => null,
@@ -98,6 +100,7 @@ class CheckCounts implements ModelInterface, ArrayAccess, \JsonSerializable
         'running' => false,
         'waiting' => false,
         'failed' => false,
+        'queued' => false,
         'skipped' => false,
         'unknown' => false,
         'cancelled' => false,
@@ -195,6 +198,7 @@ class CheckCounts implements ModelInterface, ArrayAccess, \JsonSerializable
         'running' => 'running',
         'waiting' => 'waiting',
         'failed' => 'failed',
+        'queued' => 'queued',
         'skipped' => 'skipped',
         'unknown' => 'unknown',
         'cancelled' => 'cancelled',
@@ -212,6 +216,7 @@ class CheckCounts implements ModelInterface, ArrayAccess, \JsonSerializable
         'running' => 'setRunning',
         'waiting' => 'setWaiting',
         'failed' => 'setFailed',
+        'queued' => 'setQueued',
         'skipped' => 'setSkipped',
         'unknown' => 'setUnknown',
         'cancelled' => 'setCancelled',
@@ -229,6 +234,7 @@ class CheckCounts implements ModelInterface, ArrayAccess, \JsonSerializable
         'running' => 'getRunning',
         'waiting' => 'getWaiting',
         'failed' => 'getFailed',
+        'queued' => 'getQueued',
         'skipped' => 'getSkipped',
         'unknown' => 'getUnknown',
         'cancelled' => 'getCancelled',
@@ -297,6 +303,7 @@ class CheckCounts implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('running', $data ?? [], null);
         $this->setIfExists('waiting', $data ?? [], null);
         $this->setIfExists('failed', $data ?? [], null);
+        $this->setIfExists('queued', $data ?? [], null);
         $this->setIfExists('skipped', $data ?? [], null);
         $this->setIfExists('unknown', $data ?? [], null);
         $this->setIfExists('cancelled', $data ?? [], null);
@@ -357,6 +364,10 @@ class CheckCounts implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if (($this->container['failed'] < 0)) {
             $invalidProperties[] = "invalid value for 'failed', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['queued']) && ($this->container['queued'] < 0)) {
+            $invalidProperties[] = "invalid value for 'queued', must be bigger than or equal to 0.";
         }
 
         if ($this->container['skipped'] === null) {
@@ -520,6 +531,37 @@ class CheckCounts implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['failed'] = $failed;
+
+        return $this;
+    }
+
+    /**
+     * Gets queued
+     *
+     * @return int|null
+     */
+    public function getQueued()
+    {
+        return $this->container['queued'];
+    }
+
+    /**
+     * Sets queued
+     *
+     * @param int|null $queued How many of the `waiting` checks are known not to have started. Never more than `waiting`. Absent when none are. A newer field, so a client treats a missing one as 0.
+     *
+     * @return self
+     */
+    public function setQueued($queued)
+    {
+        if (is_null($queued)) {
+            throw new \InvalidArgumentException('non-nullable queued cannot be null');
+        }
+        if (($queued < 0)) {
+            throw new \InvalidArgumentException('invalid value for $queued when calling CheckCounts., must be bigger than or equal to 0.');
+        }
+
+        $this->container['queued'] = $queued;
 
         return $this;
     }
