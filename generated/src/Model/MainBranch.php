@@ -72,7 +72,8 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => '\ForgeDashboard\Generated\Model\MainBranchRun[]',
         'latest_release' => '\ForgeDashboard\Generated\Model\MainBranchRelease',
         'stale_since' => '\DateTime',
-        'advisories' => '\ForgeDashboard\Generated\Model\Advisories'
+        'advisories' => '\ForgeDashboard\Generated\Model\Advisories',
+        'rechecking' => 'bool'
     ];
 
     /**
@@ -97,7 +98,8 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => null,
         'latest_release' => null,
         'stale_since' => 'date-time',
-        'advisories' => null
+        'advisories' => null,
+        'rechecking' => null
     ];
 
     /**
@@ -120,7 +122,8 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => false,
         'latest_release' => true,
         'stale_since' => true,
-        'advisories' => false
+        'advisories' => false,
+        'rechecking' => false
     ];
 
     /**
@@ -223,7 +226,8 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => 'runs',
         'latest_release' => 'latestRelease',
         'stale_since' => 'staleSince',
-        'advisories' => 'advisories'
+        'advisories' => 'advisories',
+        'rechecking' => 'rechecking'
     ];
 
     /**
@@ -246,7 +250,8 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => 'setRuns',
         'latest_release' => 'setLatestRelease',
         'stale_since' => 'setStaleSince',
-        'advisories' => 'setAdvisories'
+        'advisories' => 'setAdvisories',
+        'rechecking' => 'setRechecking'
     ];
 
     /**
@@ -269,7 +274,8 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => 'getRuns',
         'latest_release' => 'getLatestRelease',
         'stale_since' => 'getStaleSince',
-        'advisories' => 'getAdvisories'
+        'advisories' => 'getAdvisories',
+        'rechecking' => 'getRechecking'
     ];
 
     /**
@@ -344,6 +350,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('latest_release', $data ?? [], null);
         $this->setIfExists('stale_since', $data ?? [], null);
         $this->setIfExists('advisories', $data ?? [], null);
+        $this->setIfExists('rechecking', $data ?? [], null);
     }
 
     /**
@@ -871,6 +878,33 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable advisories cannot be null');
         }
         $this->container['advisories'] = $advisories;
+
+        return $this;
+    }
+
+    /**
+     * Gets rechecking
+     *
+     * @return bool|null
+     */
+    public function getRechecking()
+    {
+        return $this->container['rechecking'];
+    }
+
+    /**
+     * Sets rechecking
+     *
+     * @param bool|null $rechecking True while `status` and `checks` were read before a check delivery the server trusts said they moved, and the branch is being read again. Those values are not guessed from the delivery; a client shouldn't present them as final. A fact only; the client decides how to say it. Left out when false, and ends when the read arrives or five minutes after the first delivery.
+     *
+     * @return self
+     */
+    public function setRechecking($rechecking)
+    {
+        if (is_null($rechecking)) {
+            throw new \InvalidArgumentException('non-nullable rechecking cannot be null');
+        }
+        $this->container['rechecking'] = $rechecking;
 
         return $this;
     }
