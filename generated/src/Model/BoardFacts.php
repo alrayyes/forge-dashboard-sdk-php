@@ -436,6 +436,9 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['nav_counts'] === null) {
             $invalidProperties[] = "'nav_counts' can't be null";
         }
+        if ($this->container['counts_by_kind'] === null) {
+            $invalidProperties[] = "'counts_by_kind' can't be null";
+        }
         if ($this->container['repos'] === null) {
             $invalidProperties[] = "'repos' can't be null";
         }
@@ -448,6 +451,9 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if ($this->container['hidden_drafts_by_page'] === null) {
             $invalidProperties[] = "'hidden_drafts_by_page' can't be null";
+        }
+        if ($this->container['hidden_drafts_by_kind'] === null) {
+            $invalidProperties[] = "'hidden_drafts_by_kind' can't be null";
         }
         if ($this->container['hidden_pull_requests'] === null) {
             $invalidProperties[] = "'hidden_pull_requests' can't be null";
@@ -737,7 +743,7 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets counts_by_kind
      *
-     * @return \ForgeDashboard\Generated\Model\CountsByKind|null
+     * @return \ForgeDashboard\Generated\Model\CountsByKind
      */
     public function getCountsByKind()
     {
@@ -747,7 +753,7 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets counts_by_kind
      *
-     * @param \ForgeDashboard\Generated\Model\CountsByKind|null $counts_by_kind counts_by_kind
+     * @param \ForgeDashboard\Generated\Model\CountsByKind $counts_by_kind counts_by_kind
      *
      * @return self
      */
@@ -876,7 +882,7 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets hidden_drafts_by_kind
      *
-     * @return \ForgeDashboard\Generated\Model\HiddenDraftsByKind|null
+     * @return \ForgeDashboard\Generated\Model\HiddenDraftsByKind
      */
     public function getHiddenDraftsByKind()
     {
@@ -886,7 +892,7 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets hidden_drafts_by_kind
      *
-     * @param \ForgeDashboard\Generated\Model\HiddenDraftsByKind|null $hidden_drafts_by_kind hidden_drafts_by_kind
+     * @param \ForgeDashboard\Generated\Model\HiddenDraftsByKind $hidden_drafts_by_kind hidden_drafts_by_kind
      *
      * @return self
      */
