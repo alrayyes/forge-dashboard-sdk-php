@@ -192,6 +192,7 @@ Class | Method | HTTP request | Description
 - [APITokenCreateRequest](docs/Model/APITokenCreateRequest.md)
 - [APITokenCreateResponse](docs/Model/APITokenCreateResponse.md)
 - [ActionError](docs/Model/ActionError.md)
+- [ActionLock](docs/Model/ActionLock.md)
 - [Advisories](docs/Model/Advisories.md)
 - [AdvisoryCVSS](docs/Model/AdvisoryCVSS.md)
 - [AdvisoryEPSS](docs/Model/AdvisoryEPSS.md)

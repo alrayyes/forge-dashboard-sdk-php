@@ -23,6 +23,7 @@ src/Model/APIToken.php
 src/Model/APITokenCreateRequest.php
 src/Model/APITokenCreateResponse.php
 src/Model/ActionError.php
+src/Model/ActionLock.php
 src/Model/Advisories.php
 src/Model/AdvisoryCVSS.php
 src/Model/AdvisoryEPSS.php

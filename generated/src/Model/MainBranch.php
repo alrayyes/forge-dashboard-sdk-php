@@ -827,7 +827,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets stale_since
      *
-     * @param \DateTime|null $stale_since Set when this row is the last known one because its forge couldn't be read or its rate limit is spent: the time it was last fetched. Null otherwise. A client offers no write on a stale row.
+     * @param \DateTime|null $stale_since Set when this row is the last known one because its forge, its installation or its repository couldn't be read, or the rate limit is spent: the time it was last fetched. Null otherwise. The forge's `actionLock` covers the forge as a whole. A row can be stale while `actionLock` is absent, such as when one installation failed, so its absence is not permission to write to a stale row's repository.
      *
      * @return self
      */
