@@ -315,7 +315,7 @@ class WebhookFactStats implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets since
      *
-     * @param \DateTime $since When counting began, which is when the server last started.
+     * @param \DateTime $since When the oldest count reported began, or when the server started if there is none.
      *
      * @return self
      */
