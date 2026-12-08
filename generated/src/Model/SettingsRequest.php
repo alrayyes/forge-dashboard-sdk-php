@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * SettingsRequest Class Doc Comment
  *
  * @category Class
- * @description Replaces the signed-in user&#39;s saved GitHub/Forgejo configuration. A blank &#x60;githubToken&#x60; or &#x60;forgejoToken&#x60; keeps whatever token is already saved for that forge rather than clearing it — this is the only way to update the username fields without having to resubmit a token you don&#39;t want to re-paste. An omitted &#x60;renovateAuthors&#x60; keeps the saved list too. A user can have several GitHub App installations saved, and a client may not have read the latest list, so a save says what it changes: previousGithubAppInstallationId is the ID the client last saw saved, and githubAppInstallationId the one it wants in its place. When the two are equal, an omitted one counting as 0, no installation changes. When they differ, the previous one is removed, if it is still saved, and no other. Then the new one, unless it is 0 or already saved, enabled or suspended, is added as the first. Sending the same save again changes nothing more. Adding an installation is rejected (400) if the server has no GitHub App configured (see SettingsResponse.githubAppConfigured). Theme isn&#39;t settable here at all — see PUT /api/v1/settings/theme.
+ * @description Changes the signed-in user&#39;s saved GitHub/Forgejo configuration. A property left out keeps what is saved, and an empty value clears it, except a blank &#x60;githubToken&#x60; or &#x60;forgejoToken&#x60;, which keeps the saved token. A user can have several GitHub App installations saved, and a client may not have read the latest list, so a save says what it changes: previousGithubAppInstallationId is the ID the client last saw saved, and githubAppInstallationId the one it wants in its place. When githubAppInstallationId is omitted, or the two are equal (an omitted previous one counting as 0), no installation changes. When they differ, the previous one is removed, if it is still saved, and no other. Then the new one, unless it is 0 or already saved, enabled or suspended, is added as the first. Sending the same save again changes nothing more. Adding an installation is rejected (400) if the server has no GitHub App configured (see SettingsResponse.githubAppConfigured). Theme isn&#39;t settable here at all — see PUT /api/v1/settings/theme.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -98,17 +98,17 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'github_token' => false,
-        'github_username' => false,
-        'github_app_installation_id' => false,
-        'previous_github_app_installation_id' => false,
-        'forgejo_url' => false,
-        'forgejo_token' => false,
-        'forgejo_username' => false,
-        'renovate_rebase_label' => false,
-        'renovate_authors' => false,
-        'hide_dependency_dashboard' => false,
-        'ignored_titles' => false
+        'github_token' => true,
+        'github_username' => true,
+        'github_app_installation_id' => true,
+        'previous_github_app_installation_id' => true,
+        'forgejo_url' => true,
+        'forgejo_token' => true,
+        'forgejo_username' => true,
+        'renovate_rebase_label' => true,
+        'renovate_authors' => true,
+        'hide_dependency_dashboard' => true,
+        'ignored_titles' => true
     ];
 
     /**
@@ -428,9 +428,16 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setGithubToken($github_token)
     {
         if (is_null($github_token)) {
-            throw new \InvalidArgumentException('non-nullable github_token cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'github_token');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('github_token', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((mb_strlen($github_token) > 512)) {
+        if (!is_null($github_token) && (mb_strlen($github_token) > 512)) {
             throw new \InvalidArgumentException('invalid length for $github_token when calling SettingsRequest., must be smaller than or equal to 512.');
         }
 
@@ -459,9 +466,16 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setGithubUsername($github_username)
     {
         if (is_null($github_username)) {
-            throw new \InvalidArgumentException('non-nullable github_username cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'github_username');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('github_username', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((mb_strlen($github_username) > 64)) {
+        if (!is_null($github_username) && (mb_strlen($github_username) > 64)) {
             throw new \InvalidArgumentException('invalid length for $github_username when calling SettingsRequest., must be smaller than or equal to 64.');
         }
 
@@ -483,19 +497,26 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets github_app_installation_id
      *
-     * @param int|null $github_app_installation_id The installation wanted in place of previousGithubAppInstallationId, 0 or omitted for none. On its own 0 removes nothing. A negative or non-integer value is a 400 naming this field, as is one that would add an installation on a server with no GitHub App configured.
+     * @param int|null $github_app_installation_id The installation wanted in place of previousGithubAppInstallationId, 0 for none. Omitted changes no installation. On its own 0 removes nothing. A negative or non-integer value is a 400 naming this field, as is one that would add an installation on a server with no GitHub App configured.
      *
      * @return self
      */
     public function setGithubAppInstallationId($github_app_installation_id)
     {
         if (is_null($github_app_installation_id)) {
-            throw new \InvalidArgumentException('non-nullable github_app_installation_id cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'github_app_installation_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('github_app_installation_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if (($github_app_installation_id > 9007199254740991)) {
+        if (!is_null($github_app_installation_id) && ($github_app_installation_id > 9007199254740991)) {
             throw new \InvalidArgumentException('invalid value for $github_app_installation_id when calling SettingsRequest., must be smaller than or equal to 9007199254740991.');
         }
-        if (($github_app_installation_id < 0)) {
+        if (!is_null($github_app_installation_id) && ($github_app_installation_id < 0)) {
             throw new \InvalidArgumentException('invalid value for $github_app_installation_id when calling SettingsRequest., must be bigger than or equal to 0.');
         }
 
@@ -524,12 +545,19 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setPreviousGithubAppInstallationId($previous_github_app_installation_id)
     {
         if (is_null($previous_github_app_installation_id)) {
-            throw new \InvalidArgumentException('non-nullable previous_github_app_installation_id cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'previous_github_app_installation_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('previous_github_app_installation_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if (($previous_github_app_installation_id > 9007199254740991)) {
+        if (!is_null($previous_github_app_installation_id) && ($previous_github_app_installation_id > 9007199254740991)) {
             throw new \InvalidArgumentException('invalid value for $previous_github_app_installation_id when calling SettingsRequest., must be smaller than or equal to 9007199254740991.');
         }
-        if (($previous_github_app_installation_id < 0)) {
+        if (!is_null($previous_github_app_installation_id) && ($previous_github_app_installation_id < 0)) {
             throw new \InvalidArgumentException('invalid value for $previous_github_app_installation_id when calling SettingsRequest., must be bigger than or equal to 0.');
         }
 
@@ -558,9 +586,16 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setForgejoUrl($forgejo_url)
     {
         if (is_null($forgejo_url)) {
-            throw new \InvalidArgumentException('non-nullable forgejo_url cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'forgejo_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('forgejo_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((mb_strlen($forgejo_url) > 2048)) {
+        if (!is_null($forgejo_url) && (mb_strlen($forgejo_url) > 2048)) {
             throw new \InvalidArgumentException('invalid length for $forgejo_url when calling SettingsRequest., must be smaller than or equal to 2048.');
         }
 
@@ -589,9 +624,16 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setForgejoToken($forgejo_token)
     {
         if (is_null($forgejo_token)) {
-            throw new \InvalidArgumentException('non-nullable forgejo_token cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'forgejo_token');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('forgejo_token', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((mb_strlen($forgejo_token) > 512)) {
+        if (!is_null($forgejo_token) && (mb_strlen($forgejo_token) > 512)) {
             throw new \InvalidArgumentException('invalid length for $forgejo_token when calling SettingsRequest., must be smaller than or equal to 512.');
         }
 
@@ -620,9 +662,16 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setForgejoUsername($forgejo_username)
     {
         if (is_null($forgejo_username)) {
-            throw new \InvalidArgumentException('non-nullable forgejo_username cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'forgejo_username');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('forgejo_username', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((mb_strlen($forgejo_username) > 64)) {
+        if (!is_null($forgejo_username) && (mb_strlen($forgejo_username) > 64)) {
             throw new \InvalidArgumentException('invalid length for $forgejo_username when calling SettingsRequest., must be smaller than or equal to 64.');
         }
 
@@ -651,9 +700,16 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setRenovateRebaseLabel($renovate_rebase_label)
     {
         if (is_null($renovate_rebase_label)) {
-            throw new \InvalidArgumentException('non-nullable renovate_rebase_label cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'renovate_rebase_label');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('renovate_rebase_label', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((mb_strlen($renovate_rebase_label) > 100)) {
+        if (!is_null($renovate_rebase_label) && (mb_strlen($renovate_rebase_label) > 100)) {
             throw new \InvalidArgumentException('invalid length for $renovate_rebase_label when calling SettingsRequest., must be smaller than or equal to 100.');
         }
 
@@ -682,9 +738,16 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setRenovateAuthors($renovate_authors)
     {
         if (is_null($renovate_authors)) {
-            throw new \InvalidArgumentException('non-nullable renovate_authors cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'renovate_authors');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('renovate_authors', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((count($renovate_authors) > 20)) {
+        if (!is_null($renovate_authors) && (count($renovate_authors) > 20)) {
             throw new \InvalidArgumentException('invalid value for $renovate_authors when calling SettingsRequest., number of items must be less than or equal to 20.');
         }
         $this->container['renovate_authors'] = $renovate_authors;
@@ -705,14 +768,21 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets hide_dependency_dashboard
      *
-     * @param bool|null $hide_dependency_dashboard Replaces the saved choice; omitted means false, so a form sends it on every save. See SettingsResponse.hideDependencyDashboard.
+     * @param bool|null $hide_dependency_dashboard Replaces the saved choice; omitting the property keeps it. See SettingsResponse.hideDependencyDashboard.
      *
      * @return self
      */
     public function setHideDependencyDashboard($hide_dependency_dashboard)
     {
         if (is_null($hide_dependency_dashboard)) {
-            throw new \InvalidArgumentException('non-nullable hide_dependency_dashboard cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'hide_dependency_dashboard');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('hide_dependency_dashboard', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['hide_dependency_dashboard'] = $hide_dependency_dashboard;
 
@@ -732,16 +802,23 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets ignored_titles
      *
-     * @param string[]|null $ignored_titles Replaces the saved list; omitted or empty clears it. Entries are trimmed; blanks and repeats (ignoring case) are dropped. Each must compile as a Go RE2 regular expression: one that does not is a 400 naming `ignoredTitles` and the entry, with the reason in plain words (\"ignoredTitles entry 2, \"(\": missing closing )\"), and nothing is saved. More than 20 entries, or an entry over 200 characters, is a 400 too. See SettingsResponse.ignoredTitles.
+     * @param string[]|null $ignored_titles Replaces the saved list; an empty one clears it, and omitting the property keeps it. Entries are trimmed; blanks and repeats (ignoring case) are dropped. Each must compile as a Go RE2 regular expression: one that does not is a 400 naming `ignoredTitles` and the entry, with the reason in plain words (\"ignoredTitles entry 2, \"(\": missing closing )\"), and nothing is saved. More than 20 entries, or an entry over 200 characters, is a 400 too. See SettingsResponse.ignoredTitles.
      *
      * @return self
      */
     public function setIgnoredTitles($ignored_titles)
     {
         if (is_null($ignored_titles)) {
-            throw new \InvalidArgumentException('non-nullable ignored_titles cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'ignored_titles');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ignored_titles', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((count($ignored_titles) > 20)) {
+        if (!is_null($ignored_titles) && (count($ignored_titles) > 20)) {
             throw new \InvalidArgumentException('invalid value for $ignored_titles when calling SettingsRequest., number of items must be less than or equal to 20.');
         }
         $this->container['ignored_titles'] = $ignored_titles;
