@@ -645,8 +645,14 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         if ($this->container['nav_counts'] === null) {
             $invalidProperties[] = "'nav_counts' can't be null";
         }
+        if ($this->container['counts_by_kind'] === null) {
+            $invalidProperties[] = "'counts_by_kind' can't be null";
+        }
         if ($this->container['main_branch_page'] === null) {
             $invalidProperties[] = "'main_branch_page' can't be null";
+        }
+        if ($this->container['main_branches'] === null) {
+            $invalidProperties[] = "'main_branches' can't be null";
         }
         if ($this->container['generated_at'] === null) {
             $invalidProperties[] = "'generated_at' can't be null";
@@ -670,6 +676,9 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
 
         if ($this->container['hidden_drafts_by_page'] === null) {
             $invalidProperties[] = "'hidden_drafts_by_page' can't be null";
+        }
+        if ($this->container['hidden_drafts_by_kind'] === null) {
+            $invalidProperties[] = "'hidden_drafts_by_kind' can't be null";
         }
         if ($this->container['hidden_pull_requests'] === null) {
             $invalidProperties[] = "'hidden_pull_requests' can't be null";
@@ -980,7 +989,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets counts_by_kind
      *
-     * @return \ForgeDashboard\Generated\Model\CountsByKind|null
+     * @return \ForgeDashboard\Generated\Model\CountsByKind
      */
     public function getCountsByKind()
     {
@@ -990,7 +999,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets counts_by_kind
      *
-     * @param \ForgeDashboard\Generated\Model\CountsByKind|null $counts_by_kind counts_by_kind
+     * @param \ForgeDashboard\Generated\Model\CountsByKind $counts_by_kind counts_by_kind
      *
      * @return self
      */
@@ -1034,7 +1043,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets main_branches
      *
-     * @return \ForgeDashboard\Generated\Model\MainBranches|null
+     * @return \ForgeDashboard\Generated\Model\MainBranches
      */
     public function getMainBranches()
     {
@@ -1044,7 +1053,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets main_branches
      *
-     * @param \ForgeDashboard\Generated\Model\MainBranches|null $main_branches What `GET /api/v1/main-branches` answers, from the same snapshot and with the same ignore list, so the Main branches page redraws from the message every other page reads. It reads the endpoint itself only while the stream is down or just back. Always present.
+     * @param \ForgeDashboard\Generated\Model\MainBranches $main_branches What `GET /api/v1/main-branches` answers, from the same snapshot and with the same ignore list, so the Main branches page redraws from the message every other page reads. It reads the endpoint itself only while the stream is down or just back. Always present.
      *
      * @return self
      */
@@ -1204,7 +1213,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets hidden_drafts_by_kind
      *
-     * @return \ForgeDashboard\Generated\Model\HiddenDraftsByKind|null
+     * @return \ForgeDashboard\Generated\Model\HiddenDraftsByKind
      */
     public function getHiddenDraftsByKind()
     {
@@ -1214,7 +1223,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets hidden_drafts_by_kind
      *
-     * @param \ForgeDashboard\Generated\Model\HiddenDraftsByKind|null $hidden_drafts_by_kind hidden_drafts_by_kind
+     * @param \ForgeDashboard\Generated\Model\HiddenDraftsByKind $hidden_drafts_by_kind hidden_drafts_by_kind
      *
      * @return self
      */
