@@ -1850,7 +1850,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets rechecking
      *
-     * @param bool|null $rechecking True while `checks`, `ci` and `mergeStatus` were read before a delivery the server trusts said they moved, and the pull request is being read again. A check delivery sets it, and so does a push to the pull request's head branch or a review that states a verdict, once the forge's comparisons of that kind are proven. Those values are not guessed from the delivery; a client shouldn't present them as final. A fact only; the client decides how to say it. Left out when false, and ends when the read arrives or five minutes after the first delivery.
+     * @param bool|null $rechecking True while `checks`, `ci` and `mergeStatus` were read before a delivery the server trusts said they moved, and the pull request is being read again. A check delivery sets it, and so does a push to the pull request's head or base branch or a review that states a verdict, once the forge's comparisons of that kind are proven. Those values are not guessed from the delivery; a client shouldn't present them as final. A fact only; the client decides how to say it. Left out when false, and ends when the read arrives or five minutes after the first delivery.
      *
      * @return self
      */
