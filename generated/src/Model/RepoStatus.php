@@ -593,7 +593,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets visibility
      *
-     * @param string|null $visibility Who can see the repository on its forge, as the forge states it. `internal` exists on GitHub (organisation members only) and on Forgejo (signed-in users only); a Forgejo repository that is neither private nor internal is `public`, and so is one on an old server that sends no `internal` field. Forgejo always answers, so only a GitHub repository whose listing carried no visibility has none: absent, and a client must not read absence as `public`.
+     * @param string|null $visibility Who can see the repository on its forge, as the forge states it. `internal` exists on GitHub (organisation members only) and on Forgejo (signed-in users only); a Forgejo repository that is neither private nor internal is `public`, and so is one on an old server that sends no `internal` field. Forgejo always answers, so only a GitHub repository whose listing carried no visibility has none: absent, and a client must not read absence as `public`. Once the server has seen GitHub's deliveries agree with its reads often enough, one that makes a repository private changes this at once, told in a `board` event. One that makes it public waits for a read.
      *
      * @return self
      */
