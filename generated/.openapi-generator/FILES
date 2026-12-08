@@ -53,6 +53,7 @@ src/Model/CheckStatus.php
 src/Model/CheckSubject.php
 src/Model/ClosingIssue.php
 src/Model/ConnectionAuthorizeResponse.php
+src/Model/CountsByKind.php
 src/Model/Credential.php
 src/Model/Dashboard.php
 src/Model/DetailsBody.php
@@ -82,6 +83,7 @@ src/Model/GitHubAppStatus.php
 src/Model/GitHubAppStatusUrls.php
 src/Model/Health.php
 src/Model/HiddenDraftCounts.php
+src/Model/HiddenDraftsByKind.php
 src/Model/Issue.php
 src/Model/IssueActionRequest.php
 src/Model/IssueCommentRequest.php

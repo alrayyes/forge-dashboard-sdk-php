@@ -67,10 +67,12 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
         'hide_dependency_dashboard' => 'bool',
         'ignored_titles_set' => 'bool',
         'nav_counts' => '\ForgeDashboard\Generated\Model\NavCounts',
+        'counts_by_kind' => '\ForgeDashboard\Generated\Model\CountsByKind',
         'repos' => '\ForgeDashboard\Generated\Model\RepoStatus[]',
         'webhook_origin_problem' => 'string',
         'hidden_drafts' => 'int',
         'hidden_drafts_by_page' => '\ForgeDashboard\Generated\Model\HiddenDraftCounts',
+        'hidden_drafts_by_kind' => '\ForgeDashboard\Generated\Model\HiddenDraftsByKind',
         'hidden_pull_requests' => 'int',
         'auto_merged' => '\ForgeDashboard\Generated\Model\AutoMergedPullRequest[]',
         'queued_actions' => '\ForgeDashboard\Generated\Model\QueuedAction[]',
@@ -95,10 +97,12 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
         'hide_dependency_dashboard' => null,
         'ignored_titles_set' => null,
         'nav_counts' => null,
+        'counts_by_kind' => null,
         'repos' => null,
         'webhook_origin_problem' => null,
         'hidden_drafts' => null,
         'hidden_drafts_by_page' => null,
+        'hidden_drafts_by_kind' => null,
         'hidden_pull_requests' => null,
         'auto_merged' => null,
         'queued_actions' => null,
@@ -121,10 +125,12 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
         'hide_dependency_dashboard' => false,
         'ignored_titles_set' => false,
         'nav_counts' => false,
+        'counts_by_kind' => false,
         'repos' => false,
         'webhook_origin_problem' => false,
         'hidden_drafts' => false,
         'hidden_drafts_by_page' => false,
+        'hidden_drafts_by_kind' => false,
         'hidden_pull_requests' => false,
         'auto_merged' => false,
         'queued_actions' => false,
@@ -227,10 +233,12 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
         'hide_dependency_dashboard' => 'hideDependencyDashboard',
         'ignored_titles_set' => 'ignoredTitlesSet',
         'nav_counts' => 'navCounts',
+        'counts_by_kind' => 'countsByKind',
         'repos' => 'repos',
         'webhook_origin_problem' => 'webhookOriginProblem',
         'hidden_drafts' => 'hiddenDrafts',
         'hidden_drafts_by_page' => 'hiddenDraftsByPage',
+        'hidden_drafts_by_kind' => 'hiddenDraftsByKind',
         'hidden_pull_requests' => 'hiddenPullRequests',
         'auto_merged' => 'autoMerged',
         'queued_actions' => 'queuedActions',
@@ -253,10 +261,12 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
         'hide_dependency_dashboard' => 'setHideDependencyDashboard',
         'ignored_titles_set' => 'setIgnoredTitlesSet',
         'nav_counts' => 'setNavCounts',
+        'counts_by_kind' => 'setCountsByKind',
         'repos' => 'setRepos',
         'webhook_origin_problem' => 'setWebhookOriginProblem',
         'hidden_drafts' => 'setHiddenDrafts',
         'hidden_drafts_by_page' => 'setHiddenDraftsByPage',
+        'hidden_drafts_by_kind' => 'setHiddenDraftsByKind',
         'hidden_pull_requests' => 'setHiddenPullRequests',
         'auto_merged' => 'setAutoMerged',
         'queued_actions' => 'setQueuedActions',
@@ -279,10 +289,12 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
         'hide_dependency_dashboard' => 'getHideDependencyDashboard',
         'ignored_titles_set' => 'getIgnoredTitlesSet',
         'nav_counts' => 'getNavCounts',
+        'counts_by_kind' => 'getCountsByKind',
         'repos' => 'getRepos',
         'webhook_origin_problem' => 'getWebhookOriginProblem',
         'hidden_drafts' => 'getHiddenDrafts',
         'hidden_drafts_by_page' => 'getHiddenDraftsByPage',
+        'hidden_drafts_by_kind' => 'getHiddenDraftsByKind',
         'hidden_pull_requests' => 'getHiddenPullRequests',
         'auto_merged' => 'getAutoMerged',
         'queued_actions' => 'getQueuedActions',
@@ -356,10 +368,12 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('hide_dependency_dashboard', $data ?? [], null);
         $this->setIfExists('ignored_titles_set', $data ?? [], null);
         $this->setIfExists('nav_counts', $data ?? [], null);
+        $this->setIfExists('counts_by_kind', $data ?? [], null);
         $this->setIfExists('repos', $data ?? [], null);
         $this->setIfExists('webhook_origin_problem', $data ?? [], null);
         $this->setIfExists('hidden_drafts', $data ?? [], null);
         $this->setIfExists('hidden_drafts_by_page', $data ?? [], null);
+        $this->setIfExists('hidden_drafts_by_kind', $data ?? [], null);
         $this->setIfExists('hidden_pull_requests', $data ?? [], null);
         $this->setIfExists('auto_merged', $data ?? [], null);
         $this->setIfExists('queued_actions', $data ?? [], null);
@@ -721,6 +735,33 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets counts_by_kind
+     *
+     * @return \ForgeDashboard\Generated\Model\CountsByKind|null
+     */
+    public function getCountsByKind()
+    {
+        return $this->container['counts_by_kind'];
+    }
+
+    /**
+     * Sets counts_by_kind
+     *
+     * @param \ForgeDashboard\Generated\Model\CountsByKind|null $counts_by_kind counts_by_kind
+     *
+     * @return self
+     */
+    public function setCountsByKind($counts_by_kind)
+    {
+        if (is_null($counts_by_kind)) {
+            throw new \InvalidArgumentException('non-nullable counts_by_kind cannot be null');
+        }
+        $this->container['counts_by_kind'] = $counts_by_kind;
+
+        return $this;
+    }
+
+    /**
      * Gets repos
      *
      * @return \ForgeDashboard\Generated\Model\RepoStatus[]
@@ -828,6 +869,33 @@ class BoardFacts implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable hidden_drafts_by_page cannot be null');
         }
         $this->container['hidden_drafts_by_page'] = $hidden_drafts_by_page;
+
+        return $this;
+    }
+
+    /**
+     * Gets hidden_drafts_by_kind
+     *
+     * @return \ForgeDashboard\Generated\Model\HiddenDraftsByKind|null
+     */
+    public function getHiddenDraftsByKind()
+    {
+        return $this->container['hidden_drafts_by_kind'];
+    }
+
+    /**
+     * Sets hidden_drafts_by_kind
+     *
+     * @param \ForgeDashboard\Generated\Model\HiddenDraftsByKind|null $hidden_drafts_by_kind hidden_drafts_by_kind
+     *
+     * @return self
+     */
+    public function setHiddenDraftsByKind($hidden_drafts_by_kind)
+    {
+        if (is_null($hidden_drafts_by_kind)) {
+            throw new \InvalidArgumentException('non-nullable hidden_drafts_by_kind cannot be null');
+        }
+        $this->container['hidden_drafts_by_kind'] = $hidden_drafts_by_kind;
 
         return $this;
     }

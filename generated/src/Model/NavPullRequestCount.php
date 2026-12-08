@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * NavPullRequestCount Class Doc Comment
  *
  * @category Class
- * @description A pull request page&#39;s numbers. &#x60;running&#x60;, &#x60;failed&#x60;, &#x60;passed&#x60; and &#x60;cancelled&#x60; count the pull requests whose CI is pending, failing, succeeded and cancelled, and &#x60;noChecks&#x60; those with no checks at all. One held for workflow approval is in &#x60;total&#x60; only, so the numbers need not add up. &#x60;behind&#x60; is not a part of &#x60;total&#x60; at all: it is a note on &#x60;passed&#x60;. All seven are always present.
+ * @description The numbers for one group of pull requests. &#x60;running&#x60;, &#x60;failed&#x60;, &#x60;passed&#x60; and &#x60;cancelled&#x60; count the pull requests whose CI is pending, failing, succeeded and cancelled, and &#x60;noChecks&#x60; those with no checks at all. One held for workflow approval is in &#x60;total&#x60; only, so the numbers need not add up. &#x60;behind&#x60; is not a part of &#x60;total&#x60; at all: it is a note on &#x60;passed&#x60;. All seven are always present.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -394,7 +394,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets total
      *
-     * @param int $total How many pull requests the page lists.
+     * @param int $total How many pull requests are in the group.
      *
      * @return self
      */
@@ -580,7 +580,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets behind
      *
-     * @param int $behind How many of the `passed` ones are behind their base branch, with something left to merge. Counted on the Bots page only, so `0` on the others. Beside `passed`, not part of the sum.
+     * @param int $behind How many of the `passed` ones are behind their base branch, with something left to merge. Counted for `dependency` pull requests only, so `0` for the other kinds. Beside `passed`, not part of the sum.
      *
      * @return self
      */
