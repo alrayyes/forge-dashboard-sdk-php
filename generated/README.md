@@ -138,6 +138,8 @@ Class | Method | HTTP request | Description
 *IssuesApi* | [**closeIssue**](docs/Api/IssuesApi.md#closeissue) | **POST** /api/v1/issues/close | Close one issue, on the signed-in user&#39;s behalf
 *IssuesApi* | [**commentOnIssue**](docs/Api/IssuesApi.md#commentonissue) | **POST** /api/v1/issues/comment | Post a comment on one issue, on the signed-in user&#39;s behalf
 *IssuesApi* | [**reopenIssue**](docs/Api/IssuesApi.md#reopenissue) | **POST** /api/v1/issues/reopen | Reopen one issue that was closed, on the signed-in user&#39;s behalf
+*MergeStackJobsApi* | [**getMergeStackJob**](docs/Api/MergeStackJobsApi.md#getmergestackjob) | **GET** /api/v1/merge-stack-jobs/{id} | Read a merge-stack job
+*MergeStackJobsApi* | [**startMergeStackJob**](docs/Api/MergeStackJobsApi.md#startmergestackjob) | **POST** /api/v1/merge-stack-jobs | Merge a stack of pull requests, bottom first
 *PullRequestsApi* | [**cancelPullRequestAutoMerge**](docs/Api/PullRequestsApi.md#cancelpullrequestautomerge) | **POST** /api/v1/pull-requests/auto-merge/cancel | Cancel auto-merge on a pull request, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**cancelPullRequestRenovateRebase**](docs/Api/PullRequestsApi.md#cancelpullrequestrenovaterebase) | **POST** /api/v1/pull-requests/renovate-rebase/cancel | Withdraw a requested Renovate rebase on a pull request, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**cancelWorkflowRun**](docs/Api/PullRequestsApi.md#cancelworkflowrun) | **POST** /api/v1/checks/cancel-run | Cancel one running or queued Actions workflow run, on the signed-in user&#39;s behalf
@@ -275,6 +277,8 @@ Class | Method | HTTP request | Description
 - [MainBranchStatus](docs/Model/MainBranchStatus.md)
 - [MainBranches](docs/Model/MainBranches.md)
 - [MentionedIssue](docs/Model/MentionedIssue.md)
+- [MergeStackJob](docs/Model/MergeStackJob.md)
+- [MergeStackJobRequest](docs/Model/MergeStackJobRequest.md)
 - [MergeStatus](docs/Model/MergeStatus.md)
 - [Milestone](docs/Model/Milestone.md)
 - [NavCounts](docs/Model/NavCounts.md)
@@ -325,6 +329,7 @@ Class | Method | HTTP request | Description
 - [StackRef](docs/Model/StackRef.md)
 - [StartForgejoConnectionRequest](docs/Model/StartForgejoConnectionRequest.md)
 - [StartGitHubConnectionRequest](docs/Model/StartGitHubConnectionRequest.md)
+- [StartMergeStackJob409Response](docs/Model/StartMergeStackJob409Response.md)
 - [StreamDashboard200Response](docs/Model/StreamDashboard200Response.md)
 - [StreamWatchRequest](docs/Model/StreamWatchRequest.md)
 - [SubjectEvent](docs/Model/SubjectEvent.md)
