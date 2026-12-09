@@ -145,6 +145,7 @@ Class | Method | HTTP request | Description
 *PullRequestsApi* | [**cancelWorkflowRun**](docs/Api/PullRequestsApi.md#cancelworkflowrun) | **POST** /api/v1/checks/cancel-run | Cancel one running or queued Actions workflow run, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**closePullRequest**](docs/Api/PullRequestsApi.md#closepullrequest) | **POST** /api/v1/pull-requests/close | Close one pull request without merging it, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**enablePullRequestAutoMerge**](docs/Api/PullRequestsApi.md#enablepullrequestautomerge) | **POST** /api/v1/pull-requests/auto-merge | Arm auto-merge on a pull request, on the signed-in user&#39;s behalf
+*PullRequestsApi* | [**getPullRequestChecks**](docs/Api/PullRequestsApi.md#getpullrequestchecks) | **GET** /api/v1/pull-requests/checks | Read a pull request&#39;s checks, or the copy the server kept of the last read
 *PullRequestsApi* | [**getPullRequestDetails**](docs/Api/PullRequestsApi.md#getpullrequestdetails) | **GET** /api/v1/pull-requests/details | Read a pull request&#39;s description, comments and reactions, on demand
 *PullRequestsApi* | [**getPullRequestRerunnable**](docs/Api/PullRequestsApi.md#getpullrequestrerunnable) | **GET** /api/v1/pull-requests/rerunnable | Say whether Rerun failed checks would find a job on one pull request, without rerunning anything
 *PullRequestsApi* | [**hidePullRequest**](docs/Api/PullRequestsApi.md#hidepullrequest) | **POST** /api/v1/pull-requests/hide | Hide one pull request from the signed-in user&#39;s dashboard
@@ -292,6 +293,7 @@ Class | Method | HTTP request | Description
 - [PullRequest](docs/Model/PullRequest.md)
 - [PullRequestActionRequest](docs/Model/PullRequestActionRequest.md)
 - [PullRequestAutoUpdateRequest](docs/Model/PullRequestAutoUpdateRequest.md)
+- [PullRequestChecks](docs/Model/PullRequestChecks.md)
 - [PullRequestDependabotActionRequest](docs/Model/PullRequestDependabotActionRequest.md)
 - [PullRequestDetails](docs/Model/PullRequestDetails.md)
 - [PullRequestHideRequest](docs/Model/PullRequestHideRequest.md)
