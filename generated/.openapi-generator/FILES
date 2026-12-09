@@ -85,6 +85,8 @@ src/Model/GitHubAppStatusUrls.php
 src/Model/Health.php
 src/Model/HiddenDraftCounts.php
 src/Model/HiddenDraftsByKind.php
+src/Model/InstallationShowRequest.php
+src/Model/InstallationShowResponse.php
 src/Model/Issue.php
 src/Model/IssueActionRequest.php
 src/Model/IssueCommentRequest.php
