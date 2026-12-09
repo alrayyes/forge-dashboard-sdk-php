@@ -1635,15 +1635,16 @@ class PullRequestsApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
      * @param  int $number Matching a PullRequest.number from GET /api/v1/dashboard. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPullRequestDetails'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \ForgeDashboard\Generated\Model\PullRequestDetails|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\RateLimitedError|\ForgeDashboard\Generated\Model\Error
      */
-    public function getPullRequestDetails($forge, $full_name, $number, string $contentType = self::contentTypes['getPullRequestDetails'][0])
+    public function getPullRequestDetails($forge, $full_name, $number, $cached = null, string $contentType = self::contentTypes['getPullRequestDetails'][0])
     {
-        list($response) = $this->getPullRequestDetailsWithHttpInfo($forge, $full_name, $number, $contentType);
+        list($response) = $this->getPullRequestDetailsWithHttpInfo($forge, $full_name, $number, $cached, $contentType);
         return $response;
     }
 
@@ -1655,15 +1656,16 @@ class PullRequestsApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
      * @param  int $number Matching a PullRequest.number from GET /api/v1/dashboard. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPullRequestDetails'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \ForgeDashboard\Generated\Model\PullRequestDetails|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\RateLimitedError|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getPullRequestDetailsWithHttpInfo($forge, $full_name, $number, string $contentType = self::contentTypes['getPullRequestDetails'][0])
+    public function getPullRequestDetailsWithHttpInfo($forge, $full_name, $number, $cached = null, string $contentType = self::contentTypes['getPullRequestDetails'][0])
     {
-        $request = $this->getPullRequestDetailsRequest($forge, $full_name, $number, $contentType);
+        $request = $this->getPullRequestDetailsRequest($forge, $full_name, $number, $cached, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1826,14 +1828,15 @@ class PullRequestsApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
      * @param  int $number Matching a PullRequest.number from GET /api/v1/dashboard. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPullRequestDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPullRequestDetailsAsync($forge, $full_name, $number, string $contentType = self::contentTypes['getPullRequestDetails'][0])
+    public function getPullRequestDetailsAsync($forge, $full_name, $number, $cached = null, string $contentType = self::contentTypes['getPullRequestDetails'][0])
     {
-        return $this->getPullRequestDetailsAsyncWithHttpInfo($forge, $full_name, $number, $contentType)
+        return $this->getPullRequestDetailsAsyncWithHttpInfo($forge, $full_name, $number, $cached, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1849,15 +1852,16 @@ class PullRequestsApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
      * @param  int $number Matching a PullRequest.number from GET /api/v1/dashboard. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPullRequestDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getPullRequestDetailsAsyncWithHttpInfo($forge, $full_name, $number, string $contentType = self::contentTypes['getPullRequestDetails'][0])
+    public function getPullRequestDetailsAsyncWithHttpInfo($forge, $full_name, $number, $cached = null, string $contentType = self::contentTypes['getPullRequestDetails'][0])
     {
         $returnType = '\ForgeDashboard\Generated\Model\PullRequestDetails';
-        $request = $this->getPullRequestDetailsRequest($forge, $full_name, $number, $contentType);
+        $request = $this->getPullRequestDetailsRequest($forge, $full_name, $number, $cached, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1901,12 +1905,13 @@ class PullRequestsApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
      * @param  int $number Matching a PullRequest.number from GET /api/v1/dashboard. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPullRequestDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getPullRequestDetailsRequest($forge, $full_name, $number, string $contentType = self::contentTypes['getPullRequestDetails'][0])
+    public function getPullRequestDetailsRequest($forge, $full_name, $number, $cached = null, string $contentType = self::contentTypes['getPullRequestDetails'][0])
     {
 
         // verify the required parameter 'forge' is set
@@ -1929,6 +1934,7 @@ class PullRequestsApi
                 'Missing the required parameter $number when calling getPullRequestDetails'
             );
         }
+
 
 
         $resourcePath = '/api/v1/pull-requests/details';
@@ -1964,6 +1970,15 @@ class PullRequestsApi
             'form', // style
             true, // explode
             true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $cached,
+            'cached', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
         ) ?? []);
 
 

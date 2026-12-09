@@ -2753,15 +2753,16 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching an Issue.repo from GET /api/v1/dashboard. (required)
      * @param  int $number Matching an Issue.number from GET /api/v1/dashboard. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getIssueDetails'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \ForgeDashboard\Generated\Model\IssueDetails|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\RateLimitedError|\ForgeDashboard\Generated\Model\Error
      */
-    public function getIssueDetails($forge, $full_name, $number, string $contentType = self::contentTypes['getIssueDetails'][0])
+    public function getIssueDetails($forge, $full_name, $number, $cached = null, string $contentType = self::contentTypes['getIssueDetails'][0])
     {
-        list($response) = $this->getIssueDetailsWithHttpInfo($forge, $full_name, $number, $contentType);
+        list($response) = $this->getIssueDetailsWithHttpInfo($forge, $full_name, $number, $cached, $contentType);
         return $response;
     }
 
@@ -2773,15 +2774,16 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching an Issue.repo from GET /api/v1/dashboard. (required)
      * @param  int $number Matching an Issue.number from GET /api/v1/dashboard. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getIssueDetails'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \ForgeDashboard\Generated\Model\IssueDetails|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\RateLimitedError|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getIssueDetailsWithHttpInfo($forge, $full_name, $number, string $contentType = self::contentTypes['getIssueDetails'][0])
+    public function getIssueDetailsWithHttpInfo($forge, $full_name, $number, $cached = null, string $contentType = self::contentTypes['getIssueDetails'][0])
     {
-        $request = $this->getIssueDetailsRequest($forge, $full_name, $number, $contentType);
+        $request = $this->getIssueDetailsRequest($forge, $full_name, $number, $cached, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2944,14 +2946,15 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching an Issue.repo from GET /api/v1/dashboard. (required)
      * @param  int $number Matching an Issue.number from GET /api/v1/dashboard. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getIssueDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getIssueDetailsAsync($forge, $full_name, $number, string $contentType = self::contentTypes['getIssueDetails'][0])
+    public function getIssueDetailsAsync($forge, $full_name, $number, $cached = null, string $contentType = self::contentTypes['getIssueDetails'][0])
     {
-        return $this->getIssueDetailsAsyncWithHttpInfo($forge, $full_name, $number, $contentType)
+        return $this->getIssueDetailsAsyncWithHttpInfo($forge, $full_name, $number, $cached, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2967,15 +2970,16 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching an Issue.repo from GET /api/v1/dashboard. (required)
      * @param  int $number Matching an Issue.number from GET /api/v1/dashboard. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getIssueDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getIssueDetailsAsyncWithHttpInfo($forge, $full_name, $number, string $contentType = self::contentTypes['getIssueDetails'][0])
+    public function getIssueDetailsAsyncWithHttpInfo($forge, $full_name, $number, $cached = null, string $contentType = self::contentTypes['getIssueDetails'][0])
     {
         $returnType = '\ForgeDashboard\Generated\Model\IssueDetails';
-        $request = $this->getIssueDetailsRequest($forge, $full_name, $number, $contentType);
+        $request = $this->getIssueDetailsRequest($forge, $full_name, $number, $cached, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3019,12 +3023,13 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching an Issue.repo from GET /api/v1/dashboard. (required)
      * @param  int $number Matching an Issue.number from GET /api/v1/dashboard. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getIssueDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getIssueDetailsRequest($forge, $full_name, $number, string $contentType = self::contentTypes['getIssueDetails'][0])
+    public function getIssueDetailsRequest($forge, $full_name, $number, $cached = null, string $contentType = self::contentTypes['getIssueDetails'][0])
     {
 
         // verify the required parameter 'forge' is set
@@ -3047,6 +3052,7 @@ class DashboardApi
                 'Missing the required parameter $number when calling getIssueDetails'
             );
         }
+
 
 
         $resourcePath = '/api/v1/issues/details';
@@ -3082,6 +3088,15 @@ class DashboardApi
             'form', // style
             true, // explode
             true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $cached,
+            'cached', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
         ) ?? []);
 
 
@@ -3426,15 +3441,16 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
      * @param  string $tag Matching a MainBranchRelease.tag from GET /api/v1/main-branches. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReleaseDetails'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \ForgeDashboard\Generated\Model\ReleaseDetails|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\RateLimitedError|\ForgeDashboard\Generated\Model\Error
      */
-    public function getReleaseDetails($forge, $full_name, $tag, string $contentType = self::contentTypes['getReleaseDetails'][0])
+    public function getReleaseDetails($forge, $full_name, $tag, $cached = null, string $contentType = self::contentTypes['getReleaseDetails'][0])
     {
-        list($response) = $this->getReleaseDetailsWithHttpInfo($forge, $full_name, $tag, $contentType);
+        list($response) = $this->getReleaseDetailsWithHttpInfo($forge, $full_name, $tag, $cached, $contentType);
         return $response;
     }
 
@@ -3446,15 +3462,16 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
      * @param  string $tag Matching a MainBranchRelease.tag from GET /api/v1/main-branches. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReleaseDetails'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \ForgeDashboard\Generated\Model\ReleaseDetails|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\RateLimitedError|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getReleaseDetailsWithHttpInfo($forge, $full_name, $tag, string $contentType = self::contentTypes['getReleaseDetails'][0])
+    public function getReleaseDetailsWithHttpInfo($forge, $full_name, $tag, $cached = null, string $contentType = self::contentTypes['getReleaseDetails'][0])
     {
-        $request = $this->getReleaseDetailsRequest($forge, $full_name, $tag, $contentType);
+        $request = $this->getReleaseDetailsRequest($forge, $full_name, $tag, $cached, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3617,14 +3634,15 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
      * @param  string $tag Matching a MainBranchRelease.tag from GET /api/v1/main-branches. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReleaseDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getReleaseDetailsAsync($forge, $full_name, $tag, string $contentType = self::contentTypes['getReleaseDetails'][0])
+    public function getReleaseDetailsAsync($forge, $full_name, $tag, $cached = null, string $contentType = self::contentTypes['getReleaseDetails'][0])
     {
-        return $this->getReleaseDetailsAsyncWithHttpInfo($forge, $full_name, $tag, $contentType)
+        return $this->getReleaseDetailsAsyncWithHttpInfo($forge, $full_name, $tag, $cached, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3640,15 +3658,16 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
      * @param  string $tag Matching a MainBranchRelease.tag from GET /api/v1/main-branches. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReleaseDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getReleaseDetailsAsyncWithHttpInfo($forge, $full_name, $tag, string $contentType = self::contentTypes['getReleaseDetails'][0])
+    public function getReleaseDetailsAsyncWithHttpInfo($forge, $full_name, $tag, $cached = null, string $contentType = self::contentTypes['getReleaseDetails'][0])
     {
         $returnType = '\ForgeDashboard\Generated\Model\ReleaseDetails';
-        $request = $this->getReleaseDetailsRequest($forge, $full_name, $tag, $contentType);
+        $request = $this->getReleaseDetailsRequest($forge, $full_name, $tag, $cached, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3692,12 +3711,13 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
      * @param  string $tag Matching a MainBranchRelease.tag from GET /api/v1/main-branches. (required)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReleaseDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getReleaseDetailsRequest($forge, $full_name, $tag, string $contentType = self::contentTypes['getReleaseDetails'][0])
+    public function getReleaseDetailsRequest($forge, $full_name, $tag, $cached = null, string $contentType = self::contentTypes['getReleaseDetails'][0])
     {
 
         // verify the required parameter 'forge' is set
@@ -3724,6 +3744,7 @@ class DashboardApi
             throw new \InvalidArgumentException('invalid length for "$tag" when calling DashboardApi.getReleaseDetails, must be bigger than or equal to 1.');
         }
         
+
 
         $resourcePath = '/api/v1/releases/details';
         $formParams = [];
@@ -3758,6 +3779,15 @@ class DashboardApi
             'form', // style
             true, // explode
             true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $cached,
+            'cached', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
         ) ?? []);
 
 

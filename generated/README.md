@@ -227,6 +227,7 @@ Class | Method | HTTP request | Description
 - [Dashboard](docs/Model/Dashboard.md)
 - [DetailsBody](docs/Model/DetailsBody.md)
 - [DetailsComment](docs/Model/DetailsComment.md)
+- [DetailsStale](docs/Model/DetailsStale.md)
 - [DisconnectGitHub200Response](docs/Model/DisconnectGitHub200Response.md)
 - [Error](docs/Model/Error.md)
 - [FailedInstallation](docs/Model/FailedInstallation.md)

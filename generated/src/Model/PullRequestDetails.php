@@ -58,6 +58,8 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $openAPITypes = [
+        'read_at' => '\DateTime',
+        'stale' => '\ForgeDashboard\Generated\Model\DetailsStale',
         'description' => '\ForgeDashboard\Generated\Model\DetailsBody',
         'comments' => '\ForgeDashboard\Generated\Model\DetailsComment[]',
         'comment_count' => 'int',
@@ -75,6 +77,8 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'read_at' => 'date-time',
+        'stale' => null,
         'description' => null,
         'comments' => null,
         'comment_count' => null,
@@ -90,6 +94,8 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'read_at' => false,
+        'stale' => false,
         'description' => false,
         'comments' => false,
         'comment_count' => false,
@@ -185,6 +191,8 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $attributeMap = [
+        'read_at' => 'readAt',
+        'stale' => 'stale',
         'description' => 'description',
         'comments' => 'comments',
         'comment_count' => 'commentCount',
@@ -200,6 +208,8 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $setters = [
+        'read_at' => 'setReadAt',
+        'stale' => 'setStale',
         'description' => 'setDescription',
         'comments' => 'setComments',
         'comment_count' => 'setCommentCount',
@@ -215,6 +225,8 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
      * @var string[]
      */
     protected static $getters = [
+        'read_at' => 'getReadAt',
+        'stale' => 'getStale',
         'description' => 'getDescription',
         'comments' => 'getComments',
         'comment_count' => 'getCommentCount',
@@ -281,6 +293,8 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('read_at', $data ?? [], null);
+        $this->setIfExists('stale', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('comments', $data ?? [], null);
         $this->setIfExists('comment_count', $data ?? [], null);
@@ -364,6 +378,60 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets read_at
+     *
+     * @return \DateTime|null
+     */
+    public function getReadAt()
+    {
+        return $this->container['read_at'];
+    }
+
+    /**
+     * Sets read_at
+     *
+     * @param \DateTime|null $read_at When the forge was last read for this content. On a `stale` answer this is the earlier read being shown, not now.
+     *
+     * @return self
+     */
+    public function setReadAt($read_at)
+    {
+        if (is_null($read_at)) {
+            throw new \InvalidArgumentException('non-nullable read_at cannot be null');
+        }
+        $this->container['read_at'] = $read_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets stale
+     *
+     * @return \ForgeDashboard\Generated\Model\DetailsStale|null
+     */
+    public function getStale()
+    {
+        return $this->container['stale'];
+    }
+
+    /**
+     * Sets stale
+     *
+     * @param \ForgeDashboard\Generated\Model\DetailsStale|null $stale stale
+     *
+     * @return self
+     */
+    public function setStale($stale)
+    {
+        if (is_null($stale)) {
+            throw new \InvalidArgumentException('non-nullable stale cannot be null');
+        }
+        $this->container['stale'] = $stale;
+
+        return $this;
+    }
 
     /**
      * Gets description
