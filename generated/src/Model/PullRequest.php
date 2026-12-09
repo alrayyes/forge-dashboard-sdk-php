@@ -104,6 +104,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'empty' => 'bool',
         'auto_merge_enabled' => 'bool',
         'auto_merge_held_by' => 'string',
+        'auto_merge_by_automation' => 'bool',
         'auto_merge_manager' => 'string',
         'base_requires_up_to_date' => 'bool',
         'auto_merge_allowed' => 'bool',
@@ -176,6 +177,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'empty' => null,
         'auto_merge_enabled' => null,
         'auto_merge_held_by' => null,
+        'auto_merge_by_automation' => null,
         'auto_merge_manager' => null,
         'base_requires_up_to_date' => null,
         'auto_merge_allowed' => null,
@@ -246,6 +248,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'empty' => false,
         'auto_merge_enabled' => false,
         'auto_merge_held_by' => false,
+        'auto_merge_by_automation' => false,
         'auto_merge_manager' => false,
         'base_requires_up_to_date' => false,
         'auto_merge_allowed' => false,
@@ -396,6 +399,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'empty' => 'empty',
         'auto_merge_enabled' => 'autoMergeEnabled',
         'auto_merge_held_by' => 'autoMergeHeldBy',
+        'auto_merge_by_automation' => 'autoMergeByAutomation',
         'auto_merge_manager' => 'autoMergeManager',
         'base_requires_up_to_date' => 'baseRequiresUpToDate',
         'auto_merge_allowed' => 'autoMergeAllowed',
@@ -466,6 +470,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'empty' => 'setEmpty',
         'auto_merge_enabled' => 'setAutoMergeEnabled',
         'auto_merge_held_by' => 'setAutoMergeHeldBy',
+        'auto_merge_by_automation' => 'setAutoMergeByAutomation',
         'auto_merge_manager' => 'setAutoMergeManager',
         'base_requires_up_to_date' => 'setBaseRequiresUpToDate',
         'auto_merge_allowed' => 'setAutoMergeAllowed',
@@ -536,6 +541,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'empty' => 'getEmpty',
         'auto_merge_enabled' => 'getAutoMergeEnabled',
         'auto_merge_held_by' => 'getAutoMergeHeldBy',
+        'auto_merge_by_automation' => 'getAutoMergeByAutomation',
         'auto_merge_manager' => 'getAutoMergeManager',
         'base_requires_up_to_date' => 'getBaseRequiresUpToDate',
         'auto_merge_allowed' => 'getAutoMergeAllowed',
@@ -674,6 +680,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('empty', $data ?? [], null);
         $this->setIfExists('auto_merge_enabled', $data ?? [], null);
         $this->setIfExists('auto_merge_held_by', $data ?? [], null);
+        $this->setIfExists('auto_merge_by_automation', $data ?? [], null);
         $this->setIfExists('auto_merge_manager', $data ?? [], null);
         $this->setIfExists('base_requires_up_to_date', $data ?? [], null);
         $this->setIfExists('auto_merge_allowed', $data ?? [], null);
@@ -2239,6 +2246,33 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable auto_merge_held_by cannot be null');
         }
         $this->container['auto_merge_held_by'] = $auto_merge_held_by;
+
+        return $this;
+    }
+
+    /**
+     * Gets auto_merge_by_automation
+     *
+     * @return bool|null
+     */
+    public function getAutoMergeByAutomation()
+    {
+        return $this->container['auto_merge_by_automation'];
+    }
+
+    /**
+     * Sets auto_merge_by_automation
+     *
+     * @param bool|null $auto_merge_by_automation True when automation, not a person, armed the forge's auto-merge on this pull request, so a client can show a plain \"armed by automation\" mark instead of a switch it can't honour. Present only when `autoMergeEnabled` is true and the forge says who armed it: GitHub names the account, and a bot other than this app's own counts. Omitted means a person did, or the forge doesn't say (Forgejo today): a client must not read it as \"a person armed it\". Auto-merge armed through an ordinary account or a personal token can't be told from a person and is omitted.
+     *
+     * @return self
+     */
+    public function setAutoMergeByAutomation($auto_merge_by_automation)
+    {
+        if (is_null($auto_merge_by_automation)) {
+            throw new \InvalidArgumentException('non-nullable auto_merge_by_automation cannot be null');
+        }
+        $this->container['auto_merge_by_automation'] = $auto_merge_by_automation;
 
         return $this;
     }
