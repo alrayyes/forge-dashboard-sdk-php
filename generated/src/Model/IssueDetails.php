@@ -58,6 +58,8 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
+        'read_at' => '\DateTime',
+        'stale' => '\ForgeDashboard\Generated\Model\DetailsStale',
         'kind' => 'string',
         'state' => 'string',
         'pull_request' => '\ForgeDashboard\Generated\Model\IssuePullRequest',
@@ -76,6 +78,8 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'read_at' => 'date-time',
+        'stale' => null,
         'kind' => null,
         'state' => null,
         'pull_request' => null,
@@ -92,6 +96,8 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'read_at' => false,
+        'stale' => false,
         'kind' => false,
         'state' => false,
         'pull_request' => false,
@@ -188,6 +194,8 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'read_at' => 'readAt',
+        'stale' => 'stale',
         'kind' => 'kind',
         'state' => 'state',
         'pull_request' => 'pullRequest',
@@ -204,6 +212,8 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'read_at' => 'setReadAt',
+        'stale' => 'setStale',
         'kind' => 'setKind',
         'state' => 'setState',
         'pull_request' => 'setPullRequest',
@@ -220,6 +230,8 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'read_at' => 'getReadAt',
+        'stale' => 'getStale',
         'kind' => 'getKind',
         'state' => 'getState',
         'pull_request' => 'getPullRequest',
@@ -317,6 +329,8 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('read_at', $data ?? [], null);
+        $this->setIfExists('stale', $data ?? [], null);
         $this->setIfExists('kind', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('pull_request', $data ?? [], null);
@@ -419,6 +433,60 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets read_at
+     *
+     * @return \DateTime|null
+     */
+    public function getReadAt()
+    {
+        return $this->container['read_at'];
+    }
+
+    /**
+     * Sets read_at
+     *
+     * @param \DateTime|null $read_at When the forge was last read for this content. On a `stale` answer this is the earlier read being shown, not now.
+     *
+     * @return self
+     */
+    public function setReadAt($read_at)
+    {
+        if (is_null($read_at)) {
+            throw new \InvalidArgumentException('non-nullable read_at cannot be null');
+        }
+        $this->container['read_at'] = $read_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets stale
+     *
+     * @return \ForgeDashboard\Generated\Model\DetailsStale|null
+     */
+    public function getStale()
+    {
+        return $this->container['stale'];
+    }
+
+    /**
+     * Sets stale
+     *
+     * @param \ForgeDashboard\Generated\Model\DetailsStale|null $stale stale
+     *
+     * @return self
+     */
+    public function setStale($stale)
+    {
+        if (is_null($stale)) {
+            throw new \InvalidArgumentException('non-nullable stale cannot be null');
+        }
+        $this->container['stale'] = $stale;
+
+        return $this;
+    }
 
     /**
      * Gets kind
