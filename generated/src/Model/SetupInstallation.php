@@ -60,7 +60,8 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
         'id' => 'int',
         'account_login' => 'string',
         'saved' => 'bool',
-        'suspended' => 'bool'
+        'suspended' => 'bool',
+        'show_on_board' => 'bool'
     ];
 
     /**
@@ -74,7 +75,8 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
         'id' => 'int64',
         'account_login' => null,
         'saved' => null,
-        'suspended' => null
+        'suspended' => null,
+        'show_on_board' => null
     ];
 
     /**
@@ -86,7 +88,8 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
         'id' => false,
         'account_login' => false,
         'saved' => false,
-        'suspended' => false
+        'suspended' => false,
+        'show_on_board' => false
     ];
 
     /**
@@ -178,7 +181,8 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
         'id' => 'id',
         'account_login' => 'accountLogin',
         'saved' => 'saved',
-        'suspended' => 'suspended'
+        'suspended' => 'suspended',
+        'show_on_board' => 'showOnBoard'
     ];
 
     /**
@@ -190,7 +194,8 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
         'id' => 'setId',
         'account_login' => 'setAccountLogin',
         'saved' => 'setSaved',
-        'suspended' => 'setSuspended'
+        'suspended' => 'setSuspended',
+        'show_on_board' => 'setShowOnBoard'
     ];
 
     /**
@@ -202,7 +207,8 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
         'id' => 'getId',
         'account_login' => 'getAccountLogin',
         'saved' => 'getSaved',
-        'suspended' => 'getSuspended'
+        'suspended' => 'getSuspended',
+        'show_on_board' => 'getShowOnBoard'
     ];
 
     /**
@@ -266,6 +272,7 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('account_login', $data ?? [], null);
         $this->setIfExists('saved', $data ?? [], null);
         $this->setIfExists('suspended', $data ?? [], null);
+        $this->setIfExists('show_on_board', $data ?? [], null);
     }
 
     /**
@@ -426,6 +433,33 @@ class SetupInstallation implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable suspended cannot be null');
         }
         $this->container['suspended'] = $suspended;
+
+        return $this;
+    }
+
+    /**
+     * Gets show_on_board
+     *
+     * @return bool|null
+     */
+    public function getShowOnBoard()
+    {
+        return $this->container['show_on_board'];
+    }
+
+    /**
+     * Sets show_on_board
+     *
+     * @param bool|null $show_on_board Whether reads use this installation. Present only when `saved` is true. Set with `PUT /api/v1/settings/installations/{id}`.
+     *
+     * @return self
+     */
+    public function setShowOnBoard($show_on_board)
+    {
+        if (is_null($show_on_board)) {
+            throw new \InvalidArgumentException('non-nullable show_on_board cannot be null');
+        }
+        $this->container['show_on_board'] = $show_on_board;
 
         return $this;
     }

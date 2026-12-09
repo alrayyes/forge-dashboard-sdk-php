@@ -174,6 +174,7 @@ Class | Method | HTTP request | Description
 *SettingsApi* | [**removeGitHubApp**](docs/Api/SettingsApi.md#removegithubapp) | **DELETE** /api/v1/connections/github/app | Remove the app saved in the board
 *SettingsApi* | [**saveGitHubApp**](docs/Api/SettingsApi.md#savegithubapp) | **PUT** /api/v1/connections/github/app | Save a GitHub App entered by hand
 *SettingsApi* | [**setFilterState**](docs/Api/SettingsApi.md#setfilterstate) | **PUT** /api/v1/settings/filter-state | Save the signed-in user&#39;s own dashboard/Insights filter state
+*SettingsApi* | [**setInstallationShowOnBoard**](docs/Api/SettingsApi.md#setinstallationshowonboard) | **PUT** /api/v1/settings/installations/{id} | Show a saved GitHub App installation on the board, or hide it
 *SettingsApi* | [**setTheme**](docs/Api/SettingsApi.md#settheme) | **PUT** /api/v1/settings/theme | Save the signed-in user&#39;s own theme preference
 *SettingsApi* | [**setTimezone**](docs/Api/SettingsApi.md#settimezone) | **PUT** /api/v1/settings/timezone | Save the signed-in user&#39;s own time zone
 *SettingsApi* | [**startForgejoConnection**](docs/Api/SettingsApi.md#startforgejoconnection) | **POST** /api/v1/connections/forgejo | Start linking a Forgejo account with OAuth
@@ -254,6 +255,8 @@ Class | Method | HTTP request | Description
 - [Health](docs/Model/Health.md)
 - [HiddenDraftCounts](docs/Model/HiddenDraftCounts.md)
 - [HiddenDraftsByKind](docs/Model/HiddenDraftsByKind.md)
+- [InstallationShowRequest](docs/Model/InstallationShowRequest.md)
+- [InstallationShowResponse](docs/Model/InstallationShowResponse.md)
 - [Issue](docs/Model/Issue.md)
 - [IssueActionRequest](docs/Model/IssueActionRequest.md)
 - [IssueCommentRequest](docs/Model/IssueCommentRequest.md)
