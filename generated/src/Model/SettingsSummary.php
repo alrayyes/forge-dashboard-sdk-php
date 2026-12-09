@@ -69,6 +69,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_o_auth_connected' => 'bool',
         'github_o_auth_configured' => 'bool',
         'github_o_auth_connected' => 'bool',
+        'forgejo_o_auth_needs_sign_in' => 'bool',
+        'github_o_auth_needs_sign_in' => 'bool',
         'github_login' => 'string',
         'webhook_configured' => 'bool',
         'renovate_rebase_label' => 'string',
@@ -100,6 +102,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_o_auth_connected' => null,
         'github_o_auth_configured' => null,
         'github_o_auth_connected' => null,
+        'forgejo_o_auth_needs_sign_in' => null,
+        'github_o_auth_needs_sign_in' => null,
         'github_login' => null,
         'webhook_configured' => null,
         'renovate_rebase_label' => null,
@@ -129,6 +133,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_o_auth_connected' => false,
         'github_o_auth_configured' => false,
         'github_o_auth_connected' => false,
+        'forgejo_o_auth_needs_sign_in' => false,
+        'github_o_auth_needs_sign_in' => false,
         'github_login' => false,
         'webhook_configured' => false,
         'renovate_rebase_label' => false,
@@ -238,6 +244,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_o_auth_connected' => 'forgejoOAuthConnected',
         'github_o_auth_configured' => 'githubOAuthConfigured',
         'github_o_auth_connected' => 'githubOAuthConnected',
+        'forgejo_o_auth_needs_sign_in' => 'forgejoOAuthNeedsSignIn',
+        'github_o_auth_needs_sign_in' => 'githubOAuthNeedsSignIn',
         'github_login' => 'githubLogin',
         'webhook_configured' => 'webhookConfigured',
         'renovate_rebase_label' => 'renovateRebaseLabel',
@@ -267,6 +275,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_o_auth_connected' => 'setForgejoOAuthConnected',
         'github_o_auth_configured' => 'setGithubOAuthConfigured',
         'github_o_auth_connected' => 'setGithubOAuthConnected',
+        'forgejo_o_auth_needs_sign_in' => 'setForgejoOAuthNeedsSignIn',
+        'github_o_auth_needs_sign_in' => 'setGithubOAuthNeedsSignIn',
         'github_login' => 'setGithubLogin',
         'webhook_configured' => 'setWebhookConfigured',
         'renovate_rebase_label' => 'setRenovateRebaseLabel',
@@ -296,6 +306,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_o_auth_connected' => 'getForgejoOAuthConnected',
         'github_o_auth_configured' => 'getGithubOAuthConfigured',
         'github_o_auth_connected' => 'getGithubOAuthConnected',
+        'forgejo_o_auth_needs_sign_in' => 'getForgejoOAuthNeedsSignIn',
+        'github_o_auth_needs_sign_in' => 'getGithubOAuthNeedsSignIn',
         'github_login' => 'getGithubLogin',
         'webhook_configured' => 'getWebhookConfigured',
         'renovate_rebase_label' => 'getRenovateRebaseLabel',
@@ -393,6 +405,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('forgejo_o_auth_connected', $data ?? [], null);
         $this->setIfExists('github_o_auth_configured', $data ?? [], null);
         $this->setIfExists('github_o_auth_connected', $data ?? [], null);
+        $this->setIfExists('forgejo_o_auth_needs_sign_in', $data ?? [], null);
+        $this->setIfExists('github_o_auth_needs_sign_in', $data ?? [], null);
         $this->setIfExists('github_login', $data ?? [], null);
         $this->setIfExists('webhook_configured', $data ?? [], null);
         $this->setIfExists('renovate_rebase_label', $data ?? [], null);
@@ -812,6 +826,60 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable github_o_auth_connected cannot be null');
         }
         $this->container['github_o_auth_connected'] = $github_o_auth_connected;
+
+        return $this;
+    }
+
+    /**
+     * Gets forgejo_o_auth_needs_sign_in
+     *
+     * @return bool|null
+     */
+    public function getForgejoOAuthNeedsSignIn()
+    {
+        return $this->container['forgejo_o_auth_needs_sign_in'];
+    }
+
+    /**
+     * Sets forgejo_o_auth_needs_sign_in
+     *
+     * @param bool|null $forgejo_o_auth_needs_sign_in forgejo_o_auth_needs_sign_in
+     *
+     * @return self
+     */
+    public function setForgejoOAuthNeedsSignIn($forgejo_o_auth_needs_sign_in)
+    {
+        if (is_null($forgejo_o_auth_needs_sign_in)) {
+            throw new \InvalidArgumentException('non-nullable forgejo_o_auth_needs_sign_in cannot be null');
+        }
+        $this->container['forgejo_o_auth_needs_sign_in'] = $forgejo_o_auth_needs_sign_in;
+
+        return $this;
+    }
+
+    /**
+     * Gets github_o_auth_needs_sign_in
+     *
+     * @return bool|null
+     */
+    public function getGithubOAuthNeedsSignIn()
+    {
+        return $this->container['github_o_auth_needs_sign_in'];
+    }
+
+    /**
+     * Sets github_o_auth_needs_sign_in
+     *
+     * @param bool|null $github_o_auth_needs_sign_in github_o_auth_needs_sign_in
+     *
+     * @return self
+     */
+    public function setGithubOAuthNeedsSignIn($github_o_auth_needs_sign_in)
+    {
+        if (is_null($github_o_auth_needs_sign_in)) {
+            throw new \InvalidArgumentException('non-nullable github_o_auth_needs_sign_in cannot be null');
+        }
+        $this->container['github_o_auth_needs_sign_in'] = $github_o_auth_needs_sign_in;
 
         return $this;
     }

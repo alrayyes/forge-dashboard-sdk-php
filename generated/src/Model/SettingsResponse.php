@@ -67,8 +67,10 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_token_set' => 'bool',
         'forgejo_o_auth_configured' => 'bool',
         'forgejo_o_auth_connected' => 'bool',
+        'forgejo_o_auth_needs_sign_in' => 'bool',
         'github_o_auth_configured' => 'bool',
         'github_o_auth_connected' => 'bool',
+        'github_o_auth_needs_sign_in' => 'bool',
         'github_login' => 'string',
         'renovate_rebase_label' => 'string',
         'renovate_authors' => 'string[]',
@@ -97,8 +99,10 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_token_set' => null,
         'forgejo_o_auth_configured' => null,
         'forgejo_o_auth_connected' => null,
+        'forgejo_o_auth_needs_sign_in' => null,
         'github_o_auth_configured' => null,
         'github_o_auth_connected' => null,
+        'github_o_auth_needs_sign_in' => null,
         'github_login' => null,
         'renovate_rebase_label' => null,
         'renovate_authors' => null,
@@ -125,8 +129,10 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_token_set' => false,
         'forgejo_o_auth_configured' => false,
         'forgejo_o_auth_connected' => false,
+        'forgejo_o_auth_needs_sign_in' => false,
         'github_o_auth_configured' => false,
         'github_o_auth_connected' => false,
+        'github_o_auth_needs_sign_in' => false,
         'github_login' => false,
         'renovate_rebase_label' => false,
         'renovate_authors' => false,
@@ -233,8 +239,10 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_token_set' => 'forgejoTokenSet',
         'forgejo_o_auth_configured' => 'forgejoOAuthConfigured',
         'forgejo_o_auth_connected' => 'forgejoOAuthConnected',
+        'forgejo_o_auth_needs_sign_in' => 'forgejoOAuthNeedsSignIn',
         'github_o_auth_configured' => 'githubOAuthConfigured',
         'github_o_auth_connected' => 'githubOAuthConnected',
+        'github_o_auth_needs_sign_in' => 'githubOAuthNeedsSignIn',
         'github_login' => 'githubLogin',
         'renovate_rebase_label' => 'renovateRebaseLabel',
         'renovate_authors' => 'renovateAuthors',
@@ -261,8 +269,10 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_token_set' => 'setForgejoTokenSet',
         'forgejo_o_auth_configured' => 'setForgejoOAuthConfigured',
         'forgejo_o_auth_connected' => 'setForgejoOAuthConnected',
+        'forgejo_o_auth_needs_sign_in' => 'setForgejoOAuthNeedsSignIn',
         'github_o_auth_configured' => 'setGithubOAuthConfigured',
         'github_o_auth_connected' => 'setGithubOAuthConnected',
+        'github_o_auth_needs_sign_in' => 'setGithubOAuthNeedsSignIn',
         'github_login' => 'setGithubLogin',
         'renovate_rebase_label' => 'setRenovateRebaseLabel',
         'renovate_authors' => 'setRenovateAuthors',
@@ -289,8 +299,10 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_token_set' => 'getForgejoTokenSet',
         'forgejo_o_auth_configured' => 'getForgejoOAuthConfigured',
         'forgejo_o_auth_connected' => 'getForgejoOAuthConnected',
+        'forgejo_o_auth_needs_sign_in' => 'getForgejoOAuthNeedsSignIn',
         'github_o_auth_configured' => 'getGithubOAuthConfigured',
         'github_o_auth_connected' => 'getGithubOAuthConnected',
+        'github_o_auth_needs_sign_in' => 'getGithubOAuthNeedsSignIn',
         'github_login' => 'getGithubLogin',
         'renovate_rebase_label' => 'getRenovateRebaseLabel',
         'renovate_authors' => 'getRenovateAuthors',
@@ -385,8 +397,10 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('forgejo_token_set', $data ?? [], null);
         $this->setIfExists('forgejo_o_auth_configured', $data ?? [], null);
         $this->setIfExists('forgejo_o_auth_connected', $data ?? [], null);
+        $this->setIfExists('forgejo_o_auth_needs_sign_in', $data ?? [], null);
         $this->setIfExists('github_o_auth_configured', $data ?? [], null);
         $this->setIfExists('github_o_auth_connected', $data ?? [], null);
+        $this->setIfExists('github_o_auth_needs_sign_in', $data ?? [], null);
         $this->setIfExists('github_login', $data ?? [], null);
         $this->setIfExists('renovate_rebase_label', $data ?? [], null);
         $this->setIfExists('renovate_authors', $data ?? [], null);
@@ -748,6 +762,33 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets forgejo_o_auth_needs_sign_in
+     *
+     * @return bool|null
+     */
+    public function getForgejoOAuthNeedsSignIn()
+    {
+        return $this->container['forgejo_o_auth_needs_sign_in'];
+    }
+
+    /**
+     * Sets forgejo_o_auth_needs_sign_in
+     *
+     * @param bool|null $forgejo_o_auth_needs_sign_in True when the linked Forgejo account is still on file but the instance rejected its refresh token (revoked, expired or access removed), so only signing in again revives it. Absent otherwise. Never set because the instance was unreachable, rate limited or failing: those say nothing about the link. Cleared by a new sign-in or a disconnect.
+     *
+     * @return self
+     */
+    public function setForgejoOAuthNeedsSignIn($forgejo_o_auth_needs_sign_in)
+    {
+        if (is_null($forgejo_o_auth_needs_sign_in)) {
+            throw new \InvalidArgumentException('non-nullable forgejo_o_auth_needs_sign_in cannot be null');
+        }
+        $this->container['forgejo_o_auth_needs_sign_in'] = $forgejo_o_auth_needs_sign_in;
+
+        return $this;
+    }
+
+    /**
      * Gets github_o_auth_configured
      *
      * @return bool
@@ -797,6 +838,33 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable github_o_auth_connected cannot be null');
         }
         $this->container['github_o_auth_connected'] = $github_o_auth_connected;
+
+        return $this;
+    }
+
+    /**
+     * Gets github_o_auth_needs_sign_in
+     *
+     * @return bool|null
+     */
+    public function getGithubOAuthNeedsSignIn()
+    {
+        return $this->container['github_o_auth_needs_sign_in'];
+    }
+
+    /**
+     * Sets github_o_auth_needs_sign_in
+     *
+     * @param bool|null $github_o_auth_needs_sign_in `forgejoOAuthNeedsSignIn` for the linked GitHub account.
+     *
+     * @return self
+     */
+    public function setGithubOAuthNeedsSignIn($github_o_auth_needs_sign_in)
+    {
+        if (is_null($github_o_auth_needs_sign_in)) {
+            throw new \InvalidArgumentException('non-nullable github_o_auth_needs_sign_in cannot be null');
+        }
+        $this->container['github_o_auth_needs_sign_in'] = $github_o_auth_needs_sign_in;
 
         return $this;
     }
