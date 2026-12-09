@@ -60,6 +60,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'read_at' => '\DateTime',
         'stale' => '\ForgeDashboard\Generated\Model\DetailsStale',
+        'current' => 'bool',
         'kind' => 'string',
         'state' => 'string',
         'pull_request' => '\ForgeDashboard\Generated\Model\IssuePullRequest',
@@ -80,6 +81,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'read_at' => 'date-time',
         'stale' => null,
+        'current' => null,
         'kind' => null,
         'state' => null,
         'pull_request' => null,
@@ -98,6 +100,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'read_at' => false,
         'stale' => false,
+        'current' => false,
         'kind' => false,
         'state' => false,
         'pull_request' => false,
@@ -196,6 +199,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'read_at' => 'readAt',
         'stale' => 'stale',
+        'current' => 'current',
         'kind' => 'kind',
         'state' => 'state',
         'pull_request' => 'pullRequest',
@@ -214,6 +218,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'read_at' => 'setReadAt',
         'stale' => 'setStale',
+        'current' => 'setCurrent',
         'kind' => 'setKind',
         'state' => 'setState',
         'pull_request' => 'setPullRequest',
@@ -232,6 +237,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'read_at' => 'getReadAt',
         'stale' => 'getStale',
+        'current' => 'getCurrent',
         'kind' => 'getKind',
         'state' => 'getState',
         'pull_request' => 'getPullRequest',
@@ -331,6 +337,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('read_at', $data ?? [], null);
         $this->setIfExists('stale', $data ?? [], null);
+        $this->setIfExists('current', $data ?? [], null);
         $this->setIfExists('kind', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('pull_request', $data ?? [], null);
@@ -484,6 +491,33 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable stale cannot be null');
         }
         $this->container['stale'] = $stale;
+
+        return $this;
+    }
+
+    /**
+     * Gets current
+     *
+     * @return bool|null
+     */
+    public function getCurrent()
+    {
+        return $this->container['current'];
+    }
+
+    /**
+     * Sets current
+     *
+     * @param bool|null $current Set only on a `cached=true` answer, when the server can vouch that nothing shown has changed since the read: no comment, review, label, edit or state delivery named this item since the read began, the read is under a minute old (a reaction sends no event) and the forge sends those events as webhooks. A client may then skip the live read. Absent means read live. Always absent on Forgejo and after a restart.
+     *
+     * @return self
+     */
+    public function setCurrent($current)
+    {
+        if (is_null($current)) {
+            throw new \InvalidArgumentException('non-nullable current cannot be null');
+        }
+        $this->container['current'] = $current;
 
         return $this;
     }

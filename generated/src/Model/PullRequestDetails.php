@@ -60,6 +60,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $openAPITypes = [
         'read_at' => '\DateTime',
         'stale' => '\ForgeDashboard\Generated\Model\DetailsStale',
+        'current' => 'bool',
         'description' => '\ForgeDashboard\Generated\Model\DetailsBody',
         'comments' => '\ForgeDashboard\Generated\Model\DetailsComment[]',
         'comment_count' => 'int',
@@ -79,6 +80,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $openAPIFormats = [
         'read_at' => 'date-time',
         'stale' => null,
+        'current' => null,
         'description' => null,
         'comments' => null,
         'comment_count' => null,
@@ -96,6 +98,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static array $openAPINullables = [
         'read_at' => false,
         'stale' => false,
+        'current' => false,
         'description' => false,
         'comments' => false,
         'comment_count' => false,
@@ -193,6 +196,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $attributeMap = [
         'read_at' => 'readAt',
         'stale' => 'stale',
+        'current' => 'current',
         'description' => 'description',
         'comments' => 'comments',
         'comment_count' => 'commentCount',
@@ -210,6 +214,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $setters = [
         'read_at' => 'setReadAt',
         'stale' => 'setStale',
+        'current' => 'setCurrent',
         'description' => 'setDescription',
         'comments' => 'setComments',
         'comment_count' => 'setCommentCount',
@@ -227,6 +232,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
     protected static $getters = [
         'read_at' => 'getReadAt',
         'stale' => 'getStale',
+        'current' => 'getCurrent',
         'description' => 'getDescription',
         'comments' => 'getComments',
         'comment_count' => 'getCommentCount',
@@ -295,6 +301,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
     {
         $this->setIfExists('read_at', $data ?? [], null);
         $this->setIfExists('stale', $data ?? [], null);
+        $this->setIfExists('current', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('comments', $data ?? [], null);
         $this->setIfExists('comment_count', $data ?? [], null);
@@ -429,6 +436,33 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable stale cannot be null');
         }
         $this->container['stale'] = $stale;
+
+        return $this;
+    }
+
+    /**
+     * Gets current
+     *
+     * @return bool|null
+     */
+    public function getCurrent()
+    {
+        return $this->container['current'];
+    }
+
+    /**
+     * Sets current
+     *
+     * @param bool|null $current Set only on a `cached=true` answer, when the server can vouch that nothing shown has changed since the read: no comment, review, label, edit or state delivery named this item since the read began, the read is under a minute old (a reaction sends no event) and the forge sends those events as webhooks. A client may then skip the live read. Absent means read live. Always absent on Forgejo and after a restart.
+     *
+     * @return self
+     */
+    public function setCurrent($current)
+    {
+        if (is_null($current)) {
+            throw new \InvalidArgumentException('non-nullable current cannot be null');
+        }
+        $this->container['current'] = $current;
 
         return $this;
     }
