@@ -10,6 +10,7 @@ src/Api/AuthApi.php
 src/Api/DashboardApi.php
 src/Api/HealthApi.php
 src/Api/IssuesApi.php
+src/Api/MergeStackJobsApi.php
 src/Api/PullRequestsApi.php
 src/Api/QueuedActionsApi.php
 src/Api/SettingsApi.php
@@ -105,6 +106,8 @@ src/Model/MainBranchRun.php
 src/Model/MainBranchStatus.php
 src/Model/MainBranches.php
 src/Model/MentionedIssue.php
+src/Model/MergeStackJob.php
+src/Model/MergeStackJobRequest.php
 src/Model/MergeStatus.php
 src/Model/Milestone.php
 src/Model/ModelInterface.php
@@ -156,6 +159,7 @@ src/Model/StackPosition.php
 src/Model/StackRef.php
 src/Model/StartForgejoConnectionRequest.php
 src/Model/StartGitHubConnectionRequest.php
+src/Model/StartMergeStackJob409Response.php
 src/Model/StreamDashboard200Response.php
 src/Model/StreamWatchRequest.php
 src/Model/SubjectEvent.php
