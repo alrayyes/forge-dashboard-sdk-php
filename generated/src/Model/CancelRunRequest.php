@@ -59,7 +59,8 @@ class CancelRunRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'forge' => '\ForgeDashboard\Generated\Model\Forge',
         'full_name' => 'string',
-        'run_id' => 'int'
+        'run_id' => 'int',
+        'number' => 'int'
     ];
 
     /**
@@ -72,7 +73,8 @@ class CancelRunRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'forge' => null,
         'full_name' => null,
-        'run_id' => null
+        'run_id' => null,
+        'number' => null
     ];
 
     /**
@@ -83,7 +85,8 @@ class CancelRunRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'forge' => false,
         'full_name' => false,
-        'run_id' => false
+        'run_id' => false,
+        'number' => false
     ];
 
     /**
@@ -174,7 +177,8 @@ class CancelRunRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'forge' => 'forge',
         'full_name' => 'fullName',
-        'run_id' => 'runId'
+        'run_id' => 'runId',
+        'number' => 'number'
     ];
 
     /**
@@ -185,7 +189,8 @@ class CancelRunRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'forge' => 'setForge',
         'full_name' => 'setFullName',
-        'run_id' => 'setRunId'
+        'run_id' => 'setRunId',
+        'number' => 'setNumber'
     ];
 
     /**
@@ -196,7 +201,8 @@ class CancelRunRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'forge' => 'getForge',
         'full_name' => 'getFullName',
-        'run_id' => 'getRunId'
+        'run_id' => 'getRunId',
+        'number' => 'getNumber'
     ];
 
     /**
@@ -259,6 +265,7 @@ class CancelRunRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('forge', $data ?? [], null);
         $this->setIfExists('full_name', $data ?? [], null);
         $this->setIfExists('run_id', $data ?? [], null);
+        $this->setIfExists('number', $data ?? [], null);
     }
 
     /**
@@ -307,6 +314,14 @@ class CancelRunRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (($this->container['run_id'] < 1)) {
             $invalidProperties[] = "invalid value for 'run_id', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['number']) && ($this->container['number'] > 2147483647)) {
+            $invalidProperties[] = "invalid value for 'number', must be smaller than or equal to 2147483647.";
+        }
+
+        if (!is_null($this->container['number']) && ($this->container['number'] < 1)) {
+            $invalidProperties[] = "invalid value for 'number', must be bigger than or equal to 1.";
         }
 
         return $invalidProperties;
@@ -412,6 +427,40 @@ class CancelRunRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['run_id'] = $run_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets number
+     *
+     * @return int|null
+     */
+    public function getNumber()
+    {
+        return $this->container['number'];
+    }
+
+    /**
+     * Sets number
+     *
+     * @param int|null $number The pull request the cancel was made from, if it was made from one. The server reads it again with what the repository shows as running, even when it isn't shown as running yet. Left out when the cancel came from a default branch.
+     *
+     * @return self
+     */
+    public function setNumber($number)
+    {
+        if (is_null($number)) {
+            throw new \InvalidArgumentException('non-nullable number cannot be null');
+        }
+        if (($number > 2147483647)) {
+            throw new \InvalidArgumentException('invalid value for $number when calling CancelRunRequest., must be smaller than or equal to 2147483647.');
+        }
+        if (($number < 1)) {
+            throw new \InvalidArgumentException('invalid value for $number when calling CancelRunRequest., must be bigger than or equal to 1.');
+        }
+
+        $this->container['number'] = $number;
 
         return $this;
     }

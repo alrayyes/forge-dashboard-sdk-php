@@ -59,15 +59,10 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $openAPITypes = [
         'auto_merge_manager' => 'string',
-        'approval_gated_runs' => 'bool',
         'advisory_source' => 'string',
         'advisory_source_label' => 'string',
         'advisory_unknown_needs_reason' => 'bool',
         'status_page_url' => 'string',
-        'rate_limit_model' => 'string',
-        'rate_limit_docs_url' => 'string',
-        'issue_ref_syntax' => 'string',
-        'pull_request_path_segment' => 'string',
         'label' => 'string',
         'short_label' => 'string',
         'brand_mark' => 'string',
@@ -83,15 +78,10 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $openAPIFormats = [
         'auto_merge_manager' => null,
-        'approval_gated_runs' => null,
         'advisory_source' => null,
         'advisory_source_label' => null,
         'advisory_unknown_needs_reason' => null,
         'status_page_url' => null,
-        'rate_limit_model' => null,
-        'rate_limit_docs_url' => null,
-        'issue_ref_syntax' => null,
-        'pull_request_path_segment' => null,
         'label' => null,
         'short_label' => null,
         'brand_mark' => null,
@@ -105,15 +95,10 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static array $openAPINullables = [
         'auto_merge_manager' => false,
-        'approval_gated_runs' => false,
         'advisory_source' => false,
         'advisory_source_label' => false,
         'advisory_unknown_needs_reason' => false,
         'status_page_url' => false,
-        'rate_limit_model' => false,
-        'rate_limit_docs_url' => false,
-        'issue_ref_syntax' => false,
-        'pull_request_path_segment' => false,
         'label' => false,
         'short_label' => false,
         'brand_mark' => true,
@@ -207,15 +192,10 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $attributeMap = [
         'auto_merge_manager' => 'autoMergeManager',
-        'approval_gated_runs' => 'approvalGatedRuns',
         'advisory_source' => 'advisorySource',
         'advisory_source_label' => 'advisorySourceLabel',
         'advisory_unknown_needs_reason' => 'advisoryUnknownNeedsReason',
         'status_page_url' => 'statusPageUrl',
-        'rate_limit_model' => 'rateLimitModel',
-        'rate_limit_docs_url' => 'rateLimitDocsUrl',
-        'issue_ref_syntax' => 'issueRefSyntax',
-        'pull_request_path_segment' => 'pullRequestPathSegment',
         'label' => 'label',
         'short_label' => 'shortLabel',
         'brand_mark' => 'brandMark',
@@ -229,15 +209,10 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $setters = [
         'auto_merge_manager' => 'setAutoMergeManager',
-        'approval_gated_runs' => 'setApprovalGatedRuns',
         'advisory_source' => 'setAdvisorySource',
         'advisory_source_label' => 'setAdvisorySourceLabel',
         'advisory_unknown_needs_reason' => 'setAdvisoryUnknownNeedsReason',
         'status_page_url' => 'setStatusPageUrl',
-        'rate_limit_model' => 'setRateLimitModel',
-        'rate_limit_docs_url' => 'setRateLimitDocsUrl',
-        'issue_ref_syntax' => 'setIssueRefSyntax',
-        'pull_request_path_segment' => 'setPullRequestPathSegment',
         'label' => 'setLabel',
         'short_label' => 'setShortLabel',
         'brand_mark' => 'setBrandMark',
@@ -251,15 +226,10 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $getters = [
         'auto_merge_manager' => 'getAutoMergeManager',
-        'approval_gated_runs' => 'getApprovalGatedRuns',
         'advisory_source' => 'getAdvisorySource',
         'advisory_source_label' => 'getAdvisorySourceLabel',
         'advisory_unknown_needs_reason' => 'getAdvisoryUnknownNeedsReason',
         'status_page_url' => 'getStatusPageUrl',
-        'rate_limit_model' => 'getRateLimitModel',
-        'rate_limit_docs_url' => 'getRateLimitDocsUrl',
-        'issue_ref_syntax' => 'getIssueRefSyntax',
-        'pull_request_path_segment' => 'getPullRequestPathSegment',
         'label' => 'getLabel',
         'short_label' => 'getShortLabel',
         'brand_mark' => 'getBrandMark',
@@ -343,15 +313,10 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function __construct(?array $data = null)
     {
         $this->setIfExists('auto_merge_manager', $data ?? [], null);
-        $this->setIfExists('approval_gated_runs', $data ?? [], null);
         $this->setIfExists('advisory_source', $data ?? [], null);
         $this->setIfExists('advisory_source_label', $data ?? [], null);
         $this->setIfExists('advisory_unknown_needs_reason', $data ?? [], null);
         $this->setIfExists('status_page_url', $data ?? [], null);
-        $this->setIfExists('rate_limit_model', $data ?? [], null);
-        $this->setIfExists('rate_limit_docs_url', $data ?? [], null);
-        $this->setIfExists('issue_ref_syntax', $data ?? [], null);
-        $this->setIfExists('pull_request_path_segment', $data ?? [], null);
         $this->setIfExists('label', $data ?? [], null);
         $this->setIfExists('short_label', $data ?? [], null);
         $this->setIfExists('brand_mark', $data ?? [], null);
@@ -388,9 +353,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         if ($this->container['auto_merge_manager'] === null) {
             $invalidProperties[] = "'auto_merge_manager' can't be null";
         }
-        if ($this->container['approval_gated_runs'] === null) {
-            $invalidProperties[] = "'approval_gated_runs' can't be null";
-        }
         if ($this->container['advisory_source'] === null) {
             $invalidProperties[] = "'advisory_source' can't be null";
         }
@@ -402,18 +364,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
         if ($this->container['status_page_url'] === null) {
             $invalidProperties[] = "'status_page_url' can't be null";
-        }
-        if ($this->container['rate_limit_model'] === null) {
-            $invalidProperties[] = "'rate_limit_model' can't be null";
-        }
-        if ($this->container['rate_limit_docs_url'] === null) {
-            $invalidProperties[] = "'rate_limit_docs_url' can't be null";
-        }
-        if ($this->container['issue_ref_syntax'] === null) {
-            $invalidProperties[] = "'issue_ref_syntax' can't be null";
-        }
-        if ($this->container['pull_request_path_segment'] === null) {
-            $invalidProperties[] = "'pull_request_path_segment' can't be null";
         }
         if ($this->container['label'] === null) {
             $invalidProperties[] = "'label' can't be null";
@@ -471,33 +421,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable auto_merge_manager cannot be null');
         }
         $this->container['auto_merge_manager'] = $auto_merge_manager;
-
-        return $this;
-    }
-
-    /**
-     * Gets approval_gated_runs
-     *
-     * @return bool
-     */
-    public function getApprovalGatedRuns()
-    {
-        return $this->container['approval_gated_runs'];
-    }
-
-    /**
-     * Sets approval_gated_runs
-     *
-     * @param bool $approval_gated_runs True when a run can be held until a person approves it.
-     *
-     * @return self
-     */
-    public function setApprovalGatedRuns($approval_gated_runs)
-    {
-        if (is_null($approval_gated_runs)) {
-            throw new \InvalidArgumentException('non-nullable approval_gated_runs cannot be null');
-        }
-        $this->container['approval_gated_runs'] = $approval_gated_runs;
 
         return $this;
     }
@@ -606,114 +529,6 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable status_page_url cannot be null');
         }
         $this->container['status_page_url'] = $status_page_url;
-
-        return $this;
-    }
-
-    /**
-     * Gets rate_limit_model
-     *
-     * @return string
-     */
-    public function getRateLimitModel()
-    {
-        return $this->container['rate_limit_model'];
-    }
-
-    /**
-     * Sets rate_limit_model
-     *
-     * @param string $rate_limit_model How the forge budgets requests. Open-ended; today `graphql_and_rest` (two separate allowances) and `rest`.
-     *
-     * @return self
-     */
-    public function setRateLimitModel($rate_limit_model)
-    {
-        if (is_null($rate_limit_model)) {
-            throw new \InvalidArgumentException('non-nullable rate_limit_model cannot be null');
-        }
-        $this->container['rate_limit_model'] = $rate_limit_model;
-
-        return $this;
-    }
-
-    /**
-     * Gets rate_limit_docs_url
-     *
-     * @return string
-     */
-    public function getRateLimitDocsUrl()
-    {
-        return $this->container['rate_limit_docs_url'];
-    }
-
-    /**
-     * Sets rate_limit_docs_url
-     *
-     * @param string $rate_limit_docs_url The forge's published rules for its request budget, or an empty string when it has none. A client links to it from the rate limit explanation and shows no link when it is empty.
-     *
-     * @return self
-     */
-    public function setRateLimitDocsUrl($rate_limit_docs_url)
-    {
-        if (is_null($rate_limit_docs_url)) {
-            throw new \InvalidArgumentException('non-nullable rate_limit_docs_url cannot be null');
-        }
-        $this->container['rate_limit_docs_url'] = $rate_limit_docs_url;
-
-        return $this;
-    }
-
-    /**
-     * Gets issue_ref_syntax
-     *
-     * @return string
-     */
-    public function getIssueRefSyntax()
-    {
-        return $this->container['issue_ref_syntax'];
-    }
-
-    /**
-     * Sets issue_ref_syntax
-     *
-     * @param string $issue_ref_syntax The forms the forge's text uses to reference an issue. Open-ended; today `hash_or_gh_prefix` (a hash sign or a `GH-` prefix before the number) and `hash` (the hash sign only).
-     *
-     * @return self
-     */
-    public function setIssueRefSyntax($issue_ref_syntax)
-    {
-        if (is_null($issue_ref_syntax)) {
-            throw new \InvalidArgumentException('non-nullable issue_ref_syntax cannot be null');
-        }
-        $this->container['issue_ref_syntax'] = $issue_ref_syntax;
-
-        return $this;
-    }
-
-    /**
-     * Gets pull_request_path_segment
-     *
-     * @return string
-     */
-    public function getPullRequestPathSegment()
-    {
-        return $this->container['pull_request_path_segment'];
-    }
-
-    /**
-     * Sets pull_request_path_segment
-     *
-     * @param string $pull_request_path_segment The path segment the forge's web address puts between a repository and a pull request's number, such as `pull` on GitHub and `pulls` on Forgejo. A client swaps it for an issue's `issues` segment to reach the pull request behind a reference.
-     *
-     * @return self
-     */
-    public function setPullRequestPathSegment($pull_request_path_segment)
-    {
-        if (is_null($pull_request_path_segment)) {
-            throw new \InvalidArgumentException('non-nullable pull_request_path_segment cannot be null');
-        }
-        $this->container['pull_request_path_segment'] = $pull_request_path_segment;
 
         return $this;
     }
