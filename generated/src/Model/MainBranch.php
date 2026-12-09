@@ -895,7 +895,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets rechecking
      *
-     * @param bool|null $rechecking True while `status` and `checks` were read before a check delivery the server trusts said they moved, and the branch is being read again. Those values are not guessed from the delivery; a client shouldn't present them as final. A fact only; the client decides how to say it. Left out when false, and ends when the read arrives or five minutes after the first delivery.
+     * @param bool|null $rechecking True while `status`, `checks`, `latestRelease` or `advisories` were read before a check, release or advisory delivery the server trusts said they moved, and the branch is being read again. Those values are not guessed from the delivery; a client shouldn't present them as final. A fact only; the client decides how to say it. Left out when false, and ends when the read arrives or five minutes after the first delivery.
      *
      * @return self
      */
