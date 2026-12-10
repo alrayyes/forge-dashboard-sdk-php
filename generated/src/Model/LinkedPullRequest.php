@@ -67,7 +67,8 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'ci' => '\ForgeDashboard\Generated\Model\CIStatus',
         'checks' => '\ForgeDashboard\Generated\Model\CheckCounts',
         'awaiting_workflow_approval' => 'bool',
-        'checks_incomplete' => 'bool'
+        'checks_incomplete' => 'bool',
+        'queued_only' => 'bool'
     ];
 
     /**
@@ -87,7 +88,8 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'ci' => null,
         'checks' => null,
         'awaiting_workflow_approval' => null,
-        'checks_incomplete' => null
+        'checks_incomplete' => null,
+        'queued_only' => null
     ];
 
     /**
@@ -105,7 +107,8 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'ci' => false,
         'checks' => false,
         'awaiting_workflow_approval' => false,
-        'checks_incomplete' => false
+        'checks_incomplete' => false,
+        'queued_only' => false
     ];
 
     /**
@@ -203,7 +206,8 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'ci' => 'ci',
         'checks' => 'checks',
         'awaiting_workflow_approval' => 'awaitingWorkflowApproval',
-        'checks_incomplete' => 'checksIncomplete'
+        'checks_incomplete' => 'checksIncomplete',
+        'queued_only' => 'queuedOnly'
     ];
 
     /**
@@ -221,7 +225,8 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'ci' => 'setCi',
         'checks' => 'setChecks',
         'awaiting_workflow_approval' => 'setAwaitingWorkflowApproval',
-        'checks_incomplete' => 'setChecksIncomplete'
+        'checks_incomplete' => 'setChecksIncomplete',
+        'queued_only' => 'setQueuedOnly'
     ];
 
     /**
@@ -239,7 +244,8 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'ci' => 'getCi',
         'checks' => 'getChecks',
         'awaiting_workflow_approval' => 'getAwaitingWorkflowApproval',
-        'checks_incomplete' => 'getChecksIncomplete'
+        'checks_incomplete' => 'getChecksIncomplete',
+        'queued_only' => 'getQueuedOnly'
     ];
 
     /**
@@ -309,6 +315,7 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('checks', $data ?? [], null);
         $this->setIfExists('awaiting_workflow_approval', $data ?? [], null);
         $this->setIfExists('checks_incomplete', $data ?? [], null);
+        $this->setIfExists('queued_only', $data ?? [], null);
     }
 
     /**
@@ -654,6 +661,33 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable checks_incomplete cannot be null');
         }
         $this->container['checks_incomplete'] = $checks_incomplete;
+
+        return $this;
+    }
+
+    /**
+     * Gets queued_only
+     *
+     * @return bool|null
+     */
+    public function getQueuedOnly()
+    {
+        return $this->container['queued_only'];
+    }
+
+    /**
+     * Sets queued_only
+     *
+     * @param bool|null $queued_only The same fact as `PullRequest.queuedOnly`, so a pill can say a pipeline waits for a runner without opening the pull request: true when `ci` reads `pending`, no check runs, and every unfinished check is known to be queued. False when anything runs, when a run is held for approval, and when the forge does not say which waits are queued. `ci` is unchanged beside it. Always sent; a client that may talk to an older server reads a missing one as false.
+     *
+     * @return self
+     */
+    public function setQueuedOnly($queued_only)
+    {
+        if (is_null($queued_only)) {
+            throw new \InvalidArgumentException('non-nullable queued_only cannot be null');
+        }
+        $this->container['queued_only'] = $queued_only;
 
         return $this;
     }

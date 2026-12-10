@@ -71,6 +71,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'updated_at' => '\DateTime',
         'ci' => '\ForgeDashboard\Generated\Model\CIStatus',
         'checks' => '\ForgeDashboard\Generated\Model\CheckCounts',
+        'queued_only' => 'bool',
         'merge_status' => '\ForgeDashboard\Generated\Model\MergeStatus',
         'conflict_confirmed' => 'bool',
         'conflict_files' => 'string[]',
@@ -144,6 +145,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'updated_at' => 'date-time',
         'ci' => null,
         'checks' => null,
+        'queued_only' => null,
         'merge_status' => null,
         'conflict_confirmed' => null,
         'conflict_files' => null,
@@ -215,6 +217,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'updated_at' => false,
         'ci' => false,
         'checks' => false,
+        'queued_only' => false,
         'merge_status' => false,
         'conflict_confirmed' => false,
         'conflict_files' => false,
@@ -366,6 +369,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'updated_at' => 'updatedAt',
         'ci' => 'ci',
         'checks' => 'checks',
+        'queued_only' => 'queuedOnly',
         'merge_status' => 'mergeStatus',
         'conflict_confirmed' => 'conflictConfirmed',
         'conflict_files' => 'conflictFiles',
@@ -437,6 +441,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'updated_at' => 'setUpdatedAt',
         'ci' => 'setCi',
         'checks' => 'setChecks',
+        'queued_only' => 'setQueuedOnly',
         'merge_status' => 'setMergeStatus',
         'conflict_confirmed' => 'setConflictConfirmed',
         'conflict_files' => 'setConflictFiles',
@@ -508,6 +513,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'updated_at' => 'getUpdatedAt',
         'ci' => 'getCi',
         'checks' => 'getChecks',
+        'queued_only' => 'getQueuedOnly',
         'merge_status' => 'getMergeStatus',
         'conflict_confirmed' => 'getConflictConfirmed',
         'conflict_files' => 'getConflictFiles',
@@ -647,6 +653,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('updated_at', $data ?? [], null);
         $this->setIfExists('ci', $data ?? [], null);
         $this->setIfExists('checks', $data ?? [], null);
+        $this->setIfExists('queued_only', $data ?? [], null);
         $this->setIfExists('merge_status', $data ?? [], null);
         $this->setIfExists('conflict_confirmed', $data ?? [], null);
         $this->setIfExists('conflict_files', $data ?? [], null);
@@ -1282,6 +1289,33 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable checks cannot be null');
         }
         $this->container['checks'] = $checks;
+
+        return $this;
+    }
+
+    /**
+     * Gets queued_only
+     *
+     * @return bool|null
+     */
+    public function getQueuedOnly()
+    {
+        return $this->container['queued_only'];
+    }
+
+    /**
+     * Sets queued_only
+     *
+     * @param bool|null $queued_only True when the pipeline is waiting for a runner and nothing has started: `ci` reads `pending`, no check is running, every check that has not finished is known to be queued (`checks.queued` equals `checks.waiting`, and is above 0), and none is held for approval or ungradable. Checks that already finished may sit beside the queued ones. False when anything runs, when a workflow is held for approval (`awaitingWorkflowApproval`, `checks.held`), and when the forge does not say which waiting checks are queued, as with a pending commit status. It is a fact beside `ci`, not a new value of it, so `ci` reads exactly as before. Always sent; a client that may talk to an older server reads a missing one as false.
+     *
+     * @return self
+     */
+    public function setQueuedOnly($queued_only)
+    {
+        if (is_null($queued_only)) {
+            throw new \InvalidArgumentException('non-nullable queued_only cannot be null');
+        }
+        $this->container['queued_only'] = $queued_only;
 
         return $this;
     }

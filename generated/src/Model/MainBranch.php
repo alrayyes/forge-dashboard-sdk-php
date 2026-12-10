@@ -69,6 +69,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'duration_seconds' => 'int',
         'run_url' => 'string',
         'checks' => '\ForgeDashboard\Generated\Model\CheckCounts',
+        'queued_only' => 'bool',
         'runs' => '\ForgeDashboard\Generated\Model\MainBranchRun[]',
         'latest_release' => '\ForgeDashboard\Generated\Model\MainBranchRelease',
         'stale_since' => '\DateTime',
@@ -95,6 +96,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'duration_seconds' => null,
         'run_url' => null,
         'checks' => null,
+        'queued_only' => null,
         'runs' => null,
         'latest_release' => null,
         'stale_since' => 'date-time',
@@ -119,6 +121,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'duration_seconds' => true,
         'run_url' => false,
         'checks' => false,
+        'queued_only' => false,
         'runs' => false,
         'latest_release' => true,
         'stale_since' => true,
@@ -223,6 +226,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'duration_seconds' => 'durationSeconds',
         'run_url' => 'runUrl',
         'checks' => 'checks',
+        'queued_only' => 'queuedOnly',
         'runs' => 'runs',
         'latest_release' => 'latestRelease',
         'stale_since' => 'staleSince',
@@ -247,6 +251,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'duration_seconds' => 'setDurationSeconds',
         'run_url' => 'setRunUrl',
         'checks' => 'setChecks',
+        'queued_only' => 'setQueuedOnly',
         'runs' => 'setRuns',
         'latest_release' => 'setLatestRelease',
         'stale_since' => 'setStaleSince',
@@ -271,6 +276,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'duration_seconds' => 'getDurationSeconds',
         'run_url' => 'getRunUrl',
         'checks' => 'getChecks',
+        'queued_only' => 'getQueuedOnly',
         'runs' => 'getRuns',
         'latest_release' => 'getLatestRelease',
         'stale_since' => 'getStaleSince',
@@ -346,6 +352,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('duration_seconds', $data ?? [], null);
         $this->setIfExists('run_url', $data ?? [], null);
         $this->setIfExists('checks', $data ?? [], null);
+        $this->setIfExists('queued_only', $data ?? [], null);
         $this->setIfExists('runs', $data ?? [], null);
         $this->setIfExists('latest_release', $data ?? [], null);
         $this->setIfExists('stale_since', $data ?? [], null);
@@ -756,6 +763,33 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable checks cannot be null');
         }
         $this->container['checks'] = $checks;
+
+        return $this;
+    }
+
+    /**
+     * Gets queued_only
+     *
+     * @return bool|null
+     */
+    public function getQueuedOnly()
+    {
+        return $this->container['queued_only'];
+    }
+
+    /**
+     * Sets queued_only
+     *
+     * @param bool|null $queued_only True when the pipeline is waiting for a runner and nothing has started: `status` reads \"running\", no check is running, every check that has not finished is known to be queued (`checks.queued` equals `checks.waiting`, and is above 0), and none is held for approval or ungradable. Checks that already finished may sit beside the queued ones. False when anything runs, when a workflow is held for approval (`status` reads \"awaiting_approval\", or `checks.held` is above 0), and when the forge does not say which waiting checks are queued, as with a pending commit status. It is a fact beside `status`, not a new value of it, so `status` reads exactly as before. Always sent; a client that may talk to an older server reads a missing one as false.
+     *
+     * @return self
+     */
+    public function setQueuedOnly($queued_only)
+    {
+        if (is_null($queued_only)) {
+            throw new \InvalidArgumentException('non-nullable queued_only cannot be null');
+        }
+        $this->container['queued_only'] = $queued_only;
 
         return $this;
     }
