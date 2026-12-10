@@ -133,6 +133,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**streamDashboard**](docs/Api/DashboardApi.md#streamdashboard) | **GET** /api/v1/dashboard/stream | Server-Sent Events stream of the signed-in user&#39;s own dashboard
 *DashboardApi* | [**unignoreRepo**](docs/Api/DashboardApi.md#unignorerepo) | **POST** /api/v1/repos/unignore | Stop ignoring one tracked repo
 *DashboardApi* | [**watchDashboardStreamChecks**](docs/Api/DashboardApi.md#watchdashboardstreamchecks) | **POST** /api/v1/dashboard/stream/watch | Choose which job lists a dashboard stream sends
+*HealthApi* | [**getStatus**](docs/Api/HealthApi.md#getstatus) | **GET** /api/v1/status | Whether the service is starting, ready or stopping
 *HealthApi* | [**getVersion**](docs/Api/HealthApi.md#getversion) | **GET** /api/version | The running server&#39;s own version
 *HealthApi* | [**health**](docs/Api/HealthApi.md#health) | **GET** /healthz | Liveness
 *HealthApi* | [**ready**](docs/Api/HealthApi.md#ready) | **GET** /readyz | Readiness
@@ -335,6 +336,7 @@ Class | Method | HTTP request | Description
 - [StartForgejoConnectionRequest](docs/Model/StartForgejoConnectionRequest.md)
 - [StartGitHubConnectionRequest](docs/Model/StartGitHubConnectionRequest.md)
 - [StartMergeStackJob409Response](docs/Model/StartMergeStackJob409Response.md)
+- [Status](docs/Model/Status.md)
 - [StreamDashboard200Response](docs/Model/StreamDashboard200Response.md)
 - [StreamWatchRequest](docs/Model/StreamWatchRequest.md)
 - [SubjectEvent](docs/Model/SubjectEvent.md)
