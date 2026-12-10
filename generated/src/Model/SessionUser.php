@@ -58,7 +58,8 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPITypes = [
         'username' => 'string',
-        'display_name' => 'string'
+        'display_name' => 'string',
+        'kind' => 'string'
     ];
 
     /**
@@ -70,7 +71,8 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPIFormats = [
         'username' => null,
-        'display_name' => null
+        'display_name' => null,
+        'kind' => null
     ];
 
     /**
@@ -80,7 +82,8 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static array $openAPINullables = [
         'username' => false,
-        'display_name' => false
+        'display_name' => false,
+        'kind' => false
     ];
 
     /**
@@ -170,7 +173,8 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'username' => 'username',
-        'display_name' => 'displayName'
+        'display_name' => 'displayName',
+        'kind' => 'kind'
     ];
 
     /**
@@ -180,7 +184,8 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'username' => 'setUsername',
-        'display_name' => 'setDisplayName'
+        'display_name' => 'setDisplayName',
+        'kind' => 'setKind'
     ];
 
     /**
@@ -190,7 +195,8 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'username' => 'getUsername',
-        'display_name' => 'getDisplayName'
+        'display_name' => 'getDisplayName',
+        'kind' => 'getKind'
     ];
 
     /**
@@ -234,6 +240,21 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const KIND_PASSKEY = 'passkey';
+    public const KIND_FORGE = 'forge';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getKindAllowableValues()
+    {
+        return [
+            self::KIND_PASSKEY,
+            self::KIND_FORGE,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -252,6 +273,7 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('username', $data ?? [], null);
         $this->setIfExists('display_name', $data ?? [], null);
+        $this->setIfExists('kind', $data ?? [], null);
     }
 
     /**
@@ -287,6 +309,18 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['display_name'] === null) {
             $invalidProperties[] = "'display_name' can't be null";
         }
+        if ($this->container['kind'] === null) {
+            $invalidProperties[] = "'kind' can't be null";
+        }
+        $allowedValues = $this->getKindAllowableValues();
+        if (!is_null($this->container['kind']) && !in_array($this->container['kind'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'kind', must be one of '%s'",
+                $this->container['kind'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -352,6 +386,43 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable display_name cannot be null');
         }
         $this->container['display_name'] = $display_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets kind
+     *
+     * @return string
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string $kind How the session began. A `forge` session started with a connected forge account and can't add a passkey or disconnect a forge. A request with a personal API token and no cookie reports `passkey`, since a token can do both.
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        if (is_null($kind)) {
+            throw new \InvalidArgumentException('non-nullable kind cannot be null');
+        }
+        $allowedValues = $this->getKindAllowableValues();
+        if (!in_array($kind, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'kind', must be one of '%s'",
+                    $kind,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['kind'] = $kind;
 
         return $this;
     }
