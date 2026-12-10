@@ -58,7 +58,8 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPITypes = [
         'error' => 'string',
-        'field' => 'string'
+        'field' => 'string',
+        'code' => 'string'
     ];
 
     /**
@@ -70,7 +71,8 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPIFormats = [
         'error' => null,
-        'field' => null
+        'field' => null,
+        'code' => null
     ];
 
     /**
@@ -80,7 +82,8 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static array $openAPINullables = [
         'error' => false,
-        'field' => false
+        'field' => false,
+        'code' => false
     ];
 
     /**
@@ -170,7 +173,8 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'error' => 'error',
-        'field' => 'field'
+        'field' => 'field',
+        'code' => 'code'
     ];
 
     /**
@@ -180,7 +184,8 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'error' => 'setError',
-        'field' => 'setField'
+        'field' => 'setField',
+        'code' => 'setCode'
     ];
 
     /**
@@ -190,7 +195,8 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'error' => 'getError',
-        'field' => 'getField'
+        'field' => 'getField',
+        'code' => 'getCode'
     ];
 
     /**
@@ -252,6 +258,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('field', $data ?? [], null);
+        $this->setIfExists('code', $data ?? [], null);
     }
 
     /**
@@ -349,6 +356,33 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable field cannot be null');
         }
         $this->container['field'] = $field;
+
+        return $this;
+    }
+
+    /**
+     * Gets code
+     *
+     * @return string|null
+     */
+    public function getCode()
+    {
+        return $this->container['code'];
+    }
+
+    /**
+     * Sets code
+     *
+     * @param string|null $code A stable name for the refusal, present where a client acts on it. `passkey_required` means the session began with a forge sign-in, which can't add a passkey or disconnect a forge.
+     *
+     * @return self
+     */
+    public function setCode($code)
+    {
+        if (is_null($code)) {
+            throw new \InvalidArgumentException('non-nullable code cannot be null');
+        }
+        $this->container['code'] = $code;
 
         return $this;
     }
