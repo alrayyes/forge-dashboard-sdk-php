@@ -39,6 +39,8 @@ src/Model/AllowedActionBlocked.php
 src/Model/ApprovalWait.php
 src/Model/AuthMethodForge.php
 src/Model/AuthMethods.php
+src/Model/AuthOAuthBeginRequest.php
+src/Model/AuthOAuthBeginResponse.php
 src/Model/AutoMergeStatus.php
 src/Model/AutoMergedPullRequest.php
 src/Model/AutoUpdate.php
