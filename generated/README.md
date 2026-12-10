@@ -107,6 +107,7 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**finishAddCredential**](docs/Api/AuthApi.md#finishaddcredential) | **POST** /api/v1/auth/credentials/finish | Complete an add-credential ceremony
 *AuthApi* | [**finishLogin**](docs/Api/AuthApi.md#finishlogin) | **POST** /api/v1/auth/login/finish | Complete a passkey login ceremony
 *AuthApi* | [**finishRegistration**](docs/Api/AuthApi.md#finishregistration) | **POST** /api/v1/auth/register/finish | Complete a passkey registration ceremony
+*AuthApi* | [**getAuthMethods**](docs/Api/AuthApi.md#getauthmethods) | **GET** /api/v1/auth/methods | Which ways of signing in the login page can offer
 *AuthApi* | [**getRegistrationStatus**](docs/Api/AuthApi.md#getregistrationstatus) | **GET** /api/v1/auth/registration-status | Whether self-registration is open
 *AuthApi* | [**getSession**](docs/Api/AuthApi.md#getsession) | **GET** /api/v1/auth/session | Who, if anyone, the current session cookie belongs to
 *AuthApi* | [**listCredentials**](docs/Api/AuthApi.md#listcredentials) | **GET** /api/v1/auth/credentials | List the signed-in user&#39;s own passkeys
@@ -209,6 +210,8 @@ Class | Method | HTTP request | Description
 - [AllowedAction](docs/Model/AllowedAction.md)
 - [AllowedActionBlocked](docs/Model/AllowedActionBlocked.md)
 - [ApprovalWait](docs/Model/ApprovalWait.md)
+- [AuthMethodForge](docs/Model/AuthMethodForge.md)
+- [AuthMethods](docs/Model/AuthMethods.md)
 - [AutoMergeStatus](docs/Model/AutoMergeStatus.md)
 - [AutoMergedPullRequest](docs/Model/AutoMergedPullRequest.md)
 - [AutoUpdate](docs/Model/AutoUpdate.md)
