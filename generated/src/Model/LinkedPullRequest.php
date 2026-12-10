@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * LinkedPullRequest Class Doc Comment
  *
  * @category Class
- * @description One open pull request that will close an issue when it merges.
+ * @description One open pull request that relates to an issue: it will close it when it merges, or it references it, or it mentions it. The relation is named where the pull request is listed against the issue.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

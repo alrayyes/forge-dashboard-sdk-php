@@ -112,6 +112,11 @@ src/Model/MergeStackJob.php
 src/Model/MergeStackJobRequest.php
 src/Model/MergeStatus.php
 src/Model/Milestone.php
+src/Model/MilestoneIssue.php
+src/Model/MilestoneIssueClosedBy.php
+src/Model/MilestoneIssueLink.php
+src/Model/MilestoneIssues.php
+src/Model/MilestoneIssuesMilestone.php
 src/Model/ModelInterface.php
 src/Model/NavCounts.php
 src/Model/NavIssueCount.php
