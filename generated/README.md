@@ -101,6 +101,7 @@ All URIs are relative to *https://localhost:8080*
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *AuthApi* | [**beginAddCredential**](docs/Api/AuthApi.md#beginaddcredential) | **POST** /api/v1/auth/credentials/begin | Start a ceremony to add another passkey to the signed-in account
+*AuthApi* | [**beginAuthOAuth**](docs/Api/AuthApi.md#beginauthoauth) | **POST** /api/v1/auth/oauth/{forge}/begin | Start signing in with a connected forge account
 *AuthApi* | [**beginLogin**](docs/Api/AuthApi.md#beginlogin) | **POST** /api/v1/auth/login/begin | Start a passkey login ceremony
 *AuthApi* | [**beginRegistration**](docs/Api/AuthApi.md#beginregistration) | **POST** /api/v1/auth/register/begin | Start a passkey registration ceremony
 *AuthApi* | [**deleteCredential**](docs/Api/AuthApi.md#deletecredential) | **DELETE** /api/v1/auth/credentials/{id} | Remove one of the signed-in user&#39;s own passkeys
@@ -215,6 +216,8 @@ Class | Method | HTTP request | Description
 - [ApprovalWait](docs/Model/ApprovalWait.md)
 - [AuthMethodForge](docs/Model/AuthMethodForge.md)
 - [AuthMethods](docs/Model/AuthMethods.md)
+- [AuthOAuthBeginRequest](docs/Model/AuthOAuthBeginRequest.md)
+- [AuthOAuthBeginResponse](docs/Model/AuthOAuthBeginResponse.md)
 - [AutoMergeStatus](docs/Model/AutoMergeStatus.md)
 - [AutoMergedPullRequest](docs/Model/AutoMergedPullRequest.md)
 - [AutoUpdate](docs/Model/AutoUpdate.md)
