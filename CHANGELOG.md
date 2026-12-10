@@ -1,5 +1,12 @@
 # Changelog
 
+## [26.0.12](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v26.0.11...v26.0.12) (2026-12-10)
+
+
+### Bug Fixes
+
+* **ci:** pass step outputs to shell through env, not the script ([#804](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/804)) ([e91c022](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/e91c022eb03b0675a719ee879d7994eb6d256b4e))
+
 ## [26.0.11](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v26.0.10...v26.0.11) (2026-12-09)
 
 
