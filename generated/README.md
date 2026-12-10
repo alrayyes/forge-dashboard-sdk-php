@@ -151,6 +151,7 @@ Class | Method | HTTP request | Description
 *PullRequestsApi* | [**enablePullRequestAutoMerge**](docs/Api/PullRequestsApi.md#enablepullrequestautomerge) | **POST** /api/v1/pull-requests/auto-merge | Arm auto-merge on a pull request, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**getPullRequestChecks**](docs/Api/PullRequestsApi.md#getpullrequestchecks) | **GET** /api/v1/pull-requests/checks | Read a pull request&#39;s checks, or the copy the server kept of the last read
 *PullRequestsApi* | [**getPullRequestDetails**](docs/Api/PullRequestsApi.md#getpullrequestdetails) | **GET** /api/v1/pull-requests/details | Read a pull request&#39;s description, comments and reactions, on demand
+*PullRequestsApi* | [**getPullRequestMergeState**](docs/Api/PullRequestsApi.md#getpullrequestmergestate) | **GET** /api/v1/pull-requests/merge-state | Say why a pull request is on a wait chip
 *PullRequestsApi* | [**getPullRequestRerunnable**](docs/Api/PullRequestsApi.md#getpullrequestrerunnable) | **GET** /api/v1/pull-requests/rerunnable | Say whether Rerun failed checks would find a job on one pull request, without rerunning anything
 *PullRequestsApi* | [**hidePullRequest**](docs/Api/PullRequestsApi.md#hidepullrequest) | **POST** /api/v1/pull-requests/hide | Hide one pull request from the signed-in user&#39;s dashboard
 *PullRequestsApi* | [**mergePullRequest**](docs/Api/PullRequestsApi.md#mergepullrequest) | **POST** /api/v1/pull-requests/merge | Merge one pull request, on the signed-in user&#39;s behalf
@@ -288,6 +289,7 @@ Class | Method | HTTP request | Description
 - [MainBranchStatus](docs/Model/MainBranchStatus.md)
 - [MainBranches](docs/Model/MainBranches.md)
 - [MentionedIssue](docs/Model/MentionedIssue.md)
+- [MergeFacts](docs/Model/MergeFacts.md)
 - [MergeStackJob](docs/Model/MergeStackJob.md)
 - [MergeStackJobRequest](docs/Model/MergeStackJobRequest.md)
 - [MergeStatus](docs/Model/MergeStatus.md)

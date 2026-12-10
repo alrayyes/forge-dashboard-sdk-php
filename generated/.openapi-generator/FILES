@@ -111,6 +111,7 @@ src/Model/MainBranchRun.php
 src/Model/MainBranchStatus.php
 src/Model/MainBranches.php
 src/Model/MentionedIssue.php
+src/Model/MergeFacts.php
 src/Model/MergeStackJob.php
 src/Model/MergeStackJobRequest.php
 src/Model/MergeStatus.php
