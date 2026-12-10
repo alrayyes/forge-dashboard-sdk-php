@@ -179,6 +179,7 @@ Class | Method | HTTP request | Description
 *SettingsApi* | [**putSettings**](docs/Api/SettingsApi.md#putsettings) | **PUT** /api/v1/settings | Save the signed-in user&#39;s forge configuration
 *SettingsApi* | [**removeGitHubApp**](docs/Api/SettingsApi.md#removegithubapp) | **DELETE** /api/v1/connections/github/app | Remove the app saved in the board
 *SettingsApi* | [**saveGitHubApp**](docs/Api/SettingsApi.md#savegithubapp) | **PUT** /api/v1/connections/github/app | Save a GitHub App entered by hand
+*SettingsApi* | [**setConnectionSignIn**](docs/Api/SettingsApi.md#setconnectionsignin) | **PUT** /api/v1/connections/{forge}/sign-in | Allow, or stop allowing, sign-in with a connected forge account
 *SettingsApi* | [**setFilterState**](docs/Api/SettingsApi.md#setfilterstate) | **PUT** /api/v1/settings/filter-state | Save the signed-in user&#39;s own dashboard/Insights filter state
 *SettingsApi* | [**setInstallationShowOnBoard**](docs/Api/SettingsApi.md#setinstallationshowonboard) | **PUT** /api/v1/settings/installations/{id} | Show a saved GitHub App installation on the board, or hide it
 *SettingsApi* | [**setTheme**](docs/Api/SettingsApi.md#settheme) | **PUT** /api/v1/settings/theme | Save the signed-in user&#39;s own theme preference
@@ -231,6 +232,7 @@ Class | Method | HTTP request | Description
 - [CheckSubject](docs/Model/CheckSubject.md)
 - [ClosingIssue](docs/Model/ClosingIssue.md)
 - [ConnectionAuthorizeResponse](docs/Model/ConnectionAuthorizeResponse.md)
+- [ConnectionSignInRequest](docs/Model/ConnectionSignInRequest.md)
 - [CountsByKind](docs/Model/CountsByKind.md)
 - [Credential](docs/Model/Credential.md)
 - [Dashboard](docs/Model/Dashboard.md)
