@@ -130,14 +130,17 @@ jobs:
         with:
           fetch-depth: 0
       - id: changed
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          if [ "${{ github.event_name }}" != "pull_request" ]; then
+          if [ "$EVENT_NAME" != "pull_request" ]; then
             echo "deps=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           # Captured first: in a pipe or an `if`, a failed diff reads as "nothing
           # changed" and skips the audit.
-          files=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD)
+          files=$(git diff --name-only "$BASE_SHA" HEAD)
           if grep -Eq '^(package\.json|bun\.lock|composer\.json|composer\.lock)$' <<<"${files}"; then
             echo "deps=true" >> "$GITHUB_OUTPUT"
           else

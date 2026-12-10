@@ -7,19 +7,17 @@ declare(strict_types=1);
 // required check passes.
 
 /**
- * Runs the step as GitHub would: `bash -e`, with its expressions filled in.
+ * Runs the step as GitHub would: `bash -e`, with the env: values it is given.
  *
  * @return array{int, string}
  */
 function runAuditDiffStep(string $git): array
 {
     $workflow = (string) file_get_contents(__DIR__.'/../.github/workflows/ci.yml');
-    if (preg_match('/- id: changed\n +run: \|\n((?: {10}.*\n| *\n)+)/', $workflow, $found) !== 1) {
+    if (preg_match('/- id: changed\n +env:\n(?: {10}.*\n)+ +run: \|\n((?: {10}.*\n| *\n)+)/', $workflow, $found) !== 1) {
         throw new RuntimeException('no diff step in ci.yml');
     }
     $script = (string) preg_replace('/^ {10}/m', '', $found[1]);
-    $script = str_replace('${{ github.event_name }}', 'pull_request', $script);
-    $script = (string) preg_replace('/\$\{\{[^}]*\}\}/', 'base', $script);
 
     $dir = sys_get_temp_dir().'/audit-diff-'.bin2hex(random_bytes(4));
     mkdir($dir);
@@ -33,7 +31,7 @@ function runAuditDiffStep(string $git): array
         [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
         $pipes,
         null,
-        ['PATH' => $dir.':'.getenv('PATH'), 'GITHUB_OUTPUT' => $output],
+        ['PATH' => $dir.':'.getenv('PATH'), 'GITHUB_OUTPUT' => $output, 'EVENT_NAME' => 'pull_request', 'BASE_SHA' => 'base'],
     );
     if ($process === false) {
         throw new RuntimeException('bash did not start');

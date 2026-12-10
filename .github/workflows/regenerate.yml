@@ -102,10 +102,13 @@ jobs:
           else
             echo "breaking=true" >> "$GITHUB_OUTPUT"
           fi
+          # The report is text derived from the spec, so the delimiter is random:
+          # a fixed one could be closed early by a line of the report itself.
+          delimiter="report_$(openssl rand -hex 16)"
           {
-            echo "report<<EOF"
+            echo "report<<$delimiter"
             cat /tmp/breaking.txt
-            echo "EOF"
+            echo "$delimiter"
           } >> "$GITHUB_OUTPUT"
 
       - name: Regenerate the client
@@ -115,17 +118,24 @@ jobs:
       - name: Build commit message
         if: steps.bump.outputs.changed == 'true'
         id: message
+        # Step outputs go in through env:, never into the script text, so
+        # backticks or $() in the spec-derived report stay literal
+        # (docs.github.com/en/actions/reference/security/secure-use).
+        env:
+          BREAKING: ${{ steps.classify.outputs.breaking }}
+          REPORT: ${{ steps.classify.outputs.report }}
         run: |
-          if [ "${{ steps.classify.outputs.breaking }}" = "true" ]; then
+          if [ "$BREAKING" = "true" ]; then
+            delimiter="body_$(openssl rand -hex 16)"
             {
               echo "title=fix!: regenerate client from forge-dashboard openapi.yaml"
-              echo "body<<EOF"
+              echo "body<<$delimiter"
               echo "BREAKING CHANGE: forge-dashboard's spec changed in a way oasdiff classifies as breaking."
               echo
               echo '```'
-              echo "${{ steps.classify.outputs.report }}"
+              printf '%s\n' "$REPORT"
               echo '```'
-              echo "EOF"
+              echo "$delimiter"
             } >> "$GITHUB_OUTPUT"
           else
             {
