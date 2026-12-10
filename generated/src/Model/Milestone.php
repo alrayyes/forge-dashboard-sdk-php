@@ -522,7 +522,7 @@ class Milestone implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets open_count
      *
-     * @param int $open_count Open items in the milestone. The forge counts pull requests as well as issues, so it can be more than the issues listed. Both counts are as of the last time one of the milestone's issues was read. A GitHub poll between full reads asks only for changed issues, so a pull request joining, leaving or closing moves the counts only once one of those issues is read again.
+     * @param int $open_count Open issues in the milestone, pull requests not counted, so it agrees with the issues the milestone's dialog lists. Both counts are as of the last time one of the milestone's issues was read. A GitHub poll between full reads asks only for changed issues, so a pull request joining, leaving or closing moves the counts only once one of those issues is read again.
      *
      * @return self
      */
@@ -553,7 +553,7 @@ class Milestone implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets closed_count
      *
-     * @param int $closed_count Closed items in the milestone, pull requests included.
+     * @param int $closed_count Closed issues in the milestone, pull requests not counted.
      *
      * @return self
      */

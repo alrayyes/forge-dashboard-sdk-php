@@ -104,6 +104,9 @@ class DashboardApi
         'getMainBranches' => [
             'application/json',
         ],
+        'getMilestoneIssues' => [
+            'application/json',
+        ],
         'getReleaseDetails' => [
             'application/json',
         ],
@@ -3370,6 +3373,492 @@ class DashboardApi
 
 
 
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getMilestoneIssues
+     *
+     * Read one milestone&#39;s issues, open and closed, on demand
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge forge (required)
+     * @param  string $owner The repository&#39;s owner, matching the first half of an Issue.repo. (required)
+     * @param  string $repo The repository&#39;s name, matching the second half of an Issue.repo. (required)
+     * @param  int $number A &#x60;Milestone.number&#x60; from GET /api/v1/dashboard. (required)
+     * @param  string|null $cursor A &#x60;nextCursor&#x60; from an earlier answer for this same repository, milestone and &#x60;state&#x60;. Opaque: a client passes it back as it is. Absent asks for the first page. A cursor is only valid with the &#x60;state&#x60; it came from: one given with a different &#x60;state&#x60;, or one that isn&#39;t valid at all, is a 400. (optional)
+     * @param  string|null $state Which issues to list. &#x60;all&#x60; lists open and closed together. The header&#39;s counts are the whole milestone&#39;s whatever this is. (optional, default to 'all')
+     * @param  int|null $limit The most items one page holds, per repository. A value outside 1 to 50 is a 400. (optional, default to 30)
+     * @param  bool|null $cached When true, answer with the last read kept and don&#39;t ask the forge. A read is kept for one repository&#39;s milestone together with the &#x60;state&#x60;, &#x60;cursor&#x60; and &#x60;limit&#x60; it was asked with, so only a request with the same four finds it. One nothing was read for before, a page, &#x60;state&#x60; or &#x60;limit&#x60; included, is the usual 404, \&quot;nothing was read for this before\&quot;. For showing something the moment a dialog opens, before the live read answers. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMilestoneIssues'] to see the possible values for this operation
+     *
+     * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ForgeDashboard\Generated\Model\MilestoneIssues|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\RateLimitedError|\ForgeDashboard\Generated\Model\Error
+     */
+    public function getMilestoneIssues($forge, $owner, $repo, $number, $cursor = null, $state = 'all', $limit = 30, $cached = null, string $contentType = self::contentTypes['getMilestoneIssues'][0])
+    {
+        list($response) = $this->getMilestoneIssuesWithHttpInfo($forge, $owner, $repo, $number, $cursor, $state, $limit, $cached, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getMilestoneIssuesWithHttpInfo
+     *
+     * Read one milestone&#39;s issues, open and closed, on demand
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
+     * @param  string $owner The repository&#39;s owner, matching the first half of an Issue.repo. (required)
+     * @param  string $repo The repository&#39;s name, matching the second half of an Issue.repo. (required)
+     * @param  int $number A &#x60;Milestone.number&#x60; from GET /api/v1/dashboard. (required)
+     * @param  string|null $cursor A &#x60;nextCursor&#x60; from an earlier answer for this same repository, milestone and &#x60;state&#x60;. Opaque: a client passes it back as it is. Absent asks for the first page. A cursor is only valid with the &#x60;state&#x60; it came from: one given with a different &#x60;state&#x60;, or one that isn&#39;t valid at all, is a 400. (optional)
+     * @param  string|null $state Which issues to list. &#x60;all&#x60; lists open and closed together. The header&#39;s counts are the whole milestone&#39;s whatever this is. (optional, default to 'all')
+     * @param  int|null $limit The most items one page holds, per repository. A value outside 1 to 50 is a 400. (optional, default to 30)
+     * @param  bool|null $cached When true, answer with the last read kept and don&#39;t ask the forge. A read is kept for one repository&#39;s milestone together with the &#x60;state&#x60;, &#x60;cursor&#x60; and &#x60;limit&#x60; it was asked with, so only a request with the same four finds it. One nothing was read for before, a page, &#x60;state&#x60; or &#x60;limit&#x60; included, is the usual 404, \&quot;nothing was read for this before\&quot;. For showing something the moment a dialog opens, before the live read answers. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMilestoneIssues'] to see the possible values for this operation
+     *
+     * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ForgeDashboard\Generated\Model\MilestoneIssues|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\RateLimitedError|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getMilestoneIssuesWithHttpInfo($forge, $owner, $repo, $number, $cursor = null, $state = 'all', $limit = 30, $cached = null, string $contentType = self::contentTypes['getMilestoneIssues'][0])
+    {
+        $request = $this->getMilestoneIssuesRequest($forge, $owner, $repo, $number, $cursor, $state, $limit, $cached, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\MilestoneIssues',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\RateLimitedError',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\ForgeDashboard\Generated\Model\MilestoneIssues',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\MilestoneIssues',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\RateLimitedError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getMilestoneIssuesAsync
+     *
+     * Read one milestone&#39;s issues, open and closed, on demand
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
+     * @param  string $owner The repository&#39;s owner, matching the first half of an Issue.repo. (required)
+     * @param  string $repo The repository&#39;s name, matching the second half of an Issue.repo. (required)
+     * @param  int $number A &#x60;Milestone.number&#x60; from GET /api/v1/dashboard. (required)
+     * @param  string|null $cursor A &#x60;nextCursor&#x60; from an earlier answer for this same repository, milestone and &#x60;state&#x60;. Opaque: a client passes it back as it is. Absent asks for the first page. A cursor is only valid with the &#x60;state&#x60; it came from: one given with a different &#x60;state&#x60;, or one that isn&#39;t valid at all, is a 400. (optional)
+     * @param  string|null $state Which issues to list. &#x60;all&#x60; lists open and closed together. The header&#39;s counts are the whole milestone&#39;s whatever this is. (optional, default to 'all')
+     * @param  int|null $limit The most items one page holds, per repository. A value outside 1 to 50 is a 400. (optional, default to 30)
+     * @param  bool|null $cached When true, answer with the last read kept and don&#39;t ask the forge. A read is kept for one repository&#39;s milestone together with the &#x60;state&#x60;, &#x60;cursor&#x60; and &#x60;limit&#x60; it was asked with, so only a request with the same four finds it. One nothing was read for before, a page, &#x60;state&#x60; or &#x60;limit&#x60; included, is the usual 404, \&quot;nothing was read for this before\&quot;. For showing something the moment a dialog opens, before the live read answers. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMilestoneIssues'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getMilestoneIssuesAsync($forge, $owner, $repo, $number, $cursor = null, $state = 'all', $limit = 30, $cached = null, string $contentType = self::contentTypes['getMilestoneIssues'][0])
+    {
+        return $this->getMilestoneIssuesAsyncWithHttpInfo($forge, $owner, $repo, $number, $cursor, $state, $limit, $cached, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getMilestoneIssuesAsyncWithHttpInfo
+     *
+     * Read one milestone&#39;s issues, open and closed, on demand
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
+     * @param  string $owner The repository&#39;s owner, matching the first half of an Issue.repo. (required)
+     * @param  string $repo The repository&#39;s name, matching the second half of an Issue.repo. (required)
+     * @param  int $number A &#x60;Milestone.number&#x60; from GET /api/v1/dashboard. (required)
+     * @param  string|null $cursor A &#x60;nextCursor&#x60; from an earlier answer for this same repository, milestone and &#x60;state&#x60;. Opaque: a client passes it back as it is. Absent asks for the first page. A cursor is only valid with the &#x60;state&#x60; it came from: one given with a different &#x60;state&#x60;, or one that isn&#39;t valid at all, is a 400. (optional)
+     * @param  string|null $state Which issues to list. &#x60;all&#x60; lists open and closed together. The header&#39;s counts are the whole milestone&#39;s whatever this is. (optional, default to 'all')
+     * @param  int|null $limit The most items one page holds, per repository. A value outside 1 to 50 is a 400. (optional, default to 30)
+     * @param  bool|null $cached When true, answer with the last read kept and don&#39;t ask the forge. A read is kept for one repository&#39;s milestone together with the &#x60;state&#x60;, &#x60;cursor&#x60; and &#x60;limit&#x60; it was asked with, so only a request with the same four finds it. One nothing was read for before, a page, &#x60;state&#x60; or &#x60;limit&#x60; included, is the usual 404, \&quot;nothing was read for this before\&quot;. For showing something the moment a dialog opens, before the live read answers. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMilestoneIssues'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getMilestoneIssuesAsyncWithHttpInfo($forge, $owner, $repo, $number, $cursor = null, $state = 'all', $limit = 30, $cached = null, string $contentType = self::contentTypes['getMilestoneIssues'][0])
+    {
+        $returnType = '\ForgeDashboard\Generated\Model\MilestoneIssues';
+        $request = $this->getMilestoneIssuesRequest($forge, $owner, $repo, $number, $cursor, $state, $limit, $cached, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getMilestoneIssues'
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
+     * @param  string $owner The repository&#39;s owner, matching the first half of an Issue.repo. (required)
+     * @param  string $repo The repository&#39;s name, matching the second half of an Issue.repo. (required)
+     * @param  int $number A &#x60;Milestone.number&#x60; from GET /api/v1/dashboard. (required)
+     * @param  string|null $cursor A &#x60;nextCursor&#x60; from an earlier answer for this same repository, milestone and &#x60;state&#x60;. Opaque: a client passes it back as it is. Absent asks for the first page. A cursor is only valid with the &#x60;state&#x60; it came from: one given with a different &#x60;state&#x60;, or one that isn&#39;t valid at all, is a 400. (optional)
+     * @param  string|null $state Which issues to list. &#x60;all&#x60; lists open and closed together. The header&#39;s counts are the whole milestone&#39;s whatever this is. (optional, default to 'all')
+     * @param  int|null $limit The most items one page holds, per repository. A value outside 1 to 50 is a 400. (optional, default to 30)
+     * @param  bool|null $cached When true, answer with the last read kept and don&#39;t ask the forge. A read is kept for one repository&#39;s milestone together with the &#x60;state&#x60;, &#x60;cursor&#x60; and &#x60;limit&#x60; it was asked with, so only a request with the same four finds it. One nothing was read for before, a page, &#x60;state&#x60; or &#x60;limit&#x60; included, is the usual 404, \&quot;nothing was read for this before\&quot;. For showing something the moment a dialog opens, before the live read answers. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getMilestoneIssues'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getMilestoneIssuesRequest($forge, $owner, $repo, $number, $cursor = null, $state = 'all', $limit = 30, $cached = null, string $contentType = self::contentTypes['getMilestoneIssues'][0])
+    {
+
+        // verify the required parameter 'forge' is set
+        if ($forge === null || (is_array($forge) && count($forge) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $forge when calling getMilestoneIssues'
+            );
+        }
+
+        // verify the required parameter 'owner' is set
+        if ($owner === null || (is_array($owner) && count($owner) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $owner when calling getMilestoneIssues'
+            );
+        }
+
+        // verify the required parameter 'repo' is set
+        if ($repo === null || (is_array($repo) && count($repo) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $repo when calling getMilestoneIssues'
+            );
+        }
+
+        // verify the required parameter 'number' is set
+        if ($number === null || (is_array($number) && count($number) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $number when calling getMilestoneIssues'
+            );
+        }
+
+
+
+        if ($limit !== null && $limit > 50) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling DashboardApi.getMilestoneIssues, must be smaller than or equal to 50.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling DashboardApi.getMilestoneIssues, must be bigger than or equal to 1.');
+        }
+        
+
+
+        $resourcePath = '/api/v1/milestones/{forge}/{owner}/{repo}/{number}/issues';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $cursor,
+            'cursor', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $state,
+            'state', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $cached,
+            'cached', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+        // path params
+        if ($forge !== null) {
+            $resourcePath = str_replace(
+                '{forge}',
+                ObjectSerializer::toPathValue($forge),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($owner !== null) {
+            $resourcePath = str_replace(
+                '{owner}',
+                ObjectSerializer::toPathValue($owner),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($repo !== null) {
+            $resourcePath = str_replace(
+                '{repo}',
+                ObjectSerializer::toPathValue($repo),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($number !== null) {
+            $resourcePath = str_replace(
+                '{number}',
+                ObjectSerializer::toPathValue($number),
+                $resourcePath
+            );
+        }
 
 
         $headers = $this->headerSelector->selectHeaders(

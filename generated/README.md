@@ -123,6 +123,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**getImage**](docs/Api/DashboardApi.md#getimage) | **GET** /api/v1/images | Read an image embedded in a forge&#39;s Markdown, through the server
 *DashboardApi* | [**getIssueDetails**](docs/Api/DashboardApi.md#getissuedetails) | **GET** /api/v1/issues/details | Read an issue&#39;s description, comments and reactions, on demand
 *DashboardApi* | [**getMainBranches**](docs/Api/DashboardApi.md#getmainbranches) | **GET** /api/v1/main-branches | The CI status of every tracked repository&#39;s default branch
+*DashboardApi* | [**getMilestoneIssues**](docs/Api/DashboardApi.md#getmilestoneissues) | **GET** /api/v1/milestones/{forge}/{owner}/{repo}/{number}/issues | Read one milestone&#39;s issues, open and closed, on demand
 *DashboardApi* | [**getReleaseDetails**](docs/Api/DashboardApi.md#getreleasedetails) | **GET** /api/v1/releases/details | Read a published release&#39;s title and notes, on demand
 *DashboardApi* | [**getWebhookFactStats**](docs/Api/DashboardApi.md#getwebhookfactstats) | **GET** /api/v1/stats/webhook-facts | How often reads agreed and differed with webhook facts
 *DashboardApi* | [**ignoreRepo**](docs/Api/DashboardApi.md#ignorerepo) | **POST** /api/v1/repos/ignore | Hide one tracked repo&#39;s pull requests, issues, or both from the dashboard and Insights
@@ -286,6 +287,11 @@ Class | Method | HTTP request | Description
 - [MergeStackJobRequest](docs/Model/MergeStackJobRequest.md)
 - [MergeStatus](docs/Model/MergeStatus.md)
 - [Milestone](docs/Model/Milestone.md)
+- [MilestoneIssue](docs/Model/MilestoneIssue.md)
+- [MilestoneIssueClosedBy](docs/Model/MilestoneIssueClosedBy.md)
+- [MilestoneIssueLink](docs/Model/MilestoneIssueLink.md)
+- [MilestoneIssues](docs/Model/MilestoneIssues.md)
+- [MilestoneIssuesMilestone](docs/Model/MilestoneIssuesMilestone.md)
 - [NavCounts](docs/Model/NavCounts.md)
 - [NavIssueCount](docs/Model/NavIssueCount.md)
 - [NavPullRequestCount](docs/Model/NavPullRequestCount.md)
