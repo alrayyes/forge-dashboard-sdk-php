@@ -119,6 +119,8 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'failing_ci' => 'bool',
         'out_of_date' => 'bool',
         'green_behind_base' => 'bool',
+        'nav_behind' => 'bool',
+        'nav_conflict' => 'bool',
         'needs_review' => 'bool',
         'auto_update' => '\ForgeDashboard\Generated\Model\AutoUpdate'
     ];
@@ -193,6 +195,8 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'failing_ci' => null,
         'out_of_date' => null,
         'green_behind_base' => null,
+        'nav_behind' => null,
+        'nav_conflict' => null,
         'needs_review' => null,
         'auto_update' => null
     ];
@@ -265,6 +269,8 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'failing_ci' => false,
         'out_of_date' => false,
         'green_behind_base' => false,
+        'nav_behind' => false,
+        'nav_conflict' => false,
         'needs_review' => false,
         'auto_update' => false
     ];
@@ -417,6 +423,8 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'failing_ci' => 'failingCi',
         'out_of_date' => 'outOfDate',
         'green_behind_base' => 'greenBehindBase',
+        'nav_behind' => 'navBehind',
+        'nav_conflict' => 'navConflict',
         'needs_review' => 'needsReview',
         'auto_update' => 'autoUpdate'
     ];
@@ -489,6 +497,8 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'failing_ci' => 'setFailingCi',
         'out_of_date' => 'setOutOfDate',
         'green_behind_base' => 'setGreenBehindBase',
+        'nav_behind' => 'setNavBehind',
+        'nav_conflict' => 'setNavConflict',
         'needs_review' => 'setNeedsReview',
         'auto_update' => 'setAutoUpdate'
     ];
@@ -561,6 +571,8 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'failing_ci' => 'getFailingCi',
         'out_of_date' => 'getOutOfDate',
         'green_behind_base' => 'getGreenBehindBase',
+        'nav_behind' => 'getNavBehind',
+        'nav_conflict' => 'getNavConflict',
         'needs_review' => 'getNeedsReview',
         'auto_update' => 'getAutoUpdate'
     ];
@@ -701,6 +713,8 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('failing_ci', $data ?? [], null);
         $this->setIfExists('out_of_date', $data ?? [], null);
         $this->setIfExists('green_behind_base', $data ?? [], null);
+        $this->setIfExists('nav_behind', $data ?? [], null);
+        $this->setIfExists('nav_conflict', $data ?? [], null);
         $this->setIfExists('needs_review', $data ?? [], null);
         $this->setIfExists('auto_update', $data ?? [], null);
     }
@@ -893,6 +907,12 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['green_behind_base'] === null) {
             $invalidProperties[] = "'green_behind_base' can't be null";
+        }
+        if ($this->container['nav_behind'] === null) {
+            $invalidProperties[] = "'nav_behind' can't be null";
+        }
+        if ($this->container['nav_conflict'] === null) {
+            $invalidProperties[] = "'nav_conflict' can't be null";
         }
         if ($this->container['needs_review'] === null) {
             $invalidProperties[] = "'needs_review' can't be null";
@@ -2655,7 +2675,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets green_behind_base
      *
-     * @param bool $green_behind_base True when this is a green dependency pull request that is behind its base branch with something left to merge, and isn't a draft or hidden: what the \"behind the base branch\" chip lists, and what the Bots menu pill's `behind` number counts. Always present.
+     * @param bool $green_behind_base True when this is a green dependency pull request that is behind its base branch with something left to merge, and isn't a draft or hidden: what the \"behind the base branch\" chip lists. Always present.
      *
      * @return self
      */
@@ -2665,6 +2685,60 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable green_behind_base cannot be null');
         }
         $this->container['green_behind_base'] = $green_behind_base;
+
+        return $this;
+    }
+
+    /**
+     * Gets nav_behind
+     *
+     * @return bool
+     */
+    public function getNavBehind()
+    {
+        return $this->container['nav_behind'];
+    }
+
+    /**
+     * Sets nav_behind
+     *
+     * @param bool $nav_behind True when this pull request is in its page's `behindBase` nav count: behind its base branch with something left to merge, CI not failing, not a draft, not hidden. Always present.
+     *
+     * @return self
+     */
+    public function setNavBehind($nav_behind)
+    {
+        if (is_null($nav_behind)) {
+            throw new \InvalidArgumentException('non-nullable nav_behind cannot be null');
+        }
+        $this->container['nav_behind'] = $nav_behind;
+
+        return $this;
+    }
+
+    /**
+     * Gets nav_conflict
+     *
+     * @return bool
+     */
+    public function getNavConflict()
+    {
+        return $this->container['nav_conflict'];
+    }
+
+    /**
+     * Sets nav_conflict
+     *
+     * @param bool $nav_conflict True when this pull request is in its page's `inConflict` nav count: in conflict with its base branch at any CI state, not a draft, not hidden. Always present.
+     *
+     * @return self
+     */
+    public function setNavConflict($nav_conflict)
+    {
+        if (is_null($nav_conflict)) {
+            throw new \InvalidArgumentException('non-nullable nav_conflict cannot be null');
+        }
+        $this->container['nav_conflict'] = $nav_conflict;
 
         return $this;
     }

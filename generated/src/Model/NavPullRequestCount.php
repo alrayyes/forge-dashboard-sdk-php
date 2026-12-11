@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * NavPullRequestCount Class Doc Comment
  *
  * @category Class
- * @description The numbers for one group of pull requests. &#x60;running&#x60;, &#x60;failed&#x60;, &#x60;passed&#x60; and &#x60;cancelled&#x60; count the pull requests whose CI is pending, failing, succeeded and cancelled, and &#x60;noChecks&#x60; those with no checks at all. One held for workflow approval is in &#x60;total&#x60; only, so the numbers need not add up. &#x60;behind&#x60; is not a part of &#x60;total&#x60; at all: it is a note on &#x60;passed&#x60;. All seven are always present.
+ * @description The numbers for one group of pull requests. &#x60;running&#x60;, &#x60;failed&#x60;, &#x60;passed&#x60;, &#x60;cancelled&#x60;, &#x60;noChecks&#x60; and &#x60;awaitingApproval&#x60; split &#x60;total&#x60;: each pull request is in exactly one of them, so they add up to it. &#x60;behindBase&#x60; and &#x60;inConflict&#x60; are not parts of &#x60;total&#x60;. They are facts about the same pull requests, so a client can mark the group that holds one. A draft, a hidden pull request and an empty one (behind only) are counted nowhere. All nine are always present.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -64,7 +64,9 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'passed' => 'int',
         'cancelled' => 'int',
         'no_checks' => 'int',
-        'behind' => 'int'
+        'awaiting_approval' => 'int',
+        'behind_base' => 'int',
+        'in_conflict' => 'int'
     ];
 
     /**
@@ -81,7 +83,9 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'passed' => null,
         'cancelled' => null,
         'no_checks' => null,
-        'behind' => null
+        'awaiting_approval' => null,
+        'behind_base' => null,
+        'in_conflict' => null
     ];
 
     /**
@@ -96,7 +100,9 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'passed' => false,
         'cancelled' => false,
         'no_checks' => false,
-        'behind' => false
+        'awaiting_approval' => false,
+        'behind_base' => false,
+        'in_conflict' => false
     ];
 
     /**
@@ -191,7 +197,9 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'passed' => 'passed',
         'cancelled' => 'cancelled',
         'no_checks' => 'noChecks',
-        'behind' => 'behind'
+        'awaiting_approval' => 'awaitingApproval',
+        'behind_base' => 'behindBase',
+        'in_conflict' => 'inConflict'
     ];
 
     /**
@@ -206,7 +214,9 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'passed' => 'setPassed',
         'cancelled' => 'setCancelled',
         'no_checks' => 'setNoChecks',
-        'behind' => 'setBehind'
+        'awaiting_approval' => 'setAwaitingApproval',
+        'behind_base' => 'setBehindBase',
+        'in_conflict' => 'setInConflict'
     ];
 
     /**
@@ -221,7 +231,9 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'passed' => 'getPassed',
         'cancelled' => 'getCancelled',
         'no_checks' => 'getNoChecks',
-        'behind' => 'getBehind'
+        'awaiting_approval' => 'getAwaitingApproval',
+        'behind_base' => 'getBehindBase',
+        'in_conflict' => 'getInConflict'
     ];
 
     /**
@@ -287,7 +299,9 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('passed', $data ?? [], null);
         $this->setIfExists('cancelled', $data ?? [], null);
         $this->setIfExists('no_checks', $data ?? [], null);
-        $this->setIfExists('behind', $data ?? [], null);
+        $this->setIfExists('awaiting_approval', $data ?? [], null);
+        $this->setIfExists('behind_base', $data ?? [], null);
+        $this->setIfExists('in_conflict', $data ?? [], null);
     }
 
     /**
@@ -359,11 +373,25 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
             $invalidProperties[] = "invalid value for 'no_checks', must be bigger than or equal to 0.";
         }
 
-        if ($this->container['behind'] === null) {
-            $invalidProperties[] = "'behind' can't be null";
+        if ($this->container['awaiting_approval'] === null) {
+            $invalidProperties[] = "'awaiting_approval' can't be null";
         }
-        if (($this->container['behind'] < 0)) {
-            $invalidProperties[] = "invalid value for 'behind', must be bigger than or equal to 0.";
+        if (($this->container['awaiting_approval'] < 0)) {
+            $invalidProperties[] = "invalid value for 'awaiting_approval', must be bigger than or equal to 0.";
+        }
+
+        if ($this->container['behind_base'] === null) {
+            $invalidProperties[] = "'behind_base' can't be null";
+        }
+        if (($this->container['behind_base'] < 0)) {
+            $invalidProperties[] = "invalid value for 'behind_base', must be bigger than or equal to 0.";
+        }
+
+        if ($this->container['in_conflict'] === null) {
+            $invalidProperties[] = "'in_conflict' can't be null";
+        }
+        if (($this->container['in_conflict'] < 0)) {
+            $invalidProperties[] = "invalid value for 'in_conflict', must be bigger than or equal to 0.";
         }
 
         return $invalidProperties;
@@ -568,32 +596,94 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     /**
-     * Gets behind
+     * Gets awaiting_approval
      *
      * @return int
      */
-    public function getBehind()
+    public function getAwaitingApproval()
     {
-        return $this->container['behind'];
+        return $this->container['awaiting_approval'];
     }
 
     /**
-     * Sets behind
+     * Sets awaiting_approval
      *
-     * @param int $behind How many of the `passed` ones are behind their base branch, with something left to merge. Counted for `dependency` pull requests only, so `0` for the other kinds. Beside `passed`, not part of the sum.
+     * @param int $awaiting_approval How many of them failed only because workflow runs wait for someone to approve them (`awaitingWorkflowApproval`). Nothing failed, so they are not in `failed`.
      *
      * @return self
      */
-    public function setBehind($behind)
+    public function setAwaitingApproval($awaiting_approval)
     {
-        if (is_null($behind)) {
-            throw new \InvalidArgumentException('non-nullable behind cannot be null');
+        if (is_null($awaiting_approval)) {
+            throw new \InvalidArgumentException('non-nullable awaiting_approval cannot be null');
         }
-        if (($behind < 0)) {
-            throw new \InvalidArgumentException('invalid value for $behind when calling NavPullRequestCount., must be bigger than or equal to 0.');
+        if (($awaiting_approval < 0)) {
+            throw new \InvalidArgumentException('invalid value for $awaiting_approval when calling NavPullRequestCount., must be bigger than or equal to 0.');
         }
 
-        $this->container['behind'] = $behind;
+        $this->container['awaiting_approval'] = $awaiting_approval;
+
+        return $this;
+    }
+
+    /**
+     * Gets behind_base
+     *
+     * @return int
+     */
+    public function getBehindBase()
+    {
+        return $this->container['behind_base'];
+    }
+
+    /**
+     * Sets behind_base
+     *
+     * @param int $behind_base How many of them are behind their base branch with something left to merge (`outOfDate`) and have CI that is not failing. Any kind of pull request counts, on every page. Not a part of `total`: it is the sum of the pull requests' `navBehind`.
+     *
+     * @return self
+     */
+    public function setBehindBase($behind_base)
+    {
+        if (is_null($behind_base)) {
+            throw new \InvalidArgumentException('non-nullable behind_base cannot be null');
+        }
+        if (($behind_base < 0)) {
+            throw new \InvalidArgumentException('invalid value for $behind_base when calling NavPullRequestCount., must be bigger than or equal to 0.');
+        }
+
+        $this->container['behind_base'] = $behind_base;
+
+        return $this;
+    }
+
+    /**
+     * Gets in_conflict
+     *
+     * @return int
+     */
+    public function getInConflict()
+    {
+        return $this->container['in_conflict'];
+    }
+
+    /**
+     * Sets in_conflict
+     *
+     * @param int $in_conflict How many of them are in conflict with their base branch, whatever their CI. Not a part of `total`: it is the sum of the pull requests' `navConflict`.
+     *
+     * @return self
+     */
+    public function setInConflict($in_conflict)
+    {
+        if (is_null($in_conflict)) {
+            throw new \InvalidArgumentException('non-nullable in_conflict cannot be null');
+        }
+        if (($in_conflict < 0)) {
+            throw new \InvalidArgumentException('invalid value for $in_conflict when calling NavPullRequestCount., must be bigger than or equal to 0.');
+        }
+
+        $this->container['in_conflict'] = $in_conflict;
 
         return $this;
     }
