@@ -67,6 +67,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'settings_url' => 'string',
         'fallback' => '\ForgeDashboard\Generated\Model\GitHubAppFallback',
         'missing_permissions' => '\ForgeDashboard\Generated\Model\GitHubAppPermission[]',
+        'installations' => '\ForgeDashboard\Generated\Model\GitHubAppInstallation[]',
         'webhook' => 'string'
     ];
 
@@ -88,6 +89,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'settings_url' => null,
         'fallback' => null,
         'missing_permissions' => null,
+        'installations' => null,
         'webhook' => null
     ];
 
@@ -107,6 +109,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'settings_url' => false,
         'fallback' => true,
         'missing_permissions' => true,
+        'installations' => false,
         'webhook' => false
     ];
 
@@ -206,6 +209,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'settings_url' => 'settingsUrl',
         'fallback' => 'fallback',
         'missing_permissions' => 'missingPermissions',
+        'installations' => 'installations',
         'webhook' => 'webhook'
     ];
 
@@ -225,6 +229,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'settings_url' => 'setSettingsUrl',
         'fallback' => 'setFallback',
         'missing_permissions' => 'setMissingPermissions',
+        'installations' => 'setInstallations',
         'webhook' => 'setWebhook'
     ];
 
@@ -244,6 +249,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'settings_url' => 'getSettingsUrl',
         'fallback' => 'getFallback',
         'missing_permissions' => 'getMissingPermissions',
+        'installations' => 'getInstallations',
         'webhook' => 'getWebhook'
     ];
 
@@ -346,6 +352,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('settings_url', $data ?? [], null);
         $this->setIfExists('fallback', $data ?? [], null);
         $this->setIfExists('missing_permissions', $data ?? [], null);
+        $this->setIfExists('installations', $data ?? [], null);
         $this->setIfExists('webhook', $data ?? [], null);
     }
 
@@ -414,6 +421,9 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['missing_permissions'] === null && !$this->isNullableSetToNull('missing_permissions')) {
             $invalidProperties[] = "'missing_permissions' is required";
+        }
+        if ($this->container['installations'] === null) {
+            $invalidProperties[] = "'installations' can't be null";
         }
         if ($this->container['webhook'] === null) {
             $invalidProperties[] = "'webhook' can't be null";
@@ -732,6 +742,33 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['missing_permissions'] = $missing_permissions;
+
+        return $this;
+    }
+
+    /**
+     * Gets installations
+     *
+     * @return \ForgeDashboard\Generated\Model\GitHubAppInstallation[]
+     */
+    public function getInstallations()
+    {
+        return $this->container['installations'];
+    }
+
+    /**
+     * Sets installations
+     *
+     * @param \ForgeDashboard\Generated\Model\GitHubAppInstallation[] $installations Each saved installation with the permissions it has not accepted. GitHub holds a permission the app gained later until an owner of the installation accepts it, so `missingPermissions` can be empty while one organization still lacks a permission. Empty for a server app, and in the answer to a save, which does not read installations.
+     *
+     * @return self
+     */
+    public function setInstallations($installations)
+    {
+        if (is_null($installations)) {
+            throw new \InvalidArgumentException('non-nullable installations cannot be null');
+        }
+        $this->container['installations'] = $installations;
 
         return $this;
     }

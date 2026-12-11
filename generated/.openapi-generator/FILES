@@ -83,6 +83,7 @@ src/Model/GitHubApp.php
 src/Model/GitHubAppChange.php
 src/Model/GitHubAppFallback.php
 src/Model/GitHubAppInput.php
+src/Model/GitHubAppInstallation.php
 src/Model/GitHubAppManifestRequest.php
 src/Model/GitHubAppManifestStart.php
 src/Model/GitHubAppPermission.php
