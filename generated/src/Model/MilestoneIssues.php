@@ -62,6 +62,7 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => '\ForgeDashboard\Generated\Model\MilestoneIssuesMilestone',
         'open_count' => 'int',
         'closed_count' => 'int',
+        'complete' => 'bool',
         'read_at' => '\DateTime',
         'stale' => '\ForgeDashboard\Generated\Model\DetailsStale',
         'items' => '\ForgeDashboard\Generated\Model\MilestoneIssue[]',
@@ -82,6 +83,7 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => null,
         'open_count' => null,
         'closed_count' => null,
+        'complete' => null,
         'read_at' => 'date-time',
         'stale' => null,
         'items' => null,
@@ -99,7 +101,8 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         'repo' => false,
         'milestone' => false,
         'open_count' => false,
-        'closed_count' => false,
+        'closed_count' => true,
+        'complete' => false,
         'read_at' => false,
         'stale' => false,
         'items' => false,
@@ -198,6 +201,7 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => 'milestone',
         'open_count' => 'openCount',
         'closed_count' => 'closedCount',
+        'complete' => 'complete',
         'read_at' => 'readAt',
         'stale' => 'stale',
         'items' => 'items',
@@ -216,6 +220,7 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => 'setMilestone',
         'open_count' => 'setOpenCount',
         'closed_count' => 'setClosedCount',
+        'complete' => 'setComplete',
         'read_at' => 'setReadAt',
         'stale' => 'setStale',
         'items' => 'setItems',
@@ -234,6 +239,7 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => 'getMilestone',
         'open_count' => 'getOpenCount',
         'closed_count' => 'getClosedCount',
+        'complete' => 'getComplete',
         'read_at' => 'getReadAt',
         'stale' => 'getStale',
         'items' => 'getItems',
@@ -303,6 +309,7 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('milestone', $data ?? [], null);
         $this->setIfExists('open_count', $data ?? [], null);
         $this->setIfExists('closed_count', $data ?? [], null);
+        $this->setIfExists('complete', $data ?? [], null);
         $this->setIfExists('read_at', $data ?? [], null);
         $this->setIfExists('stale', $data ?? [], null);
         $this->setIfExists('items', $data ?? [], null);
@@ -351,13 +358,16 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "invalid value for 'open_count', must be bigger than or equal to 0.";
         }
 
-        if ($this->container['closed_count'] === null) {
-            $invalidProperties[] = "'closed_count' can't be null";
+        if ($this->container['closed_count'] === null && !$this->isNullableSetToNull('closed_count')) {
+            $invalidProperties[] = "'closed_count' is required";
         }
-        if (($this->container['closed_count'] < 0)) {
+        if (!is_null($this->container['closed_count']) && ($this->container['closed_count'] < 0)) {
             $invalidProperties[] = "invalid value for 'closed_count', must be bigger than or equal to 0.";
         }
 
+        if ($this->container['complete'] === null) {
+            $invalidProperties[] = "'complete' can't be null";
+        }
         if ($this->container['read_at'] === null) {
             $invalidProperties[] = "'read_at' can't be null";
         }
@@ -480,7 +490,7 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets closed_count
      *
-     * @return int
+     * @return int|null
      */
     public function getClosedCount()
     {
@@ -490,20 +500,54 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets closed_count
      *
-     * @param int $closed_count Closed issues in the milestone, pull requests not counted.
+     * @param int|null $closed_count Closed issues in the milestone, pull requests not counted. Null while `complete` is false: the board holds no closed issue, so the count is not known until the forge is read.
      *
      * @return self
      */
     public function setClosedCount($closed_count)
     {
         if (is_null($closed_count)) {
-            throw new \InvalidArgumentException('non-nullable closed_count cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'closed_count');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('closed_count', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if (($closed_count < 0)) {
+        if (!is_null($closed_count) && ($closed_count < 0)) {
             throw new \InvalidArgumentException('invalid value for $closed_count when calling MilestoneIssues., must be bigger than or equal to 0.');
         }
 
         $this->container['closed_count'] = $closed_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets complete
+     *
+     * @return bool
+     */
+    public function getComplete()
+    {
+        return $this->container['complete'];
+    }
+
+    /**
+     * Sets complete
+     *
+     * @param bool $complete False for the answer to a `cached` read that nothing was kept for, built from the open issues the dashboard already holds: it lists the open issues of the first page only, `closedCount` is null and `nextCursor` is null although more may follow. A client draws it, then asks again without `cached` for the forge's read. True for every read of the forge, kept or live.
+     *
+     * @return self
+     */
+    public function setComplete($complete)
+    {
+        if (is_null($complete)) {
+            throw new \InvalidArgumentException('non-nullable complete cannot be null');
+        }
+        $this->container['complete'] = $complete;
 
         return $this;
     }
