@@ -261,6 +261,7 @@ Class | Method | HTTP request | Description
 - [GitHubAppChange](docs/Model/GitHubAppChange.md)
 - [GitHubAppFallback](docs/Model/GitHubAppFallback.md)
 - [GitHubAppInput](docs/Model/GitHubAppInput.md)
+- [GitHubAppInstallation](docs/Model/GitHubAppInstallation.md)
 - [GitHubAppManifestRequest](docs/Model/GitHubAppManifestRequest.md)
 - [GitHubAppManifestStart](docs/Model/GitHubAppManifestStart.md)
 - [GitHubAppPermission](docs/Model/GitHubAppPermission.md)
