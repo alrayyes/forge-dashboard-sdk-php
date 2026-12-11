@@ -33,7 +33,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * ForgeErrorKind Class Doc Comment
  *
  * @category Class
- * @description Why a forge is unreachable, or why a write to it was rejected, as coarse as every forge this service talks to can agree on. \&quot;unreachable\&quot; is a request that got no response; \&quot;upstream_error\&quot; is the forge answering with a 5xx (a gateway timeout, say), and the status is in ForgeHealth.upstreamStatus. \&quot;unauthorized\&quot; covers both a bad token and a forbidden request; \&quot;not_found\&quot; usually means a wrong instance URL. \&quot;conflict\&quot; is only ever returned from a pull-request write — the forge reports the PR itself isn&#39;t currently mergeable. \&quot;unknown\&quot; covers a signal this service doesn&#39;t recognize, rather than a guessed-at specific cause.
+ * @description Why a forge is unreachable, or why a write to it was rejected, as coarse as every forge this service talks to can agree on. \&quot;unreachable\&quot; is a request that got no response; \&quot;upstream_error\&quot; is the forge answering with a 5xx (a gateway timeout, say), and the status is in ForgeHealth.upstreamStatus. \&quot;unauthorized\&quot; covers both a bad token and a forbidden request; \&quot;not_found\&quot; usually means a wrong instance URL. \&quot;conflict\&quot; is only ever returned from a pull-request write — the forge reports the PR itself isn&#39;t currently mergeable. \&quot;signin_expired\&quot; is a read that needed the connected user&#39;s sign-in and had no usable token, so the person has to sign in again. \&quot;unknown\&quot; covers a signal this service doesn&#39;t recognize, rather than a guessed-at specific cause.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -55,6 +55,8 @@ class ForgeErrorKind
 
     public const CONFLICT = 'conflict';
 
+    public const SIGNIN_EXPIRED = 'signin_expired';
+
     public const UNKNOWN = 'unknown';
 
     /**
@@ -70,6 +72,7 @@ class ForgeErrorKind
             self::NOT_FOUND,
             self::RATE_LIMITED,
             self::CONFLICT,
+            self::SIGNIN_EXPIRED,
             self::UNKNOWN
         ];
     }
