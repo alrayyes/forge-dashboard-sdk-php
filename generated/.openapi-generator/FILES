@@ -134,6 +134,8 @@ src/Model/ProviderStatus.php
 src/Model/PullRequest.php
 src/Model/PullRequestActionRequest.php
 src/Model/PullRequestAutoUpdateRequest.php
+src/Model/PullRequestBotCancelRequest.php
+src/Model/PullRequestBotRebaseRequest.php
 src/Model/PullRequestChecks.php
 src/Model/PullRequestDependabotActionRequest.php
 src/Model/PullRequestDetails.php
