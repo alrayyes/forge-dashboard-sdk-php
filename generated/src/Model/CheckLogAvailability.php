@@ -33,7 +33,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * CheckLogAvailability Class Doc Comment
  *
  * @category Class
- * @description Whether a check&#39;s log can be read now. \&quot;yes\&quot; is a log the forge serves for it. \&quot;no\&quot; is one it doesn&#39;t: the check has no job to read (a legacy commit status, a workflow held for approval), hasn&#39;t started, was skipped, or runs on a forge that serves a log only once the job finishes. \&quot;unknown\&quot; is the server not knowing, and must never be shown as \&quot;no\&quot;. A newer field, so a client treats a missing one as \&quot;unknown\&quot;.
+ * @description Whether a check&#39;s log can be read now. \&quot;available\&quot; is a log the forge serves for it. \&quot;unavailable\&quot; is one it doesn&#39;t: the check has no job to read (a legacy commit status, a workflow held for approval), hasn&#39;t started, was skipped, or runs on a forge that serves a log only once the job finishes. \&quot;unknown\&quot; is the server not knowing, and must never be shown as \&quot;unavailable\&quot;. A newer field, so a client treats a missing one as \&quot;unknown\&quot;.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -43,9 +43,9 @@ class CheckLogAvailability
     /**
      * Possible values of this enum
      */
-    public const YES = 'yes';
+    public const AVAILABLE = 'available';
 
-    public const NO = 'no';
+    public const UNAVAILABLE = 'unavailable';
 
     public const UNKNOWN = 'unknown';
 
@@ -56,8 +56,8 @@ class CheckLogAvailability
     public static function getAllowableEnumValues()
     {
         return [
-            self::YES,
-            self::NO,
+            self::AVAILABLE,
+            self::UNAVAILABLE,
             self::UNKNOWN
         ];
     }
