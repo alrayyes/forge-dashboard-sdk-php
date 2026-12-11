@@ -240,8 +240,8 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-    public const KIND_PASSKEY = 'passkey';
-    public const KIND_FORGE = 'forge';
+    public const KIND_SESSION_USER_KIND_PASSKEY = 'passkey';
+    public const KIND_SESSION_USER_KIND_FORGE = 'forge';
 
     /**
      * Gets allowable values of the enum
@@ -251,8 +251,8 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
     public function getKindAllowableValues()
     {
         return [
-            self::KIND_PASSKEY,
-            self::KIND_FORGE,
+            self::KIND_SESSION_USER_KIND_PASSKEY,
+            self::KIND_SESSION_USER_KIND_FORGE,
         ];
     }
 
