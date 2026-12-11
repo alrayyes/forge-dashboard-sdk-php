@@ -62,7 +62,10 @@ class MilestoneIssuesMilestone implements ModelInterface, ArrayAccess, \JsonSeri
         'title' => 'string',
         'state' => 'string',
         'due_on' => '\DateTime',
-        'url' => 'string'
+        'url' => 'string',
+        'description' => 'string',
+        'created_at' => '\DateTime',
+        'closed_at' => '\DateTime'
     ];
 
     /**
@@ -77,7 +80,10 @@ class MilestoneIssuesMilestone implements ModelInterface, ArrayAccess, \JsonSeri
         'title' => null,
         'state' => null,
         'due_on' => 'date',
-        'url' => 'uri'
+        'url' => 'uri',
+        'description' => null,
+        'created_at' => 'date-time',
+        'closed_at' => 'date-time'
     ];
 
     /**
@@ -90,7 +96,10 @@ class MilestoneIssuesMilestone implements ModelInterface, ArrayAccess, \JsonSeri
         'title' => false,
         'state' => false,
         'due_on' => true,
-        'url' => false
+        'url' => false,
+        'description' => false,
+        'created_at' => false,
+        'closed_at' => true
     ];
 
     /**
@@ -183,7 +192,10 @@ class MilestoneIssuesMilestone implements ModelInterface, ArrayAccess, \JsonSeri
         'title' => 'title',
         'state' => 'state',
         'due_on' => 'dueOn',
-        'url' => 'url'
+        'url' => 'url',
+        'description' => 'description',
+        'created_at' => 'createdAt',
+        'closed_at' => 'closedAt'
     ];
 
     /**
@@ -196,7 +208,10 @@ class MilestoneIssuesMilestone implements ModelInterface, ArrayAccess, \JsonSeri
         'title' => 'setTitle',
         'state' => 'setState',
         'due_on' => 'setDueOn',
-        'url' => 'setUrl'
+        'url' => 'setUrl',
+        'description' => 'setDescription',
+        'created_at' => 'setCreatedAt',
+        'closed_at' => 'setClosedAt'
     ];
 
     /**
@@ -209,7 +224,10 @@ class MilestoneIssuesMilestone implements ModelInterface, ArrayAccess, \JsonSeri
         'title' => 'getTitle',
         'state' => 'getState',
         'due_on' => 'getDueOn',
-        'url' => 'getUrl'
+        'url' => 'getUrl',
+        'description' => 'getDescription',
+        'created_at' => 'getCreatedAt',
+        'closed_at' => 'getClosedAt'
     ];
 
     /**
@@ -289,6 +307,9 @@ class MilestoneIssuesMilestone implements ModelInterface, ArrayAccess, \JsonSeri
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('due_on', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
+        $this->setIfExists('description', $data ?? [], null);
+        $this->setIfExists('created_at', $data ?? [], null);
+        $this->setIfExists('closed_at', $data ?? [], null);
     }
 
     /**
@@ -505,6 +526,94 @@ class MilestoneIssuesMilestone implements ModelInterface, ArrayAccess, \JsonSeri
             throw new \InvalidArgumentException('non-nullable url cannot be null');
         }
         $this->container['url'] = $url;
+
+        return $this;
+    }
+
+    /**
+     * Gets description
+     *
+     * @return string|null
+     */
+    public function getDescription()
+    {
+        return $this->container['description'];
+    }
+
+    /**
+     * Sets description
+     *
+     * @param string|null $description The milestone's description as its forge holds it, empty or absent when it has none, and absent on the answer to a `cached` read that nothing was kept for. Untrusted text: a client shows it as plain text, never as markup.
+     *
+     * @return self
+     */
+    public function setDescription($description)
+    {
+        if (is_null($description)) {
+            throw new \InvalidArgumentException('non-nullable description cannot be null');
+        }
+        $this->container['description'] = $description;
+
+        return $this;
+    }
+
+    /**
+     * Gets created_at
+     *
+     * @return \DateTime|null
+     */
+    public function getCreatedAt()
+    {
+        return $this->container['created_at'];
+    }
+
+    /**
+     * Sets created_at
+     *
+     * @param \DateTime|null $created_at When the forge created the milestone. Absent where the dashboard has not read it from the forge.
+     *
+     * @return self
+     */
+    public function setCreatedAt($created_at)
+    {
+        if (is_null($created_at)) {
+            throw new \InvalidArgumentException('non-nullable created_at cannot be null');
+        }
+        $this->container['created_at'] = $created_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets closed_at
+     *
+     * @return \DateTime|null
+     */
+    public function getClosedAt()
+    {
+        return $this->container['closed_at'];
+    }
+
+    /**
+     * Sets closed_at
+     *
+     * @param \DateTime|null $closed_at When the forge closed the milestone. Absent while it is open or where the dashboard has not read it from the forge.
+     *
+     * @return self
+     */
+    public function setClosedAt($closed_at)
+    {
+        if (is_null($closed_at)) {
+            array_push($this->openAPINullablesSetToNull, 'closed_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('closed_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['closed_at'] = $closed_at;
 
         return $this;
     }
