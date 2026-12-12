@@ -248,6 +248,7 @@ class QueuedActionRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     public const ACTION_UPDATE_BRANCH = 'update_branch';
+    public const ACTION_BOT_REBASE = 'bot_rebase';
     public const ACTION_DEPENDABOT_REBASE = 'dependabot_rebase';
     public const ACTION_RENOVATE_REBASE = 'renovate_rebase';
 
@@ -260,6 +261,7 @@ class QueuedActionRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         return [
             self::ACTION_UPDATE_BRANCH,
+            self::ACTION_BOT_REBASE,
             self::ACTION_DEPENDABOT_REBASE,
             self::ACTION_RENOVATE_REBASE,
         ];
@@ -374,7 +376,7 @@ class QueuedActionRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets action
      *
-     * @param string $action The `AllowedAction.action` to run at the reset. Only these three are queueable; Merge, Close and the rest answer 400.
+     * @param string $action What to run at the reset. `bot_rebase` asks whichever bot opened the pull request to rebase it, so the caller doesn't have to know which one that is: the queued item carries that bot's own `dependabot_rebase` or `renovate_rebase`. Merge, Close and the rest answer 400.
      *
      * @return self
      */
