@@ -759,7 +759,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets installations
      *
-     * @param \ForgeDashboard\Generated\Model\GitHubAppInstallation[] $installations Each saved installation with the permissions it has not accepted. GitHub holds a permission the app gained later until an owner of the installation accepts it, so `missingPermissions` can be empty while one organization still lacks a permission. Empty for a server app, and in the answer to a save, which does not read installations.
+     * @param \ForgeDashboard\Generated\Model\GitHubAppInstallation[] $installations Each saved installation with the permissions it has not accepted. GitHub holds a permission the app gained later until an owner of the installation accepts it, so `missingPermissions` can be empty while one organization still lacks a permission. Empty for a server app without its key, and in the answer to a save, which does not read installations.
      *
      * @return self
      */

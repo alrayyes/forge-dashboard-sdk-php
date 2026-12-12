@@ -102,6 +102,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'gone' => 'bool',
         'final' => 'bool',
         'error' => 'string',
+        'code' => 'string',
         'restarting' => 'bool'
     ];
 
@@ -158,6 +159,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'gone' => null,
         'final' => null,
         'error' => null,
+        'code' => null,
         'restarting' => null
     ];
 
@@ -212,6 +214,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'gone' => false,
         'final' => false,
         'error' => false,
+        'code' => false,
         'restarting' => false
     ];
 
@@ -346,6 +349,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'gone' => 'gone',
         'final' => 'final',
         'error' => 'error',
+        'code' => 'code',
         'restarting' => 'restarting'
     ];
 
@@ -400,6 +404,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'gone' => 'setGone',
         'final' => 'setFinal',
         'error' => 'setError',
+        'code' => 'setCode',
         'restarting' => 'setRestarting'
     ];
 
@@ -454,6 +459,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         'gone' => 'getGone',
         'final' => 'getFinal',
         'error' => 'getError',
+        'code' => 'getCode',
         'restarting' => 'getRestarting'
     ];
 
@@ -587,6 +593,7 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('gone', $data ?? [], null);
         $this->setIfExists('final', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
+        $this->setIfExists('code', $data ?? [], null);
         $this->setIfExists('restarting', $data ?? [], null);
     }
 
@@ -2019,6 +2026,33 @@ class StreamDashboard200Response implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable error cannot be null');
         }
         $this->container['error'] = $error;
+
+        return $this;
+    }
+
+    /**
+     * Gets code
+     *
+     * @return string|null
+     */
+    public function getCode()
+    {
+        return $this->container['code'];
+    }
+
+    /**
+     * Sets code
+     *
+     * @param string|null $code Goes with `error`, with the values `Error.code` has. Absent for most failures.
+     *
+     * @return self
+     */
+    public function setCode($code)
+    {
+        if (is_null($code)) {
+            throw new \InvalidArgumentException('non-nullable code cannot be null');
+        }
+        $this->container['code'] = $code;
 
         return $this;
     }
