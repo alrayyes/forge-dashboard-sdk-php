@@ -140,6 +140,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**getWebhookFactStats**](docs/Api/DashboardApi.md#getwebhookfactstats) | **GET** /api/v1/stats/webhook-facts | How often reads agreed and differed with webhook facts
 *DashboardApi* | [**ignoreRepo**](docs/Api/DashboardApi.md#ignorerepo) | **POST** /api/v1/repos/ignore | Hide one tracked repo&#39;s pull requests, issues, or both from the dashboard and Insights
 *DashboardApi* | [**listAdvisories**](docs/Api/DashboardApi.md#listadvisories) | **GET** /api/v1/main-branches/advisories | List a repository&#39;s open dependency advisories in full, on demand
+*DashboardApi* | [**listServerEvents**](docs/Api/DashboardApi.md#listserverevents) | **GET** /api/v1/server-events | What the server did, newest page first
 *DashboardApi* | [**refreshDashboard**](docs/Api/DashboardApi.md#refreshdashboard) | **POST** /api/v1/dashboard/refresh | Trigger an immediate refresh of the signed-in user&#39;s own dashboard
 *DashboardApi* | [**reportDashboardPresence**](docs/Api/DashboardApi.md#reportdashboardpresence) | **POST** /api/v1/presence | Say whether a browser tab of the dashboard is being looked at
 *DashboardApi* | [**rerunMainBranchChecks**](docs/Api/DashboardApi.md#rerunmainbranchchecks) | **POST** /api/v1/main-branches/rerun-checks | Rerun only the failed jobs of a repository&#39;s default-branch pipeline, on the signed-in user&#39;s behalf
@@ -263,6 +264,7 @@ Class | Method | HTTP request | Description
 - [ForgeApiBucket](docs/Model/ForgeApiBucket.md)
 - [ForgeApiBudget](docs/Model/ForgeApiBudget.md)
 - [ForgeApiStats](docs/Model/ForgeApiStats.md)
+- [ForgeCallSubject](docs/Model/ForgeCallSubject.md)
 - [ForgeCapabilities](docs/Model/ForgeCapabilities.md)
 - [ForgeErrorKind](docs/Model/ForgeErrorKind.md)
 - [ForgeFailure](docs/Model/ForgeFailure.md)
@@ -348,6 +350,8 @@ Class | Method | HTTP request | Description
 - [RestartingEvent](docs/Model/RestartingEvent.md)
 - [ReviewState](docs/Model/ReviewState.md)
 - [RunEvent](docs/Model/RunEvent.md)
+- [ServerEvent](docs/Model/ServerEvent.md)
+- [ServerEventPage](docs/Model/ServerEventPage.md)
 - [SessionUser](docs/Model/SessionUser.md)
 - [SetFilterState200Response](docs/Model/SetFilterState200Response.md)
 - [SettingsRequest](docs/Model/SettingsRequest.md)

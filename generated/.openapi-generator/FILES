@@ -72,6 +72,7 @@ src/Model/Forge.php
 src/Model/ForgeApiBucket.php
 src/Model/ForgeApiBudget.php
 src/Model/ForgeApiStats.php
+src/Model/ForgeCallSubject.php
 src/Model/ForgeCapabilities.php
 src/Model/ForgeErrorKind.php
 src/Model/ForgeFailure.php
@@ -158,6 +159,8 @@ src/Model/RepoStatus.php
 src/Model/RestartingEvent.php
 src/Model/ReviewState.php
 src/Model/RunEvent.php
+src/Model/ServerEvent.php
+src/Model/ServerEventPage.php
 src/Model/SessionUser.php
 src/Model/SetFilterState200Response.php
 src/Model/SettingsRequest.php
