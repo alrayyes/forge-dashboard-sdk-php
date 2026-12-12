@@ -402,7 +402,7 @@ class StartMergeStackJob409Response implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets code
      *
-     * @param string $code A stable name for the refusal, present where a client acts on it. `passkey_required` means the session began with a forge sign-in, which can't add a passkey or disconnect a forge.
+     * @param string $code A stable name for the refusal, present where a client acts on it. `passkey_required` means the session began with a forge sign-in, which can't add a passkey or disconnect a forge. `installation_permission` is a read a GitHub App installation answered Not Found, because it has not accepted a permission the board needs, or its permissions could not be read. `error` names the account and, where known, each permission with what it needs and has.
      *
      * @return self
      */

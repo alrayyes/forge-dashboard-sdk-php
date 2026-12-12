@@ -72,7 +72,8 @@ class RunEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'checks' => '\ForgeDashboard\Generated\Model\Check[]',
         'gone' => 'bool',
         'final' => 'bool',
-        'error' => 'string'
+        'error' => 'string',
+        'code' => 'string'
     ];
 
     /**
@@ -97,7 +98,8 @@ class RunEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'checks' => null,
         'gone' => null,
         'final' => null,
-        'error' => null
+        'error' => null,
+        'code' => null
     ];
 
     /**
@@ -120,7 +122,8 @@ class RunEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'checks' => false,
         'gone' => false,
         'final' => false,
-        'error' => false
+        'error' => false,
+        'code' => false
     ];
 
     /**
@@ -223,7 +226,8 @@ class RunEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'checks' => 'checks',
         'gone' => 'gone',
         'final' => 'final',
-        'error' => 'error'
+        'error' => 'error',
+        'code' => 'code'
     ];
 
     /**
@@ -246,7 +250,8 @@ class RunEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'checks' => 'setChecks',
         'gone' => 'setGone',
         'final' => 'setFinal',
-        'error' => 'setError'
+        'error' => 'setError',
+        'code' => 'setCode'
     ];
 
     /**
@@ -269,7 +274,8 @@ class RunEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         'checks' => 'getChecks',
         'gone' => 'getGone',
         'final' => 'getFinal',
-        'error' => 'getError'
+        'error' => 'getError',
+        'code' => 'getCode'
     ];
 
     /**
@@ -359,6 +365,7 @@ class RunEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('gone', $data ?? [], null);
         $this->setIfExists('final', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
+        $this->setIfExists('code', $data ?? [], null);
     }
 
     /**
@@ -864,6 +871,33 @@ class RunEvent implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable error cannot be null');
         }
         $this->container['error'] = $error;
+
+        return $this;
+    }
+
+    /**
+     * Gets code
+     *
+     * @return string|null
+     */
+    public function getCode()
+    {
+        return $this->container['code'];
+    }
+
+    /**
+     * Sets code
+     *
+     * @param string|null $code Goes with `error`, with the values `Error.code` has. Absent for most failures.
+     *
+     * @return self
+     */
+    public function setCode($code)
+    {
+        if (is_null($code)) {
+            throw new \InvalidArgumentException('non-nullable code cannot be null');
+        }
+        $this->container['code'] = $code;
 
         return $this;
     }
