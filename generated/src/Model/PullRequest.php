@@ -1326,7 +1326,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets queued_only
      *
-     * @param bool|null $queued_only True when the pipeline is waiting for a runner and nothing has started: `ci` reads `pending`, no check is running, every check that has not finished is known to be queued (`checks.queued` equals `checks.waiting`, and is above 0), and none is held for approval or ungradable. Checks that already finished may sit beside the queued ones. False when anything runs, when a workflow is held for approval (`awaitingWorkflowApproval`, `checks.held`), and when the forge does not say which waiting checks are queued, as with a pending commit status. It is a fact beside `ci`, not a new value of it, so `ci` reads exactly as before. Always sent; a client that may talk to an older server reads a missing one as false.
+     * @param bool|null $queued_only True when the pipeline is waiting for a runner and nothing has started: `ci` reads `pending`, no check is running, every check that has not finished is known to be queued (`checks.queued` equals `checks.waiting`, and is above 0), and none is held for approval or ungradable. Only skipped checks may sit beside the queued ones. False when anything runs, when a workflow is held for approval (`awaitingWorkflowApproval`, `checks.held`), and when the forge does not say which waiting checks are queued, as with a pending commit status. It is a fact beside `ci`, not a new value of it, so `ci` reads exactly as before. Always sent; a client that may talk to an older server reads a missing one as false.
      *
      * @return self
      */
