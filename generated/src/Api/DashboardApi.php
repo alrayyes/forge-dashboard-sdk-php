@@ -5657,15 +5657,16 @@ class DashboardApi
      *
      * @param  bool|null $include_drafts Whether draft pull requests are in &#x60;pullRequests&#x60;. Defaults to &#x60;false&#x60;: nothing can be merged, auto-merged or updated on a draft, so a draft is left out and counted in the response&#39;s &#x60;hiddenDrafts&#x60; instead. The stream and the refresh endpoint take the same parameter, so every snapshot a client receives follows one rule. (optional, default to false)
      * @param  bool|null $include_hidden Whether pull requests the user hid (&#x60;POST /api/v1/pull-requests/hide&#x60;) are in &#x60;pullRequests&#x60;, marked &#x60;hidden: true&#x60;. Defaults to &#x60;false&#x60;: a hidden pull request is left out and counted in the response&#39;s &#x60;hiddenPullRequests&#x60;. A client lists the hidden ones, to offer a Restore, by asking with &#x60;true&#x60;. The stream and the refresh endpoint take the same parameter. (optional, default to false)
+     * @param  \ForgeDashboard\Generated\Model\RefreshDashboardRequest|null $refresh_dashboard_request refresh_dashboard_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshDashboard'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ForgeDashboard\Generated\Model\Dashboard|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error
+     * @return \ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Dashboard|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error
      */
-    public function refreshDashboard($include_drafts = false, $include_hidden = false, string $contentType = self::contentTypes['refreshDashboard'][0])
+    public function refreshDashboard($include_drafts = false, $include_hidden = false, $refresh_dashboard_request = null, string $contentType = self::contentTypes['refreshDashboard'][0])
     {
-        list($response) = $this->refreshDashboardWithHttpInfo($include_drafts, $include_hidden, $contentType);
+        list($response) = $this->refreshDashboardWithHttpInfo($include_drafts, $include_hidden, $refresh_dashboard_request, $contentType);
         return $response;
     }
 
@@ -5676,15 +5677,16 @@ class DashboardApi
      *
      * @param  bool|null $include_drafts Whether draft pull requests are in &#x60;pullRequests&#x60;. Defaults to &#x60;false&#x60;: nothing can be merged, auto-merged or updated on a draft, so a draft is left out and counted in the response&#39;s &#x60;hiddenDrafts&#x60; instead. The stream and the refresh endpoint take the same parameter, so every snapshot a client receives follows one rule. (optional, default to false)
      * @param  bool|null $include_hidden Whether pull requests the user hid (&#x60;POST /api/v1/pull-requests/hide&#x60;) are in &#x60;pullRequests&#x60;, marked &#x60;hidden: true&#x60;. Defaults to &#x60;false&#x60;: a hidden pull request is left out and counted in the response&#39;s &#x60;hiddenPullRequests&#x60;. A client lists the hidden ones, to offer a Restore, by asking with &#x60;true&#x60;. The stream and the refresh endpoint take the same parameter. (optional, default to false)
+     * @param  \ForgeDashboard\Generated\Model\RefreshDashboardRequest|null $refresh_dashboard_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshDashboard'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ForgeDashboard\Generated\Model\Dashboard|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Dashboard|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function refreshDashboardWithHttpInfo($include_drafts = false, $include_hidden = false, string $contentType = self::contentTypes['refreshDashboard'][0])
+    public function refreshDashboardWithHttpInfo($include_drafts = false, $include_hidden = false, $refresh_dashboard_request = null, string $contentType = self::contentTypes['refreshDashboard'][0])
     {
-        $request = $this->refreshDashboardRequest($include_drafts, $include_hidden, $contentType);
+        $request = $this->refreshDashboardRequest($include_drafts, $include_hidden, $refresh_dashboard_request, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5710,6 +5712,12 @@ class DashboardApi
 
 
             switch($statusCode) {
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\ForgeDashboard\Generated\Model\Dashboard',
@@ -5752,6 +5760,14 @@ class DashboardApi
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -5790,14 +5806,15 @@ class DashboardApi
      *
      * @param  bool|null $include_drafts Whether draft pull requests are in &#x60;pullRequests&#x60;. Defaults to &#x60;false&#x60;: nothing can be merged, auto-merged or updated on a draft, so a draft is left out and counted in the response&#39;s &#x60;hiddenDrafts&#x60; instead. The stream and the refresh endpoint take the same parameter, so every snapshot a client receives follows one rule. (optional, default to false)
      * @param  bool|null $include_hidden Whether pull requests the user hid (&#x60;POST /api/v1/pull-requests/hide&#x60;) are in &#x60;pullRequests&#x60;, marked &#x60;hidden: true&#x60;. Defaults to &#x60;false&#x60;: a hidden pull request is left out and counted in the response&#39;s &#x60;hiddenPullRequests&#x60;. A client lists the hidden ones, to offer a Restore, by asking with &#x60;true&#x60;. The stream and the refresh endpoint take the same parameter. (optional, default to false)
+     * @param  \ForgeDashboard\Generated\Model\RefreshDashboardRequest|null $refresh_dashboard_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshDashboard'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function refreshDashboardAsync($include_drafts = false, $include_hidden = false, string $contentType = self::contentTypes['refreshDashboard'][0])
+    public function refreshDashboardAsync($include_drafts = false, $include_hidden = false, $refresh_dashboard_request = null, string $contentType = self::contentTypes['refreshDashboard'][0])
     {
-        return $this->refreshDashboardAsyncWithHttpInfo($include_drafts, $include_hidden, $contentType)
+        return $this->refreshDashboardAsyncWithHttpInfo($include_drafts, $include_hidden, $refresh_dashboard_request, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5812,15 +5829,16 @@ class DashboardApi
      *
      * @param  bool|null $include_drafts Whether draft pull requests are in &#x60;pullRequests&#x60;. Defaults to &#x60;false&#x60;: nothing can be merged, auto-merged or updated on a draft, so a draft is left out and counted in the response&#39;s &#x60;hiddenDrafts&#x60; instead. The stream and the refresh endpoint take the same parameter, so every snapshot a client receives follows one rule. (optional, default to false)
      * @param  bool|null $include_hidden Whether pull requests the user hid (&#x60;POST /api/v1/pull-requests/hide&#x60;) are in &#x60;pullRequests&#x60;, marked &#x60;hidden: true&#x60;. Defaults to &#x60;false&#x60;: a hidden pull request is left out and counted in the response&#39;s &#x60;hiddenPullRequests&#x60;. A client lists the hidden ones, to offer a Restore, by asking with &#x60;true&#x60;. The stream and the refresh endpoint take the same parameter. (optional, default to false)
+     * @param  \ForgeDashboard\Generated\Model\RefreshDashboardRequest|null $refresh_dashboard_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshDashboard'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function refreshDashboardAsyncWithHttpInfo($include_drafts = false, $include_hidden = false, string $contentType = self::contentTypes['refreshDashboard'][0])
+    public function refreshDashboardAsyncWithHttpInfo($include_drafts = false, $include_hidden = false, $refresh_dashboard_request = null, string $contentType = self::contentTypes['refreshDashboard'][0])
     {
         $returnType = '\ForgeDashboard\Generated\Model\Dashboard';
-        $request = $this->refreshDashboardRequest($include_drafts, $include_hidden, $contentType);
+        $request = $this->refreshDashboardRequest($include_drafts, $include_hidden, $refresh_dashboard_request, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5863,13 +5881,15 @@ class DashboardApi
      *
      * @param  bool|null $include_drafts Whether draft pull requests are in &#x60;pullRequests&#x60;. Defaults to &#x60;false&#x60;: nothing can be merged, auto-merged or updated on a draft, so a draft is left out and counted in the response&#39;s &#x60;hiddenDrafts&#x60; instead. The stream and the refresh endpoint take the same parameter, so every snapshot a client receives follows one rule. (optional, default to false)
      * @param  bool|null $include_hidden Whether pull requests the user hid (&#x60;POST /api/v1/pull-requests/hide&#x60;) are in &#x60;pullRequests&#x60;, marked &#x60;hidden: true&#x60;. Defaults to &#x60;false&#x60;: a hidden pull request is left out and counted in the response&#39;s &#x60;hiddenPullRequests&#x60;. A client lists the hidden ones, to offer a Restore, by asking with &#x60;true&#x60;. The stream and the refresh endpoint take the same parameter. (optional, default to false)
+     * @param  \ForgeDashboard\Generated\Model\RefreshDashboardRequest|null $refresh_dashboard_request (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['refreshDashboard'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function refreshDashboardRequest($include_drafts = false, $include_hidden = false, string $contentType = self::contentTypes['refreshDashboard'][0])
+    public function refreshDashboardRequest($include_drafts = false, $include_hidden = false, $refresh_dashboard_request = null, string $contentType = self::contentTypes['refreshDashboard'][0])
     {
+
 
 
 
@@ -5910,7 +5930,18 @@ class DashboardApi
         );
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($refresh_dashboard_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($refresh_dashboard_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $refresh_dashboard_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

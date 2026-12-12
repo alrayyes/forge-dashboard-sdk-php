@@ -343,6 +343,7 @@ Class | Method | HTTP request | Description
 - [Reaction](docs/Model/Reaction.md)
 - [Reactions](docs/Model/Reactions.md)
 - [Ready](docs/Model/Ready.md)
+- [RefreshDashboardRequest](docs/Model/RefreshDashboardRequest.md)
 - [RegistrationStatus](docs/Model/RegistrationStatus.md)
 - [ReleaseDetails](docs/Model/ReleaseDetails.md)
 - [RenameCredentialRequest](docs/Model/RenameCredentialRequest.md)
