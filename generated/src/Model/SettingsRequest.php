@@ -67,6 +67,8 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_username' => 'string',
         'renovate_rebase_label' => 'string',
         'renovate_authors' => 'string[]',
+        'bot_rebase_label' => 'string',
+        'bot_authors' => 'string[]',
         'hide_dependency_dashboard' => 'bool',
         'ignored_titles' => 'string[]'
     ];
@@ -88,6 +90,8 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_username' => null,
         'renovate_rebase_label' => null,
         'renovate_authors' => null,
+        'bot_rebase_label' => null,
+        'bot_authors' => null,
         'hide_dependency_dashboard' => null,
         'ignored_titles' => null
     ];
@@ -107,6 +111,8 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_username' => true,
         'renovate_rebase_label' => true,
         'renovate_authors' => true,
+        'bot_rebase_label' => true,
+        'bot_authors' => true,
         'hide_dependency_dashboard' => true,
         'ignored_titles' => true
     ];
@@ -206,6 +212,8 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_username' => 'forgejoUsername',
         'renovate_rebase_label' => 'renovateRebaseLabel',
         'renovate_authors' => 'renovateAuthors',
+        'bot_rebase_label' => 'botRebaseLabel',
+        'bot_authors' => 'botAuthors',
         'hide_dependency_dashboard' => 'hideDependencyDashboard',
         'ignored_titles' => 'ignoredTitles'
     ];
@@ -225,6 +233,8 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_username' => 'setForgejoUsername',
         'renovate_rebase_label' => 'setRenovateRebaseLabel',
         'renovate_authors' => 'setRenovateAuthors',
+        'bot_rebase_label' => 'setBotRebaseLabel',
+        'bot_authors' => 'setBotAuthors',
         'hide_dependency_dashboard' => 'setHideDependencyDashboard',
         'ignored_titles' => 'setIgnoredTitles'
     ];
@@ -244,6 +254,8 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_username' => 'getForgejoUsername',
         'renovate_rebase_label' => 'getRenovateRebaseLabel',
         'renovate_authors' => 'getRenovateAuthors',
+        'bot_rebase_label' => 'getBotRebaseLabel',
+        'bot_authors' => 'getBotAuthors',
         'hide_dependency_dashboard' => 'getHideDependencyDashboard',
         'ignored_titles' => 'getIgnoredTitles'
     ];
@@ -314,6 +326,8 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('forgejo_username', $data ?? [], null);
         $this->setIfExists('renovate_rebase_label', $data ?? [], null);
         $this->setIfExists('renovate_authors', $data ?? [], null);
+        $this->setIfExists('bot_rebase_label', $data ?? [], null);
+        $this->setIfExists('bot_authors', $data ?? [], null);
         $this->setIfExists('hide_dependency_dashboard', $data ?? [], null);
         $this->setIfExists('ignored_titles', $data ?? [], null);
     }
@@ -387,6 +401,14 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['renovate_authors']) && (count($this->container['renovate_authors']) > 20)) {
             $invalidProperties[] = "invalid value for 'renovate_authors', number of items must be less than or equal to 20.";
+        }
+
+        if (!is_null($this->container['bot_rebase_label']) && (mb_strlen($this->container['bot_rebase_label']) > 100)) {
+            $invalidProperties[] = "invalid value for 'bot_rebase_label', the character length must be smaller than or equal to 100.";
+        }
+
+        if (!is_null($this->container['bot_authors']) && (count($this->container['bot_authors']) > 20)) {
+            $invalidProperties[] = "invalid value for 'bot_authors', number of items must be less than or equal to 20.";
         }
 
         if (!is_null($this->container['ignored_titles']) && (count($this->container['ignored_titles']) > 20)) {
@@ -751,6 +773,81 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('invalid value for $renovate_authors when calling SettingsRequest., number of items must be less than or equal to 20.');
         }
         $this->container['renovate_authors'] = $renovate_authors;
+
+        return $this;
+    }
+
+    /**
+     * Gets bot_rebase_label
+     *
+     * @return string|null
+     */
+    public function getBotRebaseLabel()
+    {
+        return $this->container['bot_rebase_label'];
+    }
+
+    /**
+     * Sets bot_rebase_label
+     *
+     * @param string|null $bot_rebase_label SettingsResponse.botRebaseLabel. It saves the same value as renovateRebaseLabel, so a client can send back the whole object it read with either one changed: of two different values, the one that differs from what is saved wins. A 400 naming `botRebaseLabel`, with nothing saved, only when both differ from what is saved and from each other.
+     *
+     * @return self
+     */
+    public function setBotRebaseLabel($bot_rebase_label)
+    {
+        if (is_null($bot_rebase_label)) {
+            array_push($this->openAPINullablesSetToNull, 'bot_rebase_label');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('bot_rebase_label', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($bot_rebase_label) && (mb_strlen($bot_rebase_label) > 100)) {
+            throw new \InvalidArgumentException('invalid length for $bot_rebase_label when calling SettingsRequest., must be smaller than or equal to 100.');
+        }
+
+        $this->container['bot_rebase_label'] = $bot_rebase_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets bot_authors
+     *
+     * @return string[]|null
+     */
+    public function getBotAuthors()
+    {
+        return $this->container['bot_authors'];
+    }
+
+    /**
+     * Sets bot_authors
+     *
+     * @param string[]|null $bot_authors SettingsResponse.botAuthors. It replaces the same list as renovateAuthors, with the same trimming. Of two different lists, compared once trimmed, the one that differs from what is saved wins. A 400 naming `botAuthors`, with nothing saved, only when both differ from what is saved and from each other.
+     *
+     * @return self
+     */
+    public function setBotAuthors($bot_authors)
+    {
+        if (is_null($bot_authors)) {
+            array_push($this->openAPINullablesSetToNull, 'bot_authors');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('bot_authors', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($bot_authors) && (count($bot_authors) > 20)) {
+            throw new \InvalidArgumentException('invalid value for $bot_authors when calling SettingsRequest., number of items must be less than or equal to 20.');
+        }
+        $this->container['bot_authors'] = $bot_authors;
 
         return $this;
     }

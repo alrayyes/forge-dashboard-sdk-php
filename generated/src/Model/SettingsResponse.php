@@ -74,6 +74,8 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_login' => 'string',
         'renovate_rebase_label' => 'string',
         'renovate_authors' => 'string[]',
+        'bot_rebase_label' => 'string',
+        'bot_authors' => 'string[]',
         'forgejo_skipped_avatar_hosts' => 'string[]',
         'theme' => 'string',
         'timezone' => 'string',
@@ -106,6 +108,8 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_login' => null,
         'renovate_rebase_label' => null,
         'renovate_authors' => null,
+        'bot_rebase_label' => null,
+        'bot_authors' => null,
         'forgejo_skipped_avatar_hosts' => null,
         'theme' => null,
         'timezone' => null,
@@ -136,6 +140,8 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_login' => false,
         'renovate_rebase_label' => false,
         'renovate_authors' => false,
+        'bot_rebase_label' => false,
+        'bot_authors' => false,
         'forgejo_skipped_avatar_hosts' => false,
         'theme' => false,
         'timezone' => false,
@@ -246,6 +252,8 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_login' => 'githubLogin',
         'renovate_rebase_label' => 'renovateRebaseLabel',
         'renovate_authors' => 'renovateAuthors',
+        'bot_rebase_label' => 'botRebaseLabel',
+        'bot_authors' => 'botAuthors',
         'forgejo_skipped_avatar_hosts' => 'forgejoSkippedAvatarHosts',
         'theme' => 'theme',
         'timezone' => 'timezone',
@@ -276,6 +284,8 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_login' => 'setGithubLogin',
         'renovate_rebase_label' => 'setRenovateRebaseLabel',
         'renovate_authors' => 'setRenovateAuthors',
+        'bot_rebase_label' => 'setBotRebaseLabel',
+        'bot_authors' => 'setBotAuthors',
         'forgejo_skipped_avatar_hosts' => 'setForgejoSkippedAvatarHosts',
         'theme' => 'setTheme',
         'timezone' => 'setTimezone',
@@ -306,6 +316,8 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_login' => 'getGithubLogin',
         'renovate_rebase_label' => 'getRenovateRebaseLabel',
         'renovate_authors' => 'getRenovateAuthors',
+        'bot_rebase_label' => 'getBotRebaseLabel',
+        'bot_authors' => 'getBotAuthors',
         'forgejo_skipped_avatar_hosts' => 'getForgejoSkippedAvatarHosts',
         'theme' => 'getTheme',
         'timezone' => 'getTimezone',
@@ -404,6 +416,8 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('github_login', $data ?? [], null);
         $this->setIfExists('renovate_rebase_label', $data ?? [], null);
         $this->setIfExists('renovate_authors', $data ?? [], null);
+        $this->setIfExists('bot_rebase_label', $data ?? [], null);
+        $this->setIfExists('bot_authors', $data ?? [], null);
         $this->setIfExists('forgejo_skipped_avatar_hosts', $data ?? [], null);
         $this->setIfExists('theme', $data ?? [], null);
         $this->setIfExists('timezone', $data ?? [], null);
@@ -480,6 +494,12 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['renovate_authors'] === null) {
             $invalidProperties[] = "'renovate_authors' can't be null";
+        }
+        if ($this->container['bot_rebase_label'] === null) {
+            $invalidProperties[] = "'bot_rebase_label' can't be null";
+        }
+        if ($this->container['bot_authors'] === null) {
+            $invalidProperties[] = "'bot_authors' can't be null";
         }
         if ($this->container['forgejo_skipped_avatar_hosts'] === null) {
             $invalidProperties[] = "'forgejo_skipped_avatar_hosts' can't be null";
@@ -909,7 +929,7 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets renovate_rebase_label
      *
-     * @param string $renovate_rebase_label The label Renovate's own rebase/retry trigger listens for on a repo (Renovate's own `rebaseLabel` config option — genuinely per-repo configurable, so this is a user-set override rather than a hardcoded constant). Empty means Renovate's own documented default, `rebase`.
+     * @param string $renovate_rebase_label The label Renovate's own rebase/retry trigger listens for on a repo (Renovate's own `rebaseLabel` config option — genuinely per-repo configurable, so this is a user-set override rather than a hardcoded constant). Empty means Renovate's own documented default, `rebase`. The same value as botRebaseLabel, which new clients use.
      *
      * @return self
      */
@@ -936,7 +956,7 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets renovate_authors
      *
-     * @param string[] $renovate_authors The logins that are Renovate on the user's forges. On GitHub the App's own `renovate` and `renovate[bot]` are always recognised. A Forgejo or GitLab instance has no App: Renovate runs there as an ordinary account with whatever name the instance gave it, so the user lists it here. A pull request by one of these gets Renovate's own rebase, with Update branch listed beside it, and is a `dependency`. Matched case-insensitively. Empty means only the GitHub slugs.
+     * @param string[] $renovate_authors The logins that are Renovate on the user's forges. On GitHub the App's own `renovate` and `renovate[bot]` are always recognised. A Forgejo or GitLab instance has no App: Renovate runs there as an ordinary account with whatever name the instance gave it, so the user lists it here. A pull request by one of these gets Renovate's own rebase, with Update branch listed beside it, and is a `dependency`. Matched case-insensitively. Empty means only the GitHub slugs. The same list as botAuthors, which new clients use.
      *
      * @return self
      */
@@ -946,6 +966,60 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable renovate_authors cannot be null');
         }
         $this->container['renovate_authors'] = $renovate_authors;
+
+        return $this;
+    }
+
+    /**
+     * Gets bot_rebase_label
+     *
+     * @return string
+     */
+    public function getBotRebaseLabel()
+    {
+        return $this->container['bot_rebase_label'];
+    }
+
+    /**
+     * Sets bot_rebase_label
+     *
+     * @param string $bot_rebase_label The label a repository's bot listens for to rebase or retry one of its pull requests. Today that bot is Renovate (its `rebaseLabel` option); empty means its default, `rebase`.
+     *
+     * @return self
+     */
+    public function setBotRebaseLabel($bot_rebase_label)
+    {
+        if (is_null($bot_rebase_label)) {
+            throw new \InvalidArgumentException('non-nullable bot_rebase_label cannot be null');
+        }
+        $this->container['bot_rebase_label'] = $bot_rebase_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets bot_authors
+     *
+     * @return string[]
+     */
+    public function getBotAuthors()
+    {
+        return $this->container['bot_authors'];
+    }
+
+    /**
+     * Sets bot_authors
+     *
+     * @param string[] $bot_authors The logins that are a dependency bot on the user's forges beyond the ones recognised without being listed. A pull request by one of these gets the bot's own rebase. Matched case-insensitively.
+     *
+     * @return self
+     */
+    public function setBotAuthors($bot_authors)
+    {
+        if (is_null($bot_authors)) {
+            throw new \InvalidArgumentException('non-nullable bot_authors cannot be null');
+        }
+        $this->container['bot_authors'] = $bot_authors;
 
         return $this;
     }
