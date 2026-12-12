@@ -1762,7 +1762,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets update_request
      *
-     * @param \ForgeDashboard\Generated\Model\UpdateRequest|null $update_request An Update branch the forge accepted and that no snapshot has shown landing yet, or null. The server keeps it, so a reload during the wait still shows it. It is dropped once a snapshot from a fetch started after the request shows the pull request no longer behind, or when the pull request is gone. Held in memory per account: a server restart forgets it.
+     * @param \ForgeDashboard\Generated\Model\UpdateRequest|null $update_request An Update branch the forge accepted and that no snapshot has shown landing yet, or null. The server keeps it, so a reload during the wait still shows it. It is dropped once a snapshot from a fetch started after the request shows the pull request no longer behind or with a new head commit, or when the pull request is gone. Held in memory per account: a server restart forgets it.
      *
      * @return self
      */
