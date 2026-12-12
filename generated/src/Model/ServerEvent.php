@@ -293,6 +293,7 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     public const TYPE_STREAM = 'stream';
     public const TYPE_FORGE_CALL = 'forge_call';
     public const TYPE_MCP_CALL = 'mcp_call';
+    public const TYPE_WEBHOOK = 'webhook';
     public const SEVERITY_INFO = 'info';
     public const SEVERITY_WARN = 'warn';
     public const SEVERITY_ERROR = 'error';
@@ -309,6 +310,7 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
             self::TYPE_STREAM,
             self::TYPE_FORGE_CALL,
             self::TYPE_MCP_CALL,
+            self::TYPE_WEBHOOK,
         ];
     }
 
@@ -567,7 +569,7 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets subject
      *
-     * @param string|null $subject What the event was about: a route pattern, for a forge call one of ForgeCallSubject, for an MCP call the tool's name, or `stream` for a live stream.
+     * @param string|null $subject What the event was about: a route pattern, for a forge call one of ForgeCallSubject, for an MCP call the tool's name, `stream` for a live stream, or `delivery` for a webhook delivery.
      *
      * @return self
      */
