@@ -62,6 +62,7 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => '\ForgeDashboard\Generated\Model\MilestoneIssuesMilestone',
         'open_count' => 'int',
         'closed_count' => 'int',
+        'current' => 'bool',
         'complete' => 'bool',
         'read_at' => '\DateTime',
         'stale' => '\ForgeDashboard\Generated\Model\DetailsStale',
@@ -83,6 +84,7 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => null,
         'open_count' => null,
         'closed_count' => null,
+        'current' => null,
         'complete' => null,
         'read_at' => 'date-time',
         'stale' => null,
@@ -102,6 +104,7 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => false,
         'open_count' => false,
         'closed_count' => true,
+        'current' => false,
         'complete' => false,
         'read_at' => false,
         'stale' => false,
@@ -201,6 +204,7 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => 'milestone',
         'open_count' => 'openCount',
         'closed_count' => 'closedCount',
+        'current' => 'current',
         'complete' => 'complete',
         'read_at' => 'readAt',
         'stale' => 'stale',
@@ -220,6 +224,7 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => 'setMilestone',
         'open_count' => 'setOpenCount',
         'closed_count' => 'setClosedCount',
+        'current' => 'setCurrent',
         'complete' => 'setComplete',
         'read_at' => 'setReadAt',
         'stale' => 'setStale',
@@ -239,6 +244,7 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => 'getMilestone',
         'open_count' => 'getOpenCount',
         'closed_count' => 'getClosedCount',
+        'current' => 'getCurrent',
         'complete' => 'getComplete',
         'read_at' => 'getReadAt',
         'stale' => 'getStale',
@@ -309,6 +315,7 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('milestone', $data ?? [], null);
         $this->setIfExists('open_count', $data ?? [], null);
         $this->setIfExists('closed_count', $data ?? [], null);
+        $this->setIfExists('current', $data ?? [], null);
         $this->setIfExists('complete', $data ?? [], null);
         $this->setIfExists('read_at', $data ?? [], null);
         $this->setIfExists('stale', $data ?? [], null);
@@ -521,6 +528,33 @@ class MilestoneIssues implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['closed_count'] = $closed_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets current
+     *
+     * @return bool|null
+     */
+    public function getCurrent()
+    {
+        return $this->container['current'];
+    }
+
+    /**
+     * Sets current
+     *
+     * @param bool|null $current Set only on a `cached=true` answer, when the server can vouch that nothing has changed since the read: the repository's webhook was working when the read began and has been since, and no delivery about its issues, pull requests or milestones arrived since the read began or in the few seconds before it. It has no age limit. A renamed, recoloured or deleted label sends nothing about an issue, so it shows at the next live read. A client may then skip the live read. Absent means read live. Always absent on Forgejo and after a restart.
+     *
+     * @return self
+     */
+    public function setCurrent($current)
+    {
+        if (is_null($current)) {
+            throw new \InvalidArgumentException('non-nullable current cannot be null');
+        }
+        $this->container['current'] = $current;
 
         return $this;
     }
