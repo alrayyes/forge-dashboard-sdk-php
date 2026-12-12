@@ -60,7 +60,8 @@ class AutoUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'enabled' => 'bool',
         'source' => 'string',
-        'unavailable' => '\ForgeDashboard\Generated\Model\AutoUpdateUnavailable'
+        'unavailable' => '\ForgeDashboard\Generated\Model\AutoUpdateUnavailable',
+        'failure' => '\ForgeDashboard\Generated\Model\AutoUpdateFailure'
     ];
 
     /**
@@ -73,7 +74,8 @@ class AutoUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'enabled' => null,
         'source' => null,
-        'unavailable' => null
+        'unavailable' => null,
+        'failure' => null
     ];
 
     /**
@@ -84,7 +86,8 @@ class AutoUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'enabled' => false,
         'source' => false,
-        'unavailable' => true
+        'unavailable' => true,
+        'failure' => false
     ];
 
     /**
@@ -175,7 +178,8 @@ class AutoUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'enabled' => 'enabled',
         'source' => 'source',
-        'unavailable' => 'unavailable'
+        'unavailable' => 'unavailable',
+        'failure' => 'failure'
     ];
 
     /**
@@ -186,7 +190,8 @@ class AutoUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'enabled' => 'setEnabled',
         'source' => 'setSource',
-        'unavailable' => 'setUnavailable'
+        'unavailable' => 'setUnavailable',
+        'failure' => 'setFailure'
     ];
 
     /**
@@ -197,7 +202,8 @@ class AutoUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'enabled' => 'getEnabled',
         'source' => 'getSource',
-        'unavailable' => 'getUnavailable'
+        'unavailable' => 'getUnavailable',
+        'failure' => 'getFailure'
     ];
 
     /**
@@ -277,6 +283,7 @@ class AutoUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('enabled', $data ?? [], null);
         $this->setIfExists('source', $data ?? [], null);
         $this->setIfExists('unavailable', $data ?? [], null);
+        $this->setIfExists('failure', $data ?? [], null);
     }
 
     /**
@@ -433,6 +440,33 @@ class AutoUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['unavailable'] = $unavailable;
+
+        return $this;
+    }
+
+    /**
+     * Gets failure
+     *
+     * @return \ForgeDashboard\Generated\Model\AutoUpdateFailure|null
+     */
+    public function getFailure()
+    {
+        return $this->container['failure'];
+    }
+
+    /**
+     * Sets failure
+     *
+     * @param \ForgeDashboard\Generated\Model\AutoUpdateFailure|null $failure Why the branch is still behind: the last automatic update was refused or failed. Absent when none did, or when nothing is going to try again.
+     *
+     * @return self
+     */
+    public function setFailure($failure)
+    {
+        if (is_null($failure)) {
+            throw new \InvalidArgumentException('non-nullable failure cannot be null');
+        }
+        $this->container['failure'] = $failure;
 
         return $this;
     }

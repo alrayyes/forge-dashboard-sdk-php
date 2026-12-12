@@ -236,6 +236,7 @@ Class | Method | HTTP request | Description
 - [AutoMergeStatus](docs/Model/AutoMergeStatus.md)
 - [AutoMergedPullRequest](docs/Model/AutoMergedPullRequest.md)
 - [AutoUpdate](docs/Model/AutoUpdate.md)
+- [AutoUpdateFailure](docs/Model/AutoUpdateFailure.md)
 - [AutoUpdateUnavailable](docs/Model/AutoUpdateUnavailable.md)
 - [BoardFacts](docs/Model/BoardFacts.md)
 - [BotRequest](docs/Model/BotRequest.md)
