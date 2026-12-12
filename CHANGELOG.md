@@ -1,5 +1,15 @@
 # Changelog
 
+## [28.0.10](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v28.0.9...v28.0.10) (2026-12-12)
+
+
+### Bug Fixes
+
+* bump guzzlehttp/guzzle from 8.6.2 to 8.6.4 ([#854](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/854)) ([3b9bc7f](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/3b9bc7f301f2439e1b2c228d4ebe74d544022baa))
+* bump phpstan/extension-installer from 1.4.3 to 1.4.4 ([#856](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/856)) ([8bef332](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/8bef3325d52c9e0c14640143a3d85ece2afb5fa6))
+* bump phpstan/phpstan from 2.3.7 to 2.4.0 ([#853](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/853)) ([edfbbfa](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/edfbbfa19e269e7971d0e7c6c5232502b238e708))
+* regenerate client from forge-dashboard openapi.yaml ([#857](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/857)) ([1c755d7](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/1c755d7a593809f46d8fac4baf38833b5e7b2529))
+
 ## [28.0.9](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v28.0.8...v28.0.9) (2026-12-11)
 
 
