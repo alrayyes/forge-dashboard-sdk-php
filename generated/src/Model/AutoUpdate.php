@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * AutoUpdate Class Doc Comment
  *
  * @category Class
- * @description Whether the dashboard brings this pull request&#39;s branch up to date by itself: the pull request&#39;s own choice when it has one (&#x60;POST /api/v1/pull-requests/auto-update&#x60;), else its repo&#39;s auto-update setting. Always present.
+ * @description Whether the dashboard brings this pull request&#39;s branch up to date by itself: the pull request&#39;s own choice when it has one (&#x60;POST /api/v1/pull-requests/auto-update&#x60;), else its repo&#39;s auto-update setting. Auto-merge waiting on a behind branch also turns it on. Always present.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -243,6 +243,7 @@ class AutoUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
 
     public const SOURCE_REPO = 'repo';
     public const SOURCE_PULL_REQUEST = 'pullRequest';
+    public const SOURCE_AUTO_MERGE = 'autoMerge';
 
     /**
      * Gets allowable values of the enum
@@ -254,6 +255,7 @@ class AutoUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
         return [
             self::SOURCE_REPO,
             self::SOURCE_PULL_REQUEST,
+            self::SOURCE_AUTO_MERGE,
         ];
     }
 
@@ -377,7 +379,7 @@ class AutoUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets source
      *
-     * @param string $source `repo` when the pull request follows its repo's setting, `pullRequest` when the user chose for this one.
+     * @param string $source `repo` when the pull request follows its repo's setting, `pullRequest` when the user chose for this one, `autoMerge` when nothing else turned it on but auto-merge is waiting for the branch to be up to date.
      *
      * @return self
      */
