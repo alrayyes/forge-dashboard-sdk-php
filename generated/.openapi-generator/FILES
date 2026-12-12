@@ -44,6 +44,7 @@ src/Model/AuthOAuthBeginResponse.php
 src/Model/AutoMergeStatus.php
 src/Model/AutoMergedPullRequest.php
 src/Model/AutoUpdate.php
+src/Model/AutoUpdateFailure.php
 src/Model/AutoUpdateUnavailable.php
 src/Model/BoardFacts.php
 src/Model/BotRequest.php
