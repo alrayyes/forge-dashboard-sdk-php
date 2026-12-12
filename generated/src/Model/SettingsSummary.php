@@ -75,6 +75,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'webhook_configured' => 'bool',
         'renovate_rebase_label' => 'string',
         'renovate_authors' => 'string[]',
+        'bot_rebase_label' => 'string',
+        'bot_authors' => 'string[]',
         'hide_dependency_dashboard' => 'bool',
         'ignored_titles' => 'string[]',
         'ignored_title_counts' => 'int[]',
@@ -108,6 +110,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'webhook_configured' => null,
         'renovate_rebase_label' => null,
         'renovate_authors' => null,
+        'bot_rebase_label' => null,
+        'bot_authors' => null,
         'hide_dependency_dashboard' => null,
         'ignored_titles' => null,
         'ignored_title_counts' => null,
@@ -139,6 +143,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'webhook_configured' => false,
         'renovate_rebase_label' => false,
         'renovate_authors' => false,
+        'bot_rebase_label' => false,
+        'bot_authors' => false,
         'hide_dependency_dashboard' => false,
         'ignored_titles' => false,
         'ignored_title_counts' => false,
@@ -250,6 +256,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'webhook_configured' => 'webhookConfigured',
         'renovate_rebase_label' => 'renovateRebaseLabel',
         'renovate_authors' => 'renovateAuthors',
+        'bot_rebase_label' => 'botRebaseLabel',
+        'bot_authors' => 'botAuthors',
         'hide_dependency_dashboard' => 'hideDependencyDashboard',
         'ignored_titles' => 'ignoredTitles',
         'ignored_title_counts' => 'ignoredTitleCounts',
@@ -281,6 +289,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'webhook_configured' => 'setWebhookConfigured',
         'renovate_rebase_label' => 'setRenovateRebaseLabel',
         'renovate_authors' => 'setRenovateAuthors',
+        'bot_rebase_label' => 'setBotRebaseLabel',
+        'bot_authors' => 'setBotAuthors',
         'hide_dependency_dashboard' => 'setHideDependencyDashboard',
         'ignored_titles' => 'setIgnoredTitles',
         'ignored_title_counts' => 'setIgnoredTitleCounts',
@@ -312,6 +322,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'webhook_configured' => 'getWebhookConfigured',
         'renovate_rebase_label' => 'getRenovateRebaseLabel',
         'renovate_authors' => 'getRenovateAuthors',
+        'bot_rebase_label' => 'getBotRebaseLabel',
+        'bot_authors' => 'getBotAuthors',
         'hide_dependency_dashboard' => 'getHideDependencyDashboard',
         'ignored_titles' => 'getIgnoredTitles',
         'ignored_title_counts' => 'getIgnoredTitleCounts',
@@ -411,6 +423,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('webhook_configured', $data ?? [], null);
         $this->setIfExists('renovate_rebase_label', $data ?? [], null);
         $this->setIfExists('renovate_authors', $data ?? [], null);
+        $this->setIfExists('bot_rebase_label', $data ?? [], null);
+        $this->setIfExists('bot_authors', $data ?? [], null);
         $this->setIfExists('hide_dependency_dashboard', $data ?? [], null);
         $this->setIfExists('ignored_titles', $data ?? [], null);
         $this->setIfExists('ignored_title_counts', $data ?? [], null);
@@ -490,6 +504,12 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['renovate_authors'] === null) {
             $invalidProperties[] = "'renovate_authors' can't be null";
+        }
+        if ($this->container['bot_rebase_label'] === null) {
+            $invalidProperties[] = "'bot_rebase_label' can't be null";
+        }
+        if ($this->container['bot_authors'] === null) {
+            $invalidProperties[] = "'bot_authors' can't be null";
         }
         if ($this->container['hide_dependency_dashboard'] === null) {
             $invalidProperties[] = "'hide_dependency_dashboard' can't be null";
@@ -988,6 +1008,60 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable renovate_authors cannot be null');
         }
         $this->container['renovate_authors'] = $renovate_authors;
+
+        return $this;
+    }
+
+    /**
+     * Gets bot_rebase_label
+     *
+     * @return string
+     */
+    public function getBotRebaseLabel()
+    {
+        return $this->container['bot_rebase_label'];
+    }
+
+    /**
+     * Sets bot_rebase_label
+     *
+     * @param string $bot_rebase_label bot_rebase_label
+     *
+     * @return self
+     */
+    public function setBotRebaseLabel($bot_rebase_label)
+    {
+        if (is_null($bot_rebase_label)) {
+            throw new \InvalidArgumentException('non-nullable bot_rebase_label cannot be null');
+        }
+        $this->container['bot_rebase_label'] = $bot_rebase_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets bot_authors
+     *
+     * @return string[]
+     */
+    public function getBotAuthors()
+    {
+        return $this->container['bot_authors'];
+    }
+
+    /**
+     * Sets bot_authors
+     *
+     * @param string[] $bot_authors bot_authors
+     *
+     * @return self
+     */
+    public function setBotAuthors($bot_authors)
+    {
+        if (is_null($bot_authors)) {
+            throw new \InvalidArgumentException('non-nullable bot_authors cannot be null');
+        }
+        $this->container['bot_authors'] = $bot_authors;
 
         return $this;
     }
