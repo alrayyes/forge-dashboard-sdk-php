@@ -569,7 +569,7 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets subject
      *
-     * @param string|null $subject What the event was about: a route pattern, for a forge call one of ForgeCallSubject, for an MCP call the tool's name, `stream` for a live stream, `delivery` for a webhook delivery, or `hook` for a webhook the server couldn't create or update.
+     * @param string|null $subject What the event was about: a route pattern, for a forge call one of ForgeCallSubject, for an MCP call the tool's name, `stream` for a live stream, `delivery` for a webhook delivery, or `hook` for a webhook the server couldn't check or maintain.
      *
      * @return self
      */
