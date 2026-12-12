@@ -2209,7 +2209,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets review_requested_from_me
      *
-     * @param bool $review_requested_from_me True when this open, non-draft pull request asks the signed-in user to review it, matched without regard to case against the username saved in Settings for its forge. False when no username is saved for that forge. Always present.
+     * @param bool $review_requested_from_me True when this open, non-draft pull request asks the signed-in user to review it, matched without regard to case against the connected GitHub account's login, else the username saved in Settings for its forge. False when neither is known. Always present.
      *
      * @return self
      */
