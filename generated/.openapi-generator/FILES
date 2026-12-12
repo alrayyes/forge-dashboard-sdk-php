@@ -152,6 +152,7 @@ src/Model/RateLimitedError.php
 src/Model/Reaction.php
 src/Model/Reactions.php
 src/Model/Ready.php
+src/Model/RefreshDashboardRequest.php
 src/Model/RegistrationStatus.php
 src/Model/ReleaseDetails.php
 src/Model/RenameCredentialRequest.php
