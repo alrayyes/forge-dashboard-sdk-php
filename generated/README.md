@@ -290,6 +290,7 @@ Class | Method | HTTP request | Description
 - [InstallationShowResponse](docs/Model/InstallationShowResponse.md)
 - [Issue](docs/Model/Issue.md)
 - [IssueActionRequest](docs/Model/IssueActionRequest.md)
+- [IssueCloseRequest](docs/Model/IssueCloseRequest.md)
 - [IssueCommentRequest](docs/Model/IssueCommentRequest.md)
 - [IssueDetails](docs/Model/IssueDetails.md)
 - [IssuePullRequest](docs/Model/IssuePullRequest.md)

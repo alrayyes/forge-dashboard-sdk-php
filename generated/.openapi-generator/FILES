@@ -98,6 +98,7 @@ src/Model/InstallationShowRequest.php
 src/Model/InstallationShowResponse.php
 src/Model/Issue.php
 src/Model/IssueActionRequest.php
+src/Model/IssueCloseRequest.php
 src/Model/IssueCommentRequest.php
 src/Model/IssueDetails.php
 src/Model/IssuePullRequest.php
