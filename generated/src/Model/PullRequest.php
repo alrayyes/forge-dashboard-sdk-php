@@ -110,6 +110,8 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'auto_merge_manager' => 'string',
         'base_requires_up_to_date' => 'bool',
         'auto_merge_allowed' => 'bool',
+        'merge_method' => 'string',
+        'merge_deletes_branch' => 'bool',
         'review' => '\ForgeDashboard\Generated\Model\ReviewState',
         'allowed_actions' => '\ForgeDashboard\Generated\Model\AllowedAction[]',
         'status' => '\ForgeDashboard\Generated\Model\PullRequestStatus',
@@ -187,6 +189,8 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'auto_merge_manager' => null,
         'base_requires_up_to_date' => null,
         'auto_merge_allowed' => null,
+        'merge_method' => null,
+        'merge_deletes_branch' => null,
         'review' => null,
         'allowed_actions' => null,
         'status' => null,
@@ -262,6 +266,8 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'auto_merge_manager' => false,
         'base_requires_up_to_date' => false,
         'auto_merge_allowed' => false,
+        'merge_method' => false,
+        'merge_deletes_branch' => false,
         'review' => false,
         'allowed_actions' => false,
         'status' => true,
@@ -417,6 +423,8 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'auto_merge_manager' => 'autoMergeManager',
         'base_requires_up_to_date' => 'baseRequiresUpToDate',
         'auto_merge_allowed' => 'autoMergeAllowed',
+        'merge_method' => 'mergeMethod',
+        'merge_deletes_branch' => 'mergeDeletesBranch',
         'review' => 'review',
         'allowed_actions' => 'allowedActions',
         'status' => 'status',
@@ -492,6 +500,8 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'auto_merge_manager' => 'setAutoMergeManager',
         'base_requires_up_to_date' => 'setBaseRequiresUpToDate',
         'auto_merge_allowed' => 'setAutoMergeAllowed',
+        'merge_method' => 'setMergeMethod',
+        'merge_deletes_branch' => 'setMergeDeletesBranch',
         'review' => 'setReview',
         'allowed_actions' => 'setAllowedActions',
         'status' => 'setStatus',
@@ -567,6 +577,8 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'auto_merge_manager' => 'getAutoMergeManager',
         'base_requires_up_to_date' => 'getBaseRequiresUpToDate',
         'auto_merge_allowed' => 'getAutoMergeAllowed',
+        'merge_method' => 'getMergeMethod',
+        'merge_deletes_branch' => 'getMergeDeletesBranch',
         'review' => 'getReview',
         'allowed_actions' => 'getAllowedActions',
         'status' => 'getStatus',
@@ -627,6 +639,11 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     public const KIND_RELEASE = 'release';
     public const KIND_DEPENDENCY = 'dependency';
     public const KIND_REGULAR = 'regular';
+    public const MERGE_METHOD_MERGE = 'merge';
+    public const MERGE_METHOD_SQUASH = 'squash';
+    public const MERGE_METHOD_REBASE = 'rebase';
+    public const MERGE_METHOD_REBASE_MERGE = 'rebase-merge';
+    public const MERGE_METHOD_FAST_FORWARD_ONLY = 'fast-forward-only';
 
     /**
      * Gets allowable values of the enum
@@ -639,6 +656,22 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             self::KIND_RELEASE,
             self::KIND_DEPENDENCY,
             self::KIND_REGULAR,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getMergeMethodAllowableValues()
+    {
+        return [
+            self::MERGE_METHOD_MERGE,
+            self::MERGE_METHOD_SQUASH,
+            self::MERGE_METHOD_REBASE,
+            self::MERGE_METHOD_REBASE_MERGE,
+            self::MERGE_METHOD_FAST_FORWARD_ONLY,
         ];
     }
 
@@ -710,6 +743,8 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('auto_merge_manager', $data ?? [], null);
         $this->setIfExists('base_requires_up_to_date', $data ?? [], null);
         $this->setIfExists('auto_merge_allowed', $data ?? [], null);
+        $this->setIfExists('merge_method', $data ?? [], null);
+        $this->setIfExists('merge_deletes_branch', $data ?? [], null);
         $this->setIfExists('review', $data ?? [], null);
         $this->setIfExists('allowed_actions', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
@@ -897,6 +932,15 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['empty'] === null) {
             $invalidProperties[] = "'empty' can't be null";
         }
+        $allowedValues = $this->getMergeMethodAllowableValues();
+        if (!is_null($this->container['merge_method']) && !in_array($this->container['merge_method'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'merge_method', must be one of '%s'",
+                $this->container['merge_method'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['allowed_actions'] === null) {
             $invalidProperties[] = "'allowed_actions' can't be null";
         }
@@ -2442,6 +2486,70 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable auto_merge_allowed cannot be null');
         }
         $this->container['auto_merge_allowed'] = $auto_merge_allowed;
+
+        return $this;
+    }
+
+    /**
+     * Gets merge_method
+     *
+     * @return string|null
+     */
+    public function getMergeMethod()
+    {
+        return $this->container['merge_method'];
+    }
+
+    /**
+     * Sets merge_method
+     *
+     * @param string|null $merge_method How this app's merge (`POST .../merge`) will merge the pull request: the forge's own repository settings, read along with the pull request. On GitHub it is the first allowed of merge commit, squash and rebase, skipping a merge commit where the base branch requires linear history and something else is allowed; on Forgejo it is the repository's default merge style (`rebase-merge` and `fast-forward-only` are Forgejo's only). Omitted when unknown, so a client must not guess it. The merge reads the settings again, so a change made since the last read shows in the merge before it shows here.
+     *
+     * @return self
+     */
+    public function setMergeMethod($merge_method)
+    {
+        if (is_null($merge_method)) {
+            throw new \InvalidArgumentException('non-nullable merge_method cannot be null');
+        }
+        $allowedValues = $this->getMergeMethodAllowableValues();
+        if (!in_array($merge_method, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'merge_method', must be one of '%s'",
+                    $merge_method,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['merge_method'] = $merge_method;
+
+        return $this;
+    }
+
+    /**
+     * Gets merge_deletes_branch
+     *
+     * @return bool|null
+     */
+    public function getMergeDeletesBranch()
+    {
+        return $this->container['merge_deletes_branch'];
+    }
+
+    /**
+     * Sets merge_deletes_branch
+     *
+     * @param bool|null $merge_deletes_branch Whether the head branch is deleted when this app merges the pull request without `deleteBranch`. On GitHub this is the repository's \"automatically delete head branches\" setting, false for a fork's branch, the default branch and a branch whose protection forbids deletion. On Forgejo it is false: its API merge deletes a branch only when asked, whatever the repository's default says. Omitted when unknown, so a client must not guess it.
+     *
+     * @return self
+     */
+    public function setMergeDeletesBranch($merge_deletes_branch)
+    {
+        if (is_null($merge_deletes_branch)) {
+            throw new \InvalidArgumentException('non-nullable merge_deletes_branch cannot be null');
+        }
+        $this->container['merge_deletes_branch'] = $merge_deletes_branch;
 
         return $this;
     }
