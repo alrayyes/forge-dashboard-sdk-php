@@ -295,6 +295,8 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     public const TYPE_MCP_CALL = 'mcp_call';
     public const TYPE_WEBHOOK = 'webhook';
     public const TYPE_AUTOMATION = 'automation';
+    public const TYPE_SYSTEM = 'system';
+    public const TYPE_DEGRADED = 'degraded';
     public const SEVERITY_INFO = 'info';
     public const SEVERITY_WARN = 'warn';
     public const SEVERITY_ERROR = 'error';
@@ -313,6 +315,8 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
             self::TYPE_MCP_CALL,
             self::TYPE_WEBHOOK,
             self::TYPE_AUTOMATION,
+            self::TYPE_SYSTEM,
+            self::TYPE_DEGRADED,
         ];
     }
 
@@ -571,7 +575,7 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets subject
      *
-     * @param string|null $subject What the event was about: a route pattern, for a forge call one of ForgeCallSubject, for an MCP call the tool's name, `stream` for a live stream, `delivery` for a webhook delivery, `hook` for a webhook the server couldn't check or maintain, or, for an automation event, `auto_merge`, `queued_action` or `merge_stack`.
+     * @param string|null $subject What the event was about: a route pattern, for a forge call one of ForgeCallSubject, for an MCP call the tool's name, `stream` for a live stream, `delivery` for a webhook delivery, `hook` for a webhook the server couldn't check or maintain, `server` for a start or stop, the part of a dashboard answer that was left out, or, for an automation event, `auto_merge`, `queued_action` or `merge_stack`.
      *
      * @return self
      */
