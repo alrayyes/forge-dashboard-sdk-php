@@ -144,6 +144,7 @@ src/Model/PullRequestDetails.php
 src/Model/PullRequestHideRequest.php
 src/Model/PullRequestMergeRequest.php
 src/Model/PullRequestMergeResult.php
+src/Model/PullRequestMilestone.php
 src/Model/PullRequestStatus.php
 src/Model/QueuedAction.php
 src/Model/QueuedActionRequest.php

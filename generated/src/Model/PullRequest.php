@@ -57,6 +57,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
+        'milestone' => '\ForgeDashboard\Generated\Model\PullRequestMilestone',
         'forge' => '\ForgeDashboard\Generated\Model\Forge',
         'repo' => 'string',
         'number' => 'int',
@@ -133,6 +134,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'milestone' => null,
         'forge' => null,
         'repo' => null,
         'number' => null,
@@ -207,6 +209,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'milestone' => false,
         'forge' => false,
         'repo' => false,
         'number' => false,
@@ -361,6 +364,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'milestone' => 'milestone',
         'forge' => 'forge',
         'repo' => 'repo',
         'number' => 'number',
@@ -435,6 +439,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'milestone' => 'setMilestone',
         'forge' => 'setForge',
         'repo' => 'setRepo',
         'number' => 'setNumber',
@@ -509,6 +514,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'milestone' => 'getMilestone',
         'forge' => 'getForge',
         'repo' => 'getRepo',
         'number' => 'getNumber',
@@ -651,6 +657,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('milestone', $data ?? [], null);
         $this->setIfExists('forge', $data ?? [], null);
         $this->setIfExists('repo', $data ?? [], null);
         $this->setIfExists('number', $data ?? [], null);
@@ -934,6 +941,33 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets milestone
+     *
+     * @return \ForgeDashboard\Generated\Model\PullRequestMilestone|null
+     */
+    public function getMilestone()
+    {
+        return $this->container['milestone'];
+    }
+
+    /**
+     * Sets milestone
+     *
+     * @param \ForgeDashboard\Generated\Model\PullRequestMilestone|null $milestone milestone
+     *
+     * @return self
+     */
+    public function setMilestone($milestone)
+    {
+        if (is_null($milestone)) {
+            throw new \InvalidArgumentException('non-nullable milestone cannot be null');
+        }
+        $this->container['milestone'] = $milestone;
+
+        return $this;
+    }
 
     /**
      * Gets forge
