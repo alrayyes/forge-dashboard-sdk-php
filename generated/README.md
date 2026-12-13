@@ -335,6 +335,7 @@ Class | Method | HTTP request | Description
 - [PullRequestHideRequest](docs/Model/PullRequestHideRequest.md)
 - [PullRequestMergeRequest](docs/Model/PullRequestMergeRequest.md)
 - [PullRequestMergeResult](docs/Model/PullRequestMergeResult.md)
+- [PullRequestMilestone](docs/Model/PullRequestMilestone.md)
 - [PullRequestStatus](docs/Model/PullRequestStatus.md)
 - [QueuedAction](docs/Model/QueuedAction.md)
 - [QueuedActionRequest](docs/Model/QueuedActionRequest.md)

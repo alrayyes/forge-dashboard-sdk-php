@@ -294,6 +294,7 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     public const TYPE_FORGE_CALL = 'forge_call';
     public const TYPE_MCP_CALL = 'mcp_call';
     public const TYPE_WEBHOOK = 'webhook';
+    public const TYPE_SCHEDULED_MERGE = 'scheduled_merge';
     public const TYPE_AUTOMATION = 'automation';
     public const TYPE_SYSTEM = 'system';
     public const TYPE_DEGRADED = 'degraded';
@@ -314,6 +315,7 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
             self::TYPE_FORGE_CALL,
             self::TYPE_MCP_CALL,
             self::TYPE_WEBHOOK,
+            self::TYPE_SCHEDULED_MERGE,
             self::TYPE_AUTOMATION,
             self::TYPE_SYSTEM,
             self::TYPE_DEGRADED,
@@ -575,7 +577,7 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets subject
      *
-     * @param string|null $subject What the event was about: a route pattern, for a forge call one of ForgeCallSubject, for an MCP call the tool's name, `stream` for a live stream, `delivery` for a webhook delivery, `hook` for a webhook the server couldn't check or maintain, `server` for a start or stop, the part of a dashboard answer that was left out, or, for an automation event, `auto_merge`, `queued_action` or `merge_stack`.
+     * @param string|null $subject What the event was about: a route pattern, for a forge call one of ForgeCallSubject, for an MCP call the tool's name, `stream` for a live stream, `delivery` for a webhook delivery, `hook` for a webhook the server couldn't check or maintain, `server` for a start or stop, the part of a dashboard answer that was left out, or, for an automation event, `auto_merge`, `queued_action` or `merge_stack`. A `scheduled_merge` event is about `scheduled_merge`: its `code` is `scheduled`, `pushed`, `cancelled`, `merged`, `left` (no longer open) or `not_merged`, a `warn` recorded once per head when checks passed and the forge still hasn't merged after a few minutes. A merge that only a refresh saw is recorded `left`, since the list of open pull requests doesn't say how one ended. `attrs` name the forge, repo, number, head, mergeStatus and ci.
      *
      * @return self
      */
