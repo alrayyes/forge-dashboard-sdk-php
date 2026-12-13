@@ -59,6 +59,8 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPITypes = [
         'sha' => 'string',
+        'full_sha' => 'string',
+        'url' => 'string',
         'subject' => 'string',
         'author' => 'string',
         'committed_at' => '\DateTime'
@@ -73,6 +75,8 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPIFormats = [
         'sha' => null,
+        'full_sha' => null,
+        'url' => null,
         'subject' => null,
         'author' => null,
         'committed_at' => 'date-time'
@@ -85,6 +89,8 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static array $openAPINullables = [
         'sha' => false,
+        'full_sha' => false,
+        'url' => false,
         'subject' => false,
         'author' => false,
         'committed_at' => true
@@ -177,6 +183,8 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'sha' => 'sha',
+        'full_sha' => 'fullSha',
+        'url' => 'url',
         'subject' => 'subject',
         'author' => 'author',
         'committed_at' => 'committedAt'
@@ -189,6 +197,8 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'sha' => 'setSha',
+        'full_sha' => 'setFullSha',
+        'url' => 'setUrl',
         'subject' => 'setSubject',
         'author' => 'setAuthor',
         'committed_at' => 'setCommittedAt'
@@ -201,6 +211,8 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'sha' => 'getSha',
+        'full_sha' => 'getFullSha',
+        'url' => 'getUrl',
         'subject' => 'getSubject',
         'author' => 'getAuthor',
         'committed_at' => 'getCommittedAt'
@@ -264,6 +276,8 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('sha', $data ?? [], null);
+        $this->setIfExists('full_sha', $data ?? [], null);
+        $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('subject', $data ?? [], null);
         $this->setIfExists('author', $data ?? [], null);
         $this->setIfExists('committed_at', $data ?? [], null);
@@ -346,6 +360,60 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable sha cannot be null');
         }
         $this->container['sha'] = $sha;
+
+        return $this;
+    }
+
+    /**
+     * Gets full_sha
+     *
+     * @return string|null
+     */
+    public function getFullSha()
+    {
+        return $this->container['full_sha'];
+    }
+
+    /**
+     * Sets full_sha
+     *
+     * @param string|null $full_sha The whole commit id. Absent when unknown.
+     *
+     * @return self
+     */
+    public function setFullSha($full_sha)
+    {
+        if (is_null($full_sha)) {
+            throw new \InvalidArgumentException('non-nullable full_sha cannot be null');
+        }
+        $this->container['full_sha'] = $full_sha;
+
+        return $this;
+    }
+
+    /**
+     * Gets url
+     *
+     * @return string|null
+     */
+    public function getUrl()
+    {
+        return $this->container['url'];
+    }
+
+    /**
+     * Sets url
+     *
+     * @param string|null $url The commit's page on its forge. Absent when unknown.
+     *
+     * @return self
+     */
+    public function setUrl($url)
+    {
+        if (is_null($url)) {
+            throw new \InvalidArgumentException('non-nullable url cannot be null');
+        }
+        $this->container['url'] = $url;
 
         return $this;
     }
