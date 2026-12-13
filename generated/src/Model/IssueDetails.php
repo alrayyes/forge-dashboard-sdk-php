@@ -63,6 +63,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'current' => 'bool',
         'kind' => 'string',
         'state' => 'string',
+        'close_reason_supported' => 'bool',
         'pull_request' => '\ForgeDashboard\Generated\Model\IssuePullRequest',
         'description' => '\ForgeDashboard\Generated\Model\DetailsBody',
         'comments' => '\ForgeDashboard\Generated\Model\DetailsComment[]',
@@ -84,6 +85,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'current' => null,
         'kind' => null,
         'state' => null,
+        'close_reason_supported' => null,
         'pull_request' => null,
         'description' => null,
         'comments' => null,
@@ -103,6 +105,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'current' => false,
         'kind' => false,
         'state' => false,
+        'close_reason_supported' => false,
         'pull_request' => false,
         'description' => false,
         'comments' => false,
@@ -202,6 +205,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'current' => 'current',
         'kind' => 'kind',
         'state' => 'state',
+        'close_reason_supported' => 'closeReasonSupported',
         'pull_request' => 'pullRequest',
         'description' => 'description',
         'comments' => 'comments',
@@ -221,6 +225,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'current' => 'setCurrent',
         'kind' => 'setKind',
         'state' => 'setState',
+        'close_reason_supported' => 'setCloseReasonSupported',
         'pull_request' => 'setPullRequest',
         'description' => 'setDescription',
         'comments' => 'setComments',
@@ -240,6 +245,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'current' => 'getCurrent',
         'kind' => 'getKind',
         'state' => 'getState',
+        'close_reason_supported' => 'getCloseReasonSupported',
         'pull_request' => 'getPullRequest',
         'description' => 'getDescription',
         'comments' => 'getComments',
@@ -340,6 +346,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('current', $data ?? [], null);
         $this->setIfExists('kind', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
+        $this->setIfExists('close_reason_supported', $data ?? [], null);
         $this->setIfExists('pull_request', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('comments', $data ?? [], null);
@@ -399,6 +406,9 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
 
+        if ($this->container['close_reason_supported'] === null) {
+            $invalidProperties[] = "'close_reason_supported' can't be null";
+        }
         if ($this->container['description'] === null) {
             $invalidProperties[] = "'description' can't be null";
         }
@@ -592,6 +602,33 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
         $this->container['state'] = $state;
+
+        return $this;
+    }
+
+    /**
+     * Gets close_reason_supported
+     *
+     * @return bool
+     */
+    public function getCloseReasonSupported()
+    {
+        return $this->container['close_reason_supported'];
+    }
+
+    /**
+     * Sets close_reason_supported
+     *
+     * @param bool $close_reason_supported Whether closing this issue can record a `reason` (`completed` or `not_planned`, see `POST /api/v1/issues/close`). False when the forge has no such thing, and always false when `kind` is `pullRequest`.
+     *
+     * @return self
+     */
+    public function setCloseReasonSupported($close_reason_supported)
+    {
+        if (is_null($close_reason_supported)) {
+            throw new \InvalidArgumentException('non-nullable close_reason_supported cannot be null');
+        }
+        $this->container['close_reason_supported'] = $close_reason_supported;
 
         return $this;
     }
