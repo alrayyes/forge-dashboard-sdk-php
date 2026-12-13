@@ -290,8 +290,7 @@ class QueuedAction implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     public const ACTION_UPDATE_BRANCH = 'update_branch';
-    public const ACTION_DEPENDABOT_REBASE = 'dependabot_rebase';
-    public const ACTION_RENOVATE_REBASE = 'renovate_rebase';
+    public const ACTION_BOT_REBASE = 'bot_rebase';
     public const STATUS_QUEUED = 'queued';
     public const STATUS_DONE = 'done';
     public const STATUS_SKIPPED = 'skipped';
@@ -306,8 +305,7 @@ class QueuedAction implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         return [
             self::ACTION_UPDATE_BRANCH,
-            self::ACTION_DEPENDABOT_REBASE,
-            self::ACTION_RENOVATE_REBASE,
+            self::ACTION_BOT_REBASE,
         ];
     }
 
@@ -478,7 +476,7 @@ class QueuedAction implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets action
      *
-     * @param string $action action
+     * @param string $action `bot_rebase` is the rebase of whichever bot opened the pull request.
      *
      * @return self
      */
