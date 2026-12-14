@@ -1,5 +1,12 @@
 # Changelog
 
+## [29.0.7](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v29.0.6...v29.0.7) (2026-12-14)
+
+
+### Bug Fixes
+
+* regenerate client from forge-dashboard openapi.yaml ([#931](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/931)) ([c9cf46e](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/c9cf46e0339aec5a702d80e3e396fa427da1c069))
+
 ## [29.0.6](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v29.0.5...v29.0.6) (2026-12-14)
 
 
