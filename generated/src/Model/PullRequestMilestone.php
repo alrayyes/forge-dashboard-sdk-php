@@ -59,7 +59,9 @@ class PullRequestMilestone implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $openAPITypes = [
         'number' => 'int',
-        'title' => 'string'
+        'title' => 'string',
+        'open_count' => 'int',
+        'closed_count' => 'int'
     ];
 
     /**
@@ -71,7 +73,9 @@ class PullRequestMilestone implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $openAPIFormats = [
         'number' => null,
-        'title' => null
+        'title' => null,
+        'open_count' => null,
+        'closed_count' => null
     ];
 
     /**
@@ -81,7 +85,9 @@ class PullRequestMilestone implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static array $openAPINullables = [
         'number' => false,
-        'title' => false
+        'title' => false,
+        'open_count' => false,
+        'closed_count' => false
     ];
 
     /**
@@ -171,7 +177,9 @@ class PullRequestMilestone implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $attributeMap = [
         'number' => 'number',
-        'title' => 'title'
+        'title' => 'title',
+        'open_count' => 'openCount',
+        'closed_count' => 'closedCount'
     ];
 
     /**
@@ -181,7 +189,9 @@ class PullRequestMilestone implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $setters = [
         'number' => 'setNumber',
-        'title' => 'setTitle'
+        'title' => 'setTitle',
+        'open_count' => 'setOpenCount',
+        'closed_count' => 'setClosedCount'
     ];
 
     /**
@@ -191,7 +201,9 @@ class PullRequestMilestone implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $getters = [
         'number' => 'getNumber',
-        'title' => 'getTitle'
+        'title' => 'getTitle',
+        'open_count' => 'getOpenCount',
+        'closed_count' => 'getClosedCount'
     ];
 
     /**
@@ -253,6 +265,8 @@ class PullRequestMilestone implements ModelInterface, ArrayAccess, \JsonSerializ
     {
         $this->setIfExists('number', $data ?? [], null);
         $this->setIfExists('title', $data ?? [], null);
+        $this->setIfExists('open_count', $data ?? [], null);
+        $this->setIfExists('closed_count', $data ?? [], null);
     }
 
     /**
@@ -353,6 +367,60 @@ class PullRequestMilestone implements ModelInterface, ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable title cannot be null');
         }
         $this->container['title'] = $title;
+
+        return $this;
+    }
+
+    /**
+     * Gets open_count
+     *
+     * @return int|null
+     */
+    public function getOpenCount()
+    {
+        return $this->container['open_count'];
+    }
+
+    /**
+     * Sets open_count
+     *
+     * @param int|null $open_count Open issues in the milestone, pull requests left out, as on Milestone. Absent while the count isn't known.
+     *
+     * @return self
+     */
+    public function setOpenCount($open_count)
+    {
+        if (is_null($open_count)) {
+            throw new \InvalidArgumentException('non-nullable open_count cannot be null');
+        }
+        $this->container['open_count'] = $open_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets closed_count
+     *
+     * @return int|null
+     */
+    public function getClosedCount()
+    {
+        return $this->container['closed_count'];
+    }
+
+    /**
+     * Sets closed_count
+     *
+     * @param int|null $closed_count Closed issues in the milestone, pull requests left out. Absent while the count isn't known.
+     *
+     * @return self
+     */
+    public function setClosedCount($closed_count)
+    {
+        if (is_null($closed_count)) {
+            throw new \InvalidArgumentException('non-nullable closed_count cannot be null');
+        }
+        $this->container['closed_count'] = $closed_count;
 
         return $this;
     }
