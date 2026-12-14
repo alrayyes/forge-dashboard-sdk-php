@@ -33,7 +33,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * IssueRelation Class Doc Comment
  *
  * @category Class
- * @description How a pull request relates to an issue: &#x60;closes&#x60; (it will close the issue on merge), &#x60;refs&#x60; (it says Refs, Ref, Related to or See, so it works on an issue that stays open) or &#x60;mentions&#x60; (the issue is named in passing). A pull request holds an issue under one relation, closes first.
+ * @description How a pull request relates to an issue: &#x60;closes&#x60; (it will close the issue on merge), &#x60;refs&#x60; (it says Refs, Ref, Related to, See or Part of, so it works on an issue that stays open) or &#x60;mentions&#x60; (the issue is named in passing). A pull request holds an issue under one relation, closes first.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

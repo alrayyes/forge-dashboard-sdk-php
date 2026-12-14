@@ -777,7 +777,7 @@ class ItemReference implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets relation
      *
-     * @param string $relation What the referring item does to the referred-to one. `closes` closes it when merged (a closing keyword). `refs` references it without closing it (`Refs`, `Related to`, `See`). `mentions` only names it. An item holds one relation to the asked-for one, the strongest it has: `closes`, then `refs`, then `mentions`. The forge's timeline does not tell `refs` from `mentions`, so for an `incoming` entry the referring item's own description is read for a `Refs`, `Related to` or `See` on the asked-for item; a `closes` the forge reports is kept.
+     * @param string $relation What the referring item does to the referred-to one. `closes` closes it when merged (a closing keyword). `refs` references it without closing it (`Refs`, `Related to`, `See`, `Part of`). `mentions` only names it. An item holds one relation to the asked-for one, the strongest it has: `closes`, then `refs`, then `mentions`. The forge's timeline does not tell `refs` from `mentions`, so for an `incoming` entry the referring item's own description is read for a `Refs`, `Related to`, `See` or `Part of` on the asked-for item; a `closes` the forge reports is kept.
      *
      * @return self
      */
