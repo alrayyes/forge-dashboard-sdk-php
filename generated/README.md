@@ -140,6 +140,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**getWebhookFactStats**](docs/Api/DashboardApi.md#getwebhookfactstats) | **GET** /api/v1/stats/webhook-facts | How often reads agreed and differed with webhook facts
 *DashboardApi* | [**ignoreRepo**](docs/Api/DashboardApi.md#ignorerepo) | **POST** /api/v1/repos/ignore | Hide one tracked repo&#39;s pull requests, issues, or both from the dashboard and Insights
 *DashboardApi* | [**listAdvisories**](docs/Api/DashboardApi.md#listadvisories) | **GET** /api/v1/main-branches/advisories | List a repository&#39;s open dependency advisories in full, on demand
+*DashboardApi* | [**listClosedIssues**](docs/Api/DashboardApi.md#listclosedissues) | **GET** /api/v1/issues/closed | List the issues closed in the last 90 days
 *DashboardApi* | [**listServerEvents**](docs/Api/DashboardApi.md#listserverevents) | **GET** /api/v1/server-events | What the server did, newest page first
 *DashboardApi* | [**refreshDashboard**](docs/Api/DashboardApi.md#refreshdashboard) | **POST** /api/v1/dashboard/refresh | Trigger an immediate refresh of the signed-in user&#39;s own dashboard
 *DashboardApi* | [**reportDashboardPresence**](docs/Api/DashboardApi.md#reportdashboardpresence) | **POST** /api/v1/presence | Say whether a browser tab of the dashboard is being looked at
@@ -246,6 +247,8 @@ Class | Method | HTTP request | Description
 - [CheckLogAvailability](docs/Model/CheckLogAvailability.md)
 - [CheckStatus](docs/Model/CheckStatus.md)
 - [CheckSubject](docs/Model/CheckSubject.md)
+- [ClosedIssue](docs/Model/ClosedIssue.md)
+- [ClosedIssues](docs/Model/ClosedIssues.md)
 - [ClosingIssue](docs/Model/ClosingIssue.md)
 - [ConnectionAuthorizeResponse](docs/Model/ConnectionAuthorizeResponse.md)
 - [ConnectionSignInRequest](docs/Model/ConnectionSignInRequest.md)

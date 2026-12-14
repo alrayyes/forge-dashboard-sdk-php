@@ -57,6 +57,8 @@ src/Model/CheckLog.php
 src/Model/CheckLogAvailability.php
 src/Model/CheckStatus.php
 src/Model/CheckSubject.php
+src/Model/ClosedIssue.php
+src/Model/ClosedIssues.php
 src/Model/ClosingIssue.php
 src/Model/ConnectionAuthorizeResponse.php
 src/Model/ConnectionSignInRequest.php
