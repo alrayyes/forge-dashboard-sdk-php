@@ -158,7 +158,6 @@ Class | Method | HTTP request | Description
 *MergeStackJobsApi* | [**startMergeStackJob**](docs/Api/MergeStackJobsApi.md#startmergestackjob) | **POST** /api/v1/merge-stack-jobs | Merge a stack of pull requests, bottom first
 *PullRequestsApi* | [**cancelPullRequestAutoMerge**](docs/Api/PullRequestsApi.md#cancelpullrequestautomerge) | **POST** /api/v1/pull-requests/auto-merge/cancel | Cancel auto-merge on a pull request, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**cancelPullRequestBotRebase**](docs/Api/PullRequestsApi.md#cancelpullrequestbotrebase) | **POST** /api/v1/pull-requests/bot-rebase/cancel | Withdraw a rebase asked of a dependency bot, on the signed-in user&#39;s behalf
-*PullRequestsApi* | [**cancelPullRequestRenovateRebase**](docs/Api/PullRequestsApi.md#cancelpullrequestrenovaterebase) | **POST** /api/v1/pull-requests/renovate-rebase/cancel | Withdraw a requested Renovate rebase on a pull request, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**cancelWorkflowRun**](docs/Api/PullRequestsApi.md#cancelworkflowrun) | **POST** /api/v1/checks/cancel-run | Cancel one running or queued Actions workflow run, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**closePullRequest**](docs/Api/PullRequestsApi.md#closepullrequest) | **POST** /api/v1/pull-requests/close | Close one pull request without merging it, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**enablePullRequestAutoMerge**](docs/Api/PullRequestsApi.md#enablepullrequestautomerge) | **POST** /api/v1/pull-requests/auto-merge | Arm auto-merge on a pull request, on the signed-in user&#39;s behalf
@@ -169,8 +168,6 @@ Class | Method | HTTP request | Description
 *PullRequestsApi* | [**hidePullRequest**](docs/Api/PullRequestsApi.md#hidepullrequest) | **POST** /api/v1/pull-requests/hide | Hide one pull request from the signed-in user&#39;s dashboard
 *PullRequestsApi* | [**mergePullRequest**](docs/Api/PullRequestsApi.md#mergepullrequest) | **POST** /api/v1/pull-requests/merge | Merge one pull request, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**postPullRequestBotRebase**](docs/Api/PullRequestsApi.md#postpullrequestbotrebase) | **POST** /api/v1/pull-requests/bot-rebase | Ask the dependency bot that opened a pull request to rebase it or recreate it, on the signed-in user&#39;s behalf
-*PullRequestsApi* | [**postPullRequestDependabotAction**](docs/Api/PullRequestsApi.md#postpullrequestdependabotaction) | **POST** /api/v1/pull-requests/dependabot-action | Post one of Dependabot&#39;s own documented PR-comment commands on a pull request, on the signed-in user&#39;s behalf
-*PullRequestsApi* | [**postPullRequestRenovateRebase**](docs/Api/PullRequestsApi.md#postpullrequestrenovaterebase) | **POST** /api/v1/pull-requests/renovate-rebase | Trigger Renovate&#39;s own rebase/retry on a pull request, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**reopenPullRequest**](docs/Api/PullRequestsApi.md#reopenpullrequest) | **POST** /api/v1/pull-requests/reopen | Reopen one pull request that was closed without merging, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**rerunPullRequestChecks**](docs/Api/PullRequestsApi.md#rerunpullrequestchecks) | **POST** /api/v1/pull-requests/rerun-checks | Rerun only the failed jobs of one pull request&#39;s checks, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**setPullRequestAutoUpdate**](docs/Api/PullRequestsApi.md#setpullrequestautoupdate) | **POST** /api/v1/pull-requests/auto-update | Turn the automatic branch update on or off for one pull request
@@ -331,7 +328,6 @@ Class | Method | HTTP request | Description
 - [PullRequestBotCancelRequest](docs/Model/PullRequestBotCancelRequest.md)
 - [PullRequestBotRebaseRequest](docs/Model/PullRequestBotRebaseRequest.md)
 - [PullRequestChecks](docs/Model/PullRequestChecks.md)
-- [PullRequestDependabotActionRequest](docs/Model/PullRequestDependabotActionRequest.md)
 - [PullRequestDetails](docs/Model/PullRequestDetails.md)
 - [PullRequestHideRequest](docs/Model/PullRequestHideRequest.md)
 - [PullRequestMergeRequest](docs/Model/PullRequestMergeRequest.md)
