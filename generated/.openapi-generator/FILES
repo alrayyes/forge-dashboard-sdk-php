@@ -156,6 +156,10 @@ src/Model/RateLimitedError.php
 src/Model/Reaction.php
 src/Model/Reactions.php
 src/Model/Ready.php
+src/Model/ReferenceRef.php
+src/Model/ReferenceState.php
+src/Model/ReferenceStates.php
+src/Model/ReferenceStatesRequest.php
 src/Model/RefreshDashboardRequest.php
 src/Model/RegistrationStatus.php
 src/Model/ReleaseDetails.php

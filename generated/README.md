@@ -136,6 +136,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**getIssueDetails**](docs/Api/DashboardApi.md#getissuedetails) | **GET** /api/v1/issues/details | Read an issue&#39;s description, comments and reactions, on demand
 *DashboardApi* | [**getMainBranches**](docs/Api/DashboardApi.md#getmainbranches) | **GET** /api/v1/main-branches | The CI status of every tracked repository&#39;s default branch
 *DashboardApi* | [**getMilestoneIssues**](docs/Api/DashboardApi.md#getmilestoneissues) | **GET** /api/v1/milestones/{forge}/{owner}/{repo}/{number}/issues | Read one milestone&#39;s issues, open and closed, on demand
+*DashboardApi* | [**getReferenceStates**](docs/Api/DashboardApi.md#getreferencestates) | **POST** /api/v1/references/states | Read what the dashboard already knows of the state of many issues and pull requests
 *DashboardApi* | [**getReleaseDetails**](docs/Api/DashboardApi.md#getreleasedetails) | **GET** /api/v1/releases/details | Read a published release&#39;s title and notes, on demand
 *DashboardApi* | [**getServerEventFacets**](docs/Api/DashboardApi.md#getservereventfacets) | **GET** /api/v1/server-events/facets | What each filter of the server events would keep
 *DashboardApi* | [**getWebhookFactStats**](docs/Api/DashboardApi.md#getwebhookfactstats) | **GET** /api/v1/stats/webhook-facts | How often reads agreed and differed with webhook facts
@@ -346,6 +347,10 @@ Class | Method | HTTP request | Description
 - [Reaction](docs/Model/Reaction.md)
 - [Reactions](docs/Model/Reactions.md)
 - [Ready](docs/Model/Ready.md)
+- [ReferenceRef](docs/Model/ReferenceRef.md)
+- [ReferenceState](docs/Model/ReferenceState.md)
+- [ReferenceStates](docs/Model/ReferenceStates.md)
+- [ReferenceStatesRequest](docs/Model/ReferenceStatesRequest.md)
 - [RefreshDashboardRequest](docs/Model/RefreshDashboardRequest.md)
 - [RegistrationStatus](docs/Model/RegistrationStatus.md)
 - [ReleaseDetails](docs/Model/ReleaseDetails.md)
