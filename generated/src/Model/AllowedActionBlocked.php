@@ -61,6 +61,7 @@ class AllowedActionBlocked implements ModelInterface, ArrayAccess, \JsonSerializ
         'code' => 'string',
         'message' => 'string',
         'next' => 'string',
+        'reason' => 'string',
         'since' => '\DateTime'
     ];
 
@@ -75,6 +76,7 @@ class AllowedActionBlocked implements ModelInterface, ArrayAccess, \JsonSerializ
         'code' => null,
         'message' => null,
         'next' => null,
+        'reason' => null,
         'since' => 'date-time'
     ];
 
@@ -87,6 +89,7 @@ class AllowedActionBlocked implements ModelInterface, ArrayAccess, \JsonSerializ
         'code' => false,
         'message' => false,
         'next' => false,
+        'reason' => false,
         'since' => false
     ];
 
@@ -179,6 +182,7 @@ class AllowedActionBlocked implements ModelInterface, ArrayAccess, \JsonSerializ
         'code' => 'code',
         'message' => 'message',
         'next' => 'next',
+        'reason' => 'reason',
         'since' => 'since'
     ];
 
@@ -191,6 +195,7 @@ class AllowedActionBlocked implements ModelInterface, ArrayAccess, \JsonSerializ
         'code' => 'setCode',
         'message' => 'setMessage',
         'next' => 'setNext',
+        'reason' => 'setReason',
         'since' => 'setSince'
     ];
 
@@ -203,6 +208,7 @@ class AllowedActionBlocked implements ModelInterface, ArrayAccess, \JsonSerializ
         'code' => 'getCode',
         'message' => 'getMessage',
         'next' => 'getNext',
+        'reason' => 'getReason',
         'since' => 'getSince'
     ];
 
@@ -266,6 +272,7 @@ class AllowedActionBlocked implements ModelInterface, ArrayAccess, \JsonSerializ
         $this->setIfExists('code', $data ?? [], null);
         $this->setIfExists('message', $data ?? [], null);
         $this->setIfExists('next', $data ?? [], null);
+        $this->setIfExists('reason', $data ?? [], null);
         $this->setIfExists('since', $data ?? [], null);
     }
 
@@ -394,6 +401,33 @@ class AllowedActionBlocked implements ModelInterface, ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable next cannot be null');
         }
         $this->container['next'] = $next;
+
+        return $this;
+    }
+
+    /**
+     * Gets reason
+     *
+     * @return string|null
+     */
+    public function getReason()
+    {
+        return $this->container['reason'];
+    }
+
+    /**
+     * Sets reason
+     *
+     * @param string|null $reason Set on Merge's block only. A stable name for why, finer than `code`, which `blocked_by_protection` shares between several reasons. A client picks its help link from this, never from `message`. The server may learn more, so a client ignores a value it doesn't know. Declared with `x-extensible-enum`.
+     *
+     * @return self
+     */
+    public function setReason($reason)
+    {
+        if (is_null($reason)) {
+            throw new \InvalidArgumentException('non-nullable reason cannot be null');
+        }
+        $this->container['reason'] = $reason;
 
         return $this;
     }

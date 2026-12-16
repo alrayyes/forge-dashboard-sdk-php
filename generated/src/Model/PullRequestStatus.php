@@ -62,6 +62,7 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
         'message' => 'string',
         'since' => '\DateTime',
         'next' => 'string',
+        'reason' => 'string',
         'action' => 'string'
     ];
 
@@ -77,6 +78,7 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
         'message' => null,
         'since' => 'date-time',
         'next' => null,
+        'reason' => null,
         'action' => null
     ];
 
@@ -90,6 +92,7 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
         'message' => false,
         'since' => false,
         'next' => false,
+        'reason' => false,
         'action' => false
     ];
 
@@ -183,6 +186,7 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
         'message' => 'message',
         'since' => 'since',
         'next' => 'next',
+        'reason' => 'reason',
         'action' => 'action'
     ];
 
@@ -196,6 +200,7 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
         'message' => 'setMessage',
         'since' => 'setSince',
         'next' => 'setNext',
+        'reason' => 'setReason',
         'action' => 'setAction'
     ];
 
@@ -209,6 +214,7 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
         'message' => 'getMessage',
         'since' => 'getSince',
         'next' => 'getNext',
+        'reason' => 'getReason',
         'action' => 'getAction'
     ];
 
@@ -273,6 +279,7 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('message', $data ?? [], null);
         $this->setIfExists('since', $data ?? [], null);
         $this->setIfExists('next', $data ?? [], null);
+        $this->setIfExists('reason', $data ?? [], null);
         $this->setIfExists('action', $data ?? [], null);
     }
 
@@ -428,6 +435,33 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable next cannot be null');
         }
         $this->container['next'] = $next;
+
+        return $this;
+    }
+
+    /**
+     * Gets reason
+     *
+     * @return string|null
+     */
+    public function getReason()
+    {
+        return $this->container['reason'];
+    }
+
+    /**
+     * Sets reason
+     *
+     * @param string|null $reason The same values as `AllowedAction.blocked.reason`.
+     *
+     * @return self
+     */
+    public function setReason($reason)
+    {
+        if (is_null($reason)) {
+            throw new \InvalidArgumentException('non-nullable reason cannot be null');
+        }
+        $this->container['reason'] = $reason;
 
         return $this;
     }
