@@ -60,7 +60,7 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'id' => 'int',
         'at' => '\DateTime',
-        'type' => 'string',
+        'type' => '\ForgeDashboard\Generated\Model\ServerEventKind',
         'severity' => 'string',
         'subject' => 'string',
         'method' => 'string',
@@ -289,40 +289,9 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-    public const TYPE_REQUEST = 'request';
-    public const TYPE_STREAM = 'stream';
-    public const TYPE_FORGE_CALL = 'forge_call';
-    public const TYPE_MCP_CALL = 'mcp_call';
-    public const TYPE_WEBHOOK = 'webhook';
-    public const TYPE_SCHEDULED_MERGE = 'scheduled_merge';
-    public const TYPE_AUTOMATION = 'automation';
-    public const TYPE_SYSTEM = 'system';
-    public const TYPE_DEGRADED = 'degraded';
-    public const TYPE_AUTH = 'auth';
     public const SEVERITY_INFO = 'info';
     public const SEVERITY_WARN = 'warn';
     public const SEVERITY_ERROR = 'error';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getTypeAllowableValues()
-    {
-        return [
-            self::TYPE_REQUEST,
-            self::TYPE_STREAM,
-            self::TYPE_FORGE_CALL,
-            self::TYPE_MCP_CALL,
-            self::TYPE_WEBHOOK,
-            self::TYPE_SCHEDULED_MERGE,
-            self::TYPE_AUTOMATION,
-            self::TYPE_SYSTEM,
-            self::TYPE_DEGRADED,
-            self::TYPE_AUTH,
-        ];
-    }
 
     /**
      * Gets allowable values of the enum
@@ -402,15 +371,6 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['type'] === null) {
             $invalidProperties[] = "'type' can't be null";
         }
-        $allowedValues = $this->getTypeAllowableValues();
-        if (!is_null($this->container['type']) && !in_array($this->container['type'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'type', must be one of '%s'",
-                $this->container['type'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         if ($this->container['severity'] === null) {
             $invalidProperties[] = "'severity' can't be null";
         }
@@ -495,7 +455,7 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets type
      *
-     * @return string
+     * @return \ForgeDashboard\Generated\Model\ServerEventKind
      */
     public function getType()
     {
@@ -505,7 +465,7 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets type
      *
-     * @param string $type type
+     * @param \ForgeDashboard\Generated\Model\ServerEventKind $type type
      *
      * @return self
      */
@@ -513,16 +473,6 @@ class ServerEvent implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         if (is_null($type)) {
             throw new \InvalidArgumentException('non-nullable type cannot be null');
-        }
-        $allowedValues = $this->getTypeAllowableValues();
-        if (!in_array($type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'type', must be one of '%s'",
-                    $type,
-                    implode("', '", $allowedValues)
-                )
-            );
         }
         $this->container['type'] = $type;
 

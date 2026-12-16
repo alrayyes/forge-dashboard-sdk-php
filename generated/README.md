@@ -362,6 +362,7 @@ Class | Method | HTTP request | Description
 - [RunEvent](docs/Model/RunEvent.md)
 - [ServerEvent](docs/Model/ServerEvent.md)
 - [ServerEventFacets](docs/Model/ServerEventFacets.md)
+- [ServerEventKind](docs/Model/ServerEventKind.md)
 - [ServerEventPage](docs/Model/ServerEventPage.md)
 - [SessionUser](docs/Model/SessionUser.md)
 - [SetFilterState200Response](docs/Model/SetFilterState200Response.md)

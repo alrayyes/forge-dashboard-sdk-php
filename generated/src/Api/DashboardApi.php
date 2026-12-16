@@ -4667,7 +4667,7 @@ class DashboardApi
      *
      * What each filter of the server events would keep
      *
-     * @param  string|null $type type (optional)
+     * @param  \ForgeDashboard\Generated\Model\ServerEventKind|null $type type (optional)
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
@@ -4691,7 +4691,7 @@ class DashboardApi
      *
      * What each filter of the server events would keep
      *
-     * @param  string|null $type (optional)
+     * @param  \ForgeDashboard\Generated\Model\ServerEventKind|null $type (optional)
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
@@ -4810,7 +4810,7 @@ class DashboardApi
      *
      * What each filter of the server events would keep
      *
-     * @param  string|null $type (optional)
+     * @param  \ForgeDashboard\Generated\Model\ServerEventKind|null $type (optional)
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
@@ -4837,7 +4837,7 @@ class DashboardApi
      *
      * What each filter of the server events would keep
      *
-     * @param  string|null $type (optional)
+     * @param  \ForgeDashboard\Generated\Model\ServerEventKind|null $type (optional)
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
@@ -4893,7 +4893,7 @@ class DashboardApi
     /**
      * Create request for operation 'getServerEventFacets'
      *
-     * @param  string|null $type (optional)
+     * @param  \ForgeDashboard\Generated\Model\ServerEventKind|null $type (optional)
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
@@ -4930,7 +4930,7 @@ class DashboardApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $type,
             'type', // param base name
-            'string', // openApiType
+            'ServerEventKind', // openApiType
             'form', // style
             true, // explode
             false // required
@@ -6241,7 +6241,7 @@ class DashboardApi
      *
      * What the server did, newest page first
      *
-     * @param  string|null $type type (optional)
+     * @param  \ForgeDashboard\Generated\Model\ServerEventKind|null $type type (optional)
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  int|null $number Of &#x60;repo&#x60;&#39;s events, keep those naming this pull request or issue. Refused without &#x60;repo&#x60;. (optional)
@@ -6268,7 +6268,7 @@ class DashboardApi
      *
      * What the server did, newest page first
      *
-     * @param  string|null $type (optional)
+     * @param  \ForgeDashboard\Generated\Model\ServerEventKind|null $type (optional)
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  int|null $number Of &#x60;repo&#x60;&#39;s events, keep those naming this pull request or issue. Refused without &#x60;repo&#x60;. (optional)
@@ -6390,7 +6390,7 @@ class DashboardApi
      *
      * What the server did, newest page first
      *
-     * @param  string|null $type (optional)
+     * @param  \ForgeDashboard\Generated\Model\ServerEventKind|null $type (optional)
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  int|null $number Of &#x60;repo&#x60;&#39;s events, keep those naming this pull request or issue. Refused without &#x60;repo&#x60;. (optional)
@@ -6420,7 +6420,7 @@ class DashboardApi
      *
      * What the server did, newest page first
      *
-     * @param  string|null $type (optional)
+     * @param  \ForgeDashboard\Generated\Model\ServerEventKind|null $type (optional)
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  int|null $number Of &#x60;repo&#x60;&#39;s events, keep those naming this pull request or issue. Refused without &#x60;repo&#x60;. (optional)
@@ -6479,7 +6479,7 @@ class DashboardApi
     /**
      * Create request for operation 'listServerEvents'
      *
-     * @param  string|null $type (optional)
+     * @param  \ForgeDashboard\Generated\Model\ServerEventKind|null $type (optional)
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  int|null $number Of &#x60;repo&#x60;&#39;s events, keep those naming this pull request or issue. Refused without &#x60;repo&#x60;. (optional)
@@ -6528,7 +6528,7 @@ class DashboardApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $type,
             'type', // param base name
-            'string', // openApiType
+            'ServerEventKind', // openApiType
             'form', // style
             true, // explode
             false // required
