@@ -110,6 +110,9 @@ class DashboardApi
         'getReleaseDetails' => [
             'application/json',
         ],
+        'getServerEventFacets' => [
+            'application/json',
+        ],
         'getWebhookFactStats' => [
             'application/json',
         ],
@@ -4280,6 +4283,398 @@ class DashboardApi
             $cached,
             'cached', // param base name
             'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getServerEventFacets
+     *
+     * What each filter of the server events would keep
+     *
+     * @param  string|null $type type (optional)
+     * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
+     * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
+     * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
+     * @param  string|null $min_severity This severity or worse. (optional)
+     * @param  \DateTime|null $since since (optional)
+     * @param  \DateTime|null $until until (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getServerEventFacets'] to see the possible values for this operation
+     *
+     * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ForgeDashboard\Generated\Model\ServerEventFacets|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error
+     */
+    public function getServerEventFacets($type = null, $subject = null, $repo = null, $initiator = null, $min_severity = null, $since = null, $until = null, string $contentType = self::contentTypes['getServerEventFacets'][0])
+    {
+        list($response) = $this->getServerEventFacetsWithHttpInfo($type, $subject, $repo, $initiator, $min_severity, $since, $until, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getServerEventFacetsWithHttpInfo
+     *
+     * What each filter of the server events would keep
+     *
+     * @param  string|null $type (optional)
+     * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
+     * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
+     * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
+     * @param  string|null $min_severity This severity or worse. (optional)
+     * @param  \DateTime|null $since (optional)
+     * @param  \DateTime|null $until (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getServerEventFacets'] to see the possible values for this operation
+     *
+     * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ForgeDashboard\Generated\Model\ServerEventFacets|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getServerEventFacetsWithHttpInfo($type = null, $subject = null, $repo = null, $initiator = null, $min_severity = null, $since = null, $until = null, string $contentType = self::contentTypes['getServerEventFacets'][0])
+    {
+        $request = $this->getServerEventFacetsRequest($type, $subject, $repo, $initiator, $min_severity, $since, $until, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\ServerEventFacets',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\ForgeDashboard\Generated\Model\ServerEventFacets',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\ServerEventFacets',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getServerEventFacetsAsync
+     *
+     * What each filter of the server events would keep
+     *
+     * @param  string|null $type (optional)
+     * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
+     * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
+     * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
+     * @param  string|null $min_severity This severity or worse. (optional)
+     * @param  \DateTime|null $since (optional)
+     * @param  \DateTime|null $until (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getServerEventFacets'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getServerEventFacetsAsync($type = null, $subject = null, $repo = null, $initiator = null, $min_severity = null, $since = null, $until = null, string $contentType = self::contentTypes['getServerEventFacets'][0])
+    {
+        return $this->getServerEventFacetsAsyncWithHttpInfo($type, $subject, $repo, $initiator, $min_severity, $since, $until, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getServerEventFacetsAsyncWithHttpInfo
+     *
+     * What each filter of the server events would keep
+     *
+     * @param  string|null $type (optional)
+     * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
+     * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
+     * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
+     * @param  string|null $min_severity This severity or worse. (optional)
+     * @param  \DateTime|null $since (optional)
+     * @param  \DateTime|null $until (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getServerEventFacets'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getServerEventFacetsAsyncWithHttpInfo($type = null, $subject = null, $repo = null, $initiator = null, $min_severity = null, $since = null, $until = null, string $contentType = self::contentTypes['getServerEventFacets'][0])
+    {
+        $returnType = '\ForgeDashboard\Generated\Model\ServerEventFacets';
+        $request = $this->getServerEventFacetsRequest($type, $subject, $repo, $initiator, $min_severity, $since, $until, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getServerEventFacets'
+     *
+     * @param  string|null $type (optional)
+     * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
+     * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
+     * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
+     * @param  string|null $min_severity This severity or worse. (optional)
+     * @param  \DateTime|null $since (optional)
+     * @param  \DateTime|null $until (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getServerEventFacets'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getServerEventFacetsRequest($type = null, $subject = null, $repo = null, $initiator = null, $min_severity = null, $since = null, $until = null, string $contentType = self::contentTypes['getServerEventFacets'][0])
+    {
+
+
+
+        if ($repo !== null && !preg_match("/^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/", $repo)) {
+            throw new \InvalidArgumentException("invalid value for \"repo\" when calling DashboardApi.getServerEventFacets, must conform to the pattern /^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/.");
+        }
+        
+
+
+
+
+
+        $resourcePath = '/api/v1/server-events/facets';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $type,
+            'type', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $subject,
+            'subject', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $repo,
+            'repo', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $initiator,
+            'initiator', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $min_severity,
+            'minSeverity', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $since,
+            'since', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $until,
+            'until', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
