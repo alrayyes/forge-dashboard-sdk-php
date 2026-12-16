@@ -62,6 +62,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'starting' => 'bool',
         'cause' => 'string',
         'rows_read_at' => '\DateTime',
+        'refresh_held_until' => '\DateTime',
         'stale_since' => '\DateTime',
         'stale_repo_count' => 'int',
         'freshest_read_at' => '\DateTime',
@@ -91,6 +92,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'starting' => null,
         'cause' => null,
         'rows_read_at' => 'date-time',
+        'refresh_held_until' => 'date-time',
         'stale_since' => 'date-time',
         'stale_repo_count' => null,
         'freshest_read_at' => 'date-time',
@@ -118,6 +120,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'starting' => false,
         'cause' => false,
         'rows_read_at' => false,
+        'refresh_held_until' => false,
         'stale_since' => false,
         'stale_repo_count' => false,
         'freshest_read_at' => false,
@@ -225,6 +228,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'starting' => 'starting',
         'cause' => 'cause',
         'rows_read_at' => 'rowsReadAt',
+        'refresh_held_until' => 'refreshHeldUntil',
         'stale_since' => 'staleSince',
         'stale_repo_count' => 'staleRepoCount',
         'freshest_read_at' => 'freshestReadAt',
@@ -252,6 +256,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'starting' => 'setStarting',
         'cause' => 'setCause',
         'rows_read_at' => 'setRowsReadAt',
+        'refresh_held_until' => 'setRefreshHeldUntil',
         'stale_since' => 'setStaleSince',
         'stale_repo_count' => 'setStaleRepoCount',
         'freshest_read_at' => 'setFreshestReadAt',
@@ -279,6 +284,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'starting' => 'getStarting',
         'cause' => 'getCause',
         'rows_read_at' => 'getRowsReadAt',
+        'refresh_held_until' => 'getRefreshHeldUntil',
         'stale_since' => 'getStaleSince',
         'stale_repo_count' => 'getStaleRepoCount',
         'freshest_read_at' => 'getFreshestReadAt',
@@ -372,6 +378,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('starting', $data ?? [], null);
         $this->setIfExists('cause', $data ?? [], null);
         $this->setIfExists('rows_read_at', $data ?? [], null);
+        $this->setIfExists('refresh_held_until', $data ?? [], null);
         $this->setIfExists('stale_since', $data ?? [], null);
         $this->setIfExists('stale_repo_count', $data ?? [], null);
         $this->setIfExists('freshest_read_at', $data ?? [], null);
@@ -608,6 +615,33 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable rows_read_at cannot be null');
         }
         $this->container['rows_read_at'] = $rows_read_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets refresh_held_until
+     *
+     * @return \DateTime|null
+     */
+    public function getRefreshHeldUntil()
+    {
+        return $this->container['refresh_held_until'];
+    }
+
+    /**
+     * Sets refresh_held_until
+     *
+     * @param \DateTime|null $refresh_held_until Present while the server holds this forge's background refreshes back to keep what is left of a rate-limit budget for the person at the keyboard: a budget at or under its reserve. It is when the last of the budgets holding them resets, and background refreshes wait until then. A refresh the user asks for still runs. Absent when nothing is held, and while a spent budget is skipped, where `rateLimits[].resetsAt` already says when it comes back. The time may already be in the past by the time a client reads it: a client must not treat a past time as still held. A client must not promise a scheduled refresh before this time while it is ahead, and must not work the reserve out itself.
+     *
+     * @return self
+     */
+    public function setRefreshHeldUntil($refresh_held_until)
+    {
+        if (is_null($refresh_held_until)) {
+            throw new \InvalidArgumentException('non-nullable refresh_held_until cannot be null');
+        }
+        $this->container['refresh_held_until'] = $refresh_held_until;
 
         return $this;
     }
