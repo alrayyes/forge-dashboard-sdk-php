@@ -70,6 +70,7 @@ src/Model/DetailsComment.php
 src/Model/DetailsStale.php
 src/Model/DisconnectGitHub200Response.php
 src/Model/Error.php
+src/Model/FacetCountsInner.php
 src/Model/FailedInstallation.php
 src/Model/Forge.php
 src/Model/ForgeApiBucket.php
@@ -165,6 +166,7 @@ src/Model/RestartingEvent.php
 src/Model/ReviewState.php
 src/Model/RunEvent.php
 src/Model/ServerEvent.php
+src/Model/ServerEventFacets.php
 src/Model/ServerEventPage.php
 src/Model/SessionUser.php
 src/Model/SetFilterState200Response.php

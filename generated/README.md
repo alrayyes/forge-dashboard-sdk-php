@@ -137,6 +137,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**getMainBranches**](docs/Api/DashboardApi.md#getmainbranches) | **GET** /api/v1/main-branches | The CI status of every tracked repository&#39;s default branch
 *DashboardApi* | [**getMilestoneIssues**](docs/Api/DashboardApi.md#getmilestoneissues) | **GET** /api/v1/milestones/{forge}/{owner}/{repo}/{number}/issues | Read one milestone&#39;s issues, open and closed, on demand
 *DashboardApi* | [**getReleaseDetails**](docs/Api/DashboardApi.md#getreleasedetails) | **GET** /api/v1/releases/details | Read a published release&#39;s title and notes, on demand
+*DashboardApi* | [**getServerEventFacets**](docs/Api/DashboardApi.md#getservereventfacets) | **GET** /api/v1/server-events/facets | What each filter of the server events would keep
 *DashboardApi* | [**getWebhookFactStats**](docs/Api/DashboardApi.md#getwebhookfactstats) | **GET** /api/v1/stats/webhook-facts | How often reads agreed and differed with webhook facts
 *DashboardApi* | [**ignoreRepo**](docs/Api/DashboardApi.md#ignorerepo) | **POST** /api/v1/repos/ignore | Hide one tracked repo&#39;s pull requests, issues, or both from the dashboard and Insights
 *DashboardApi* | [**listAdvisories**](docs/Api/DashboardApi.md#listadvisories) | **GET** /api/v1/main-branches/advisories | List a repository&#39;s open dependency advisories in full, on demand
@@ -260,6 +261,7 @@ Class | Method | HTTP request | Description
 - [DetailsStale](docs/Model/DetailsStale.md)
 - [DisconnectGitHub200Response](docs/Model/DisconnectGitHub200Response.md)
 - [Error](docs/Model/Error.md)
+- [FacetCountsInner](docs/Model/FacetCountsInner.md)
 - [FailedInstallation](docs/Model/FailedInstallation.md)
 - [Forge](docs/Model/Forge.md)
 - [ForgeApiBucket](docs/Model/ForgeApiBucket.md)
@@ -354,6 +356,7 @@ Class | Method | HTTP request | Description
 - [ReviewState](docs/Model/ReviewState.md)
 - [RunEvent](docs/Model/RunEvent.md)
 - [ServerEvent](docs/Model/ServerEvent.md)
+- [ServerEventFacets](docs/Model/ServerEventFacets.md)
 - [ServerEventPage](docs/Model/ServerEventPage.md)
 - [SessionUser](docs/Model/SessionUser.md)
 - [SetFilterState200Response](docs/Model/SetFilterState200Response.md)
