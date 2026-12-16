@@ -171,6 +171,7 @@ src/Model/ReviewState.php
 src/Model/RunEvent.php
 src/Model/ServerEvent.php
 src/Model/ServerEventFacets.php
+src/Model/ServerEventKind.php
 src/Model/ServerEventPage.php
 src/Model/SessionUser.php
 src/Model/SetFilterState200Response.php
