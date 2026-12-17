@@ -1,5 +1,16 @@
 # Changelog
 
+## [30.0.0](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v29.0.16...v30.0.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **spec:** the client loses 32 operations marked x-sdk-excluded, and the tokens and webhooks groups.
+
+### Features
+
+* **spec:** generate from the SDK-only spec ([#951](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/951)) ([a0d3647](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/a0d3647832b9cfcde2009aed87afd5c8f74152cf))
+
 ## [29.0.16](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v29.0.15...v29.0.16) (2026-12-17)
 
 
