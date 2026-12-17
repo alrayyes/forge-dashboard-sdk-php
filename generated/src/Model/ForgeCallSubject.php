@@ -75,6 +75,8 @@ class ForgeCallSubject
 
     public const TOKEN_REFRESH = 'token_refresh';
 
+    public const LIST_CHECKS = 'list_checks';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -97,7 +99,8 @@ class ForgeCallSubject
             self::RETARGET,
             self::IMAGE,
             self::REFRESH,
-            self::TOKEN_REFRESH
+            self::TOKEN_REFRESH,
+            self::LIST_CHECKS
         ];
     }
 }
