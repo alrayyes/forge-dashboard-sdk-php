@@ -7,10 +7,11 @@ namespace ForgeDashboard;
 use ForgeDashboard\Generated\Api\AuthApi;
 use ForgeDashboard\Generated\Api\DashboardApi;
 use ForgeDashboard\Generated\Api\HealthApi;
+use ForgeDashboard\Generated\Api\IssuesApi;
+use ForgeDashboard\Generated\Api\MergeStackJobsApi;
 use ForgeDashboard\Generated\Api\PullRequestsApi;
+use ForgeDashboard\Generated\Api\QueuedActionsApi;
 use ForgeDashboard\Generated\Api\SettingsApi;
-use ForgeDashboard\Generated\Api\TokensApi;
-use ForgeDashboard\Generated\Api\WebhooksApi;
 use ForgeDashboard\Generated\Configuration;
 use ForgeDashboard\Retry\RetryMiddleware;
 use GuzzleHttp\Client as GuzzleClient;
@@ -23,17 +24,16 @@ use Psr\Http\Message\RequestInterface;
 /**
  * A forge-dashboard API client (github.com/alrayyes/forge-dashboard).
  *
- * Every operation except {@see HealthApi::health()}, {@see HealthApi::getVersion()}
- * and the two webhook receivers ({@see WebhooksApi}) requires an
- * authenticated session. forge-dashboard accepts either a browser's
+ * Every operation except {@see HealthApi::getStatus()} and the sign-in
+ * calls ({@see AuthApi}) requires an authenticated session. forge-dashboard accepts either a browser's
  * passkey session cookie or a personal API token
- * (`Authorization: Bearer <token>`, minted via `POST /api/tokens`) -- this
+ * (`Authorization: Bearer <token>`, minted on the dashboard's Settings page) -- this
  * client only speaks the token half, the headless-friendly one. Pass it
  * to the constructor or set {@see self::API_TOKEN_ENV_VAR}. See the
  * README for the full explanation and an example.
  *
  * Each generated Api class is exposed as a public, readonly property
- * ({@see self::$dashboard}, {@see self::$tokens}, ...) for direct,
+ * ({@see self::$dashboard}, {@see self::$issues}, ...) for direct,
  * one-response-at-a-time calls -- forge-dashboard's spec has no
  * pagination to wrap.
  */
@@ -53,9 +53,11 @@ final readonly class Client
 
     public SettingsApi $settings;
 
-    public TokensApi $tokens;
+    public IssuesApi $issues;
 
-    public WebhooksApi $webhooks;
+    public MergeStackJobsApi $mergeStackJobs;
+
+    public QueuedActionsApi $queuedActions;
 
     public PullRequestsApi $pullRequests;
 
@@ -104,8 +106,9 @@ final readonly class Client
         $this->dashboard = new DashboardApi($guzzle, $config);
         $this->auth = new AuthApi($guzzle, $config);
         $this->settings = new SettingsApi($guzzle, $config);
-        $this->tokens = new TokensApi($guzzle, $config);
-        $this->webhooks = new WebhooksApi($guzzle, $config);
+        $this->issues = new IssuesApi($guzzle, $config);
+        $this->mergeStackJobs = new MergeStackJobsApi($guzzle, $config);
+        $this->queuedActions = new QueuedActionsApi($guzzle, $config);
         $this->pullRequests = new PullRequestsApi($guzzle, $config);
     }
 

@@ -6,6 +6,7 @@ namespace ForgeDashboard\Tests\Contract;
 
 use ForgeDashboard\Client;
 use ForgeDashboard\Generated\Model\Dashboard;
+use ForgeDashboard\Generated\Model\Status;
 use ForgeDashboard\Generated\Model\Version;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -52,9 +53,9 @@ final class ClientTest extends TestCase
     }
 
     #[Test]
-    public function reports_healthy(): void
+    public function reports_the_server_status(): void
     {
-        self::assertSame('ok', $this->client->health->health()->getStatus());
+        self::assertInstanceOf(Status::class, $this->client->health->getStatus());
     }
 
     #[Test]
