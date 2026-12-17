@@ -65,9 +65,13 @@ package, never inside it.
 ### Regenerating the client
 
 ```sh
-./hack/fetch-spec.sh      # re-fetches openapi/openapi.yaml at the pinned commit
+./hack/fetch-spec.sh      # fetches api/openapi.sdk.yaml at the pinned commit
 ./scripts/generate.sh     # regenerates generated/ from that spec
 ```
+
+The spec is forge-dashboard's SDK-only spec, `api/openapi.sdk.yaml`: the full
+spec minus operations marked `x-sdk-excluded`, which only the dashboard's own
+pages use. It's saved locally as `openapi/openapi.yaml`.
 
 The spec itself is pinned to a commit of
 [alrayyes/forge-dashboard](https://github.com/alrayyes/forge-dashboard)

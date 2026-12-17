@@ -52,9 +52,9 @@ final class ClientTest extends TestCase
     }
 
     #[Test]
-    public function reports_healthy(): void
+    public function reports_the_server_status(): void
     {
-        self::assertSame('ok', $this->client->health->health()->getStatus());
+        self::assertContains($this->client->health->getStatus()->getPhase(), ['starting', 'ready', 'stopping']);
     }
 
     #[Test]

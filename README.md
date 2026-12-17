@@ -17,8 +17,7 @@ and retries against the API yourself.
 - [Composer](https://getcomposer.org/).
 - A running forge-dashboard instance.
 - A personal API token for that instance (see "Authentication" below) —
-  every endpoint except `health`, `getVersion` and the two webhook
-  receivers needs one.
+  most endpoints need one. `getStatus` and the sign-in calls do not.
 
 ## Installation
 
@@ -35,8 +34,8 @@ a specific commit.
 forge-dashboard accepts either a browser's passkey session cookie or a
 personal API token — `Authorization: Bearer <token>` — as an alternative
 that needs no WebAuthn ceremony. This SDK only speaks the token half, the
-one a script can actually use. Mint one by signing into the dashboard once
-and calling `POST /api/tokens`, then pass it to the constructor or set
+one a script can actually use. Mint one on the dashboard's Settings page after
+signing in, then pass it to the constructor or set
 `FORGE_DASHBOARD_API_TOKEN` in the environment:
 
 ```php
@@ -50,16 +49,16 @@ $client = new Client(
 
 ## Usage
 
-`health` and `getVersion` need no token and are good first calls to prove
-the client reaches the server at all:
+`getStatus` needs no token and is a good first call to prove the client
+reaches the server at all:
 
 ```php
 use ForgeDashboard\Client;
 
 $client = new Client('https://forge-dashboard.example.com');
 
-$version = $client->health->getVersion();
-echo "server version: {$version->getVersion()}\n";
+$status = $client->health->getStatus();
+echo "server phase: {$status->getPhase()}\n";
 ```
 
 The aggregated dashboard needs a token, and demonstrates error handling:
@@ -90,8 +89,8 @@ try {
 ```
 
 Every other operation is a direct call on the matching generated Api class —
-`$client->settings`, `$client->tokens`, `$client->pullRequests`,
-`$client->auth`, `$client->webhooks` —
+`$client->settings`, `$client->issues`, `$client->pullRequests`,
+`$client->mergeStackJobs`, `$client->queuedActions`, `$client->auth` —
 each named after the spec's own tags. These throw the generated
 `ForgeDashboard\Generated\ApiException` on any non-2xx response; convert
 it to a typed error uniformly with `ApiError::fromGeneratedException()`, as
