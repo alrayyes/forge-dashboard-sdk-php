@@ -2056,7 +2056,7 @@ class PullRequestsApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
      * @param  int $number Matching a PullRequest.number from GET /api/v1/dashboard. (required)
-     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. A pull request or issue answer may carry &#x60;current&#x60;, which says the live read can be skipped. (optional)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. A pull request or issue answer may carry &#x60;current&#x60;, which says the live read can be skipped.  Where nothing was kept but the repository&#39;s &#x60;pull_request&#x60; or &#x60;issues&#x60; webhook delivered the item, the answer is built from that delivery with no forge read: the description, and an issue&#39;s state, with &#x60;partial&#x60; set and no &#x60;current&#x60;. The live read still fills in the comments, reactions and references. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPullRequestDetails'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
@@ -2077,7 +2077,7 @@ class PullRequestsApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
      * @param  int $number Matching a PullRequest.number from GET /api/v1/dashboard. (required)
-     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. A pull request or issue answer may carry &#x60;current&#x60;, which says the live read can be skipped. (optional)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. A pull request or issue answer may carry &#x60;current&#x60;, which says the live read can be skipped.  Where nothing was kept but the repository&#39;s &#x60;pull_request&#x60; or &#x60;issues&#x60; webhook delivered the item, the answer is built from that delivery with no forge read: the description, and an issue&#39;s state, with &#x60;partial&#x60; set and no &#x60;current&#x60;. The live read still fills in the comments, reactions and references. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPullRequestDetails'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
@@ -2249,7 +2249,7 @@ class PullRequestsApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
      * @param  int $number Matching a PullRequest.number from GET /api/v1/dashboard. (required)
-     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. A pull request or issue answer may carry &#x60;current&#x60;, which says the live read can be skipped. (optional)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. A pull request or issue answer may carry &#x60;current&#x60;, which says the live read can be skipped.  Where nothing was kept but the repository&#39;s &#x60;pull_request&#x60; or &#x60;issues&#x60; webhook delivered the item, the answer is built from that delivery with no forge read: the description, and an issue&#39;s state, with &#x60;partial&#x60; set and no &#x60;current&#x60;. The live read still fills in the comments, reactions and references. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPullRequestDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2273,7 +2273,7 @@ class PullRequestsApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
      * @param  int $number Matching a PullRequest.number from GET /api/v1/dashboard. (required)
-     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. A pull request or issue answer may carry &#x60;current&#x60;, which says the live read can be skipped. (optional)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. A pull request or issue answer may carry &#x60;current&#x60;, which says the live read can be skipped.  Where nothing was kept but the repository&#39;s &#x60;pull_request&#x60; or &#x60;issues&#x60; webhook delivered the item, the answer is built from that delivery with no forge read: the description, and an issue&#39;s state, with &#x60;partial&#x60; set and no &#x60;current&#x60;. The live read still fills in the comments, reactions and references. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPullRequestDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -2326,7 +2326,7 @@ class PullRequestsApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
      * @param  int $number Matching a PullRequest.number from GET /api/v1/dashboard. (required)
-     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. A pull request or issue answer may carry &#x60;current&#x60;, which says the live read can be skipped. (optional)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. A pull request or issue answer may carry &#x60;current&#x60;, which says the live read can be skipped.  Where nothing was kept but the repository&#39;s &#x60;pull_request&#x60; or &#x60;issues&#x60; webhook delivered the item, the answer is built from that delivery with no forge read: the description, and an issue&#39;s state, with &#x60;partial&#x60; set and no &#x60;current&#x60;. The live read still fills in the comments, reactions and references. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getPullRequestDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException

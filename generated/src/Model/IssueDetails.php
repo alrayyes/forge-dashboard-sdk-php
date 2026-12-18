@@ -61,6 +61,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'read_at' => '\DateTime',
         'stale' => '\ForgeDashboard\Generated\Model\DetailsStale',
         'current' => 'bool',
+        'partial' => 'bool',
         'kind' => 'string',
         'state' => 'string',
         'close_reason_supported' => 'bool',
@@ -83,6 +84,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'read_at' => 'date-time',
         'stale' => null,
         'current' => null,
+        'partial' => null,
         'kind' => null,
         'state' => null,
         'close_reason_supported' => null,
@@ -103,6 +105,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'read_at' => false,
         'stale' => false,
         'current' => false,
+        'partial' => false,
         'kind' => false,
         'state' => false,
         'close_reason_supported' => false,
@@ -203,6 +206,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'read_at' => 'readAt',
         'stale' => 'stale',
         'current' => 'current',
+        'partial' => 'partial',
         'kind' => 'kind',
         'state' => 'state',
         'close_reason_supported' => 'closeReasonSupported',
@@ -223,6 +227,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'read_at' => 'setReadAt',
         'stale' => 'setStale',
         'current' => 'setCurrent',
+        'partial' => 'setPartial',
         'kind' => 'setKind',
         'state' => 'setState',
         'close_reason_supported' => 'setCloseReasonSupported',
@@ -243,6 +248,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'read_at' => 'getReadAt',
         'stale' => 'getStale',
         'current' => 'getCurrent',
+        'partial' => 'getPartial',
         'kind' => 'getKind',
         'state' => 'getState',
         'close_reason_supported' => 'getCloseReasonSupported',
@@ -344,6 +350,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('read_at', $data ?? [], null);
         $this->setIfExists('stale', $data ?? [], null);
         $this->setIfExists('current', $data ?? [], null);
+        $this->setIfExists('partial', $data ?? [], null);
         $this->setIfExists('kind', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('close_reason_supported', $data ?? [], null);
@@ -528,6 +535,33 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable current cannot be null');
         }
         $this->container['current'] = $current;
+
+        return $this;
+    }
+
+    /**
+     * Gets partial
+     *
+     * @return bool|null
+     */
+    public function getPartial()
+    {
+        return $this->container['partial'];
+    }
+
+    /**
+     * Sets partial
+     *
+     * @param bool|null $partial Set only on a `cached=true` answer that nothing was read for, built from the description a GitHub webhook delivery stated. The description (and an issue's state) are the forge's own words as of that delivery. Comments, reactions, references and the review comment count were not read, so the lists are empty and the counts are zero, and that is not a claim about the forge. `current` is never set with it: the client reads live for the rest. Absent on any answer from a read, and where no delivery was held (after a restart, or on a forge that sends no such events).
+     *
+     * @return self
+     */
+    public function setPartial($partial)
+    {
+        if (is_null($partial)) {
+            throw new \InvalidArgumentException('non-nullable partial cannot be null');
+        }
+        $this->container['partial'] = $partial;
 
         return $this;
     }
