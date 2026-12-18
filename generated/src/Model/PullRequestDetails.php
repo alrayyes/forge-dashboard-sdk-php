@@ -61,6 +61,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         'read_at' => '\DateTime',
         'stale' => '\ForgeDashboard\Generated\Model\DetailsStale',
         'current' => 'bool',
+        'partial' => 'bool',
         'description' => '\ForgeDashboard\Generated\Model\DetailsBody',
         'comments' => '\ForgeDashboard\Generated\Model\DetailsComment[]',
         'comment_count' => 'int',
@@ -81,6 +82,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         'read_at' => 'date-time',
         'stale' => null,
         'current' => null,
+        'partial' => null,
         'description' => null,
         'comments' => null,
         'comment_count' => null,
@@ -99,6 +101,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         'read_at' => false,
         'stale' => false,
         'current' => false,
+        'partial' => false,
         'description' => false,
         'comments' => false,
         'comment_count' => false,
@@ -197,6 +200,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         'read_at' => 'readAt',
         'stale' => 'stale',
         'current' => 'current',
+        'partial' => 'partial',
         'description' => 'description',
         'comments' => 'comments',
         'comment_count' => 'commentCount',
@@ -215,6 +219,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         'read_at' => 'setReadAt',
         'stale' => 'setStale',
         'current' => 'setCurrent',
+        'partial' => 'setPartial',
         'description' => 'setDescription',
         'comments' => 'setComments',
         'comment_count' => 'setCommentCount',
@@ -233,6 +238,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         'read_at' => 'getReadAt',
         'stale' => 'getStale',
         'current' => 'getCurrent',
+        'partial' => 'getPartial',
         'description' => 'getDescription',
         'comments' => 'getComments',
         'comment_count' => 'getCommentCount',
@@ -302,6 +308,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('read_at', $data ?? [], null);
         $this->setIfExists('stale', $data ?? [], null);
         $this->setIfExists('current', $data ?? [], null);
+        $this->setIfExists('partial', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('comments', $data ?? [], null);
         $this->setIfExists('comment_count', $data ?? [], null);
@@ -463,6 +470,33 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable current cannot be null');
         }
         $this->container['current'] = $current;
+
+        return $this;
+    }
+
+    /**
+     * Gets partial
+     *
+     * @return bool|null
+     */
+    public function getPartial()
+    {
+        return $this->container['partial'];
+    }
+
+    /**
+     * Sets partial
+     *
+     * @param bool|null $partial Set only on a `cached=true` answer that nothing was read for, built from the description a GitHub webhook delivery stated. The description (and an issue's state) are the forge's own words as of that delivery. Comments, reactions, references and the review comment count were not read, so the lists are empty and the counts are zero, and that is not a claim about the forge. `current` is never set with it: the client reads live for the rest. Absent on any answer from a read, and where no delivery was held (after a restart, or on a forge that sends no such events).
+     *
+     * @return self
+     */
+    public function setPartial($partial)
+    {
+        if (is_null($partial)) {
+            throw new \InvalidArgumentException('non-nullable partial cannot be null');
+        }
+        $this->container['partial'] = $partial;
 
         return $this;
     }
