@@ -3734,7 +3734,7 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
      * @param  string $tag Matching a MainBranchRelease.tag from GET /api/v1/main-branches. (required)
-     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers.  Where the repository&#39;s &#x60;release&#x60; webhook delivered this tag, the answer is built from that delivery instead (title, link, publish date and notes, with no reactions, which no event reports), and &#x60;current&#x60; is true. A later delivery for the tag replaces it, and one that deleted the release, or left it a draft or a pre-release, is a 404. A forge that sends no release events has nothing held, so the live read runs as before. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReleaseDetails'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
@@ -3755,7 +3755,7 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
      * @param  string $tag Matching a MainBranchRelease.tag from GET /api/v1/main-branches. (required)
-     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers.  Where the repository&#39;s &#x60;release&#x60; webhook delivered this tag, the answer is built from that delivery instead (title, link, publish date and notes, with no reactions, which no event reports), and &#x60;current&#x60; is true. A later delivery for the tag replaces it, and one that deleted the release, or left it a draft or a pre-release, is a 404. A forge that sends no release events has nothing held, so the live read runs as before. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReleaseDetails'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
@@ -3927,7 +3927,7 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
      * @param  string $tag Matching a MainBranchRelease.tag from GET /api/v1/main-branches. (required)
-     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers.  Where the repository&#39;s &#x60;release&#x60; webhook delivered this tag, the answer is built from that delivery instead (title, link, publish date and notes, with no reactions, which no event reports), and &#x60;current&#x60; is true. A later delivery for the tag replaces it, and one that deleted the release, or left it a draft or a pre-release, is a 404. A forge that sends no release events has nothing held, so the live read runs as before. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReleaseDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -3951,7 +3951,7 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
      * @param  string $tag Matching a MainBranchRelease.tag from GET /api/v1/main-branches. (required)
-     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers.  Where the repository&#39;s &#x60;release&#x60; webhook delivered this tag, the answer is built from that delivery instead (title, link, publish date and notes, with no reactions, which no event reports), and &#x60;current&#x60; is true. A later delivery for the tag replaces it, and one that deleted the release, or left it a draft or a pre-release, is a 404. A forge that sends no release events has nothing held, so the live read runs as before. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReleaseDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -4004,7 +4004,7 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
      * @param  string $tag Matching a MainBranchRelease.tag from GET /api/v1/main-branches. (required)
-     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers. (optional)
+     * @param  bool|null $cached When true, answer with the last read kept for this item and don&#39;t ask the forge: 404 where none is kept. For showing something the moment a dialog opens, before the live read answers.  Where the repository&#39;s &#x60;release&#x60; webhook delivered this tag, the answer is built from that delivery instead (title, link, publish date and notes, with no reactions, which no event reports), and &#x60;current&#x60; is true. A later delivery for the tag replaces it, and one that deleted the release, or left it a draft or a pre-release, is a 404. A forge that sends no release events has nothing held, so the live read runs as before. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReleaseDetails'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
