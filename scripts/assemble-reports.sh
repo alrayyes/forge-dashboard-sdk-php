@@ -19,14 +19,7 @@ cp -r coverage-html/. "$out/coverage/"
 cp cobertura.xml "$out/coverage/coverage.xml"
 cp coverage.xml "$out/coverage/clover.xml"
 
-cat > "$out/tests/index.html" <<'HTML'
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test results</title></head>
-<body><h1>Test results</h1>
-<ul><li><a href="junit.xml">junit.xml</a> (JUnit XML, Pest)</li></ul>
-<p><a href="../">Reports</a></p></body></html>
-HTML
+python3 "$(dirname "${BASH_SOURCE[0]}")/tests-index.py" "$out/tests"
 
 cat > "$out/index.html" <<'HTML'
 <!doctype html>
