@@ -17,7 +17,7 @@ function reportsWorkDir(): string
 {
     $dir = sys_get_temp_dir().'/reports-'.bin2hex(random_bytes(4));
     mkdir($dir.'/coverage-html', 0o777, true);
-    file_put_contents($dir.'/junit.xml', '<testsuites/>');
+    file_put_contents($dir.'/junit.xml', '<testsuites><testcase name="works"/></testsuites>');
     file_put_contents($dir.'/coverage.xml', '<coverage/>');
     file_put_contents($dir.'/cobertura.xml', '<coverage line-rate="1"/>');
     file_put_contents($dir.'/cobertura.xml', '<coverage line-rate="1"/>');
@@ -31,6 +31,7 @@ it('lays the reports out where the catalogue links them', function (): void {
 
     expect(assembleReports($dir))->toBe(0);
     expect(file_get_contents($dir.'/site/reports/coverage/coverage.xml'))->toContain('line-rate');
+    expect(file_get_contents($dir.'/site/reports/tests/index.html'))->toContain('1 passed');
 
     foreach ([
         'index.html',
