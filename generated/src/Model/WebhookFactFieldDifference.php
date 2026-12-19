@@ -323,7 +323,7 @@ class WebhookFactFieldDifference implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets field
      *
-     * @param string $field What was compared. Open-ended; today `commit`, `release`, `severity`, `upToDate`, `visibility`, `labels`, `title`, `state`, `verdict`, `lastCommentAt`, `updatedAt`, `status`, `conclusion`, `commentIds` and `commentCount`.
+     * @param string $field What was compared. Open-ended; today `commit`, `release`, `severity`, `upToDate`, `visibility`, `labels`, `title`, `state`, `verdict`, `lastCommentAt`, `updatedAt`, `status`, `conclusion`, `commentIds`, `commentCount` and `commentBody`.
      *
      * @return self
      */
