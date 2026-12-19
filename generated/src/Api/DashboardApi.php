@@ -5730,6 +5730,7 @@ class DashboardApi
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  int|null $number Of &#x60;repo&#x60;&#39;s events, keep those naming this pull request or issue. Refused without &#x60;repo&#x60;. (optional)
+     * @param  string|null $branch Of &#x60;repo&#x60;&#39;s events, keep those naming this branch, as written. Refused without &#x60;repo&#x60;. (optional)
      * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
      * @param  string|null $min_severity This severity or worse. (optional)
      * @param  \DateTime|null $since since (optional)
@@ -5742,9 +5743,9 @@ class DashboardApi
      * @throws \InvalidArgumentException
      * @return \ForgeDashboard\Generated\Model\ServerEventPage|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error
      */
-    public function listServerEvents($type = null, $subject = null, $repo = null, $number = null, $initiator = null, $min_severity = null, $since = null, $until = null, $limit = null, $before = null, string $contentType = self::contentTypes['listServerEvents'][0])
+    public function listServerEvents($type = null, $subject = null, $repo = null, $number = null, $branch = null, $initiator = null, $min_severity = null, $since = null, $until = null, $limit = null, $before = null, string $contentType = self::contentTypes['listServerEvents'][0])
     {
-        list($response) = $this->listServerEventsWithHttpInfo($type, $subject, $repo, $number, $initiator, $min_severity, $since, $until, $limit, $before, $contentType);
+        list($response) = $this->listServerEventsWithHttpInfo($type, $subject, $repo, $number, $branch, $initiator, $min_severity, $since, $until, $limit, $before, $contentType);
         return $response;
     }
 
@@ -5757,6 +5758,7 @@ class DashboardApi
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  int|null $number Of &#x60;repo&#x60;&#39;s events, keep those naming this pull request or issue. Refused without &#x60;repo&#x60;. (optional)
+     * @param  string|null $branch Of &#x60;repo&#x60;&#39;s events, keep those naming this branch, as written. Refused without &#x60;repo&#x60;. (optional)
      * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
      * @param  string|null $min_severity This severity or worse. (optional)
      * @param  \DateTime|null $since (optional)
@@ -5769,9 +5771,9 @@ class DashboardApi
      * @throws \InvalidArgumentException
      * @return array of \ForgeDashboard\Generated\Model\ServerEventPage|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listServerEventsWithHttpInfo($type = null, $subject = null, $repo = null, $number = null, $initiator = null, $min_severity = null, $since = null, $until = null, $limit = null, $before = null, string $contentType = self::contentTypes['listServerEvents'][0])
+    public function listServerEventsWithHttpInfo($type = null, $subject = null, $repo = null, $number = null, $branch = null, $initiator = null, $min_severity = null, $since = null, $until = null, $limit = null, $before = null, string $contentType = self::contentTypes['listServerEvents'][0])
     {
-        $request = $this->listServerEventsRequest($type, $subject, $repo, $number, $initiator, $min_severity, $since, $until, $limit, $before, $contentType);
+        $request = $this->listServerEventsRequest($type, $subject, $repo, $number, $branch, $initiator, $min_severity, $since, $until, $limit, $before, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5879,6 +5881,7 @@ class DashboardApi
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  int|null $number Of &#x60;repo&#x60;&#39;s events, keep those naming this pull request or issue. Refused without &#x60;repo&#x60;. (optional)
+     * @param  string|null $branch Of &#x60;repo&#x60;&#39;s events, keep those naming this branch, as written. Refused without &#x60;repo&#x60;. (optional)
      * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
      * @param  string|null $min_severity This severity or worse. (optional)
      * @param  \DateTime|null $since (optional)
@@ -5890,9 +5893,9 @@ class DashboardApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listServerEventsAsync($type = null, $subject = null, $repo = null, $number = null, $initiator = null, $min_severity = null, $since = null, $until = null, $limit = null, $before = null, string $contentType = self::contentTypes['listServerEvents'][0])
+    public function listServerEventsAsync($type = null, $subject = null, $repo = null, $number = null, $branch = null, $initiator = null, $min_severity = null, $since = null, $until = null, $limit = null, $before = null, string $contentType = self::contentTypes['listServerEvents'][0])
     {
-        return $this->listServerEventsAsyncWithHttpInfo($type, $subject, $repo, $number, $initiator, $min_severity, $since, $until, $limit, $before, $contentType)
+        return $this->listServerEventsAsyncWithHttpInfo($type, $subject, $repo, $number, $branch, $initiator, $min_severity, $since, $until, $limit, $before, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5909,6 +5912,7 @@ class DashboardApi
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  int|null $number Of &#x60;repo&#x60;&#39;s events, keep those naming this pull request or issue. Refused without &#x60;repo&#x60;. (optional)
+     * @param  string|null $branch Of &#x60;repo&#x60;&#39;s events, keep those naming this branch, as written. Refused without &#x60;repo&#x60;. (optional)
      * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
      * @param  string|null $min_severity This severity or worse. (optional)
      * @param  \DateTime|null $since (optional)
@@ -5920,10 +5924,10 @@ class DashboardApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listServerEventsAsyncWithHttpInfo($type = null, $subject = null, $repo = null, $number = null, $initiator = null, $min_severity = null, $since = null, $until = null, $limit = null, $before = null, string $contentType = self::contentTypes['listServerEvents'][0])
+    public function listServerEventsAsyncWithHttpInfo($type = null, $subject = null, $repo = null, $number = null, $branch = null, $initiator = null, $min_severity = null, $since = null, $until = null, $limit = null, $before = null, string $contentType = self::contentTypes['listServerEvents'][0])
     {
         $returnType = '\ForgeDashboard\Generated\Model\ServerEventPage';
-        $request = $this->listServerEventsRequest($type, $subject, $repo, $number, $initiator, $min_severity, $since, $until, $limit, $before, $contentType);
+        $request = $this->listServerEventsRequest($type, $subject, $repo, $number, $branch, $initiator, $min_severity, $since, $until, $limit, $before, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5968,6 +5972,7 @@ class DashboardApi
      * @param  string[]|null $subject Repeatable. An event about any of them matches. (optional)
      * @param  string|null $repo Keep the events naming this repository, as &#x60;owner/repo&#x60;. (optional)
      * @param  int|null $number Of &#x60;repo&#x60;&#39;s events, keep those naming this pull request or issue. Refused without &#x60;repo&#x60;. (optional)
+     * @param  string|null $branch Of &#x60;repo&#x60;&#39;s events, keep those naming this branch, as written. Refused without &#x60;repo&#x60;. (optional)
      * @param  string[]|null $initiator Repeatable. Keep the events caused by any of them; &#x60;none&#x60; matches an event with no &#x60;attrs.initiator&#x60;. Refused with &#x60;type&#x3D;request&#x60;. (optional)
      * @param  string|null $min_severity This severity or worse. (optional)
      * @param  \DateTime|null $since (optional)
@@ -5979,7 +5984,7 @@ class DashboardApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listServerEventsRequest($type = null, $subject = null, $repo = null, $number = null, $initiator = null, $min_severity = null, $since = null, $until = null, $limit = null, $before = null, string $contentType = self::contentTypes['listServerEvents'][0])
+    public function listServerEventsRequest($type = null, $subject = null, $repo = null, $number = null, $branch = null, $initiator = null, $min_severity = null, $since = null, $until = null, $limit = null, $before = null, string $contentType = self::contentTypes['listServerEvents'][0])
     {
 
 
@@ -5990,6 +5995,10 @@ class DashboardApi
         
         if ($number !== null && $number < 1) {
             throw new \InvalidArgumentException('invalid value for "$number" when calling DashboardApi.listServerEvents, must be bigger than or equal to 1.');
+        }
+        
+        if ($branch !== null && strlen($branch) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$branch" when calling DashboardApi.listServerEvents, must be bigger than or equal to 1.');
         }
         
 
@@ -6041,6 +6050,15 @@ class DashboardApi
             $number,
             'number', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $branch,
+            'branch', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required
