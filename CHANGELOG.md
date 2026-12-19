@@ -1,5 +1,15 @@
 # Changelog
 
+## [30.0.13](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v30.0.12...v30.0.13) (2026-12-19)
+
+
+### Bug Fixes
+
+* bump laravel/pint from 1.32.3 to 1.33.0 ([#981](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/981)) ([0cd79a4](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/0cd79a4cc19355a459859ca2051ef4a235e89470))
+* bump phpstan/phpstan-phpunit from 2.1.6 to 2.1.11 ([#983](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/983)) ([f0c43ae](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/f0c43ae0d26eed8dc0d5028fb0cb6cd020391c75))
+* bump rector/rector from 2.9.2 to 2.9.6 ([#980](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/980)) ([bc11cfc](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/bc11cfc598f8920cc5dc7f9d64b63b1d56c7bcac))
+* regenerate client from forge-dashboard openapi.yaml ([#984](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/984)) ([278c09d](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/278c09debb7ce32d1e2627232d79833ad111361c))
+
 ## [30.0.12](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v30.0.11...v30.0.12) (2026-12-18)
 
 
