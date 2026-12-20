@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * ReleaseDetails Class Doc Comment
  *
  * @category Class
- * @description What the release dialog shows for a published release.
+ * @description What the release dialog shows for a published release or pre-release.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -64,6 +64,7 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'string',
         'url' => 'string',
         'published_at' => 'string',
+        'prerelease' => 'bool',
         'notes' => '\ForgeDashboard\Generated\Model\DetailsBody'
     ];
 
@@ -81,6 +82,7 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => null,
         'url' => null,
         'published_at' => null,
+        'prerelease' => null,
         'notes' => null
     ];
 
@@ -96,6 +98,7 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => false,
         'url' => false,
         'published_at' => false,
+        'prerelease' => false,
         'notes' => false
     ];
 
@@ -191,6 +194,7 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'name',
         'url' => 'url',
         'published_at' => 'publishedAt',
+        'prerelease' => 'prerelease',
         'notes' => 'notes'
     ];
 
@@ -206,6 +210,7 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'setName',
         'url' => 'setUrl',
         'published_at' => 'setPublishedAt',
+        'prerelease' => 'setPrerelease',
         'notes' => 'setNotes'
     ];
 
@@ -221,6 +226,7 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'getName',
         'url' => 'getUrl',
         'published_at' => 'getPublishedAt',
+        'prerelease' => 'getPrerelease',
         'notes' => 'getNotes'
     ];
 
@@ -287,6 +293,7 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('published_at', $data ?? [], null);
+        $this->setIfExists('prerelease', $data ?? [], null);
         $this->setIfExists('notes', $data ?? [], null);
     }
 
@@ -328,6 +335,9 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['published_at'] === null) {
             $invalidProperties[] = "'published_at' can't be null";
+        }
+        if ($this->container['prerelease'] === null) {
+            $invalidProperties[] = "'prerelease' can't be null";
         }
         if ($this->container['notes'] === null) {
             $invalidProperties[] = "'notes' can't be null";
@@ -505,6 +515,33 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable published_at cannot be null');
         }
         $this->container['published_at'] = $published_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets prerelease
+     *
+     * @return bool
+     */
+    public function getPrerelease()
+    {
+        return $this->container['prerelease'];
+    }
+
+    /**
+     * Sets prerelease
+     *
+     * @param bool $prerelease True for a pre-release, so a client can label it as one.
+     *
+     * @return self
+     */
+    public function setPrerelease($prerelease)
+    {
+        if (is_null($prerelease)) {
+            throw new \InvalidArgumentException('non-nullable prerelease cannot be null');
+        }
+        $this->container['prerelease'] = $prerelease;
 
         return $this;
     }
