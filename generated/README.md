@@ -335,6 +335,7 @@ Class | Method | HTTP request | Description
 - [StartGitHubConnectionRequest](docs/Model/StartGitHubConnectionRequest.md)
 - [StartMergeStackJob409Response](docs/Model/StartMergeStackJob409Response.md)
 - [Status](docs/Model/Status.md)
+- [SubIssueProgress](docs/Model/SubIssueProgress.md)
 - [UpdateRequest](docs/Model/UpdateRequest.md)
 - [VerifyForgejoInstanceRequest](docs/Model/VerifyForgejoInstanceRequest.md)
 - [Version](docs/Model/Version.md)
