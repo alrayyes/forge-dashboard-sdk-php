@@ -58,12 +58,10 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
-        'github_username' => 'string',
         'github_token_set' => 'bool',
         'github_app_installed' => 'bool',
         'github_app_configured' => 'bool',
         'forgejo_url' => 'string',
-        'forgejo_username' => 'string',
         'forgejo_o_auth_configured' => 'bool',
         'forgejo_o_auth_connected' => 'bool',
         'forgejo_o_auth_needs_sign_in' => 'bool',
@@ -73,6 +71,7 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_sign_in_enabled' => 'bool',
         'github_sign_in_enabled' => 'bool',
         'github_login' => 'string',
+        'forgejo_login' => 'string',
         'renovate_rebase_label' => 'string',
         'renovate_authors' => 'string[]',
         'bot_rebase_label' => 'string',
@@ -93,12 +92,10 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'github_username' => null,
         'github_token_set' => null,
         'github_app_installed' => null,
         'github_app_configured' => null,
         'forgejo_url' => null,
-        'forgejo_username' => null,
         'forgejo_o_auth_configured' => null,
         'forgejo_o_auth_connected' => null,
         'forgejo_o_auth_needs_sign_in' => null,
@@ -108,6 +105,7 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_sign_in_enabled' => null,
         'github_sign_in_enabled' => null,
         'github_login' => null,
+        'forgejo_login' => null,
         'renovate_rebase_label' => null,
         'renovate_authors' => null,
         'bot_rebase_label' => null,
@@ -126,12 +124,10 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'github_username' => false,
         'github_token_set' => false,
         'github_app_installed' => false,
         'github_app_configured' => false,
         'forgejo_url' => false,
-        'forgejo_username' => false,
         'forgejo_o_auth_configured' => false,
         'forgejo_o_auth_connected' => false,
         'forgejo_o_auth_needs_sign_in' => false,
@@ -141,6 +137,7 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_sign_in_enabled' => false,
         'github_sign_in_enabled' => false,
         'github_login' => false,
+        'forgejo_login' => false,
         'renovate_rebase_label' => false,
         'renovate_authors' => false,
         'bot_rebase_label' => false,
@@ -239,12 +236,10 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'github_username' => 'githubUsername',
         'github_token_set' => 'githubTokenSet',
         'github_app_installed' => 'githubAppInstalled',
         'github_app_configured' => 'githubAppConfigured',
         'forgejo_url' => 'forgejoUrl',
-        'forgejo_username' => 'forgejoUsername',
         'forgejo_o_auth_configured' => 'forgejoOAuthConfigured',
         'forgejo_o_auth_connected' => 'forgejoOAuthConnected',
         'forgejo_o_auth_needs_sign_in' => 'forgejoOAuthNeedsSignIn',
@@ -254,6 +249,7 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_sign_in_enabled' => 'forgejoSignInEnabled',
         'github_sign_in_enabled' => 'githubSignInEnabled',
         'github_login' => 'githubLogin',
+        'forgejo_login' => 'forgejoLogin',
         'renovate_rebase_label' => 'renovateRebaseLabel',
         'renovate_authors' => 'renovateAuthors',
         'bot_rebase_label' => 'botRebaseLabel',
@@ -272,12 +268,10 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'github_username' => 'setGithubUsername',
         'github_token_set' => 'setGithubTokenSet',
         'github_app_installed' => 'setGithubAppInstalled',
         'github_app_configured' => 'setGithubAppConfigured',
         'forgejo_url' => 'setForgejoUrl',
-        'forgejo_username' => 'setForgejoUsername',
         'forgejo_o_auth_configured' => 'setForgejoOAuthConfigured',
         'forgejo_o_auth_connected' => 'setForgejoOAuthConnected',
         'forgejo_o_auth_needs_sign_in' => 'setForgejoOAuthNeedsSignIn',
@@ -287,6 +281,7 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_sign_in_enabled' => 'setForgejoSignInEnabled',
         'github_sign_in_enabled' => 'setGithubSignInEnabled',
         'github_login' => 'setGithubLogin',
+        'forgejo_login' => 'setForgejoLogin',
         'renovate_rebase_label' => 'setRenovateRebaseLabel',
         'renovate_authors' => 'setRenovateAuthors',
         'bot_rebase_label' => 'setBotRebaseLabel',
@@ -305,12 +300,10 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'github_username' => 'getGithubUsername',
         'github_token_set' => 'getGithubTokenSet',
         'github_app_installed' => 'getGithubAppInstalled',
         'github_app_configured' => 'getGithubAppConfigured',
         'forgejo_url' => 'getForgejoUrl',
-        'forgejo_username' => 'getForgejoUsername',
         'forgejo_o_auth_configured' => 'getForgejoOAuthConfigured',
         'forgejo_o_auth_connected' => 'getForgejoOAuthConnected',
         'forgejo_o_auth_needs_sign_in' => 'getForgejoOAuthNeedsSignIn',
@@ -320,6 +313,7 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'forgejo_sign_in_enabled' => 'getForgejoSignInEnabled',
         'github_sign_in_enabled' => 'getGithubSignInEnabled',
         'github_login' => 'getGithubLogin',
+        'forgejo_login' => 'getForgejoLogin',
         'renovate_rebase_label' => 'getRenovateRebaseLabel',
         'renovate_authors' => 'getRenovateAuthors',
         'bot_rebase_label' => 'getBotRebaseLabel',
@@ -406,12 +400,10 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('github_username', $data ?? [], null);
         $this->setIfExists('github_token_set', $data ?? [], null);
         $this->setIfExists('github_app_installed', $data ?? [], null);
         $this->setIfExists('github_app_configured', $data ?? [], null);
         $this->setIfExists('forgejo_url', $data ?? [], null);
-        $this->setIfExists('forgejo_username', $data ?? [], null);
         $this->setIfExists('forgejo_o_auth_configured', $data ?? [], null);
         $this->setIfExists('forgejo_o_auth_connected', $data ?? [], null);
         $this->setIfExists('forgejo_o_auth_needs_sign_in', $data ?? [], null);
@@ -421,6 +413,7 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('forgejo_sign_in_enabled', $data ?? [], null);
         $this->setIfExists('github_sign_in_enabled', $data ?? [], null);
         $this->setIfExists('github_login', $data ?? [], null);
+        $this->setIfExists('forgejo_login', $data ?? [], null);
         $this->setIfExists('renovate_rebase_label', $data ?? [], null);
         $this->setIfExists('renovate_authors', $data ?? [], null);
         $this->setIfExists('bot_rebase_label', $data ?? [], null);
@@ -460,9 +453,6 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['github_username'] === null) {
-            $invalidProperties[] = "'github_username' can't be null";
-        }
         if ($this->container['github_token_set'] === null) {
             $invalidProperties[] = "'github_token_set' can't be null";
         }
@@ -474,9 +464,6 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['forgejo_url'] === null) {
             $invalidProperties[] = "'forgejo_url' can't be null";
-        }
-        if ($this->container['forgejo_username'] === null) {
-            $invalidProperties[] = "'forgejo_username' can't be null";
         }
         if ($this->container['forgejo_o_auth_configured'] === null) {
             $invalidProperties[] = "'forgejo_o_auth_configured' can't be null";
@@ -492,6 +479,9 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['github_login'] === null) {
             $invalidProperties[] = "'github_login' can't be null";
+        }
+        if ($this->container['forgejo_login'] === null) {
+            $invalidProperties[] = "'forgejo_login' can't be null";
         }
         if ($this->container['renovate_rebase_label'] === null) {
             $invalidProperties[] = "'renovate_rebase_label' can't be null";
@@ -541,33 +531,6 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets github_username
-     *
-     * @return string
-     */
-    public function getGithubUsername()
-    {
-        return $this->container['github_username'];
-    }
-
-    /**
-     * Sets github_username
-     *
-     * @param string $github_username Used as a token-free public-repos fallback when no GitHub account or App installation is connected.
-     *
-     * @return self
-     */
-    public function setGithubUsername($github_username)
-    {
-        if (is_null($github_username)) {
-            throw new \InvalidArgumentException('non-nullable github_username cannot be null');
-        }
-        $this->container['github_username'] = $github_username;
-
-        return $this;
-    }
 
     /**
      * Gets github_token_set
@@ -673,33 +636,6 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable forgejo_url cannot be null');
         }
         $this->container['forgejo_url'] = $forgejo_url;
-
-        return $this;
-    }
-
-    /**
-     * Gets forgejo_username
-     *
-     * @return string
-     */
-    public function getForgejoUsername()
-    {
-        return $this->container['forgejo_username'];
-    }
-
-    /**
-     * Sets forgejo_username
-     *
-     * @param string $forgejo_username Used as a token-free public-repos fallback when no Forgejo account is linked.
-     *
-     * @return self
-     */
-    public function setForgejoUsername($forgejo_username)
-    {
-        if (is_null($forgejo_username)) {
-            throw new \InvalidArgumentException('non-nullable forgejo_username cannot be null');
-        }
-        $this->container['forgejo_username'] = $forgejo_username;
 
         return $this;
     }
@@ -943,6 +879,33 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable github_login cannot be null');
         }
         $this->container['github_login'] = $github_login;
+
+        return $this;
+    }
+
+    /**
+     * Gets forgejo_login
+     *
+     * @return string
+     */
+    public function getForgejoLogin()
+    {
+        return $this->container['forgejo_login'];
+    }
+
+    /**
+     * Sets forgejo_login
+     *
+     * @param string $forgejo_login The name of the linked Forgejo account, or an empty string when none is linked. Never a token.
+     *
+     * @return self
+     */
+    public function setForgejoLogin($forgejo_login)
+    {
+        if (is_null($forgejo_login)) {
+            throw new \InvalidArgumentException('non-nullable forgejo_login cannot be null');
+        }
+        $this->container['forgejo_login'] = $forgejo_login;
 
         return $this;
     }
