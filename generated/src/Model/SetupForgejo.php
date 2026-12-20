@@ -60,6 +60,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'redirect_uri' => 'string',
         'scopes' => 'string[]',
         'instance_url' => 'string',
+        'client_id' => 'string',
         'linked' => 'bool',
         'account' => 'string',
         'repository_count' => 'int',
@@ -78,6 +79,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'redirect_uri' => 'uri',
         'scopes' => null,
         'instance_url' => null,
+        'client_id' => null,
         'linked' => null,
         'account' => null,
         'repository_count' => null,
@@ -94,6 +96,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'redirect_uri' => false,
         'scopes' => false,
         'instance_url' => false,
+        'client_id' => false,
         'linked' => false,
         'account' => false,
         'repository_count' => false,
@@ -190,6 +193,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'redirect_uri' => 'redirectUri',
         'scopes' => 'scopes',
         'instance_url' => 'instanceUrl',
+        'client_id' => 'clientId',
         'linked' => 'linked',
         'account' => 'account',
         'repository_count' => 'repositoryCount',
@@ -206,6 +210,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'redirect_uri' => 'setRedirectUri',
         'scopes' => 'setScopes',
         'instance_url' => 'setInstanceUrl',
+        'client_id' => 'setClientId',
         'linked' => 'setLinked',
         'account' => 'setAccount',
         'repository_count' => 'setRepositoryCount',
@@ -222,6 +227,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'redirect_uri' => 'getRedirectUri',
         'scopes' => 'getScopes',
         'instance_url' => 'getInstanceUrl',
+        'client_id' => 'getClientId',
         'linked' => 'getLinked',
         'account' => 'getAccount',
         'repository_count' => 'getRepositoryCount',
@@ -289,6 +295,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('redirect_uri', $data ?? [], null);
         $this->setIfExists('scopes', $data ?? [], null);
         $this->setIfExists('instance_url', $data ?? [], null);
+        $this->setIfExists('client_id', $data ?? [], null);
         $this->setIfExists('linked', $data ?? [], null);
         $this->setIfExists('account', $data ?? [], null);
         $this->setIfExists('repository_count', $data ?? [], null);
@@ -331,6 +338,9 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['instance_url'] === null) {
             $invalidProperties[] = "'instance_url' can't be null";
+        }
+        if ($this->container['client_id'] === null) {
+            $invalidProperties[] = "'client_id' can't be null";
         }
         if ($this->container['linked'] === null) {
             $invalidProperties[] = "'linked' can't be null";
@@ -433,7 +443,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets instance_url
      *
-     * @param string $instance_url The linked instance, or empty.
+     * @param string $instance_url The saved instance address, or empty. It is kept after a disconnect, to fill in the sign-in form, so it says nothing about whether an account is linked. `linked` does.
      *
      * @return self
      */
@@ -443,6 +453,33 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable instance_url cannot be null');
         }
         $this->container['instance_url'] = $instance_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets client_id
+     *
+     * @return string
+     */
+    public function getClientId()
+    {
+        return $this->container['client_id'];
+    }
+
+    /**
+     * Sets client_id
+     *
+     * @param string $client_id The saved Client ID of the app the owner registered on their Forgejo, or empty when none is saved. Kept after a disconnect.
+     *
+     * @return self
+     */
+    public function setClientId($client_id)
+    {
+        if (is_null($client_id)) {
+            throw new \InvalidArgumentException('non-nullable client_id cannot be null');
+        }
+        $this->container['client_id'] = $client_id;
 
         return $this;
     }
