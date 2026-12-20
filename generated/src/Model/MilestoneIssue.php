@@ -69,6 +69,7 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_url' => 'string',
         'labels' => '\ForgeDashboard\Generated\Model\Label[]',
         'milestone' => '\ForgeDashboard\Generated\Model\Milestone',
+        'due_on' => '\DateTime',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
         'state' => 'string',
@@ -96,6 +97,7 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_url' => null,
         'labels' => null,
         'milestone' => null,
+        'due_on' => 'date',
         'created_at' => 'date-time',
         'updated_at' => 'date-time',
         'state' => null,
@@ -121,6 +123,7 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_url' => false,
         'labels' => false,
         'milestone' => true,
+        'due_on' => false,
         'created_at' => false,
         'updated_at' => false,
         'state' => false,
@@ -226,6 +229,7 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_url' => 'authorUrl',
         'labels' => 'labels',
         'milestone' => 'milestone',
+        'due_on' => 'dueOn',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
         'state' => 'state',
@@ -251,6 +255,7 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_url' => 'setAuthorUrl',
         'labels' => 'setLabels',
         'milestone' => 'setMilestone',
+        'due_on' => 'setDueOn',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
         'state' => 'setState',
@@ -276,6 +281,7 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_url' => 'getAuthorUrl',
         'labels' => 'getLabels',
         'milestone' => 'getMilestone',
+        'due_on' => 'getDueOn',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
         'state' => 'getState',
@@ -367,6 +373,7 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('author_url', $data ?? [], null);
         $this->setIfExists('labels', $data ?? [], null);
         $this->setIfExists('milestone', $data ?? [], null);
+        $this->setIfExists('due_on', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
@@ -777,6 +784,33 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['milestone'] = $milestone;
+
+        return $this;
+    }
+
+    /**
+     * Gets due_on
+     *
+     * @return \DateTime|null
+     */
+    public function getDueOn()
+    {
+        return $this->container['due_on'];
+    }
+
+    /**
+     * Sets due_on
+     *
+     * @param \DateTime|null $due_on due_on
+     *
+     * @return self
+     */
+    public function setDueOn($due_on)
+    {
+        if (is_null($due_on)) {
+            throw new \InvalidArgumentException('non-nullable due_on cannot be null');
+        }
+        $this->container['due_on'] = $due_on;
 
         return $this;
     }
