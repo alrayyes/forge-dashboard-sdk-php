@@ -71,6 +71,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_url' => 'string',
         'labels' => '\ForgeDashboard\Generated\Model\Label[]',
         'milestone' => '\ForgeDashboard\Generated\Model\Milestone',
+        'due_on' => '\DateTime',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime'
     ];
@@ -97,6 +98,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_url' => null,
         'labels' => null,
         'milestone' => null,
+        'due_on' => 'date',
         'created_at' => 'date-time',
         'updated_at' => 'date-time'
     ];
@@ -121,6 +123,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_url' => false,
         'labels' => false,
         'milestone' => true,
+        'due_on' => false,
         'created_at' => false,
         'updated_at' => false
     ];
@@ -225,6 +228,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_url' => 'authorUrl',
         'labels' => 'labels',
         'milestone' => 'milestone',
+        'due_on' => 'dueOn',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt'
     ];
@@ -249,6 +253,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_url' => 'setAuthorUrl',
         'labels' => 'setLabels',
         'milestone' => 'setMilestone',
+        'due_on' => 'setDueOn',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt'
     ];
@@ -273,6 +278,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_url' => 'getAuthorUrl',
         'labels' => 'getLabels',
         'milestone' => 'getMilestone',
+        'due_on' => 'getDueOn',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt'
     ];
@@ -348,6 +354,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('author_url', $data ?? [], null);
         $this->setIfExists('labels', $data ?? [], null);
         $this->setIfExists('milestone', $data ?? [], null);
+        $this->setIfExists('due_on', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
@@ -823,6 +830,33 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['milestone'] = $milestone;
+
+        return $this;
+    }
+
+    /**
+     * Gets due_on
+     *
+     * @return \DateTime|null
+     */
+    public function getDueOn()
+    {
+        return $this->container['due_on'];
+    }
+
+    /**
+     * Sets due_on
+     *
+     * @param \DateTime|null $due_on The issue's due date as a calendar date, left out when it has none. Only a forge with due dates on issues sends it (Forgejo today); a milestone's due date is `milestone.dueOn`, never this. It is the date the forge holds, so show it as it is and don't convert it to another timezone. It comes with the issue list, so it costs the forge no request per issue.
+     *
+     * @return self
+     */
+    public function setDueOn($due_on)
+    {
+        if (is_null($due_on)) {
+            throw new \InvalidArgumentException('non-nullable due_on cannot be null');
+        }
+        $this->container['due_on'] = $due_on;
 
         return $this;
     }
