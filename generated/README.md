@@ -128,6 +128,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**ignoreRepo**](docs/Api/DashboardApi.md#ignorerepo) | **POST** /api/v1/repos/ignore | Hide one tracked repo&#39;s pull requests, issues, or both from the dashboard and Insights
 *DashboardApi* | [**listAdvisories**](docs/Api/DashboardApi.md#listadvisories) | **GET** /api/v1/main-branches/advisories | List a repository&#39;s open dependency advisories in full, on demand
 *DashboardApi* | [**listClosedIssues**](docs/Api/DashboardApi.md#listclosedissues) | **GET** /api/v1/issues/closed | List the issues closed in the last 90 days
+*DashboardApi* | [**listReleases**](docs/Api/DashboardApi.md#listreleases) | **GET** /api/v1/releases | List the published releases of every repository
 *DashboardApi* | [**listServerEvents**](docs/Api/DashboardApi.md#listserverevents) | **GET** /api/v1/server-events | What the server did, newest page first
 *DashboardApi* | [**refreshDashboard**](docs/Api/DashboardApi.md#refreshdashboard) | **POST** /api/v1/dashboard/refresh | Trigger an immediate refresh of the signed-in user&#39;s own dashboard
 *DashboardApi* | [**rerunMainBranchChecks**](docs/Api/DashboardApi.md#rerunmainbranchchecks) | **POST** /api/v1/main-branches/rerun-checks | Rerun only the failed jobs of a repository&#39;s default-branch pipeline, on the signed-in user&#39;s behalf
@@ -282,6 +283,7 @@ Class | Method | HTTP request | Description
 - [Person](docs/Model/Person.md)
 - [PollCost](docs/Model/PollCost.md)
 - [ProviderStatus](docs/Model/ProviderStatus.md)
+- [PublishedRelease](docs/Model/PublishedRelease.md)
 - [PullRequest](docs/Model/PullRequest.md)
 - [PullRequestActionRequest](docs/Model/PullRequestActionRequest.md)
 - [PullRequestAutoUpdateRequest](docs/Model/PullRequestAutoUpdateRequest.md)
@@ -305,7 +307,11 @@ Class | Method | HTTP request | Description
 - [ReferenceStates](docs/Model/ReferenceStates.md)
 - [ReferenceStatesRequest](docs/Model/ReferenceStatesRequest.md)
 - [RefreshDashboardRequest](docs/Model/RefreshDashboardRequest.md)
+- [ReleaseCounts](docs/Model/ReleaseCounts.md)
+- [ReleaseCountsRepositoriesInner](docs/Model/ReleaseCountsRepositoriesInner.md)
 - [ReleaseDetails](docs/Model/ReleaseDetails.md)
+- [ReleaseForge](docs/Model/ReleaseForge.md)
+- [Releases](docs/Model/Releases.md)
 - [RepoIgnoreRequest](docs/Model/RepoIgnoreRequest.md)
 - [RepoStatus](docs/Model/RepoStatus.md)
 - [ReviewState](docs/Model/ReviewState.md)

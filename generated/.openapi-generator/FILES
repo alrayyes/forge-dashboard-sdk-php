@@ -124,6 +124,7 @@ src/Model/NavPullRequestCount.php
 src/Model/Person.php
 src/Model/PollCost.php
 src/Model/ProviderStatus.php
+src/Model/PublishedRelease.php
 src/Model/PullRequest.php
 src/Model/PullRequestActionRequest.php
 src/Model/PullRequestAutoUpdateRequest.php
@@ -147,7 +148,11 @@ src/Model/ReferenceState.php
 src/Model/ReferenceStates.php
 src/Model/ReferenceStatesRequest.php
 src/Model/RefreshDashboardRequest.php
+src/Model/ReleaseCounts.php
+src/Model/ReleaseCountsRepositoriesInner.php
 src/Model/ReleaseDetails.php
+src/Model/ReleaseForge.php
+src/Model/Releases.php
 src/Model/RepoIgnoreRequest.php
 src/Model/RepoStatus.php
 src/Model/ReviewState.php
