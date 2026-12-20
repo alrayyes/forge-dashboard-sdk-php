@@ -66,6 +66,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'author' => 'string',
         'author_avatar_url' => 'string',
         'author_url' => 'string',
+        'author_is_bot' => 'bool',
+        'author_is_me' => 'bool',
+        'first_contribution' => 'bool',
         'draft' => 'bool',
         'labels' => '\ForgeDashboard\Generated\Model\Label[]',
         'created_at' => '\DateTime',
@@ -145,6 +148,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'author' => null,
         'author_avatar_url' => null,
         'author_url' => null,
+        'author_is_bot' => null,
+        'author_is_me' => null,
+        'first_contribution' => null,
         'draft' => null,
         'labels' => null,
         'created_at' => 'date-time',
@@ -222,6 +228,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'author' => false,
         'author_avatar_url' => false,
         'author_url' => false,
+        'author_is_bot' => false,
+        'author_is_me' => false,
+        'first_contribution' => false,
         'draft' => false,
         'labels' => false,
         'created_at' => false,
@@ -379,6 +388,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'author' => 'author',
         'author_avatar_url' => 'authorAvatarUrl',
         'author_url' => 'authorUrl',
+        'author_is_bot' => 'authorIsBot',
+        'author_is_me' => 'authorIsMe',
+        'first_contribution' => 'firstContribution',
         'draft' => 'draft',
         'labels' => 'labels',
         'created_at' => 'createdAt',
@@ -456,6 +468,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'author' => 'setAuthor',
         'author_avatar_url' => 'setAuthorAvatarUrl',
         'author_url' => 'setAuthorUrl',
+        'author_is_bot' => 'setAuthorIsBot',
+        'author_is_me' => 'setAuthorIsMe',
+        'first_contribution' => 'setFirstContribution',
         'draft' => 'setDraft',
         'labels' => 'setLabels',
         'created_at' => 'setCreatedAt',
@@ -533,6 +548,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'author' => 'getAuthor',
         'author_avatar_url' => 'getAuthorAvatarUrl',
         'author_url' => 'getAuthorUrl',
+        'author_is_bot' => 'getAuthorIsBot',
+        'author_is_me' => 'getAuthorIsMe',
+        'first_contribution' => 'getFirstContribution',
         'draft' => 'getDraft',
         'labels' => 'getLabels',
         'created_at' => 'getCreatedAt',
@@ -699,6 +717,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('author', $data ?? [], null);
         $this->setIfExists('author_avatar_url', $data ?? [], null);
         $this->setIfExists('author_url', $data ?? [], null);
+        $this->setIfExists('author_is_bot', $data ?? [], null);
+        $this->setIfExists('author_is_me', $data ?? [], null);
+        $this->setIfExists('first_contribution', $data ?? [], null);
         $this->setIfExists('draft', $data ?? [], null);
         $this->setIfExists('labels', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
@@ -1225,6 +1246,87 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable author_url cannot be null');
         }
         $this->container['author_url'] = $author_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets author_is_bot
+     *
+     * @return bool|null
+     */
+    public function getAuthorIsBot()
+    {
+        return $this->container['author_is_bot'];
+    }
+
+    /**
+     * Sets author_is_bot
+     *
+     * @param bool|null $author_is_bot Present and true when a bot wrote it. The forge says so, or its login is one the server knows as a bot, a Renovate account named in Settings included.
+     *
+     * @return self
+     */
+    public function setAuthorIsBot($author_is_bot)
+    {
+        if (is_null($author_is_bot)) {
+            throw new \InvalidArgumentException('non-nullable author_is_bot cannot be null');
+        }
+        $this->container['author_is_bot'] = $author_is_bot;
+
+        return $this;
+    }
+
+    /**
+     * Gets author_is_me
+     *
+     * @return bool|null
+     */
+    public function getAuthorIsMe()
+    {
+        return $this->container['author_is_me'];
+    }
+
+    /**
+     * Sets author_is_me
+     *
+     * @param bool|null $author_is_me Whether the signed-in user wrote it, by the connected GitHub login or else the username saved in Settings for its forge. Absent when neither is known, so a client must not read it as false.
+     *
+     * @return self
+     */
+    public function setAuthorIsMe($author_is_me)
+    {
+        if (is_null($author_is_me)) {
+            throw new \InvalidArgumentException('non-nullable author_is_me cannot be null');
+        }
+        $this->container['author_is_me'] = $author_is_me;
+
+        return $this;
+    }
+
+    /**
+     * Gets first_contribution
+     *
+     * @return bool|null
+     */
+    public function getFirstContribution()
+    {
+        return $this->container['first_contribution'];
+    }
+
+    /**
+     * Sets first_contribution
+     *
+     * @param bool|null $first_contribution Present and true when the forge says this is the author's first contribution to the repository. Forgejo reports nothing, so it is never present there.
+     *
+     * @return self
+     */
+    public function setFirstContribution($first_contribution)
+    {
+        if (is_null($first_contribution)) {
+            throw new \InvalidArgumentException('non-nullable first_contribution cannot be null');
+        }
+        $this->container['first_contribution'] = $first_contribution;
 
         return $this;
     }
