@@ -176,6 +176,7 @@ src/Model/StackRef.php
 src/Model/StartGitHubConnectionRequest.php
 src/Model/StartMergeStackJob409Response.php
 src/Model/Status.php
+src/Model/SubIssueProgress.php
 src/Model/UpdateRequest.php
 src/Model/VerifyForgejoInstanceRequest.php
 src/Model/Version.php

@@ -72,6 +72,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'labels' => '\ForgeDashboard\Generated\Model\Label[]',
         'milestone' => '\ForgeDashboard\Generated\Model\Milestone',
         'due_on' => '\DateTime',
+        'sub_issues' => '\ForgeDashboard\Generated\Model\SubIssueProgress',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime'
     ];
@@ -99,6 +100,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'labels' => null,
         'milestone' => null,
         'due_on' => 'date',
+        'sub_issues' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time'
     ];
@@ -124,6 +126,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'labels' => false,
         'milestone' => true,
         'due_on' => false,
+        'sub_issues' => false,
         'created_at' => false,
         'updated_at' => false
     ];
@@ -229,6 +232,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'labels' => 'labels',
         'milestone' => 'milestone',
         'due_on' => 'dueOn',
+        'sub_issues' => 'subIssues',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt'
     ];
@@ -254,6 +258,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'labels' => 'setLabels',
         'milestone' => 'setMilestone',
         'due_on' => 'setDueOn',
+        'sub_issues' => 'setSubIssues',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt'
     ];
@@ -279,6 +284,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'labels' => 'getLabels',
         'milestone' => 'getMilestone',
         'due_on' => 'getDueOn',
+        'sub_issues' => 'getSubIssues',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt'
     ];
@@ -355,6 +361,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('labels', $data ?? [], null);
         $this->setIfExists('milestone', $data ?? [], null);
         $this->setIfExists('due_on', $data ?? [], null);
+        $this->setIfExists('sub_issues', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
@@ -857,6 +864,33 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable due_on cannot be null');
         }
         $this->container['due_on'] = $due_on;
+
+        return $this;
+    }
+
+    /**
+     * Gets sub_issues
+     *
+     * @return \ForgeDashboard\Generated\Model\SubIssueProgress|null
+     */
+    public function getSubIssues()
+    {
+        return $this->container['sub_issues'];
+    }
+
+    /**
+     * Sets sub_issues
+     *
+     * @param \ForgeDashboard\Generated\Model\SubIssueProgress|null $sub_issues sub_issues
+     *
+     * @return self
+     */
+    public function setSubIssues($sub_issues)
+    {
+        if (is_null($sub_issues)) {
+            throw new \InvalidArgumentException('non-nullable sub_issues cannot be null');
+        }
+        $this->container['sub_issues'] = $sub_issues;
 
         return $this;
     }
