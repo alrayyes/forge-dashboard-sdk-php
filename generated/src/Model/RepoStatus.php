@@ -69,7 +69,6 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_webhook' => 'bool',
         'can_manage_webhooks' => 'bool',
         'webhook_locked_by_connection' => 'bool',
-        'webhook_needs_token' => 'bool',
         'webhook_reason' => 'string',
         'webhook_reason_detail' => 'string',
         'webhook_next_attempt_at' => '\DateTime',
@@ -98,7 +97,6 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_webhook' => null,
         'can_manage_webhooks' => null,
         'webhook_locked_by_connection' => null,
-        'webhook_needs_token' => null,
         'webhook_reason' => null,
         'webhook_reason_detail' => null,
         'webhook_next_attempt_at' => 'date-time',
@@ -125,7 +123,6 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_webhook' => false,
         'can_manage_webhooks' => false,
         'webhook_locked_by_connection' => false,
-        'webhook_needs_token' => false,
         'webhook_reason' => false,
         'webhook_reason_detail' => false,
         'webhook_next_attempt_at' => false,
@@ -232,7 +229,6 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_webhook' => 'hasWebhook',
         'can_manage_webhooks' => 'canManageWebhooks',
         'webhook_locked_by_connection' => 'webhookLockedByConnection',
-        'webhook_needs_token' => 'webhookNeedsToken',
         'webhook_reason' => 'webhookReason',
         'webhook_reason_detail' => 'webhookReasonDetail',
         'webhook_next_attempt_at' => 'webhookNextAttemptAt',
@@ -259,7 +255,6 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_webhook' => 'setHasWebhook',
         'can_manage_webhooks' => 'setCanManageWebhooks',
         'webhook_locked_by_connection' => 'setWebhookLockedByConnection',
-        'webhook_needs_token' => 'setWebhookNeedsToken',
         'webhook_reason' => 'setWebhookReason',
         'webhook_reason_detail' => 'setWebhookReasonDetail',
         'webhook_next_attempt_at' => 'setWebhookNextAttemptAt',
@@ -286,7 +281,6 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'has_webhook' => 'getHasWebhook',
         'can_manage_webhooks' => 'getCanManageWebhooks',
         'webhook_locked_by_connection' => 'getWebhookLockedByConnection',
-        'webhook_needs_token' => 'getWebhookNeedsToken',
         'webhook_reason' => 'getWebhookReason',
         'webhook_reason_detail' => 'getWebhookReasonDetail',
         'webhook_next_attempt_at' => 'getWebhookNextAttemptAt',
@@ -381,7 +375,6 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('has_webhook', $data ?? [], null);
         $this->setIfExists('can_manage_webhooks', $data ?? [], null);
         $this->setIfExists('webhook_locked_by_connection', $data ?? [], null);
-        $this->setIfExists('webhook_needs_token', $data ?? [], null);
         $this->setIfExists('webhook_reason', $data ?? [], null);
         $this->setIfExists('webhook_reason_detail', $data ?? [], null);
         $this->setIfExists('webhook_next_attempt_at', $data ?? [], null);
@@ -765,7 +758,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets webhook_locked_by_connection
      *
-     * @param bool|null $webhook_locked_by_connection Present and true when canManageWebhooks is false because the connection itself can't manage webhooks on this repo (GitHub refused the hooks listing: a GitHub App without the Webhooks permission, or a repo outside its installation; Forgejo sent no permissions object for the repo), rather than the signed-in user's role. A failed or rate-limited listing doesn't set it. Absent otherwise.
+     * @param bool|null $webhook_locked_by_connection Present and true when canManageWebhooks is false because the connection itself can't manage webhooks on this repo (GitHub refused the hooks listing: a GitHub App without the Webhooks permission, or a repo outside its installation), rather than the signed-in user's role. Only GitHub sets it. A failed or rate-limited listing doesn't set it. Absent otherwise.
      *
      * @return self
      */
@@ -775,33 +768,6 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable webhook_locked_by_connection cannot be null');
         }
         $this->container['webhook_locked_by_connection'] = $webhook_locked_by_connection;
-
-        return $this;
-    }
-
-    /**
-     * Gets webhook_needs_token
-     *
-     * @return bool|null
-     */
-    public function getWebhookNeedsToken()
-    {
-        return $this->container['webhook_needs_token'];
-    }
-
-    /**
-     * Sets webhook_needs_token
-     *
-     * @param bool|null $webhook_needs_token Present and true when canManageWebhooks is false because no credential read the forge, so the permissions reported say nothing about the signed-in user's role. The dashboard connects no forge without a credential, so it is not set today.
-     *
-     * @return self
-     */
-    public function setWebhookNeedsToken($webhook_needs_token)
-    {
-        if (is_null($webhook_needs_token)) {
-            throw new \InvalidArgumentException('non-nullable webhook_needs_token cannot be null');
-        }
-        $this->container['webhook_needs_token'] = $webhook_needs_token;
 
         return $this;
     }
@@ -819,7 +785,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets webhook_reason
      *
-     * @param string|null $webhook_reason Why this repo has no live webhook, when the dashboard knows. Present only while hasWebhook is false, and absent when nothing has been tried or learned yet. A client shows it on the repo's row and decides the wording; new values are additive.  - `no_permission`: the credential can't administer the repo   (canManageWebhooks is false), so no hook is attempted.   webhookNeedsToken and webhookLockedByConnection say which   fix applies. - `forge_unavailable`: the forge was rate limited, unreachable   or answered with a server error, so the automatic pass left   the repo for a later refresh. Nothing is broken; the   dashboard asks again by itself. - `forge_refused`: the forge refused to create the hook.   webhookReasonDetail has its reason, and webhookNextAttemptAt   says when the dashboard asks again.  A public origin that makes no hook possible is not a per-repo reason: see `webhookOriginProblem` on the dashboard.
+     * @param string|null $webhook_reason Why this repo has no live webhook, when the dashboard knows. Present only while hasWebhook is false, and absent when nothing has been tried or learned yet. A client shows it on the repo's row and decides the wording; new values are additive.  - `no_permission`: the credential can't administer the repo   (canManageWebhooks is false), so no hook is attempted.   webhookLockedByConnection says when the fix is to the   connection. - `forge_unavailable`: the forge was rate limited, unreachable   or answered with a server error, so the automatic pass left   the repo for a later refresh. Nothing is broken; the   dashboard asks again by itself. - `forge_refused`: the forge refused to create the hook.   webhookReasonDetail has its reason, and webhookNextAttemptAt   says when the dashboard asks again.  A public origin that makes no hook possible is not a per-repo reason: see `webhookOriginProblem` on the dashboard.
      *
      * @return self
      */
