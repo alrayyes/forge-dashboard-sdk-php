@@ -74,7 +74,10 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => '\ForgeDashboard\Generated\Model\MainBranchRelease',
         'stale_since' => '\DateTime',
         'advisories' => '\ForgeDashboard\Generated\Model\Advisories',
-        'rechecking' => 'bool'
+        'rechecking' => 'bool',
+        'visibility' => 'string',
+        'stars' => 'int',
+        'forks' => 'int'
     ];
 
     /**
@@ -101,7 +104,10 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => null,
         'stale_since' => 'date-time',
         'advisories' => null,
-        'rechecking' => null
+        'rechecking' => null,
+        'visibility' => null,
+        'stars' => null,
+        'forks' => null
     ];
 
     /**
@@ -126,7 +132,10 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => true,
         'stale_since' => true,
         'advisories' => false,
-        'rechecking' => false
+        'rechecking' => false,
+        'visibility' => false,
+        'stars' => false,
+        'forks' => false
     ];
 
     /**
@@ -231,7 +240,10 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => 'latestRelease',
         'stale_since' => 'staleSince',
         'advisories' => 'advisories',
-        'rechecking' => 'rechecking'
+        'rechecking' => 'rechecking',
+        'visibility' => 'visibility',
+        'stars' => 'stars',
+        'forks' => 'forks'
     ];
 
     /**
@@ -256,7 +268,10 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => 'setLatestRelease',
         'stale_since' => 'setStaleSince',
         'advisories' => 'setAdvisories',
-        'rechecking' => 'setRechecking'
+        'rechecking' => 'setRechecking',
+        'visibility' => 'setVisibility',
+        'stars' => 'setStars',
+        'forks' => 'setForks'
     ];
 
     /**
@@ -281,7 +296,10 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => 'getLatestRelease',
         'stale_since' => 'getStaleSince',
         'advisories' => 'getAdvisories',
-        'rechecking' => 'getRechecking'
+        'rechecking' => 'getRechecking',
+        'visibility' => 'getVisibility',
+        'stars' => 'getStars',
+        'forks' => 'getForks'
     ];
 
     /**
@@ -325,6 +343,23 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const VISIBILITY__PUBLIC = 'public';
+    public const VISIBILITY__PRIVATE = 'private';
+    public const VISIBILITY_INTERNAL = 'internal';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getVisibilityAllowableValues()
+    {
+        return [
+            self::VISIBILITY__PUBLIC,
+            self::VISIBILITY__PRIVATE,
+            self::VISIBILITY_INTERNAL,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -358,6 +393,9 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('stale_since', $data ?? [], null);
         $this->setIfExists('advisories', $data ?? [], null);
         $this->setIfExists('rechecking', $data ?? [], null);
+        $this->setIfExists('visibility', $data ?? [], null);
+        $this->setIfExists('stars', $data ?? [], null);
+        $this->setIfExists('forks', $data ?? [], null);
     }
 
     /**
@@ -430,6 +468,23 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['stale_since'] === null && !$this->isNullableSetToNull('stale_since')) {
             $invalidProperties[] = "'stale_since' is required";
         }
+        $allowedValues = $this->getVisibilityAllowableValues();
+        if (!is_null($this->container['visibility']) && !in_array($this->container['visibility'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'visibility', must be one of '%s'",
+                $this->container['visibility'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if (!is_null($this->container['stars']) && ($this->container['stars'] < 1)) {
+            $invalidProperties[] = "invalid value for 'stars', must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['forks']) && ($this->container['forks'] < 1)) {
+            $invalidProperties[] = "invalid value for 'forks', must be bigger than or equal to 1.";
+        }
+
         return $invalidProperties;
     }
 
@@ -939,6 +994,105 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable rechecking cannot be null');
         }
         $this->container['rechecking'] = $rechecking;
+
+        return $this;
+    }
+
+    /**
+     * Gets visibility
+     *
+     * @return string|null
+     */
+    public function getVisibility()
+    {
+        return $this->container['visibility'];
+    }
+
+    /**
+     * Sets visibility
+     *
+     * @param string|null $visibility The repository's visibility, as Repo.visibility states it. Absent when the forge's read didn't say.
+     *
+     * @return self
+     */
+    public function setVisibility($visibility)
+    {
+        if (is_null($visibility)) {
+            throw new \InvalidArgumentException('non-nullable visibility cannot be null');
+        }
+        $allowedValues = $this->getVisibilityAllowableValues();
+        if (!in_array($visibility, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'visibility', must be one of '%s'",
+                    $visibility,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['visibility'] = $visibility;
+
+        return $this;
+    }
+
+    /**
+     * Gets stars
+     *
+     * @return int|null
+     */
+    public function getStars()
+    {
+        return $this->container['stars'];
+    }
+
+    /**
+     * Sets stars
+     *
+     * @param int|null $stars How many people have starred the repository. Absent when none have. GitHub tells the server of a new or removed star as it happens. Forgejo sends nothing for one, so there it changes when the repository is next read. Nothing counts it as work.
+     *
+     * @return self
+     */
+    public function setStars($stars)
+    {
+        if (is_null($stars)) {
+            throw new \InvalidArgumentException('non-nullable stars cannot be null');
+        }
+        if (($stars < 1)) {
+            throw new \InvalidArgumentException('invalid value for $stars when calling MainBranch., must be bigger than or equal to 1.');
+        }
+
+        $this->container['stars'] = $stars;
+
+        return $this;
+    }
+
+    /**
+     * Gets forks
+     *
+     * @return int|null
+     */
+    public function getForks()
+    {
+        return $this->container['forks'];
+    }
+
+    /**
+     * Sets forks
+     *
+     * @param int|null $forks How many times the repository has been forked. Absent when it never has. Both forges tell the server of a fork as it happens. Nothing counts it as work.
+     *
+     * @return self
+     */
+    public function setForks($forks)
+    {
+        if (is_null($forks)) {
+            throw new \InvalidArgumentException('non-nullable forks cannot be null');
+        }
+        if (($forks < 1)) {
+            throw new \InvalidArgumentException('invalid value for $forks when calling MainBranch., must be bigger than or equal to 1.');
+        }
+
+        $this->container['forks'] = $forks;
 
         return $this;
     }
