@@ -566,7 +566,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets logo_url
      *
-     * @param string|null $logo_url The repository's own logo, only when it has one: a GitHub repository's custom social preview image, or a Forgejo repository's own avatar. Absent otherwise, and never the generated social card GitHub shows for a repository with none, nor the owner's avatar. Always an https URL, passed through unchanged; the page loads it through GET /api/v1/images. On GitHub exactly repository-images.githubusercontent.com, on Forgejo the instance's own host. A GitHub custom image is a wide banner, not a square logo. Absent for a repository reached through an unauthenticated, username-only listing, since that listing carries no image.
+     * @param string|null $logo_url The repository's own logo, only when it has one: a GitHub repository's custom social preview image, or a Forgejo repository's own avatar. Absent otherwise, and never the generated social card GitHub shows for a repository with none, nor the owner's avatar. Always an https URL, passed through unchanged; the page loads it through GET /api/v1/images. On GitHub exactly repository-images.githubusercontent.com, on Forgejo the instance's own host. A GitHub custom image is a wide banner, not a square logo.
      *
      * @return self
      */
@@ -738,7 +738,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets can_manage_webhooks
      *
-     * @param bool $can_manage_webhooks Whether the signed-in user's own permission on this repo is enough to list/create its webhooks — GitHub requires admin specifically (write/maintain can push but still 404 on the hooks endpoint, by GitHub's own design); Forgejo's equivalent is its own admin permission flag. Always false for a repo reached through an unauthenticated, username-only listing. A point-in-time snapshot: a permission change since the last refresh can still make a later hook write fail despite this having said true. For a GitHub App connection there is no user role to read, so this is true when listing the repo's webhooks worked on the last refresh.
+     * @param bool $can_manage_webhooks Whether the signed-in user's own permission on this repo is enough to list/create its webhooks — GitHub requires admin specifically (write/maintain can push but still 404 on the hooks endpoint, by GitHub's own design); Forgejo's equivalent is its own admin permission flag. A point-in-time snapshot: a permission change since the last refresh can still make a later hook write fail despite this having said true. For a GitHub App connection there is no user role to read, so this is true when listing the repo's webhooks worked on the last refresh.
      *
      * @return self
      */
@@ -792,7 +792,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets webhook_needs_token
      *
-     * @param bool|null $webhook_needs_token Present and true when canManageWebhooks is false because no token is saved for the forge. The repos then came from a username-only listing, which the forge answers as an anonymous caller, so the permissions it reports say nothing about the signed-in user's role. Saving a token with the webhook scope in Settings is the fix. Absent when a token is saved, whatever role it holds. Set today for Forgejo only.
+     * @param bool|null $webhook_needs_token Present and true when canManageWebhooks is false because no credential read the forge, so the permissions reported say nothing about the signed-in user's role. The dashboard connects no forge without a credential, so it is not set today.
      *
      * @return self
      */

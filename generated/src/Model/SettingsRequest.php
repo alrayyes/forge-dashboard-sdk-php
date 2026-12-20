@@ -59,9 +59,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPITypes = [
         'github_token' => 'string',
-        'github_username' => 'string',
         'forgejo_url' => 'string',
-        'forgejo_username' => 'string',
         'renovate_rebase_label' => 'string',
         'renovate_authors' => 'string[]',
         'bot_rebase_label' => 'string',
@@ -79,9 +77,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPIFormats = [
         'github_token' => null,
-        'github_username' => null,
         'forgejo_url' => null,
-        'forgejo_username' => null,
         'renovate_rebase_label' => null,
         'renovate_authors' => null,
         'bot_rebase_label' => null,
@@ -97,9 +93,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static array $openAPINullables = [
         'github_token' => true,
-        'github_username' => true,
         'forgejo_url' => true,
-        'forgejo_username' => true,
         'renovate_rebase_label' => true,
         'renovate_authors' => true,
         'bot_rebase_label' => true,
@@ -195,9 +189,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'github_token' => 'githubToken',
-        'github_username' => 'githubUsername',
         'forgejo_url' => 'forgejoUrl',
-        'forgejo_username' => 'forgejoUsername',
         'renovate_rebase_label' => 'renovateRebaseLabel',
         'renovate_authors' => 'renovateAuthors',
         'bot_rebase_label' => 'botRebaseLabel',
@@ -213,9 +205,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'github_token' => 'setGithubToken',
-        'github_username' => 'setGithubUsername',
         'forgejo_url' => 'setForgejoUrl',
-        'forgejo_username' => 'setForgejoUsername',
         'renovate_rebase_label' => 'setRenovateRebaseLabel',
         'renovate_authors' => 'setRenovateAuthors',
         'bot_rebase_label' => 'setBotRebaseLabel',
@@ -231,9 +221,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'github_token' => 'getGithubToken',
-        'github_username' => 'getGithubUsername',
         'forgejo_url' => 'getForgejoUrl',
-        'forgejo_username' => 'getForgejoUsername',
         'renovate_rebase_label' => 'getRenovateRebaseLabel',
         'renovate_authors' => 'getRenovateAuthors',
         'bot_rebase_label' => 'getBotRebaseLabel',
@@ -300,9 +288,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('github_token', $data ?? [], null);
-        $this->setIfExists('github_username', $data ?? [], null);
         $this->setIfExists('forgejo_url', $data ?? [], null);
-        $this->setIfExists('forgejo_username', $data ?? [], null);
         $this->setIfExists('renovate_rebase_label', $data ?? [], null);
         $this->setIfExists('renovate_authors', $data ?? [], null);
         $this->setIfExists('bot_rebase_label', $data ?? [], null);
@@ -342,16 +328,8 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "invalid value for 'github_token', the character length must be smaller than or equal to 512.";
         }
 
-        if (!is_null($this->container['github_username']) && (mb_strlen($this->container['github_username']) > 64)) {
-            $invalidProperties[] = "invalid value for 'github_username', the character length must be smaller than or equal to 64.";
-        }
-
         if (!is_null($this->container['forgejo_url']) && (mb_strlen($this->container['forgejo_url']) > 2048)) {
             $invalidProperties[] = "invalid value for 'forgejo_url', the character length must be smaller than or equal to 2048.";
-        }
-
-        if (!is_null($this->container['forgejo_username']) && (mb_strlen($this->container['forgejo_username']) > 64)) {
-            $invalidProperties[] = "invalid value for 'forgejo_username', the character length must be smaller than or equal to 64.";
         }
 
         if (!is_null($this->container['renovate_rebase_label']) && (mb_strlen($this->container['renovate_rebase_label']) > 100)) {
@@ -428,44 +406,6 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets github_username
-     *
-     * @return string|null
-     */
-    public function getGithubUsername()
-    {
-        return $this->container['github_username'];
-    }
-
-    /**
-     * Sets github_username
-     *
-     * @param string|null $github_username github_username
-     *
-     * @return self
-     */
-    public function setGithubUsername($github_username)
-    {
-        if (is_null($github_username)) {
-            array_push($this->openAPINullablesSetToNull, 'github_username');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('github_username', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        if (!is_null($github_username) && (mb_strlen($github_username) > 64)) {
-            throw new \InvalidArgumentException('invalid length for $github_username when calling SettingsRequest., must be smaller than or equal to 64.');
-        }
-
-        $this->container['github_username'] = $github_username;
-
-        return $this;
-    }
-
-    /**
      * Gets forgejo_url
      *
      * @return string|null
@@ -478,7 +418,7 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets forgejo_url
      *
-     * @param string|null $forgejo_url Required, once the save is merged with what is already stored, whenever a Forgejo username is set. That depends on stored state, so a schema alone can't express it: a save that breaks it is a 400 naming `forgejoUrl`.  Must be a plain `http://` or `https://` base URL with a host, optionally with a path prefix. One that carries a username, password, query string or fragment, or has another scheme, is a 400 naming `forgejoUrl`, and nothing is saved. The error never repeats the URL.
+     * @param string|null $forgejo_url Must be a plain `http://` or `https://` base URL with a host, optionally with a path prefix. One that carries a username, password, query string or fragment, or has another scheme, is a 400 naming `forgejoUrl`, and nothing is saved. The error never repeats the URL.
      *
      * @return self
      */
@@ -499,44 +439,6 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['forgejo_url'] = $forgejo_url;
-
-        return $this;
-    }
-
-    /**
-     * Gets forgejo_username
-     *
-     * @return string|null
-     */
-    public function getForgejoUsername()
-    {
-        return $this->container['forgejo_username'];
-    }
-
-    /**
-     * Sets forgejo_username
-     *
-     * @param string|null $forgejo_username forgejo_username
-     *
-     * @return self
-     */
-    public function setForgejoUsername($forgejo_username)
-    {
-        if (is_null($forgejo_username)) {
-            array_push($this->openAPINullablesSetToNull, 'forgejo_username');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('forgejo_username', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        if (!is_null($forgejo_username) && (mb_strlen($forgejo_username) > 64)) {
-            throw new \InvalidArgumentException('invalid length for $forgejo_username when calling SettingsRequest., must be smaller than or equal to 64.');
-        }
-
-        $this->container['forgejo_username'] = $forgejo_username;
 
         return $this;
     }
