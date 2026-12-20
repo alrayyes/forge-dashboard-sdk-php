@@ -889,7 +889,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets latest_release
      *
-     * @param \ForgeDashboard\Generated\Model\MainBranchRelease|null $latest_release The repository's latest published release, for a link to its notes. Null when the repository has none, when its only releases are drafts or pre-releases, and for every Forgejo repository, whose latest release is a separate read per repository that the refresh does not make.
+     * @param \ForgeDashboard\Generated\Model\MainBranchRelease|null $latest_release The repository's latest published release, for a link to its notes. Null when the repository has none, when its only releases are drafts or pre-releases. GitHub's comes with the row's own read. A Forgejo row's comes from the releases the server keeps for GET /api/v1/releases, so it is null until the repository's releases have been read once.
      *
      * @return self
      */
