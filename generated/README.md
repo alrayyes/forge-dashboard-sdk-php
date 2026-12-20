@@ -265,6 +265,7 @@ Class | Method | HTTP request | Description
 - [MainBranchRerunRequest](docs/Model/MainBranchRerunRequest.md)
 - [MainBranchRun](docs/Model/MainBranchRun.md)
 - [MainBranchStatus](docs/Model/MainBranchStatus.md)
+- [MainBranchUnreleased](docs/Model/MainBranchUnreleased.md)
 - [MainBranches](docs/Model/MainBranches.md)
 - [MentionedIssue](docs/Model/MentionedIssue.md)
 - [MergeFacts](docs/Model/MergeFacts.md)

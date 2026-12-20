@@ -72,6 +72,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'queued_only' => 'bool',
         'runs' => '\ForgeDashboard\Generated\Model\MainBranchRun[]',
         'latest_release' => '\ForgeDashboard\Generated\Model\MainBranchRelease',
+        'unreleased' => '\ForgeDashboard\Generated\Model\MainBranchUnreleased',
         'stale_since' => '\DateTime',
         'advisories' => '\ForgeDashboard\Generated\Model\Advisories',
         'rechecking' => 'bool',
@@ -102,6 +103,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'queued_only' => null,
         'runs' => null,
         'latest_release' => null,
+        'unreleased' => null,
         'stale_since' => 'date-time',
         'advisories' => null,
         'rechecking' => null,
@@ -130,6 +132,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'queued_only' => false,
         'runs' => false,
         'latest_release' => true,
+        'unreleased' => false,
         'stale_since' => true,
         'advisories' => false,
         'rechecking' => false,
@@ -238,6 +241,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'queued_only' => 'queuedOnly',
         'runs' => 'runs',
         'latest_release' => 'latestRelease',
+        'unreleased' => 'unreleased',
         'stale_since' => 'staleSince',
         'advisories' => 'advisories',
         'rechecking' => 'rechecking',
@@ -266,6 +270,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'queued_only' => 'setQueuedOnly',
         'runs' => 'setRuns',
         'latest_release' => 'setLatestRelease',
+        'unreleased' => 'setUnreleased',
         'stale_since' => 'setStaleSince',
         'advisories' => 'setAdvisories',
         'rechecking' => 'setRechecking',
@@ -294,6 +299,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'queued_only' => 'getQueuedOnly',
         'runs' => 'getRuns',
         'latest_release' => 'getLatestRelease',
+        'unreleased' => 'getUnreleased',
         'stale_since' => 'getStaleSince',
         'advisories' => 'getAdvisories',
         'rechecking' => 'getRechecking',
@@ -390,6 +396,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('queued_only', $data ?? [], null);
         $this->setIfExists('runs', $data ?? [], null);
         $this->setIfExists('latest_release', $data ?? [], null);
+        $this->setIfExists('unreleased', $data ?? [], null);
         $this->setIfExists('stale_since', $data ?? [], null);
         $this->setIfExists('advisories', $data ?? [], null);
         $this->setIfExists('rechecking', $data ?? [], null);
@@ -906,6 +913,33 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['latest_release'] = $latest_release;
+
+        return $this;
+    }
+
+    /**
+     * Gets unreleased
+     *
+     * @return \ForgeDashboard\Generated\Model\MainBranchUnreleased|null
+     */
+    public function getUnreleased()
+    {
+        return $this->container['unreleased'];
+    }
+
+    /**
+     * Sets unreleased
+     *
+     * @param \ForgeDashboard\Generated\Model\MainBranchUnreleased|null $unreleased What the default branch holds beyond `latestRelease`, the release it is counted from. Absent when the branch holds nothing more, when there is no release, and for a Forgejo row, which isn't compared yet. Kept with the row, so reading it costs no forge request.
+     *
+     * @return self
+     */
+    public function setUnreleased($unreleased)
+    {
+        if (is_null($unreleased)) {
+            throw new \InvalidArgumentException('non-nullable unreleased cannot be null');
+        }
+        $this->container['unreleased'] = $unreleased;
 
         return $this;
     }
