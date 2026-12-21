@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * SettingsSummary Class Doc Comment
  *
  * @category Class
- * @description The signed-in user&#39;s settings as &#x60;GET /api/v1/settings/summary&#x60; and the &#x60;get_settings&#x60; MCP tool return them: every field of SettingsResponse, plus &#x60;webhookConfigured&#x60;. No forge token appears, only whether one is set. Field meanings are those of the same-named SettingsResponse properties.
+ * @description The signed-in user&#39;s settings as &#x60;GET /api/v1/settings/summary&#x60; and the &#x60;get_settings&#x60; MCP tool return them: every field of SettingsResponse, plus &#x60;webhookConfigured&#x60;. No forge token appears. Field meanings are those of the same-named SettingsResponse properties.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -58,7 +58,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
-        'github_token_set' => 'bool',
         'github_app_configured' => 'bool',
         'github_app_installed' => 'bool',
         'forgejo_url' => 'string',
@@ -93,7 +92,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'github_token_set' => null,
         'github_app_configured' => null,
         'github_app_installed' => null,
         'forgejo_url' => null,
@@ -126,7 +124,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'github_token_set' => false,
         'github_app_configured' => false,
         'github_app_installed' => false,
         'forgejo_url' => false,
@@ -239,7 +236,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'github_token_set' => 'githubTokenSet',
         'github_app_configured' => 'githubAppConfigured',
         'github_app_installed' => 'githubAppInstalled',
         'forgejo_url' => 'forgejoUrl',
@@ -272,7 +268,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'github_token_set' => 'setGithubTokenSet',
         'github_app_configured' => 'setGithubAppConfigured',
         'github_app_installed' => 'setGithubAppInstalled',
         'forgejo_url' => 'setForgejoUrl',
@@ -305,7 +300,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'github_token_set' => 'getGithubTokenSet',
         'github_app_configured' => 'getGithubAppConfigured',
         'github_app_installed' => 'getGithubAppInstalled',
         'forgejo_url' => 'getForgejoUrl',
@@ -406,7 +400,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('github_token_set', $data ?? [], null);
         $this->setIfExists('github_app_configured', $data ?? [], null);
         $this->setIfExists('github_app_installed', $data ?? [], null);
         $this->setIfExists('forgejo_url', $data ?? [], null);
@@ -460,9 +453,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['github_token_set'] === null) {
-            $invalidProperties[] = "'github_token_set' can't be null";
-        }
         if ($this->container['github_app_configured'] === null) {
             $invalidProperties[] = "'github_app_configured' can't be null";
         }
@@ -546,33 +536,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets github_token_set
-     *
-     * @return bool
-     */
-    public function getGithubTokenSet()
-    {
-        return $this->container['github_token_set'];
-    }
-
-    /**
-     * Sets github_token_set
-     *
-     * @param bool $github_token_set github_token_set
-     *
-     * @return self
-     */
-    public function setGithubTokenSet($github_token_set)
-    {
-        if (is_null($github_token_set)) {
-            throw new \InvalidArgumentException('non-nullable github_token_set cannot be null');
-        }
-        $this->container['github_token_set'] = $github_token_set;
-
-        return $this;
-    }
 
     /**
      * Gets github_app_configured
