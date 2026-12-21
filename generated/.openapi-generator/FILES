@@ -41,6 +41,8 @@ src/Model/AutoMergedPullRequest.php
 src/Model/AutoUpdate.php
 src/Model/AutoUpdateFailure.php
 src/Model/AutoUpdateUnavailable.php
+src/Model/BlockedBy.php
+src/Model/Blocker.php
 src/Model/BotRequest.php
 src/Model/BranchDeletion.php
 src/Model/CIStatus.php
