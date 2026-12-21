@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * SettingsRequest Class Doc Comment
  *
  * @category Class
- * @description Changes the signed-in user&#39;s saved GitHub/Forgejo configuration. A property left out keeps what is saved, and an empty value clears it, except a blank &#x60;githubToken&#x60;, which keeps the saved token. &#x60;githubToken&#x60; only posts comments for a GitHub App connection. The forges are connected with OAuth and the GitHub App, not through this request. Theme isn&#39;t settable here at all — see PUT /api/v1/settings/theme.
+ * @description Changes the signed-in user&#39;s saved GitHub/Forgejo configuration. A property left out keeps what is saved, and an empty value clears it. The forges are connected with OAuth and the GitHub App, not through this request. Theme isn&#39;t settable here at all — see PUT /api/v1/settings/theme.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -58,7 +58,6 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
-        'github_token' => 'string',
         'forgejo_url' => 'string',
         'renovate_rebase_label' => 'string',
         'renovate_authors' => 'string[]',
@@ -76,7 +75,6 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'github_token' => null,
         'forgejo_url' => null,
         'renovate_rebase_label' => null,
         'renovate_authors' => null,
@@ -92,7 +90,6 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'github_token' => true,
         'forgejo_url' => true,
         'renovate_rebase_label' => true,
         'renovate_authors' => true,
@@ -188,7 +185,6 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'github_token' => 'githubToken',
         'forgejo_url' => 'forgejoUrl',
         'renovate_rebase_label' => 'renovateRebaseLabel',
         'renovate_authors' => 'renovateAuthors',
@@ -204,7 +200,6 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'github_token' => 'setGithubToken',
         'forgejo_url' => 'setForgejoUrl',
         'renovate_rebase_label' => 'setRenovateRebaseLabel',
         'renovate_authors' => 'setRenovateAuthors',
@@ -220,7 +215,6 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'github_token' => 'getGithubToken',
         'forgejo_url' => 'getForgejoUrl',
         'renovate_rebase_label' => 'getRenovateRebaseLabel',
         'renovate_authors' => 'getRenovateAuthors',
@@ -287,7 +281,6 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('github_token', $data ?? [], null);
         $this->setIfExists('forgejo_url', $data ?? [], null);
         $this->setIfExists('renovate_rebase_label', $data ?? [], null);
         $this->setIfExists('renovate_authors', $data ?? [], null);
@@ -323,10 +316,6 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     public function listInvalidProperties()
     {
         $invalidProperties = [];
-
-        if (!is_null($this->container['github_token']) && (mb_strlen($this->container['github_token']) > 512)) {
-            $invalidProperties[] = "invalid value for 'github_token', the character length must be smaller than or equal to 512.";
-        }
 
         if (!is_null($this->container['forgejo_url']) && (mb_strlen($this->container['forgejo_url']) > 2048)) {
             $invalidProperties[] = "invalid value for 'forgejo_url', the character length must be smaller than or equal to 2048.";
@@ -366,44 +355,6 @@ class SettingsRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets github_token
-     *
-     * @return string|null
-     */
-    public function getGithubToken()
-    {
-        return $this->container['github_token'];
-    }
-
-    /**
-     * Sets github_token
-     *
-     * @param string|null $github_token github_token
-     *
-     * @return self
-     */
-    public function setGithubToken($github_token)
-    {
-        if (is_null($github_token)) {
-            array_push($this->openAPINullablesSetToNull, 'github_token');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('github_token', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        if (!is_null($github_token) && (mb_strlen($github_token) > 512)) {
-            throw new \InvalidArgumentException('invalid length for $github_token when calling SettingsRequest., must be smaller than or equal to 512.');
-        }
-
-        $this->container['github_token'] = $github_token;
-
-        return $this;
-    }
 
     /**
      * Gets forgejo_url

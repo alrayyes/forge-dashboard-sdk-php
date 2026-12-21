@@ -917,7 +917,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets blocks
      *
-     * @param \ForgeDashboard\Generated\Model\ForgeHealthBlocksInner[]|null $blocks What this forge's credential can't do, whether or not a pull request is on the board. `dependabot_unavailable` is listed when a \"@dependabot\" comment sent through the credential would be refused (a GitHub App with no saved token and no usable linked account), with the same `message` as the block on a Dependabot pull request's `bot_rebase` and `bot_recreate`. Each host carries its own, and it reflects the credential, not whether the forge answered. Omitted when there is none.
+     * @param \ForgeDashboard\Generated\Model\ForgeHealthBlocksInner[]|null $blocks What this forge's credential can't do, whether or not a pull request is on the board. `dependabot_unavailable` is listed when a \"@dependabot\" comment sent through the credential would be refused (a GitHub App with no usable linked account), with the same `message` as the block on a Dependabot pull request's `bot_rebase` and `bot_recreate`. Each host carries its own, and it reflects the credential, not whether the forge answered. Omitted when there is none.
      *
      * @return self
      */

@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * SettingsResponse Class Doc Comment
  *
  * @category Class
- * @description The signed-in user&#39;s own GitHub/Forgejo configuration. Never includes a forge token&#39;s value — only whether one is currently saved, so the UI can show a \&quot;Configured\&quot; badge without the secret ever reaching the browser. The webhook token and secret stay on the server too: the receivers read them from the store, and the browser never needs them.
+ * @description The signed-in user&#39;s own GitHub/Forgejo configuration. Never includes a forge token&#39;s value. The webhook token and secret stay on the server: the receivers read them from the store, and the browser never needs them.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -58,7 +58,6 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
-        'github_token_set' => 'bool',
         'github_app_installed' => 'bool',
         'github_app_configured' => 'bool',
         'forgejo_url' => 'string',
@@ -92,7 +91,6 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'github_token_set' => null,
         'github_app_installed' => null,
         'github_app_configured' => null,
         'forgejo_url' => null,
@@ -124,7 +122,6 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'github_token_set' => false,
         'github_app_installed' => false,
         'github_app_configured' => false,
         'forgejo_url' => false,
@@ -236,7 +233,6 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'github_token_set' => 'githubTokenSet',
         'github_app_installed' => 'githubAppInstalled',
         'github_app_configured' => 'githubAppConfigured',
         'forgejo_url' => 'forgejoUrl',
@@ -268,7 +264,6 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'github_token_set' => 'setGithubTokenSet',
         'github_app_installed' => 'setGithubAppInstalled',
         'github_app_configured' => 'setGithubAppConfigured',
         'forgejo_url' => 'setForgejoUrl',
@@ -300,7 +295,6 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'github_token_set' => 'getGithubTokenSet',
         'github_app_installed' => 'getGithubAppInstalled',
         'github_app_configured' => 'getGithubAppConfigured',
         'forgejo_url' => 'getForgejoUrl',
@@ -400,7 +394,6 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('github_token_set', $data ?? [], null);
         $this->setIfExists('github_app_installed', $data ?? [], null);
         $this->setIfExists('github_app_configured', $data ?? [], null);
         $this->setIfExists('forgejo_url', $data ?? [], null);
@@ -453,9 +446,6 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['github_token_set'] === null) {
-            $invalidProperties[] = "'github_token_set' can't be null";
-        }
         if ($this->container['github_app_installed'] === null) {
             $invalidProperties[] = "'github_app_installed' can't be null";
         }
@@ -531,33 +521,6 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets github_token_set
-     *
-     * @return bool
-     */
-    public function getGithubTokenSet()
-    {
-        return $this->container['github_token_set'];
-    }
-
-    /**
-     * Sets github_token_set
-     *
-     * @param bool $github_token_set Whether a GitHub token is currently saved. It only posts comments for a GitHub App connection.
-     *
-     * @return self
-     */
-    public function setGithubTokenSet($github_token_set)
-    {
-        if (is_null($github_token_set)) {
-            throw new \InvalidArgumentException('non-nullable github_token_set cannot be null');
-        }
-        $this->container['github_token_set'] = $github_token_set;
-
-        return $this;
-    }
 
     /**
      * Gets github_app_installed
