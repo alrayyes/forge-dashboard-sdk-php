@@ -201,6 +201,8 @@ Class | Method | HTTP request | Description
 - [AutoUpdate](docs/Model/AutoUpdate.md)
 - [AutoUpdateFailure](docs/Model/AutoUpdateFailure.md)
 - [AutoUpdateUnavailable](docs/Model/AutoUpdateUnavailable.md)
+- [BlockedBy](docs/Model/BlockedBy.md)
+- [Blocker](docs/Model/Blocker.md)
 - [BotRequest](docs/Model/BotRequest.md)
 - [BranchDeletion](docs/Model/BranchDeletion.md)
 - [CIStatus](docs/Model/CIStatus.md)

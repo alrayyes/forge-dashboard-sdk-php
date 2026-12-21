@@ -76,6 +76,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => '\ForgeDashboard\Generated\Model\Milestone',
         'due_on' => '\DateTime',
         'sub_issues' => '\ForgeDashboard\Generated\Model\SubIssueProgress',
+        'blocked_by' => '\ForgeDashboard\Generated\Model\BlockedBy',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime'
     ];
@@ -107,6 +108,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => null,
         'due_on' => 'date',
         'sub_issues' => null,
+        'blocked_by' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time'
     ];
@@ -136,6 +138,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => true,
         'due_on' => false,
         'sub_issues' => false,
+        'blocked_by' => false,
         'created_at' => false,
         'updated_at' => false
     ];
@@ -245,6 +248,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => 'milestone',
         'due_on' => 'dueOn',
         'sub_issues' => 'subIssues',
+        'blocked_by' => 'blockedBy',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt'
     ];
@@ -274,6 +278,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => 'setMilestone',
         'due_on' => 'setDueOn',
         'sub_issues' => 'setSubIssues',
+        'blocked_by' => 'setBlockedBy',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt'
     ];
@@ -303,6 +308,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'milestone' => 'getMilestone',
         'due_on' => 'getDueOn',
         'sub_issues' => 'getSubIssues',
+        'blocked_by' => 'getBlockedBy',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt'
     ];
@@ -383,6 +389,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('milestone', $data ?? [], null);
         $this->setIfExists('due_on', $data ?? [], null);
         $this->setIfExists('sub_issues', $data ?? [], null);
+        $this->setIfExists('blocked_by', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
@@ -993,6 +1000,33 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable sub_issues cannot be null');
         }
         $this->container['sub_issues'] = $sub_issues;
+
+        return $this;
+    }
+
+    /**
+     * Gets blocked_by
+     *
+     * @return \ForgeDashboard\Generated\Model\BlockedBy|null
+     */
+    public function getBlockedBy()
+    {
+        return $this->container['blocked_by'];
+    }
+
+    /**
+     * Sets blocked_by
+     *
+     * @param \ForgeDashboard\Generated\Model\BlockedBy|null $blocked_by blocked_by
+     *
+     * @return self
+     */
+    public function setBlockedBy($blocked_by)
+    {
+        if (is_null($blocked_by)) {
+            throw new \InvalidArgumentException('non-nullable blocked_by cannot be null');
+        }
+        $this->container['blocked_by'] = $blocked_by;
 
         return $this;
     }
