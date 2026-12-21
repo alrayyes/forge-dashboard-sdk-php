@@ -261,6 +261,8 @@ Class | Method | HTTP request | Description
 - [LinkedPullRequest](docs/Model/LinkedPullRequest.md)
 - [MainBranch](docs/Model/MainBranch.md)
 - [MainBranchCommit](docs/Model/MainBranchCommit.md)
+- [MainBranchDeployment](docs/Model/MainBranchDeployment.md)
+- [MainBranchDeploymentLive](docs/Model/MainBranchDeploymentLive.md)
 - [MainBranchRelease](docs/Model/MainBranchRelease.md)
 - [MainBranchRerunRequest](docs/Model/MainBranchRerunRequest.md)
 - [MainBranchRun](docs/Model/MainBranchRun.md)

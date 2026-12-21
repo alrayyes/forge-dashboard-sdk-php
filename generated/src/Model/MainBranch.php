@@ -73,6 +73,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => '\ForgeDashboard\Generated\Model\MainBranchRun[]',
         'latest_release' => '\ForgeDashboard\Generated\Model\MainBranchRelease',
         'unreleased' => '\ForgeDashboard\Generated\Model\MainBranchUnreleased',
+        'deployments' => '\ForgeDashboard\Generated\Model\MainBranchDeployment[]',
         'stale_since' => '\DateTime',
         'advisories' => '\ForgeDashboard\Generated\Model\Advisories',
         'rechecking' => 'bool',
@@ -104,6 +105,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => null,
         'latest_release' => null,
         'unreleased' => null,
+        'deployments' => null,
         'stale_since' => 'date-time',
         'advisories' => null,
         'rechecking' => null,
@@ -133,6 +135,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => false,
         'latest_release' => true,
         'unreleased' => false,
+        'deployments' => false,
         'stale_since' => true,
         'advisories' => false,
         'rechecking' => false,
@@ -242,6 +245,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => 'runs',
         'latest_release' => 'latestRelease',
         'unreleased' => 'unreleased',
+        'deployments' => 'deployments',
         'stale_since' => 'staleSince',
         'advisories' => 'advisories',
         'rechecking' => 'rechecking',
@@ -271,6 +275,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => 'setRuns',
         'latest_release' => 'setLatestRelease',
         'unreleased' => 'setUnreleased',
+        'deployments' => 'setDeployments',
         'stale_since' => 'setStaleSince',
         'advisories' => 'setAdvisories',
         'rechecking' => 'setRechecking',
@@ -300,6 +305,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => 'getRuns',
         'latest_release' => 'getLatestRelease',
         'unreleased' => 'getUnreleased',
+        'deployments' => 'getDeployments',
         'stale_since' => 'getStaleSince',
         'advisories' => 'getAdvisories',
         'rechecking' => 'getRechecking',
@@ -397,6 +403,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('runs', $data ?? [], null);
         $this->setIfExists('latest_release', $data ?? [], null);
         $this->setIfExists('unreleased', $data ?? [], null);
+        $this->setIfExists('deployments', $data ?? [], null);
         $this->setIfExists('stale_since', $data ?? [], null);
         $this->setIfExists('advisories', $data ?? [], null);
         $this->setIfExists('rechecking', $data ?? [], null);
@@ -940,6 +947,33 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable unreleased cannot be null');
         }
         $this->container['unreleased'] = $unreleased;
+
+        return $this;
+    }
+
+    /**
+     * Gets deployments
+     *
+     * @return \ForgeDashboard\Generated\Model\MainBranchDeployment[]|null
+     */
+    public function getDeployments()
+    {
+        return $this->container['deployments'];
+    }
+
+    /**
+     * Sets deployments
+     *
+     * @param \ForgeDashboard\Generated\Model\MainBranchDeployment[]|null $deployments Where the repository is deployed, one entry per environment, failed ones first. Absent when there are none, when the read was refused and for a Forgejo row. Kept with the row, so reading it costs no forge request.
+     *
+     * @return self
+     */
+    public function setDeployments($deployments)
+    {
+        if (is_null($deployments)) {
+            throw new \InvalidArgumentException('non-nullable deployments cannot be null');
+        }
+        $this->container['deployments'] = $deployments;
 
         return $this;
     }

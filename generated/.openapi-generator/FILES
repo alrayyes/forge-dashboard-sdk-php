@@ -101,6 +101,8 @@ src/Model/Label.php
 src/Model/LinkedPullRequest.php
 src/Model/MainBranch.php
 src/Model/MainBranchCommit.php
+src/Model/MainBranchDeployment.php
+src/Model/MainBranchDeploymentLive.php
 src/Model/MainBranchRelease.php
 src/Model/MainBranchRerunRequest.php
 src/Model/MainBranchRun.php
