@@ -71,6 +71,10 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_is_me' => 'bool',
         'first_contribution' => 'bool',
         'labels' => '\ForgeDashboard\Generated\Model\Label[]',
+        'comment_count' => 'int',
+        'last_comment_by' => 'string',
+        'last_comment_at' => '\DateTime',
+        'last_comment_is_me' => 'bool',
         'milestone' => '\ForgeDashboard\Generated\Model\Milestone',
         'due_on' => '\DateTime',
         'sub_issues' => '\ForgeDashboard\Generated\Model\SubIssueProgress',
@@ -104,6 +108,10 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_is_me' => null,
         'first_contribution' => null,
         'labels' => null,
+        'comment_count' => null,
+        'last_comment_by' => null,
+        'last_comment_at' => 'date-time',
+        'last_comment_is_me' => null,
         'milestone' => null,
         'due_on' => 'date',
         'sub_issues' => null,
@@ -135,6 +143,10 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_is_me' => false,
         'first_contribution' => false,
         'labels' => false,
+        'comment_count' => false,
+        'last_comment_by' => false,
+        'last_comment_at' => false,
+        'last_comment_is_me' => false,
         'milestone' => true,
         'due_on' => false,
         'sub_issues' => false,
@@ -246,6 +258,10 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_is_me' => 'authorIsMe',
         'first_contribution' => 'firstContribution',
         'labels' => 'labels',
+        'comment_count' => 'commentCount',
+        'last_comment_by' => 'lastCommentBy',
+        'last_comment_at' => 'lastCommentAt',
+        'last_comment_is_me' => 'lastCommentIsMe',
         'milestone' => 'milestone',
         'due_on' => 'dueOn',
         'sub_issues' => 'subIssues',
@@ -277,6 +293,10 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_is_me' => 'setAuthorIsMe',
         'first_contribution' => 'setFirstContribution',
         'labels' => 'setLabels',
+        'comment_count' => 'setCommentCount',
+        'last_comment_by' => 'setLastCommentBy',
+        'last_comment_at' => 'setLastCommentAt',
+        'last_comment_is_me' => 'setLastCommentIsMe',
         'milestone' => 'setMilestone',
         'due_on' => 'setDueOn',
         'sub_issues' => 'setSubIssues',
@@ -308,6 +328,10 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'author_is_me' => 'getAuthorIsMe',
         'first_contribution' => 'getFirstContribution',
         'labels' => 'getLabels',
+        'comment_count' => 'getCommentCount',
+        'last_comment_by' => 'getLastCommentBy',
+        'last_comment_at' => 'getLastCommentAt',
+        'last_comment_is_me' => 'getLastCommentIsMe',
         'milestone' => 'getMilestone',
         'due_on' => 'getDueOn',
         'sub_issues' => 'getSubIssues',
@@ -405,6 +429,10 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('author_is_me', $data ?? [], null);
         $this->setIfExists('first_contribution', $data ?? [], null);
         $this->setIfExists('labels', $data ?? [], null);
+        $this->setIfExists('comment_count', $data ?? [], null);
+        $this->setIfExists('last_comment_by', $data ?? [], null);
+        $this->setIfExists('last_comment_at', $data ?? [], null);
+        $this->setIfExists('last_comment_is_me', $data ?? [], null);
         $this->setIfExists('milestone', $data ?? [], null);
         $this->setIfExists('due_on', $data ?? [], null);
         $this->setIfExists('sub_issues', $data ?? [], null);
@@ -474,6 +502,10 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['labels'] === null) {
             $invalidProperties[] = "'labels' can't be null";
         }
+        if (!is_null($this->container['comment_count']) && ($this->container['comment_count'] < 0)) {
+            $invalidProperties[] = "invalid value for 'comment_count', must be bigger than or equal to 0.";
+        }
+
         if ($this->container['milestone'] === null && !$this->isNullableSetToNull('milestone')) {
             $invalidProperties[] = "'milestone' is required";
         }
@@ -866,6 +898,118 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable labels cannot be null');
         }
         $this->container['labels'] = $labels;
+
+        return $this;
+    }
+
+    /**
+     * Gets comment_count
+     *
+     * @return int|null
+     */
+    public function getCommentCount()
+    {
+        return $this->container['comment_count'];
+    }
+
+    /**
+     * Sets comment_count
+     *
+     * @param int|null $comment_count How many comments the issue has. Absent where the forge doesn't say (Forgejo today), so a client must not read it as zero.
+     *
+     * @return self
+     */
+    public function setCommentCount($comment_count)
+    {
+        if (is_null($comment_count)) {
+            throw new \InvalidArgumentException('non-nullable comment_count cannot be null');
+        }
+        if (($comment_count < 0)) {
+            throw new \InvalidArgumentException('invalid value for $comment_count when calling MilestoneIssue., must be bigger than or equal to 0.');
+        }
+
+        $this->container['comment_count'] = $comment_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_comment_by
+     *
+     * @return string|null
+     */
+    public function getLastCommentBy()
+    {
+        return $this->container['last_comment_by'];
+    }
+
+    /**
+     * Sets last_comment_by
+     *
+     * @param string|null $last_comment_by The login of whoever wrote the issue's newest comment. Absent when it has no comment, when the commenter's account is deleted, and on Forgejo, which doesn't send it yet.
+     *
+     * @return self
+     */
+    public function setLastCommentBy($last_comment_by)
+    {
+        if (is_null($last_comment_by)) {
+            throw new \InvalidArgumentException('non-nullable last_comment_by cannot be null');
+        }
+        $this->container['last_comment_by'] = $last_comment_by;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_comment_at
+     *
+     * @return \DateTime|null
+     */
+    public function getLastCommentAt()
+    {
+        return $this->container['last_comment_at'];
+    }
+
+    /**
+     * Sets last_comment_at
+     *
+     * @param \DateTime|null $last_comment_at When the newest comment on the issue was written (RFC 3339). Absent when it has no comment, and on Forgejo, which doesn't send it yet.
+     *
+     * @return self
+     */
+    public function setLastCommentAt($last_comment_at)
+    {
+        if (is_null($last_comment_at)) {
+            throw new \InvalidArgumentException('non-nullable last_comment_at cannot be null');
+        }
+        $this->container['last_comment_at'] = $last_comment_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_comment_is_me
+     *
+     * @return bool|null
+     */
+    public function getLastCommentIsMe()
+    {
+        return $this->container['last_comment_is_me'];
+    }
+
+    /**
+     * Sets last_comment_is_me
+     *
+     * @param bool|null $last_comment_is_me Whether the signed-in user wrote the newest comment, compared like authorIsMe. Absent when there is no comment or neither login is known, so a client must not read it as false.
+     *
+     * @return self
+     */
+    public function setLastCommentIsMe($last_comment_is_me)
+    {
+        if (is_null($last_comment_is_me)) {
+            throw new \InvalidArgumentException('non-nullable last_comment_is_me cannot be null');
+        }
+        $this->container['last_comment_is_me'] = $last_comment_is_me;
 
         return $this;
     }
