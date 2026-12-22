@@ -101,6 +101,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'review_comments' => 'int',
         'conversation_comments' => 'int',
         'last_comment_at' => '\DateTime',
+        'last_comment_by' => 'string',
+        'last_comment_is_me' => 'bool',
+        'comment_count' => 'int',
         'closes_issues' => '\ForgeDashboard\Generated\Model\ClosingIssue[]',
         'refs_issues' => '\ForgeDashboard\Generated\Model\MentionedIssue[]',
         'mentions_issues' => '\ForgeDashboard\Generated\Model\MentionedIssue[]',
@@ -183,6 +186,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'review_comments' => null,
         'conversation_comments' => null,
         'last_comment_at' => 'date-time',
+        'last_comment_by' => null,
+        'last_comment_is_me' => null,
+        'comment_count' => null,
         'closes_issues' => null,
         'refs_issues' => null,
         'mentions_issues' => null,
@@ -263,6 +269,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'review_comments' => false,
         'conversation_comments' => false,
         'last_comment_at' => false,
+        'last_comment_by' => false,
+        'last_comment_is_me' => false,
+        'comment_count' => false,
         'closes_issues' => false,
         'refs_issues' => false,
         'mentions_issues' => false,
@@ -423,6 +432,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'review_comments' => 'reviewComments',
         'conversation_comments' => 'conversationComments',
         'last_comment_at' => 'lastCommentAt',
+        'last_comment_by' => 'lastCommentBy',
+        'last_comment_is_me' => 'lastCommentIsMe',
+        'comment_count' => 'commentCount',
         'closes_issues' => 'closesIssues',
         'refs_issues' => 'refsIssues',
         'mentions_issues' => 'mentionsIssues',
@@ -503,6 +515,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'review_comments' => 'setReviewComments',
         'conversation_comments' => 'setConversationComments',
         'last_comment_at' => 'setLastCommentAt',
+        'last_comment_by' => 'setLastCommentBy',
+        'last_comment_is_me' => 'setLastCommentIsMe',
+        'comment_count' => 'setCommentCount',
         'closes_issues' => 'setClosesIssues',
         'refs_issues' => 'setRefsIssues',
         'mentions_issues' => 'setMentionsIssues',
@@ -583,6 +598,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'review_comments' => 'getReviewComments',
         'conversation_comments' => 'getConversationComments',
         'last_comment_at' => 'getLastCommentAt',
+        'last_comment_by' => 'getLastCommentBy',
+        'last_comment_is_me' => 'getLastCommentIsMe',
+        'comment_count' => 'getCommentCount',
         'closes_issues' => 'getClosesIssues',
         'refs_issues' => 'getRefsIssues',
         'mentions_issues' => 'getMentionsIssues',
@@ -752,6 +770,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('review_comments', $data ?? [], null);
         $this->setIfExists('conversation_comments', $data ?? [], null);
         $this->setIfExists('last_comment_at', $data ?? [], null);
+        $this->setIfExists('last_comment_by', $data ?? [], null);
+        $this->setIfExists('last_comment_is_me', $data ?? [], null);
+        $this->setIfExists('comment_count', $data ?? [], null);
         $this->setIfExists('closes_issues', $data ?? [], null);
         $this->setIfExists('refs_issues', $data ?? [], null);
         $this->setIfExists('mentions_issues', $data ?? [], null);
@@ -917,6 +938,10 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if (($this->container['conversation_comments'] < 0)) {
             $invalidProperties[] = "invalid value for 'conversation_comments', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['comment_count']) && ($this->container['comment_count'] < 0)) {
+            $invalidProperties[] = "invalid value for 'comment_count', must be bigger than or equal to 0.";
         }
 
         if ($this->container['closes_issues'] === null) {
@@ -2244,6 +2269,91 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable last_comment_at cannot be null');
         }
         $this->container['last_comment_at'] = $last_comment_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_comment_by
+     *
+     * @return string|null
+     */
+    public function getLastCommentBy()
+    {
+        return $this->container['last_comment_by'];
+    }
+
+    /**
+     * Sets last_comment_by
+     *
+     * @param string|null $last_comment_by The login of whoever wrote the newest comment, the one `lastCommentAt` dates. Absent when there is no comment, when the commenter's account is deleted, and on Forgejo, which doesn't send it yet.
+     *
+     * @return self
+     */
+    public function setLastCommentBy($last_comment_by)
+    {
+        if (is_null($last_comment_by)) {
+            throw new \InvalidArgumentException('non-nullable last_comment_by cannot be null');
+        }
+        $this->container['last_comment_by'] = $last_comment_by;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_comment_is_me
+     *
+     * @return bool|null
+     */
+    public function getLastCommentIsMe()
+    {
+        return $this->container['last_comment_is_me'];
+    }
+
+    /**
+     * Sets last_comment_is_me
+     *
+     * @param bool|null $last_comment_is_me Whether the signed-in user wrote the newest comment, compared like authorIsMe. Absent when there is no comment or neither login is known, so a client must not read it as false.
+     *
+     * @return self
+     */
+    public function setLastCommentIsMe($last_comment_is_me)
+    {
+        if (is_null($last_comment_is_me)) {
+            throw new \InvalidArgumentException('non-nullable last_comment_is_me cannot be null');
+        }
+        $this->container['last_comment_is_me'] = $last_comment_is_me;
+
+        return $this;
+    }
+
+    /**
+     * Gets comment_count
+     *
+     * @return int|null
+     */
+    public function getCommentCount()
+    {
+        return $this->container['comment_count'];
+    }
+
+    /**
+     * Sets comment_count
+     *
+     * @param int|null $comment_count How many comments the pull request has, conversation and review together (the review ones from the first 30 threads). Absent where the forge doesn't say who wrote the newest one (Forgejo today), so a client must not read it as zero.
+     *
+     * @return self
+     */
+    public function setCommentCount($comment_count)
+    {
+        if (is_null($comment_count)) {
+            throw new \InvalidArgumentException('non-nullable comment_count cannot be null');
+        }
+        if (($comment_count < 0)) {
+            throw new \InvalidArgumentException('invalid value for $comment_count when calling PullRequest., must be bigger than or equal to 0.');
+        }
+
+        $this->container['comment_count'] = $comment_count;
 
         return $this;
     }
