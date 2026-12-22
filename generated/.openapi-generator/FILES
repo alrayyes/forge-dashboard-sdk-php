@@ -95,6 +95,7 @@ src/Model/IssueActionRequest.php
 src/Model/IssueCloseRequest.php
 src/Model/IssueCommentRequest.php
 src/Model/IssueDetails.php
+src/Model/IssueLink.php
 src/Model/IssuePullRequest.php
 src/Model/IssueRelation.php
 src/Model/IssueState.php
