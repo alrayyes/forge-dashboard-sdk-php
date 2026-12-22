@@ -102,6 +102,7 @@ src/Model/IssueState.php
 src/Model/ItemReference.php
 src/Model/Label.php
 src/Model/LinkedPullRequest.php
+src/Model/ListedMilestone.php
 src/Model/MainBranch.php
 src/Model/MainBranchCommit.php
 src/Model/MainBranchDeployment.php
@@ -121,11 +122,13 @@ src/Model/MergeStackJob.php
 src/Model/MergeStackJobRequest.php
 src/Model/MergeStatus.php
 src/Model/Milestone.php
+src/Model/MilestoneForge.php
 src/Model/MilestoneIssue.php
 src/Model/MilestoneIssueClosedBy.php
 src/Model/MilestoneIssueLink.php
 src/Model/MilestoneIssues.php
 src/Model/MilestoneIssuesMilestone.php
+src/Model/MilestoneList.php
 src/Model/ModelInterface.php
 src/Model/NavCounts.php
 src/Model/NavIssueCount.php
