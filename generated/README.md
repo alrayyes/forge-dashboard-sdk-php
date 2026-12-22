@@ -120,6 +120,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**getForgeApiStats**](docs/Api/DashboardApi.md#getforgeapistats) | **GET** /api/v1/stats/forge-api | How many forge API calls the dashboard has spent, and on what
 *DashboardApi* | [**getIssueDetails**](docs/Api/DashboardApi.md#getissuedetails) | **GET** /api/v1/issues/details | Read an issue&#39;s description, comments and reactions, on demand
 *DashboardApi* | [**getMainBranches**](docs/Api/DashboardApi.md#getmainbranches) | **GET** /api/v1/main-branches | The CI status of every tracked repository&#39;s default branch
+*DashboardApi* | [**getMemoryStats**](docs/Api/DashboardApi.md#getmemorystats) | **GET** /api/v1/stats/memory | What the server holds in memory
 *DashboardApi* | [**getMilestoneIssues**](docs/Api/DashboardApi.md#getmilestoneissues) | **GET** /api/v1/milestones/{forge}/{owner}/{repo}/{number}/issues | Read one milestone&#39;s issues, open and closed, on demand
 *DashboardApi* | [**getReferenceStates**](docs/Api/DashboardApi.md#getreferencestates) | **POST** /api/v1/references/states | Read what the dashboard already knows of the state of many issues and pull requests
 *DashboardApi* | [**getReleaseDetails**](docs/Api/DashboardApi.md#getreleasedetails) | **GET** /api/v1/releases/details | Read a published release&#39;s title and notes, on demand
@@ -272,6 +273,9 @@ Class | Method | HTTP request | Description
 - [MainBranchStatus](docs/Model/MainBranchStatus.md)
 - [MainBranchUnreleased](docs/Model/MainBranchUnreleased.md)
 - [MainBranches](docs/Model/MainBranches.md)
+- [MemoryOwner](docs/Model/MemoryOwner.md)
+- [MemoryRuntime](docs/Model/MemoryRuntime.md)
+- [MemoryStats](docs/Model/MemoryStats.md)
 - [MentionedIssue](docs/Model/MentionedIssue.md)
 - [MergeFacts](docs/Model/MergeFacts.md)
 - [MergeStackJob](docs/Model/MergeStackJob.md)
