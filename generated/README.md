@@ -255,6 +255,7 @@ Class | Method | HTTP request | Description
 - [IssueCloseRequest](docs/Model/IssueCloseRequest.md)
 - [IssueCommentRequest](docs/Model/IssueCommentRequest.md)
 - [IssueDetails](docs/Model/IssueDetails.md)
+- [IssueLink](docs/Model/IssueLink.md)
 - [IssuePullRequest](docs/Model/IssuePullRequest.md)
 - [IssueRelation](docs/Model/IssueRelation.md)
 - [IssueState](docs/Model/IssueState.md)

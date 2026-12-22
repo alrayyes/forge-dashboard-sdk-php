@@ -70,7 +70,10 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'comments' => '\ForgeDashboard\Generated\Model\DetailsComment[]',
         'comment_count' => 'int',
         'comments_truncated' => 'bool',
-        'references' => '\ForgeDashboard\Generated\Model\ItemReference[]'
+        'references' => '\ForgeDashboard\Generated\Model\ItemReference[]',
+        'sub_issue_progress' => '\ForgeDashboard\Generated\Model\SubIssueProgress',
+        'sub_issues' => '\ForgeDashboard\Generated\Model\IssueLink[]',
+        'blockers' => '\ForgeDashboard\Generated\Model\IssueLink[]'
     ];
 
     /**
@@ -93,7 +96,10 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'comments' => null,
         'comment_count' => null,
         'comments_truncated' => null,
-        'references' => null
+        'references' => null,
+        'sub_issue_progress' => null,
+        'sub_issues' => null,
+        'blockers' => null
     ];
 
     /**
@@ -114,7 +120,10 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'comments' => false,
         'comment_count' => false,
         'comments_truncated' => false,
-        'references' => false
+        'references' => false,
+        'sub_issue_progress' => false,
+        'sub_issues' => false,
+        'blockers' => false
     ];
 
     /**
@@ -215,7 +224,10 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'comments' => 'comments',
         'comment_count' => 'commentCount',
         'comments_truncated' => 'commentsTruncated',
-        'references' => 'references'
+        'references' => 'references',
+        'sub_issue_progress' => 'subIssueProgress',
+        'sub_issues' => 'subIssues',
+        'blockers' => 'blockers'
     ];
 
     /**
@@ -236,7 +248,10 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'comments' => 'setComments',
         'comment_count' => 'setCommentCount',
         'comments_truncated' => 'setCommentsTruncated',
-        'references' => 'setReferences'
+        'references' => 'setReferences',
+        'sub_issue_progress' => 'setSubIssueProgress',
+        'sub_issues' => 'setSubIssues',
+        'blockers' => 'setBlockers'
     ];
 
     /**
@@ -257,7 +272,10 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'comments' => 'getComments',
         'comment_count' => 'getCommentCount',
         'comments_truncated' => 'getCommentsTruncated',
-        'references' => 'getReferences'
+        'references' => 'getReferences',
+        'sub_issue_progress' => 'getSubIssueProgress',
+        'sub_issues' => 'getSubIssues',
+        'blockers' => 'getBlockers'
     ];
 
     /**
@@ -360,6 +378,9 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('comment_count', $data ?? [], null);
         $this->setIfExists('comments_truncated', $data ?? [], null);
         $this->setIfExists('references', $data ?? [], null);
+        $this->setIfExists('sub_issue_progress', $data ?? [], null);
+        $this->setIfExists('sub_issues', $data ?? [], null);
+        $this->setIfExists('blockers', $data ?? [], null);
     }
 
     /**
@@ -441,6 +462,14 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ((count($this->container['references']) > 70)) {
             $invalidProperties[] = "invalid value for 'references', number of items must be less than or equal to 70.";
+        }
+
+        if (!is_null($this->container['sub_issues']) && (count($this->container['sub_issues']) > 50)) {
+            $invalidProperties[] = "invalid value for 'sub_issues', number of items must be less than or equal to 50.";
+        }
+
+        if (!is_null($this->container['blockers']) && (count($this->container['blockers']) > 50)) {
+            $invalidProperties[] = "invalid value for 'blockers', number of items must be less than or equal to 50.";
         }
 
         return $invalidProperties;
@@ -835,6 +864,93 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('invalid value for $references when calling IssueDetails., number of items must be less than or equal to 70.');
         }
         $this->container['references'] = $references;
+
+        return $this;
+    }
+
+    /**
+     * Gets sub_issue_progress
+     *
+     * @return \ForgeDashboard\Generated\Model\SubIssueProgress|null
+     */
+    public function getSubIssueProgress()
+    {
+        return $this->container['sub_issue_progress'];
+    }
+
+    /**
+     * Sets sub_issue_progress
+     *
+     * @param \ForgeDashboard\Generated\Model\SubIssueProgress|null $sub_issue_progress sub_issue_progress
+     *
+     * @return self
+     */
+    public function setSubIssueProgress($sub_issue_progress)
+    {
+        if (is_null($sub_issue_progress)) {
+            throw new \InvalidArgumentException('non-nullable sub_issue_progress cannot be null');
+        }
+        $this->container['sub_issue_progress'] = $sub_issue_progress;
+
+        return $this;
+    }
+
+    /**
+     * Gets sub_issues
+     *
+     * @return \ForgeDashboard\Generated\Model\IssueLink[]|null
+     */
+    public function getSubIssues()
+    {
+        return $this->container['sub_issues'];
+    }
+
+    /**
+     * Sets sub_issues
+     *
+     * @param \ForgeDashboard\Generated\Model\IssueLink[]|null $sub_issues The issue's sub-issues, open and closed, at most the first 50. Left out for an issue with none, for a pull request, and on a forge without sub-issues (Forgejo). `subIssueProgress` counts all of them, so a client says when the list is shorter.
+     *
+     * @return self
+     */
+    public function setSubIssues($sub_issues)
+    {
+        if (is_null($sub_issues)) {
+            throw new \InvalidArgumentException('non-nullable sub_issues cannot be null');
+        }
+        if ((count($sub_issues) > 50)) {
+            throw new \InvalidArgumentException('invalid value for $sub_issues when calling IssueDetails., number of items must be less than or equal to 50.');
+        }
+        $this->container['sub_issues'] = $sub_issues;
+
+        return $this;
+    }
+
+    /**
+     * Gets blockers
+     *
+     * @return \ForgeDashboard\Generated\Model\IssueLink[]|null
+     */
+    public function getBlockers()
+    {
+        return $this->container['blockers'];
+    }
+
+    /**
+     * Sets blockers
+     *
+     * @param \ForgeDashboard\Generated\Model\IssueLink[]|null $blockers The open issues blocking this one, at most the first 50. A closed blocker blocks nothing and is left out. Left out when nothing open blocks the issue, for a pull request, and on a forge without issue dependencies (Forgejo, for now).
+     *
+     * @return self
+     */
+    public function setBlockers($blockers)
+    {
+        if (is_null($blockers)) {
+            throw new \InvalidArgumentException('non-nullable blockers cannot be null');
+        }
+        if ((count($blockers) > 50)) {
+            throw new \InvalidArgumentException('invalid value for $blockers when calling IssueDetails., number of items must be less than or equal to 50.');
+        }
+        $this->container['blockers'] = $blockers;
 
         return $this;
     }
