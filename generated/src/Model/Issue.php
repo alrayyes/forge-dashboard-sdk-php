@@ -961,7 +961,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets comment_count
      *
-     * @param int|null $comment_count How many comments the issue has. Absent where the forge doesn't say (Forgejo today), so a client must not read it as zero.
+     * @param int|null $comment_count How many comments the issue has. Absent where the forge doesn't say (on Forgejo, until its comments are read; see `lastCommentAt`), so a client must not read it as zero.
      *
      * @return self
      */
@@ -992,7 +992,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_comment_by
      *
-     * @param string|null $last_comment_by The login of whoever wrote the issue's newest comment. Absent when it has no comment, when the commenter's account is deleted, and on Forgejo, which doesn't send it yet.
+     * @param string|null $last_comment_by The login of whoever wrote the issue's newest comment. Absent when it has no comment, when the commenter's account is deleted, and on Forgejo while its comments are unread (see `lastCommentAt`).
      *
      * @return self
      */
@@ -1019,7 +1019,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_comment_at
      *
-     * @param \DateTime|null $last_comment_at When the newest comment on the issue was written (RFC 3339). Absent when it has no comment, and on Forgejo, which doesn't send it yet. It comes with the issue list, so it costs the forge no request per issue.
+     * @param \DateTime|null $last_comment_at When the newest comment on the issue was written (RFC 3339). Absent when it has no comment, and on Forgejo while its comments are unread (see `lastCommentAt`). On GitHub it comes with the issue list, so it costs no request per issue. On Forgejo it costs one read per issue, within the refresh's budget of 10 across a repository's pull requests and issues.
      *
      * @return self
      */

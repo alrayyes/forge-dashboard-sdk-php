@@ -2259,7 +2259,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_comment_at
      *
-     * @param \DateTime|null $last_comment_at When the newest comment on the pull request was written (RFC 3339), its creation time: an edit is not new activity. It covers conversation comments and review comments alike. Absent when there are no comments or the forge can't say. A client decides how to word it; the dashboard shows it, as \"last comment 2 hours ago\", in the comment pill's tip. On GitHub it comes from the pull request query, the newest conversation comment and the newest comment of each of the first 30 review threads, so it costs no request. Forgejo's pull request payload carries only a count, and a timestamp would take a request per pull request, so Forgejo leaves the field out. GitHub returns the oldest 30 review threads, so on a pull request with more than 30 a newer comment in a later thread is missed and the time can read older than the truth.
+     * @param \DateTime|null $last_comment_at When the newest comment on the pull request was written (RFC 3339), its creation time: an edit is not new activity. It covers conversation comments and review comments alike. Absent when there are no comments or the forge can't say. A client decides how to word it; the dashboard shows it, as \"last comment 2 hours ago\", in the comment pill's tip. On GitHub it comes from the pull request query, the newest conversation comment and the newest comment of each of the first 30 review threads, so it costs no request. Forgejo's pull request payload carries only a count, so the newest conversation comment is read from the forge: one request, at most 10 a refresh across a repository's pull requests and issues, kept until the item changes. A pull request with line comments, or a draft, leaves the field out, since Forgejo gives no time for line comments. GitHub returns the oldest 30 review threads, so on a pull request with more than 30 a newer comment in a later thread is missed and the time can read older than the truth.
      *
      * @return self
      */
@@ -2286,7 +2286,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_comment_by
      *
-     * @param string|null $last_comment_by The login of whoever wrote the newest comment, the one `lastCommentAt` dates. Absent when there is no comment, when the commenter's account is deleted, and on Forgejo, which doesn't send it yet.
+     * @param string|null $last_comment_by The login of whoever wrote the newest comment, the one `lastCommentAt` dates. Absent when there is no comment, when the commenter's account is deleted, and on Forgejo while its comments are unread (see `lastCommentAt`).
      *
      * @return self
      */
@@ -2340,7 +2340,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets comment_count
      *
-     * @param int|null $comment_count How many comments the pull request has, conversation and review together (the review ones from the first 30 threads). Absent where the forge doesn't say who wrote the newest one (Forgejo today), so a client must not read it as zero.
+     * @param int|null $comment_count How many comments the pull request has, conversation and review together (the review ones from the first 30 threads). Absent where the forge doesn't say who wrote the newest one (on Forgejo, a pull request with line comments or a draft), so a client must not read it as zero.
      *
      * @return self
      */
