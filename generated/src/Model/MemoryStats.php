@@ -60,7 +60,8 @@ class MemoryStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'generated_at' => '\DateTime',
         'runtime' => '\ForgeDashboard\Generated\Model\MemoryRuntime',
         'owners' => '\ForgeDashboard\Generated\Model\MemoryOwner[]',
-        'owners_bytes' => 'int'
+        'owners_bytes' => 'int',
+        'disk_caches' => '\ForgeDashboard\Generated\Model\DiskCache[]'
     ];
 
     /**
@@ -74,7 +75,8 @@ class MemoryStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'generated_at' => 'date-time',
         'runtime' => null,
         'owners' => null,
-        'owners_bytes' => 'int64'
+        'owners_bytes' => 'int64',
+        'disk_caches' => null
     ];
 
     /**
@@ -86,7 +88,8 @@ class MemoryStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'generated_at' => false,
         'runtime' => false,
         'owners' => false,
-        'owners_bytes' => false
+        'owners_bytes' => false,
+        'disk_caches' => false
     ];
 
     /**
@@ -178,7 +181,8 @@ class MemoryStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'generated_at' => 'generatedAt',
         'runtime' => 'runtime',
         'owners' => 'owners',
-        'owners_bytes' => 'ownersBytes'
+        'owners_bytes' => 'ownersBytes',
+        'disk_caches' => 'diskCaches'
     ];
 
     /**
@@ -190,7 +194,8 @@ class MemoryStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'generated_at' => 'setGeneratedAt',
         'runtime' => 'setRuntime',
         'owners' => 'setOwners',
-        'owners_bytes' => 'setOwnersBytes'
+        'owners_bytes' => 'setOwnersBytes',
+        'disk_caches' => 'setDiskCaches'
     ];
 
     /**
@@ -202,7 +207,8 @@ class MemoryStats implements ModelInterface, ArrayAccess, \JsonSerializable
         'generated_at' => 'getGeneratedAt',
         'runtime' => 'getRuntime',
         'owners' => 'getOwners',
-        'owners_bytes' => 'getOwnersBytes'
+        'owners_bytes' => 'getOwnersBytes',
+        'disk_caches' => 'getDiskCaches'
     ];
 
     /**
@@ -266,6 +272,7 @@ class MemoryStats implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('runtime', $data ?? [], null);
         $this->setIfExists('owners', $data ?? [], null);
         $this->setIfExists('owners_bytes', $data ?? [], null);
+        $this->setIfExists('disk_caches', $data ?? [], null);
     }
 
     /**
@@ -311,6 +318,9 @@ class MemoryStats implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "invalid value for 'owners_bytes', must be bigger than or equal to 0.";
         }
 
+        if ($this->container['disk_caches'] === null) {
+            $invalidProperties[] = "'disk_caches' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -434,6 +444,33 @@ class MemoryStats implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['owners_bytes'] = $owners_bytes;
+
+        return $this;
+    }
+
+    /**
+     * Gets disk_caches
+     *
+     * @return \ForgeDashboard\Generated\Model\DiskCache[]
+     */
+    public function getDiskCaches()
+    {
+        return $this->container['disk_caches'];
+    }
+
+    /**
+     * Sets disk_caches
+     *
+     * @param \ForgeDashboard\Generated\Model\DiskCache[] $disk_caches The caches kept on disk, such as the resized thumbnails. Their bytes are not memory and are not in `ownersBytes`. Empty when none is configured.
+     *
+     * @return self
+     */
+    public function setDiskCaches($disk_caches)
+    {
+        if (is_null($disk_caches)) {
+            throw new \InvalidArgumentException('non-nullable disk_caches cannot be null');
+        }
+        $this->container['disk_caches'] = $disk_caches;
 
         return $this;
     }

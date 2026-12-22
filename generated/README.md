@@ -224,6 +224,7 @@ Class | Method | HTTP request | Description
 - [DetailsComment](docs/Model/DetailsComment.md)
 - [DetailsStale](docs/Model/DetailsStale.md)
 - [DisconnectGitHub200Response](docs/Model/DisconnectGitHub200Response.md)
+- [DiskCache](docs/Model/DiskCache.md)
 - [Error](docs/Model/Error.md)
 - [FacetCountsInner](docs/Model/FacetCountsInner.md)
 - [FailedInstallation](docs/Model/FailedInstallation.md)

@@ -62,6 +62,7 @@ src/Model/DetailsBody.php
 src/Model/DetailsComment.php
 src/Model/DetailsStale.php
 src/Model/DisconnectGitHub200Response.php
+src/Model/DiskCache.php
 src/Model/Error.php
 src/Model/FacetCountsInner.php
 src/Model/FailedInstallation.php
