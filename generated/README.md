@@ -129,6 +129,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**ignoreRepo**](docs/Api/DashboardApi.md#ignorerepo) | **POST** /api/v1/repos/ignore | Hide one tracked repo&#39;s pull requests, issues, or both from the dashboard and Insights
 *DashboardApi* | [**listAdvisories**](docs/Api/DashboardApi.md#listadvisories) | **GET** /api/v1/main-branches/advisories | List a repository&#39;s open dependency advisories in full, on demand
 *DashboardApi* | [**listClosedIssues**](docs/Api/DashboardApi.md#listclosedissues) | **GET** /api/v1/issues/closed | List the issues closed in the last 90 days
+*DashboardApi* | [**listMilestones**](docs/Api/DashboardApi.md#listmilestones) | **GET** /api/v1/milestones | List the milestones of every repository, open and closed
 *DashboardApi* | [**listReleases**](docs/Api/DashboardApi.md#listreleases) | **GET** /api/v1/releases | List the published releases of every repository
 *DashboardApi* | [**listServerEvents**](docs/Api/DashboardApi.md#listserverevents) | **GET** /api/v1/server-events | What the server did, newest page first
 *DashboardApi* | [**refreshDashboard**](docs/Api/DashboardApi.md#refreshdashboard) | **POST** /api/v1/dashboard/refresh | Trigger an immediate refresh of the signed-in user&#39;s own dashboard
@@ -263,6 +264,7 @@ Class | Method | HTTP request | Description
 - [ItemReference](docs/Model/ItemReference.md)
 - [Label](docs/Model/Label.md)
 - [LinkedPullRequest](docs/Model/LinkedPullRequest.md)
+- [ListedMilestone](docs/Model/ListedMilestone.md)
 - [MainBranch](docs/Model/MainBranch.md)
 - [MainBranchCommit](docs/Model/MainBranchCommit.md)
 - [MainBranchDeployment](docs/Model/MainBranchDeployment.md)
@@ -282,11 +284,13 @@ Class | Method | HTTP request | Description
 - [MergeStackJobRequest](docs/Model/MergeStackJobRequest.md)
 - [MergeStatus](docs/Model/MergeStatus.md)
 - [Milestone](docs/Model/Milestone.md)
+- [MilestoneForge](docs/Model/MilestoneForge.md)
 - [MilestoneIssue](docs/Model/MilestoneIssue.md)
 - [MilestoneIssueClosedBy](docs/Model/MilestoneIssueClosedBy.md)
 - [MilestoneIssueLink](docs/Model/MilestoneIssueLink.md)
 - [MilestoneIssues](docs/Model/MilestoneIssues.md)
 - [MilestoneIssuesMilestone](docs/Model/MilestoneIssuesMilestone.md)
+- [MilestoneList](docs/Model/MilestoneList.md)
 - [NavCounts](docs/Model/NavCounts.md)
 - [NavIssueCount](docs/Model/NavIssueCount.md)
 - [NavPullRequestCount](docs/Model/NavPullRequestCount.md)
