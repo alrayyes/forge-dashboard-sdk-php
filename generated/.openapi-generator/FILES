@@ -112,6 +112,9 @@ src/Model/MainBranchRun.php
 src/Model/MainBranchStatus.php
 src/Model/MainBranchUnreleased.php
 src/Model/MainBranches.php
+src/Model/MemoryOwner.php
+src/Model/MemoryRuntime.php
+src/Model/MemoryStats.php
 src/Model/MentionedIssue.php
 src/Model/MergeFacts.php
 src/Model/MergeStackJob.php
