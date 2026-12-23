@@ -105,6 +105,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'last_comment_is_me' => 'bool',
         'comment_count' => 'int',
         'closes_issues' => '\ForgeDashboard\Generated\Model\ClosingIssue[]',
+        'shipped_in' => '\ForgeDashboard\Generated\Model\ShippedRelease[]',
         'refs_issues' => '\ForgeDashboard\Generated\Model\MentionedIssue[]',
         'mentions_issues' => '\ForgeDashboard\Generated\Model\MentionedIssue[]',
         'unresolved_threads' => 'int',
@@ -190,6 +191,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'last_comment_is_me' => null,
         'comment_count' => null,
         'closes_issues' => null,
+        'shipped_in' => null,
         'refs_issues' => null,
         'mentions_issues' => null,
         'unresolved_threads' => null,
@@ -273,6 +275,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'last_comment_is_me' => false,
         'comment_count' => false,
         'closes_issues' => false,
+        'shipped_in' => false,
         'refs_issues' => false,
         'mentions_issues' => false,
         'unresolved_threads' => true,
@@ -436,6 +439,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'last_comment_is_me' => 'lastCommentIsMe',
         'comment_count' => 'commentCount',
         'closes_issues' => 'closesIssues',
+        'shipped_in' => 'shippedIn',
         'refs_issues' => 'refsIssues',
         'mentions_issues' => 'mentionsIssues',
         'unresolved_threads' => 'unresolvedThreads',
@@ -519,6 +523,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'last_comment_is_me' => 'setLastCommentIsMe',
         'comment_count' => 'setCommentCount',
         'closes_issues' => 'setClosesIssues',
+        'shipped_in' => 'setShippedIn',
         'refs_issues' => 'setRefsIssues',
         'mentions_issues' => 'setMentionsIssues',
         'unresolved_threads' => 'setUnresolvedThreads',
@@ -602,6 +607,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'last_comment_is_me' => 'getLastCommentIsMe',
         'comment_count' => 'getCommentCount',
         'closes_issues' => 'getClosesIssues',
+        'shipped_in' => 'getShippedIn',
         'refs_issues' => 'getRefsIssues',
         'mentions_issues' => 'getMentionsIssues',
         'unresolved_threads' => 'getUnresolvedThreads',
@@ -774,6 +780,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('last_comment_is_me', $data ?? [], null);
         $this->setIfExists('comment_count', $data ?? [], null);
         $this->setIfExists('closes_issues', $data ?? [], null);
+        $this->setIfExists('shipped_in', $data ?? [], null);
         $this->setIfExists('refs_issues', $data ?? [], null);
         $this->setIfExists('mentions_issues', $data ?? [], null);
         $this->setIfExists('unresolved_threads', $data ?? [], null);
@@ -951,6 +958,9 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "invalid value for 'closes_issues', number of items must be less than or equal to 20.";
         }
 
+        if ($this->container['shipped_in'] === null) {
+            $invalidProperties[] = "'shipped_in' can't be null";
+        }
         if ($this->container['refs_issues'] === null) {
             $invalidProperties[] = "'refs_issues' can't be null";
         }
@@ -2384,6 +2394,33 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('invalid value for $closes_issues when calling PullRequest., number of items must be less than or equal to 20.');
         }
         $this->container['closes_issues'] = $closes_issues;
+
+        return $this;
+    }
+
+    /**
+     * Gets shipped_in
+     *
+     * @return \ForgeDashboard\Generated\Model\ShippedRelease[]
+     */
+    public function getShippedIn()
+    {
+        return $this->container['shipped_in'];
+    }
+
+    /**
+     * Sets shipped_in
+     *
+     * @param \ForgeDashboard\Generated\Model\ShippedRelease[] $shipped_in The releases whose notes name this pull request, oldest first, so the first is the one that shipped it and the rest are backports. Always present, and empty when no release names it yet. Read from the releases the server already holds, never from a forge read of its own.
+     *
+     * @return self
+     */
+    public function setShippedIn($shipped_in)
+    {
+        if (is_null($shipped_in)) {
+            throw new \InvalidArgumentException('non-nullable shipped_in cannot be null');
+        }
+        $this->container['shipped_in'] = $shipped_in;
 
         return $this;
     }

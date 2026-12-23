@@ -68,7 +68,8 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         'comments_truncated' => 'bool',
         'review_comment_count' => 'int',
         'review_comments_truncated' => 'bool',
-        'release_notes' => '\ForgeDashboard\Generated\Model\DetailsBody'
+        'release_notes' => '\ForgeDashboard\Generated\Model\DetailsBody',
+        'shipped_in' => '\ForgeDashboard\Generated\Model\ShippedRelease[]'
     ];
 
     /**
@@ -89,7 +90,8 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         'comments_truncated' => null,
         'review_comment_count' => null,
         'review_comments_truncated' => null,
-        'release_notes' => null
+        'release_notes' => null,
+        'shipped_in' => null
     ];
 
     /**
@@ -108,7 +110,8 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         'comments_truncated' => false,
         'review_comment_count' => false,
         'review_comments_truncated' => false,
-        'release_notes' => true
+        'release_notes' => true,
+        'shipped_in' => false
     ];
 
     /**
@@ -207,7 +210,8 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         'comments_truncated' => 'commentsTruncated',
         'review_comment_count' => 'reviewCommentCount',
         'review_comments_truncated' => 'reviewCommentsTruncated',
-        'release_notes' => 'releaseNotes'
+        'release_notes' => 'releaseNotes',
+        'shipped_in' => 'shippedIn'
     ];
 
     /**
@@ -226,7 +230,8 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         'comments_truncated' => 'setCommentsTruncated',
         'review_comment_count' => 'setReviewCommentCount',
         'review_comments_truncated' => 'setReviewCommentsTruncated',
-        'release_notes' => 'setReleaseNotes'
+        'release_notes' => 'setReleaseNotes',
+        'shipped_in' => 'setShippedIn'
     ];
 
     /**
@@ -245,7 +250,8 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         'comments_truncated' => 'getCommentsTruncated',
         'review_comment_count' => 'getReviewCommentCount',
         'review_comments_truncated' => 'getReviewCommentsTruncated',
-        'release_notes' => 'getReleaseNotes'
+        'release_notes' => 'getReleaseNotes',
+        'shipped_in' => 'getShippedIn'
     ];
 
     /**
@@ -316,6 +322,7 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('review_comment_count', $data ?? [], null);
         $this->setIfExists('review_comments_truncated', $data ?? [], null);
         $this->setIfExists('release_notes', $data ?? [], null);
+        $this->setIfExists('shipped_in', $data ?? [], null);
     }
 
     /**
@@ -377,6 +384,9 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
         }
         if ($this->container['release_notes'] === null && !$this->isNullableSetToNull('release_notes')) {
             $invalidProperties[] = "'release_notes' is required";
+        }
+        if ($this->container['shipped_in'] === null) {
+            $invalidProperties[] = "'shipped_in' can't be null";
         }
         return $invalidProperties;
     }
@@ -704,6 +714,33 @@ class PullRequestDetails implements ModelInterface, ArrayAccess, \JsonSerializab
             }
         }
         $this->container['release_notes'] = $release_notes;
+
+        return $this;
+    }
+
+    /**
+     * Gets shipped_in
+     *
+     * @return \ForgeDashboard\Generated\Model\ShippedRelease[]
+     */
+    public function getShippedIn()
+    {
+        return $this->container['shipped_in'];
+    }
+
+    /**
+     * Sets shipped_in
+     *
+     * @param \ForgeDashboard\Generated\Model\ShippedRelease[] $shipped_in The releases whose notes name this pull request, oldest first, so the first is the one that shipped it and the rest are backports. A reference is a `#NUMBER`, an `owner/repo#NUMBER` or a link to it on the same forge. Always present, and empty when no release names it yet. Read from the releases the server already holds, never from a forge read of its own.
+     *
+     * @return self
+     */
+    public function setShippedIn($shipped_in)
+    {
+        if (is_null($shipped_in)) {
+            throw new \InvalidArgumentException('non-nullable shipped_in cannot be null');
+        }
+        $this->container['shipped_in'] = $shipped_in;
 
         return $this;
     }
