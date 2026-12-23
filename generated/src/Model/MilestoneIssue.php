@@ -63,6 +63,7 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'number' => 'int',
         'title' => 'string',
         'url' => 'string',
+        'shipped_in' => '\ForgeDashboard\Generated\Model\ShippedRelease[]',
         'housekeeping' => 'bool',
         'author' => 'string',
         'author_avatar_url' => 'string',
@@ -100,6 +101,7 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'number' => null,
         'title' => null,
         'url' => 'uri',
+        'shipped_in' => null,
         'housekeeping' => null,
         'author' => null,
         'author_avatar_url' => null,
@@ -135,6 +137,7 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'number' => false,
         'title' => false,
         'url' => false,
+        'shipped_in' => false,
         'housekeeping' => false,
         'author' => false,
         'author_avatar_url' => false,
@@ -250,6 +253,7 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'number' => 'number',
         'title' => 'title',
         'url' => 'url',
+        'shipped_in' => 'shippedIn',
         'housekeeping' => 'housekeeping',
         'author' => 'author',
         'author_avatar_url' => 'authorAvatarUrl',
@@ -285,6 +289,7 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'number' => 'setNumber',
         'title' => 'setTitle',
         'url' => 'setUrl',
+        'shipped_in' => 'setShippedIn',
         'housekeeping' => 'setHousekeeping',
         'author' => 'setAuthor',
         'author_avatar_url' => 'setAuthorAvatarUrl',
@@ -320,6 +325,7 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'number' => 'getNumber',
         'title' => 'getTitle',
         'url' => 'getUrl',
+        'shipped_in' => 'getShippedIn',
         'housekeeping' => 'getHousekeeping',
         'author' => 'getAuthor',
         'author_avatar_url' => 'getAuthorAvatarUrl',
@@ -421,6 +427,7 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('number', $data ?? [], null);
         $this->setIfExists('title', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
+        $this->setIfExists('shipped_in', $data ?? [], null);
         $this->setIfExists('housekeeping', $data ?? [], null);
         $this->setIfExists('author', $data ?? [], null);
         $this->setIfExists('author_avatar_url', $data ?? [], null);
@@ -486,6 +493,9 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['url'] === null) {
             $invalidProperties[] = "'url' can't be null";
+        }
+        if ($this->container['shipped_in'] === null) {
+            $invalidProperties[] = "'shipped_in' can't be null";
         }
         if ($this->container['housekeeping'] === null) {
             $invalidProperties[] = "'housekeeping' can't be null";
@@ -682,6 +692,33 @@ class MilestoneIssue implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable url cannot be null');
         }
         $this->container['url'] = $url;
+
+        return $this;
+    }
+
+    /**
+     * Gets shipped_in
+     *
+     * @return \ForgeDashboard\Generated\Model\ShippedRelease[]
+     */
+    public function getShippedIn()
+    {
+        return $this->container['shipped_in'];
+    }
+
+    /**
+     * Sets shipped_in
+     *
+     * @param \ForgeDashboard\Generated\Model\ShippedRelease[] $shipped_in The releases whose notes name this issue, oldest first, as on `Issue`. Always present, and empty when none does.
+     *
+     * @return self
+     */
+    public function setShippedIn($shipped_in)
+    {
+        if (is_null($shipped_in)) {
+            throw new \InvalidArgumentException('non-nullable shipped_in cannot be null');
+        }
+        $this->container['shipped_in'] = $shipped_in;
 
         return $this;
     }

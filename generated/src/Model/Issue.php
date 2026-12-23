@@ -65,6 +65,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked_pull_requests' => '\ForgeDashboard\Generated\Model\LinkedPullRequest[]',
         'mentioned_by_pull_requests' => '\ForgeDashboard\Generated\Model\LinkedPullRequest[]',
         'referenced_by_pull_requests' => '\ForgeDashboard\Generated\Model\LinkedPullRequest[]',
+        'shipped_in' => '\ForgeDashboard\Generated\Model\ShippedRelease[]',
         'housekeeping' => 'bool',
         'author' => 'string',
         'author_avatar_url' => 'string',
@@ -101,6 +102,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked_pull_requests' => null,
         'mentioned_by_pull_requests' => null,
         'referenced_by_pull_requests' => null,
+        'shipped_in' => null,
         'housekeeping' => null,
         'author' => null,
         'author_avatar_url' => null,
@@ -135,6 +137,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked_pull_requests' => false,
         'mentioned_by_pull_requests' => false,
         'referenced_by_pull_requests' => false,
+        'shipped_in' => false,
         'housekeeping' => false,
         'author' => false,
         'author_avatar_url' => false,
@@ -249,6 +252,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked_pull_requests' => 'linkedPullRequests',
         'mentioned_by_pull_requests' => 'mentionedByPullRequests',
         'referenced_by_pull_requests' => 'referencedByPullRequests',
+        'shipped_in' => 'shippedIn',
         'housekeeping' => 'housekeeping',
         'author' => 'author',
         'author_avatar_url' => 'authorAvatarUrl',
@@ -283,6 +287,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked_pull_requests' => 'setLinkedPullRequests',
         'mentioned_by_pull_requests' => 'setMentionedByPullRequests',
         'referenced_by_pull_requests' => 'setReferencedByPullRequests',
+        'shipped_in' => 'setShippedIn',
         'housekeeping' => 'setHousekeeping',
         'author' => 'setAuthor',
         'author_avatar_url' => 'setAuthorAvatarUrl',
@@ -317,6 +322,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked_pull_requests' => 'getLinkedPullRequests',
         'mentioned_by_pull_requests' => 'getMentionedByPullRequests',
         'referenced_by_pull_requests' => 'getReferencedByPullRequests',
+        'shipped_in' => 'getShippedIn',
         'housekeeping' => 'getHousekeeping',
         'author' => 'getAuthor',
         'author_avatar_url' => 'getAuthorAvatarUrl',
@@ -402,6 +408,7 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('linked_pull_requests', $data ?? [], null);
         $this->setIfExists('mentioned_by_pull_requests', $data ?? [], null);
         $this->setIfExists('referenced_by_pull_requests', $data ?? [], null);
+        $this->setIfExists('shipped_in', $data ?? [], null);
         $this->setIfExists('housekeeping', $data ?? [], null);
         $this->setIfExists('author', $data ?? [], null);
         $this->setIfExists('author_avatar_url', $data ?? [], null);
@@ -472,6 +479,9 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['referenced_by_pull_requests'] === null) {
             $invalidProperties[] = "'referenced_by_pull_requests' can't be null";
+        }
+        if ($this->container['shipped_in'] === null) {
+            $invalidProperties[] = "'shipped_in' can't be null";
         }
         if ($this->container['housekeeping'] === null) {
             $invalidProperties[] = "'housekeeping' can't be null";
@@ -728,6 +738,33 @@ class Issue implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable referenced_by_pull_requests cannot be null');
         }
         $this->container['referenced_by_pull_requests'] = $referenced_by_pull_requests;
+
+        return $this;
+    }
+
+    /**
+     * Gets shipped_in
+     *
+     * @return \ForgeDashboard\Generated\Model\ShippedRelease[]
+     */
+    public function getShippedIn()
+    {
+        return $this->container['shipped_in'];
+    }
+
+    /**
+     * Sets shipped_in
+     *
+     * @param \ForgeDashboard\Generated\Model\ShippedRelease[] $shipped_in The releases whose notes name this issue, oldest first, so the first is the one that shipped it and the rest are backports. Always present, and empty when no release names it yet. Read from the releases the server already holds, never from a forge read of its own.
+     *
+     * @return self
+     */
+    public function setShippedIn($shipped_in)
+    {
+        if (is_null($shipped_in)) {
+            throw new \InvalidArgumentException('non-nullable shipped_in cannot be null');
+        }
+        $this->container['shipped_in'] = $shipped_in;
 
         return $this;
     }

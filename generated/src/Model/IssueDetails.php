@@ -65,6 +65,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'kind' => 'string',
         'state' => 'string',
         'close_reason_supported' => 'bool',
+        'shipped_in' => '\ForgeDashboard\Generated\Model\ShippedRelease[]',
         'pull_request' => '\ForgeDashboard\Generated\Model\IssuePullRequest',
         'description' => '\ForgeDashboard\Generated\Model\DetailsBody',
         'comments' => '\ForgeDashboard\Generated\Model\DetailsComment[]',
@@ -91,6 +92,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'kind' => null,
         'state' => null,
         'close_reason_supported' => null,
+        'shipped_in' => null,
         'pull_request' => null,
         'description' => null,
         'comments' => null,
@@ -115,6 +117,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'kind' => false,
         'state' => false,
         'close_reason_supported' => false,
+        'shipped_in' => false,
         'pull_request' => false,
         'description' => false,
         'comments' => false,
@@ -219,6 +222,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'kind' => 'kind',
         'state' => 'state',
         'close_reason_supported' => 'closeReasonSupported',
+        'shipped_in' => 'shippedIn',
         'pull_request' => 'pullRequest',
         'description' => 'description',
         'comments' => 'comments',
@@ -243,6 +247,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'kind' => 'setKind',
         'state' => 'setState',
         'close_reason_supported' => 'setCloseReasonSupported',
+        'shipped_in' => 'setShippedIn',
         'pull_request' => 'setPullRequest',
         'description' => 'setDescription',
         'comments' => 'setComments',
@@ -267,6 +272,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'kind' => 'getKind',
         'state' => 'getState',
         'close_reason_supported' => 'getCloseReasonSupported',
+        'shipped_in' => 'getShippedIn',
         'pull_request' => 'getPullRequest',
         'description' => 'getDescription',
         'comments' => 'getComments',
@@ -372,6 +378,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('kind', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('close_reason_supported', $data ?? [], null);
+        $this->setIfExists('shipped_in', $data ?? [], null);
         $this->setIfExists('pull_request', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('comments', $data ?? [], null);
@@ -436,6 +443,9 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if ($this->container['close_reason_supported'] === null) {
             $invalidProperties[] = "'close_reason_supported' can't be null";
+        }
+        if ($this->container['shipped_in'] === null) {
+            $invalidProperties[] = "'shipped_in' can't be null";
         }
         if ($this->container['description'] === null) {
             $invalidProperties[] = "'description' can't be null";
@@ -692,6 +702,33 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable close_reason_supported cannot be null');
         }
         $this->container['close_reason_supported'] = $close_reason_supported;
+
+        return $this;
+    }
+
+    /**
+     * Gets shipped_in
+     *
+     * @return \ForgeDashboard\Generated\Model\ShippedRelease[]
+     */
+    public function getShippedIn()
+    {
+        return $this->container['shipped_in'];
+    }
+
+    /**
+     * Sets shipped_in
+     *
+     * @param \ForgeDashboard\Generated\Model\ShippedRelease[] $shipped_in The releases whose notes name this item, oldest first, so the first is the one that shipped it and the rest are backports. A reference is a `#NUMBER`, an `owner/repo#NUMBER` or a link to it on the same forge. Always present, and empty when no release names it yet. Read from the releases the server already holds, never from a forge read of its own.
+     *
+     * @return self
+     */
+    public function setShippedIn($shipped_in)
+    {
+        if (is_null($shipped_in)) {
+            throw new \InvalidArgumentException('non-nullable shipped_in cannot be null');
+        }
+        $this->container['shipped_in'] = $shipped_in;
 
         return $this;
     }
