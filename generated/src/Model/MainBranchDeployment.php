@@ -64,7 +64,8 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
         'sha' => 'string',
         'at' => '\DateTime',
         'url' => 'string',
-        'live' => '\ForgeDashboard\Generated\Model\MainBranchDeploymentLive'
+        'live' => '\ForgeDashboard\Generated\Model\MainBranchDeploymentLive',
+        'behind' => 'int'
     ];
 
     /**
@@ -81,7 +82,8 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
         'sha' => null,
         'at' => 'date-time',
         'url' => null,
-        'live' => null
+        'live' => null,
+        'behind' => null
     ];
 
     /**
@@ -96,7 +98,8 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
         'sha' => false,
         'at' => true,
         'url' => false,
-        'live' => false
+        'live' => false,
+        'behind' => false
     ];
 
     /**
@@ -191,7 +194,8 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
         'sha' => 'sha',
         'at' => 'at',
         'url' => 'url',
-        'live' => 'live'
+        'live' => 'live',
+        'behind' => 'behind'
     ];
 
     /**
@@ -206,7 +210,8 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
         'sha' => 'setSha',
         'at' => 'setAt',
         'url' => 'setUrl',
-        'live' => 'setLive'
+        'live' => 'setLive',
+        'behind' => 'setBehind'
     ];
 
     /**
@@ -221,7 +226,8 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
         'sha' => 'getSha',
         'at' => 'getAt',
         'url' => 'getUrl',
-        'live' => 'getLive'
+        'live' => 'getLive',
+        'behind' => 'getBehind'
     ];
 
     /**
@@ -303,6 +309,7 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
         $this->setIfExists('at', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('live', $data ?? [], null);
+        $this->setIfExists('behind', $data ?? [], null);
     }
 
     /**
@@ -353,6 +360,10 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
         if ($this->container['at'] === null && !$this->isNullableSetToNull('at')) {
             $invalidProperties[] = "'at' is required";
         }
+        if (!is_null($this->container['behind']) && ($this->container['behind'] < 1)) {
+            $invalidProperties[] = "invalid value for 'behind', must be bigger than or equal to 1.";
+        }
+
         return $invalidProperties;
     }
 
@@ -570,6 +581,37 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
             throw new \InvalidArgumentException('non-nullable live cannot be null');
         }
         $this->container['live'] = $live;
+
+        return $this;
+    }
+
+    /**
+     * Gets behind
+     *
+     * @return int|null
+     */
+    public function getBehind()
+    {
+        return $this->container['behind'];
+    }
+
+    /**
+     * Sets behind
+     *
+     * @param int|null $behind How many commits the default branch holds beyond what the environment runs: the deployed commit, or for a failed deployment the one still live (`live`). Absent when the environment is on the head, when nothing is known to be live and when the forge couldn't compare, so a client never shows a missing count as zero. Compared again only when either commit moves.
+     *
+     * @return self
+     */
+    public function setBehind($behind)
+    {
+        if (is_null($behind)) {
+            throw new \InvalidArgumentException('non-nullable behind cannot be null');
+        }
+        if (($behind < 1)) {
+            throw new \InvalidArgumentException('invalid value for $behind when calling MainBranchDeployment., must be bigger than or equal to 1.');
+        }
+
+        $this->container['behind'] = $behind;
 
         return $this;
     }
