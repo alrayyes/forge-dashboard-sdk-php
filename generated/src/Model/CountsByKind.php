@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * CountsByKind Class Doc Comment
  *
  * @category Class
- * @description The board&#39;s numbers by the data they count, so a client decides where each is shown. Pull requests are grouped by their &#x60;kind&#x60;, and leave out ignored repos, drafts and hidden pull requests whatever &#x60;includeDrafts&#x60; and &#x60;includeHidden&#x60; ask for. Always present, with zeros when there is nothing. Main branches aren&#39;t counted: a client counts the rows.
+ * @description The board&#39;s numbers by the data they count, so a client decides where each is shown. Pull requests are grouped by their &#x60;kind&#x60;, and leave out ignored repos, drafts and hidden pull requests whatever &#x60;includeDrafts&#x60; and &#x60;includeHidden&#x60; ask for. Always present, with zeros when there is nothing. Main branches aren&#39;t counted: a client counts the rows. &#x60;leakedSecrets&#x60; is the one fact about them: how many open leaked secrets the followed repositories have, for the key on the Branches link. It is a count only; the alerts are served to a signed-in session alone, and MCP&#39;s &#x60;get_dashboard&#x60; sends zero.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -61,7 +61,8 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         'regular' => '\ForgeDashboard\Generated\Model\NavPullRequestCount',
         'dependency' => '\ForgeDashboard\Generated\Model\NavPullRequestCount',
         'release' => '\ForgeDashboard\Generated\Model\NavPullRequestCount',
-        'issues' => '\ForgeDashboard\Generated\Model\NavIssueCount'
+        'issues' => '\ForgeDashboard\Generated\Model\NavIssueCount',
+        'leaked_secrets' => 'int'
     ];
 
     /**
@@ -75,7 +76,8 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         'regular' => null,
         'dependency' => null,
         'release' => null,
-        'issues' => null
+        'issues' => null,
+        'leaked_secrets' => null
     ];
 
     /**
@@ -87,7 +89,8 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         'regular' => false,
         'dependency' => false,
         'release' => false,
-        'issues' => false
+        'issues' => false,
+        'leaked_secrets' => false
     ];
 
     /**
@@ -179,7 +182,8 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         'regular' => 'regular',
         'dependency' => 'dependency',
         'release' => 'release',
-        'issues' => 'issues'
+        'issues' => 'issues',
+        'leaked_secrets' => 'leakedSecrets'
     ];
 
     /**
@@ -191,7 +195,8 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         'regular' => 'setRegular',
         'dependency' => 'setDependency',
         'release' => 'setRelease',
-        'issues' => 'setIssues'
+        'issues' => 'setIssues',
+        'leaked_secrets' => 'setLeakedSecrets'
     ];
 
     /**
@@ -203,7 +208,8 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         'regular' => 'getRegular',
         'dependency' => 'getDependency',
         'release' => 'getRelease',
-        'issues' => 'getIssues'
+        'issues' => 'getIssues',
+        'leaked_secrets' => 'getLeakedSecrets'
     ];
 
     /**
@@ -267,6 +273,7 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('dependency', $data ?? [], null);
         $this->setIfExists('release', $data ?? [], null);
         $this->setIfExists('issues', $data ?? [], null);
+        $this->setIfExists('leaked_secrets', $data ?? [], null);
     }
 
     /**
@@ -308,6 +315,13 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['issues'] === null) {
             $invalidProperties[] = "'issues' can't be null";
         }
+        if ($this->container['leaked_secrets'] === null) {
+            $invalidProperties[] = "'leaked_secrets' can't be null";
+        }
+        if (($this->container['leaked_secrets'] < 0)) {
+            $invalidProperties[] = "invalid value for 'leaked_secrets', must be bigger than or equal to 0.";
+        }
+
         return $invalidProperties;
     }
 
@@ -427,6 +441,37 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable issues cannot be null');
         }
         $this->container['issues'] = $issues;
+
+        return $this;
+    }
+
+    /**
+     * Gets leaked_secrets
+     *
+     * @return int
+     */
+    public function getLeakedSecrets()
+    {
+        return $this->container['leaked_secrets'];
+    }
+
+    /**
+     * Sets leaked_secrets
+     *
+     * @param int $leaked_secrets Open leaked secrets across the followed repositories. Zero where the forge has no secret scanning or the permission isn't granted. Read from the webhook-fed advisory cache, so it costs the forge nothing between deliveries, and it follows a delivery on the next snapshot.
+     *
+     * @return self
+     */
+    public function setLeakedSecrets($leaked_secrets)
+    {
+        if (is_null($leaked_secrets)) {
+            throw new \InvalidArgumentException('non-nullable leaked_secrets cannot be null');
+        }
+        if (($leaked_secrets < 0)) {
+            throw new \InvalidArgumentException('invalid value for $leaked_secrets when calling CountsByKind., must be bigger than or equal to 0.');
+        }
+
+        $this->container['leaked_secrets'] = $leaked_secrets;
 
         return $this;
     }
