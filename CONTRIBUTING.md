@@ -6,6 +6,7 @@
   Docker fallback is for a machine with none, which isn't the normal case
   here).
 - [Composer](https://getcomposer.org/) 2.x.
+- [jq](https://jqlang.org/), for `composer dead-code`.
 - [Docker](https://www.docker.com/), for regenerating `generated/` only --
   `openapi-generator` needs a JVM, and the pinned Docker image is simpler
   and more reproducible than requiring a matching local Java install.
