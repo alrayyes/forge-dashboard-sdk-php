@@ -396,7 +396,7 @@ class SetupGitHub implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets install_url
      *
-     * @param string $install_url Where the App is installed (`github.com/apps/<slug>/installations/new`). Empty when the server doesn't know the App's slug (`GITHUB_APP_SLUG`).
+     * @param string $install_url Where the App is installed (`github.com/apps/<slug>/installations/new`). Empty when the App's slug is unknown.
      *
      * @return self
      */

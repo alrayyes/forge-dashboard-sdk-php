@@ -562,7 +562,7 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets github_app_configured
      *
-     * @param bool $github_app_configured Whether this server has a GitHub App configured at all (server-wide GITHUB_APP_ID/GITHUB_APP_PRIVATE_KEY_BASE64 — not a saved setting). The Settings page uses this to say that GitHub can't be connected with an App when it's false.
+     * @param bool $github_app_configured Whether a GitHub App is saved in the board and in effect. The Settings page uses this to say that GitHub can't be connected with an App when it's false.
      *
      * @return self
      */
@@ -697,7 +697,7 @@ class SettingsResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets github_o_auth_configured
      *
-     * @param bool $github_o_auth_configured Whether this server has the GitHub App's OAuth client (`GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET`), so `POST /api/v1/connections/github` can work at all.
+     * @param bool $github_o_auth_configured Whether the GitHub App in effect has an OAuth client, so `POST /api/v1/connections/github` can work at all.
      *
      * @return self
      */

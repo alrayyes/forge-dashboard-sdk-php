@@ -79,7 +79,6 @@ src/Model/ForgejoInstanceCheck.php
 src/Model/GetPullRequestRerunnable200Response.php
 src/Model/GitHubApp.php
 src/Model/GitHubAppChange.php
-src/Model/GitHubAppFallback.php
 src/Model/GitHubAppInput.php
 src/Model/GitHubAppInstallation.php
 src/Model/GitHubAppManifestRequest.php
