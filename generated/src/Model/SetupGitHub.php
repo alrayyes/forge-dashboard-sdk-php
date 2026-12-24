@@ -477,7 +477,7 @@ class SetupGitHub implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets installations
      *
-     * @param \ForgeDashboard\Generated\Model\SetupInstallation[] $installations installations
+     * @param \ForgeDashboard\Generated\Model\SetupInstallation[] $installations What GitHub lists for the authorized account, or what this server has saved when it could not be asked. With no account authorized, it is what this server has saved.
      *
      * @return self
      */
