@@ -59,6 +59,7 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'username' => 'string',
         'display_name' => 'string',
+        'signed_in_with' => 'string',
         'kind' => 'string'
     ];
 
@@ -72,6 +73,7 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'username' => null,
         'display_name' => null,
+        'signed_in_with' => null,
         'kind' => null
     ];
 
@@ -83,6 +85,7 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'username' => false,
         'display_name' => false,
+        'signed_in_with' => false,
         'kind' => false
     ];
 
@@ -174,6 +177,7 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'username' => 'username',
         'display_name' => 'displayName',
+        'signed_in_with' => 'signedInWith',
         'kind' => 'kind'
     ];
 
@@ -185,6 +189,7 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'username' => 'setUsername',
         'display_name' => 'setDisplayName',
+        'signed_in_with' => 'setSignedInWith',
         'kind' => 'setKind'
     ];
 
@@ -196,6 +201,7 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'username' => 'getUsername',
         'display_name' => 'getDisplayName',
+        'signed_in_with' => 'getSignedInWith',
         'kind' => 'getKind'
     ];
 
@@ -273,6 +279,7 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('username', $data ?? [], null);
         $this->setIfExists('display_name', $data ?? [], null);
+        $this->setIfExists('signed_in_with', $data ?? [], null);
         $this->setIfExists('kind', $data ?? [], null);
     }
 
@@ -391,6 +398,33 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets signed_in_with
+     *
+     * @return string|null
+     */
+    public function getSignedInWith()
+    {
+        return $this->container['signed_in_with'];
+    }
+
+    /**
+     * Sets signed_in_with
+     *
+     * @param string|null $signed_in_with The name of the forge a `forge` session started with, to show as it is. Absent for a passkey session.
+     *
+     * @return self
+     */
+    public function setSignedInWith($signed_in_with)
+    {
+        if (is_null($signed_in_with)) {
+            throw new \InvalidArgumentException('non-nullable signed_in_with cannot be null');
+        }
+        $this->container['signed_in_with'] = $signed_in_with;
+
+        return $this;
+    }
+
+    /**
      * Gets kind
      *
      * @return string
@@ -403,7 +437,7 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets kind
      *
-     * @param string $kind How the session began. A `forge` session started with a connected forge account and can't disconnect a forge, or add a passkey while one is registered. A request with a personal API token and no cookie reports `passkey`, since a token can do both.
+     * @param string $kind How the session began. A `forge` session started with a connected forge account and can't disconnect a forge or add a passkey while one is registered, or remove the last passkey. A request with a personal API token and no cookie reports `passkey`, since a token can do both.
      *
      * @return self
      */
