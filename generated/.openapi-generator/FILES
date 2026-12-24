@@ -138,6 +138,7 @@ src/Model/NavPullRequestCount.php
 src/Model/Person.php
 src/Model/PollCost.php
 src/Model/ProviderStatus.php
+src/Model/PublishedPackage.php
 src/Model/PublishedRelease.php
 src/Model/PullRequest.php
 src/Model/PullRequestActionRequest.php
