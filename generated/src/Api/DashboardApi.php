@@ -146,6 +146,9 @@ class DashboardApi
         'rerunMainBranchChecks' => [
             'application/json',
         ],
+        'setRepoDefault' => [
+            'application/json',
+        ],
         'unignoreRepo' => [
             'application/json',
         ],
@@ -8168,6 +8171,259 @@ class DashboardApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation setRepoDefault
+     *
+     * Set the default for one per-repo automation control
+     *
+     * @param  \ForgeDashboard\Generated\Model\RepoDefaultRequest $repo_default_request repo_default_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setRepoDefault'] to see the possible values for this operation
+     *
+     * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return void
+     */
+    public function setRepoDefault($repo_default_request, string $contentType = self::contentTypes['setRepoDefault'][0])
+    {
+        $this->setRepoDefaultWithHttpInfo($repo_default_request, $contentType);
+    }
+
+    /**
+     * Operation setRepoDefaultWithHttpInfo
+     *
+     * Set the default for one per-repo automation control
+     *
+     * @param  \ForgeDashboard\Generated\Model\RepoDefaultRequest $repo_default_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setRepoDefault'] to see the possible values for this operation
+     *
+     * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function setRepoDefaultWithHttpInfo($repo_default_request, string $contentType = self::contentTypes['setRepoDefault'][0])
+    {
+        $request = $this->setRepoDefaultRequest($repo_default_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            return [null, $statusCode, $response->getHeaders()];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation setRepoDefaultAsync
+     *
+     * Set the default for one per-repo automation control
+     *
+     * @param  \ForgeDashboard\Generated\Model\RepoDefaultRequest $repo_default_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setRepoDefault'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function setRepoDefaultAsync($repo_default_request, string $contentType = self::contentTypes['setRepoDefault'][0])
+    {
+        return $this->setRepoDefaultAsyncWithHttpInfo($repo_default_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation setRepoDefaultAsyncWithHttpInfo
+     *
+     * Set the default for one per-repo automation control
+     *
+     * @param  \ForgeDashboard\Generated\Model\RepoDefaultRequest $repo_default_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setRepoDefault'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function setRepoDefaultAsyncWithHttpInfo($repo_default_request, string $contentType = self::contentTypes['setRepoDefault'][0])
+    {
+        $returnType = '';
+        $request = $this->setRepoDefaultRequest($repo_default_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'setRepoDefault'
+     *
+     * @param  \ForgeDashboard\Generated\Model\RepoDefaultRequest $repo_default_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['setRepoDefault'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function setRepoDefaultRequest($repo_default_request, string $contentType = self::contentTypes['setRepoDefault'][0])
+    {
+
+        // verify the required parameter 'repo_default_request' is set
+        if ($repo_default_request === null || (is_array($repo_default_request) && count($repo_default_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $repo_default_request when calling setRepoDefault'
+            );
+        }
+
+
+        $resourcePath = '/api/v1/repos/defaults';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($repo_default_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($repo_default_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $repo_default_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
