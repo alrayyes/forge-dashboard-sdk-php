@@ -74,6 +74,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => '\ForgeDashboard\Generated\Model\MainBranchRelease',
         'unreleased' => '\ForgeDashboard\Generated\Model\MainBranchUnreleased',
         'deployments' => '\ForgeDashboard\Generated\Model\MainBranchDeployment[]',
+        'registry_releases' => '\ForgeDashboard\Generated\Model\PublishedPackage[]',
         'stale_since' => '\DateTime',
         'advisories' => '\ForgeDashboard\Generated\Model\Advisories',
         'rechecking' => 'bool',
@@ -106,6 +107,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => null,
         'unreleased' => null,
         'deployments' => null,
+        'registry_releases' => null,
         'stale_since' => 'date-time',
         'advisories' => null,
         'rechecking' => null,
@@ -136,6 +138,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => true,
         'unreleased' => false,
         'deployments' => false,
+        'registry_releases' => false,
         'stale_since' => true,
         'advisories' => false,
         'rechecking' => false,
@@ -246,6 +249,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => 'latestRelease',
         'unreleased' => 'unreleased',
         'deployments' => 'deployments',
+        'registry_releases' => 'registryReleases',
         'stale_since' => 'staleSince',
         'advisories' => 'advisories',
         'rechecking' => 'rechecking',
@@ -276,6 +280,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => 'setLatestRelease',
         'unreleased' => 'setUnreleased',
         'deployments' => 'setDeployments',
+        'registry_releases' => 'setRegistryReleases',
         'stale_since' => 'setStaleSince',
         'advisories' => 'setAdvisories',
         'rechecking' => 'setRechecking',
@@ -306,6 +311,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => 'getLatestRelease',
         'unreleased' => 'getUnreleased',
         'deployments' => 'getDeployments',
+        'registry_releases' => 'getRegistryReleases',
         'stale_since' => 'getStaleSince',
         'advisories' => 'getAdvisories',
         'rechecking' => 'getRechecking',
@@ -404,6 +410,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('latest_release', $data ?? [], null);
         $this->setIfExists('unreleased', $data ?? [], null);
         $this->setIfExists('deployments', $data ?? [], null);
+        $this->setIfExists('registry_releases', $data ?? [], null);
         $this->setIfExists('stale_since', $data ?? [], null);
         $this->setIfExists('advisories', $data ?? [], null);
         $this->setIfExists('rechecking', $data ?? [], null);
@@ -974,6 +981,33 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable deployments cannot be null');
         }
         $this->container['deployments'] = $deployments;
+
+        return $this;
+    }
+
+    /**
+     * Gets registry_releases
+     *
+     * @return \ForgeDashboard\Generated\Model\PublishedPackage[]|null
+     */
+    public function getRegistryReleases()
+    {
+        return $this->container['registry_releases'];
+    }
+
+    /**
+     * Sets registry_releases
+     *
+     * @param \ForgeDashboard\Generated\Model\PublishedPackage[]|null $registry_releases Releases the dashboard takes to be published to PyPI (type `pypi`) or Packagist (type `composer`), inferred from a successful deployment to an environment named `pypi` or `packagist` of a release's tag or commit. It is a guess: the deployment may not have published anything. Among the newest 50 deployments and 30 releases. Absent when there are none, when the read was refused and for a Forgejo row. Read with the deployments, so it costs no forge request.
+     *
+     * @return self
+     */
+    public function setRegistryReleases($registry_releases)
+    {
+        if (is_null($registry_releases)) {
+            throw new \InvalidArgumentException('non-nullable registry_releases cannot be null');
+        }
+        $this->container['registry_releases'] = $registry_releases;
 
         return $this;
     }

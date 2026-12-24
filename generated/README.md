@@ -300,6 +300,7 @@ Class | Method | HTTP request | Description
 - [Person](docs/Model/Person.md)
 - [PollCost](docs/Model/PollCost.md)
 - [ProviderStatus](docs/Model/ProviderStatus.md)
+- [PublishedPackage](docs/Model/PublishedPackage.md)
 - [PublishedRelease](docs/Model/PublishedRelease.md)
 - [PullRequest](docs/Model/PullRequest.md)
 - [PullRequestActionRequest](docs/Model/PullRequestActionRequest.md)
