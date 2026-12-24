@@ -993,15 +993,16 @@ class SettingsApi
      *
      * @param  int|null $installation_id installation_id (optional)
      * @param  string|null $setup_action setup_action (optional)
+     * @param  string|null $state state (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['finishGitHubInstallation'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return void
      */
-    public function finishGitHubInstallation($installation_id = null, $setup_action = null, string $contentType = self::contentTypes['finishGitHubInstallation'][0])
+    public function finishGitHubInstallation($installation_id = null, $setup_action = null, $state = null, string $contentType = self::contentTypes['finishGitHubInstallation'][0])
     {
-        $this->finishGitHubInstallationWithHttpInfo($installation_id, $setup_action, $contentType);
+        $this->finishGitHubInstallationWithHttpInfo($installation_id, $setup_action, $state, $contentType);
     }
 
     /**
@@ -1011,15 +1012,16 @@ class SettingsApi
      *
      * @param  int|null $installation_id (optional)
      * @param  string|null $setup_action (optional)
+     * @param  string|null $state (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['finishGitHubInstallation'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of null, HTTP status code, HTTP response headers (array of strings)
      */
-    public function finishGitHubInstallationWithHttpInfo($installation_id = null, $setup_action = null, string $contentType = self::contentTypes['finishGitHubInstallation'][0])
+    public function finishGitHubInstallationWithHttpInfo($installation_id = null, $setup_action = null, $state = null, string $contentType = self::contentTypes['finishGitHubInstallation'][0])
     {
-        $request = $this->finishGitHubInstallationRequest($installation_id, $setup_action, $contentType);
+        $request = $this->finishGitHubInstallationRequest($installation_id, $setup_action, $state, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1069,14 +1071,15 @@ class SettingsApi
      *
      * @param  int|null $installation_id (optional)
      * @param  string|null $setup_action (optional)
+     * @param  string|null $state (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['finishGitHubInstallation'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function finishGitHubInstallationAsync($installation_id = null, $setup_action = null, string $contentType = self::contentTypes['finishGitHubInstallation'][0])
+    public function finishGitHubInstallationAsync($installation_id = null, $setup_action = null, $state = null, string $contentType = self::contentTypes['finishGitHubInstallation'][0])
     {
-        return $this->finishGitHubInstallationAsyncWithHttpInfo($installation_id, $setup_action, $contentType)
+        return $this->finishGitHubInstallationAsyncWithHttpInfo($installation_id, $setup_action, $state, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1091,15 +1094,16 @@ class SettingsApi
      *
      * @param  int|null $installation_id (optional)
      * @param  string|null $setup_action (optional)
+     * @param  string|null $state (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['finishGitHubInstallation'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function finishGitHubInstallationAsyncWithHttpInfo($installation_id = null, $setup_action = null, string $contentType = self::contentTypes['finishGitHubInstallation'][0])
+    public function finishGitHubInstallationAsyncWithHttpInfo($installation_id = null, $setup_action = null, $state = null, string $contentType = self::contentTypes['finishGitHubInstallation'][0])
     {
         $returnType = '';
-        $request = $this->finishGitHubInstallationRequest($installation_id, $setup_action, $contentType);
+        $request = $this->finishGitHubInstallationRequest($installation_id, $setup_action, $state, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1129,18 +1133,20 @@ class SettingsApi
      *
      * @param  int|null $installation_id (optional)
      * @param  string|null $setup_action (optional)
+     * @param  string|null $state (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['finishGitHubInstallation'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function finishGitHubInstallationRequest($installation_id = null, $setup_action = null, string $contentType = self::contentTypes['finishGitHubInstallation'][0])
+    public function finishGitHubInstallationRequest($installation_id = null, $setup_action = null, $state = null, string $contentType = self::contentTypes['finishGitHubInstallation'][0])
     {
 
         if ($installation_id !== null && $installation_id < 1) {
             throw new \InvalidArgumentException('invalid value for "$installation_id" when calling SettingsApi.finishGitHubInstallation, must be bigger than or equal to 1.');
         }
         
+
 
 
         $resourcePath = '/api/v1/connections/github/installed';
@@ -1163,6 +1169,15 @@ class SettingsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $setup_action,
             'setup_action', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $state,
+            'state', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
