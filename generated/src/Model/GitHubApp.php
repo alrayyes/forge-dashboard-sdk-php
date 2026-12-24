@@ -57,7 +57,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
-        'source' => 'string',
         'active' => 'bool',
         'app_id' => 'int',
         'client_id' => 'string',
@@ -65,7 +64,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'string',
         'owner' => 'string',
         'settings_url' => 'string',
-        'fallback' => '\ForgeDashboard\Generated\Model\GitHubAppFallback',
         'missing_permissions' => '\ForgeDashboard\Generated\Model\GitHubAppPermission[]',
         'installations' => '\ForgeDashboard\Generated\Model\GitHubAppInstallation[]',
         'webhook' => 'string'
@@ -79,7 +77,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'source' => null,
         'active' => null,
         'app_id' => 'int64',
         'client_id' => null,
@@ -87,7 +84,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => null,
         'owner' => null,
         'settings_url' => null,
-        'fallback' => null,
         'missing_permissions' => null,
         'installations' => null,
         'webhook' => null
@@ -99,7 +95,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'source' => false,
         'active' => false,
         'app_id' => false,
         'client_id' => false,
@@ -107,7 +102,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => false,
         'owner' => false,
         'settings_url' => false,
-        'fallback' => true,
         'missing_permissions' => true,
         'installations' => false,
         'webhook' => false
@@ -199,7 +193,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'source' => 'source',
         'active' => 'active',
         'app_id' => 'appId',
         'client_id' => 'clientId',
@@ -207,7 +200,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'name',
         'owner' => 'owner',
         'settings_url' => 'settingsUrl',
-        'fallback' => 'fallback',
         'missing_permissions' => 'missingPermissions',
         'installations' => 'installations',
         'webhook' => 'webhook'
@@ -219,7 +211,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'source' => 'setSource',
         'active' => 'setActive',
         'app_id' => 'setAppId',
         'client_id' => 'setClientId',
@@ -227,7 +218,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'setName',
         'owner' => 'setOwner',
         'settings_url' => 'setSettingsUrl',
-        'fallback' => 'setFallback',
         'missing_permissions' => 'setMissingPermissions',
         'installations' => 'setInstallations',
         'webhook' => 'setWebhook'
@@ -239,7 +229,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'source' => 'getSource',
         'active' => 'getActive',
         'app_id' => 'getAppId',
         'client_id' => 'getClientId',
@@ -247,7 +236,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'getName',
         'owner' => 'getOwner',
         'settings_url' => 'getSettingsUrl',
-        'fallback' => 'getFallback',
         'missing_permissions' => 'getMissingPermissions',
         'installations' => 'getInstallations',
         'webhook' => 'getWebhook'
@@ -294,24 +282,9 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-    public const SOURCE_SAVED = 'saved';
-    public const SOURCE_SERVER = 'server';
     public const WEBHOOK_UNMANAGED = 'unmanaged';
     public const WEBHOOK_SET = 'set';
     public const WEBHOOK_NOT_SET = 'not_set';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getSourceAllowableValues()
-    {
-        return [
-            self::SOURCE_SAVED,
-            self::SOURCE_SERVER,
-        ];
-    }
 
     /**
      * Gets allowable values of the enum
@@ -342,7 +315,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('source', $data ?? [], null);
         $this->setIfExists('active', $data ?? [], null);
         $this->setIfExists('app_id', $data ?? [], null);
         $this->setIfExists('client_id', $data ?? [], null);
@@ -350,7 +322,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('owner', $data ?? [], null);
         $this->setIfExists('settings_url', $data ?? [], null);
-        $this->setIfExists('fallback', $data ?? [], null);
         $this->setIfExists('missing_permissions', $data ?? [], null);
         $this->setIfExists('installations', $data ?? [], null);
         $this->setIfExists('webhook', $data ?? [], null);
@@ -383,18 +354,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['source'] === null) {
-            $invalidProperties[] = "'source' can't be null";
-        }
-        $allowedValues = $this->getSourceAllowableValues();
-        if (!is_null($this->container['source']) && !in_array($this->container['source'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'source', must be one of '%s'",
-                $this->container['source'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         if ($this->container['active'] === null) {
             $invalidProperties[] = "'active' can't be null";
         }
@@ -415,9 +374,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['settings_url'] === null) {
             $invalidProperties[] = "'settings_url' can't be null";
-        }
-        if ($this->container['fallback'] === null && !$this->isNullableSetToNull('fallback')) {
-            $invalidProperties[] = "'fallback' is required";
         }
         if ($this->container['missing_permissions'] === null && !$this->isNullableSetToNull('missing_permissions')) {
             $invalidProperties[] = "'missing_permissions' is required";
@@ -451,43 +407,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets source
-     *
-     * @return string
-     */
-    public function getSource()
-    {
-        return $this->container['source'];
-    }
-
-    /**
-     * Sets source
-     *
-     * @param string $source source
-     *
-     * @return self
-     */
-    public function setSource($source)
-    {
-        if (is_null($source)) {
-            throw new \InvalidArgumentException('non-nullable source cannot be null');
-        }
-        $allowedValues = $this->getSourceAllowableValues();
-        if (!in_array($source, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'source', must be one of '%s'",
-                    $source,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['source'] = $source;
-
-        return $this;
-    }
 
     /**
      * Gets active
@@ -679,40 +598,6 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets fallback
-     *
-     * @return \ForgeDashboard\Generated\Model\GitHubAppFallback|null
-     */
-    public function getFallback()
-    {
-        return $this->container['fallback'];
-    }
-
-    /**
-     * Sets fallback
-     *
-     * @param \ForgeDashboard\Generated\Model\GitHubAppFallback|null $fallback What removing a saved app leaves. Null for a server app, or when the server has none.
-     *
-     * @return self
-     */
-    public function setFallback($fallback)
-    {
-        if (is_null($fallback)) {
-            array_push($this->openAPINullablesSetToNull, 'fallback');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('fallback', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['fallback'] = $fallback;
-
-        return $this;
-    }
-
-    /**
      * Gets missing_permissions
      *
      * @return \ForgeDashboard\Generated\Model\GitHubAppPermission[]|null
@@ -759,7 +644,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets installations
      *
-     * @param \ForgeDashboard\Generated\Model\GitHubAppInstallation[] $installations Each saved installation with the permissions it has not accepted. GitHub holds a permission the app gained later until an owner of the installation accepts it, so `missingPermissions` can be empty while one organization still lacks a permission. Empty for a server app without its key.
+     * @param \ForgeDashboard\Generated\Model\GitHubAppInstallation[] $installations Each saved installation with the permissions it has not accepted. GitHub holds a permission the app gained later until an owner of the installation accepts it, so `missingPermissions` can be empty while one organization still lacks a permission.
      *
      * @return self
      */

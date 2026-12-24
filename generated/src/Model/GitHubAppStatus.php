@@ -406,7 +406,7 @@ class GitHubAppStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets saved_unreadable
      *
-     * @param bool $saved_unreadable True when an app is saved but can't be opened with this server's `ENCRYPTION_KEY`. `app` then shows the server's app, if any.
+     * @param bool $saved_unreadable True when an app is saved but can't be opened with this server's `ENCRYPTION_KEY`. `app` is then null.
      *
      * @return self
      */
