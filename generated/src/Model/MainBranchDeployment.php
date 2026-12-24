@@ -58,6 +58,9 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $openAPITypes = [
+        'hide_id' => 'string',
+        'hidden' => 'bool',
+        'hidden_until' => '\DateTime',
         'environment' => 'string',
         'state' => 'string',
         'tag' => 'string',
@@ -76,6 +79,9 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'hide_id' => null,
+        'hidden' => null,
+        'hidden_until' => 'date-time',
         'environment' => null,
         'state' => null,
         'tag' => null,
@@ -92,6 +98,9 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'hide_id' => false,
+        'hidden' => false,
+        'hidden_until' => false,
         'environment' => false,
         'state' => false,
         'tag' => false,
@@ -188,6 +197,9 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $attributeMap = [
+        'hide_id' => 'hideId',
+        'hidden' => 'hidden',
+        'hidden_until' => 'hiddenUntil',
         'environment' => 'environment',
         'state' => 'state',
         'tag' => 'tag',
@@ -204,6 +216,9 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $setters = [
+        'hide_id' => 'setHideId',
+        'hidden' => 'setHidden',
+        'hidden_until' => 'setHiddenUntil',
         'environment' => 'setEnvironment',
         'state' => 'setState',
         'tag' => 'setTag',
@@ -220,6 +235,9 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $getters = [
+        'hide_id' => 'getHideId',
+        'hidden' => 'getHidden',
+        'hidden_until' => 'getHiddenUntil',
         'environment' => 'getEnvironment',
         'state' => 'getState',
         'tag' => 'getTag',
@@ -302,6 +320,9 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('hide_id', $data ?? [], null);
+        $this->setIfExists('hidden', $data ?? [], null);
+        $this->setIfExists('hidden_until', $data ?? [], null);
         $this->setIfExists('environment', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('tag', $data ?? [], null);
@@ -378,6 +399,87 @@ class MainBranchDeployment implements ModelInterface, ArrayAccess, \JsonSerializ
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets hide_id
+     *
+     * @return string|null
+     */
+    public function getHideId()
+    {
+        return $this->container['hide_id'];
+    }
+
+    /**
+     * Sets hide_id
+     *
+     * @param string|null $hide_id Only on a failed deployment. Names this failure to POST /api/v1/needs-you/hide and /unhide. Send it back as it is, and don't read anything into it.
+     *
+     * @return self
+     */
+    public function setHideId($hide_id)
+    {
+        if (is_null($hide_id)) {
+            throw new \InvalidArgumentException('non-nullable hide_id cannot be null');
+        }
+        $this->container['hide_id'] = $hide_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets hidden
+     *
+     * @return bool|null
+     */
+    public function getHidden()
+    {
+        return $this->container['hidden'];
+    }
+
+    /**
+     * Sets hidden
+     *
+     * @param bool|null $hidden True while this item is hidden. Absent otherwise.
+     *
+     * @return self
+     */
+    public function setHidden($hidden)
+    {
+        if (is_null($hidden)) {
+            throw new \InvalidArgumentException('non-nullable hidden cannot be null');
+        }
+        $this->container['hidden'] = $hidden;
+
+        return $this;
+    }
+
+    /**
+     * Gets hidden_until
+     *
+     * @return \DateTime|null
+     */
+    public function getHiddenUntil()
+    {
+        return $this->container['hidden_until'];
+    }
+
+    /**
+     * Sets hidden_until
+     *
+     * @param \DateTime|null $hidden_until When the hide ends by itself. Absent when it has no end.
+     *
+     * @return self
+     */
+    public function setHiddenUntil($hidden_until)
+    {
+        if (is_null($hidden_until)) {
+            throw new \InvalidArgumentException('non-nullable hidden_until cannot be null');
+        }
+        $this->container['hidden_until'] = $hidden_until;
+
+        return $this;
+    }
 
     /**
      * Gets environment

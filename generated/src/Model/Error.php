@@ -373,7 +373,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets code
      *
-     * @param string|null $code A stable name for the refusal, present where a client acts on it. `passkey_required` means the session began with a forge sign-in, which can't add a passkey or disconnect a forge. `stream_unknown` means the stream a watch named is gone, as after a restart: open a new stream and watch again. `installation_permission` is a read a GitHub App installation answered Not Found, because it has not accepted a permission the board needs, or its permissions could not be read. `error` names the account and, where known, each permission with what it needs and has.
+     * @param string|null $code A stable name for the refusal, present where a client acts on it. `passkey_required` means the session began with a forge sign-in, which can't disconnect a forge, or add a passkey while one is registered. `stream_unknown` means the stream a watch named is gone, as after a restart: open a new stream and watch again. `installation_permission` is a read a GitHub App installation answered Not Found, because it has not accepted a permission the board needs, or its permissions could not be read. `error` names the account and, where known, each permission with what it needs and has.
      *
      * @return self
      */
