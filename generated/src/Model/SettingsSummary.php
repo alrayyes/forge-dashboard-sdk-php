@@ -61,7 +61,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_app_configured' => 'bool',
         'github_app_installed' => 'bool',
         'forgejo_url' => 'string',
-        'forgejo_o_auth_configured' => 'bool',
         'forgejo_o_auth_connected' => 'bool',
         'github_o_auth_configured' => 'bool',
         'github_o_auth_connected' => 'bool',
@@ -97,7 +96,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_app_configured' => null,
         'github_app_installed' => null,
         'forgejo_url' => null,
-        'forgejo_o_auth_configured' => null,
         'forgejo_o_auth_connected' => null,
         'github_o_auth_configured' => null,
         'github_o_auth_connected' => null,
@@ -131,7 +129,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_app_configured' => false,
         'github_app_installed' => false,
         'forgejo_url' => false,
-        'forgejo_o_auth_configured' => false,
         'forgejo_o_auth_connected' => false,
         'github_o_auth_configured' => false,
         'github_o_auth_connected' => false,
@@ -245,7 +242,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_app_configured' => 'githubAppConfigured',
         'github_app_installed' => 'githubAppInstalled',
         'forgejo_url' => 'forgejoUrl',
-        'forgejo_o_auth_configured' => 'forgejoOAuthConfigured',
         'forgejo_o_auth_connected' => 'forgejoOAuthConnected',
         'github_o_auth_configured' => 'githubOAuthConfigured',
         'github_o_auth_connected' => 'githubOAuthConnected',
@@ -279,7 +275,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_app_configured' => 'setGithubAppConfigured',
         'github_app_installed' => 'setGithubAppInstalled',
         'forgejo_url' => 'setForgejoUrl',
-        'forgejo_o_auth_configured' => 'setForgejoOAuthConfigured',
         'forgejo_o_auth_connected' => 'setForgejoOAuthConnected',
         'github_o_auth_configured' => 'setGithubOAuthConfigured',
         'github_o_auth_connected' => 'setGithubOAuthConnected',
@@ -313,7 +308,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_app_configured' => 'getGithubAppConfigured',
         'github_app_installed' => 'getGithubAppInstalled',
         'forgejo_url' => 'getForgejoUrl',
-        'forgejo_o_auth_configured' => 'getForgejoOAuthConfigured',
         'forgejo_o_auth_connected' => 'getForgejoOAuthConnected',
         'github_o_auth_configured' => 'getGithubOAuthConfigured',
         'github_o_auth_connected' => 'getGithubOAuthConnected',
@@ -415,7 +409,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('github_app_configured', $data ?? [], null);
         $this->setIfExists('github_app_installed', $data ?? [], null);
         $this->setIfExists('forgejo_url', $data ?? [], null);
-        $this->setIfExists('forgejo_o_auth_configured', $data ?? [], null);
         $this->setIfExists('forgejo_o_auth_connected', $data ?? [], null);
         $this->setIfExists('github_o_auth_configured', $data ?? [], null);
         $this->setIfExists('github_o_auth_connected', $data ?? [], null);
@@ -475,9 +468,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['forgejo_url'] === null) {
             $invalidProperties[] = "'forgejo_url' can't be null";
-        }
-        if ($this->container['forgejo_o_auth_configured'] === null) {
-            $invalidProperties[] = "'forgejo_o_auth_configured' can't be null";
         }
         if ($this->container['forgejo_o_auth_connected'] === null) {
             $invalidProperties[] = "'forgejo_o_auth_connected' can't be null";
@@ -628,33 +618,6 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable forgejo_url cannot be null');
         }
         $this->container['forgejo_url'] = $forgejo_url;
-
-        return $this;
-    }
-
-    /**
-     * Gets forgejo_o_auth_configured
-     *
-     * @return bool
-     */
-    public function getForgejoOAuthConfigured()
-    {
-        return $this->container['forgejo_o_auth_configured'];
-    }
-
-    /**
-     * Sets forgejo_o_auth_configured
-     *
-     * @param bool $forgejo_o_auth_configured forgejo_o_auth_configured
-     *
-     * @return self
-     */
-    public function setForgejoOAuthConfigured($forgejo_o_auth_configured)
-    {
-        if (is_null($forgejo_o_auth_configured)) {
-            throw new \InvalidArgumentException('non-nullable forgejo_o_auth_configured cannot be null');
-        }
-        $this->container['forgejo_o_auth_configured'] = $forgejo_o_auth_configured;
 
         return $this;
     }

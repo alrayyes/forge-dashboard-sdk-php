@@ -325,7 +325,7 @@ class AuthMethods implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets passkey
      *
-     * @param bool $passkey True once an account holds a passkey.
+     * @param bool $passkey True while the owner holds a passkey.
      *
      * @return self
      */
@@ -352,7 +352,7 @@ class AuthMethods implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets registration_open
      *
-     * @param bool $registration_open True only when the instance has zero registered users.
+     * @param bool $registration_open True only when the instance has no owner.
      *
      * @return self
      */
