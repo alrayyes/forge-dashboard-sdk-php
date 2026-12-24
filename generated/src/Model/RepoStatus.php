@@ -74,6 +74,8 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'webhook_next_attempt_at' => '\DateTime',
         'failing_since' => '\DateTime',
         'failing_for_good' => 'bool',
+        'auto_update_branch_own' => 'bool',
+        'rebase_bots_own' => 'bool',
         'rebase_bots' => 'bool',
         'auto_update_branch' => 'bool'
     ];
@@ -102,6 +104,8 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'webhook_next_attempt_at' => 'date-time',
         'failing_since' => 'date-time',
         'failing_for_good' => null,
+        'auto_update_branch_own' => null,
+        'rebase_bots_own' => null,
         'rebase_bots' => null,
         'auto_update_branch' => null
     ];
@@ -128,6 +132,8 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'webhook_next_attempt_at' => false,
         'failing_since' => false,
         'failing_for_good' => false,
+        'auto_update_branch_own' => false,
+        'rebase_bots_own' => false,
         'rebase_bots' => false,
         'auto_update_branch' => false
     ];
@@ -234,6 +240,8 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'webhook_next_attempt_at' => 'webhookNextAttemptAt',
         'failing_since' => 'failingSince',
         'failing_for_good' => 'failingForGood',
+        'auto_update_branch_own' => 'autoUpdateBranchOwn',
+        'rebase_bots_own' => 'rebaseBotsOwn',
         'rebase_bots' => 'rebaseBots',
         'auto_update_branch' => 'autoUpdateBranch'
     ];
@@ -260,6 +268,8 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'webhook_next_attempt_at' => 'setWebhookNextAttemptAt',
         'failing_since' => 'setFailingSince',
         'failing_for_good' => 'setFailingForGood',
+        'auto_update_branch_own' => 'setAutoUpdateBranchOwn',
+        'rebase_bots_own' => 'setRebaseBotsOwn',
         'rebase_bots' => 'setRebaseBots',
         'auto_update_branch' => 'setAutoUpdateBranch'
     ];
@@ -286,6 +296,8 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'webhook_next_attempt_at' => 'getWebhookNextAttemptAt',
         'failing_since' => 'getFailingSince',
         'failing_for_good' => 'getFailingForGood',
+        'auto_update_branch_own' => 'getAutoUpdateBranchOwn',
+        'rebase_bots_own' => 'getRebaseBotsOwn',
         'rebase_bots' => 'getRebaseBots',
         'auto_update_branch' => 'getAutoUpdateBranch'
     ];
@@ -380,6 +392,8 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('webhook_next_attempt_at', $data ?? [], null);
         $this->setIfExists('failing_since', $data ?? [], null);
         $this->setIfExists('failing_for_good', $data ?? [], null);
+        $this->setIfExists('auto_update_branch_own', $data ?? [], null);
+        $this->setIfExists('rebase_bots_own', $data ?? [], null);
         $this->setIfExists('rebase_bots', $data ?? [], null);
         $this->setIfExists('auto_update_branch', $data ?? [], null);
     }
@@ -443,6 +457,12 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['can_manage_webhooks'] === null) {
             $invalidProperties[] = "'can_manage_webhooks' can't be null";
+        }
+        if ($this->container['auto_update_branch_own'] === null) {
+            $invalidProperties[] = "'auto_update_branch_own' can't be null";
+        }
+        if ($this->container['rebase_bots_own'] === null) {
+            $invalidProperties[] = "'rebase_bots_own' can't be null";
         }
         if ($this->container['rebase_bots'] === null) {
             $invalidProperties[] = "'rebase_bots' can't be null";
@@ -908,6 +928,60 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets auto_update_branch_own
+     *
+     * @return bool
+     */
+    public function getAutoUpdateBranchOwn()
+    {
+        return $this->container['auto_update_branch_own'];
+    }
+
+    /**
+     * Sets auto_update_branch_own
+     *
+     * @param bool $auto_update_branch_own Whether this repo keeps a choice of its own for automatic branch updates, rather than following `repoDefaults`. It says nothing about whether the two differ.
+     *
+     * @return self
+     */
+    public function setAutoUpdateBranchOwn($auto_update_branch_own)
+    {
+        if (is_null($auto_update_branch_own)) {
+            throw new \InvalidArgumentException('non-nullable auto_update_branch_own cannot be null');
+        }
+        $this->container['auto_update_branch_own'] = $auto_update_branch_own;
+
+        return $this;
+    }
+
+    /**
+     * Gets rebase_bots_own
+     *
+     * @return bool
+     */
+    public function getRebaseBotsOwn()
+    {
+        return $this->container['rebase_bots_own'];
+    }
+
+    /**
+     * Sets rebase_bots_own
+     *
+     * @param bool $rebase_bots_own The same for rebasing bot pull requests.
+     *
+     * @return self
+     */
+    public function setRebaseBotsOwn($rebase_bots_own)
+    {
+        if (is_null($rebase_bots_own)) {
+            throw new \InvalidArgumentException('non-nullable rebase_bots_own cannot be null');
+        }
+        $this->container['rebase_bots_own'] = $rebase_bots_own;
+
+        return $this;
+    }
+
+    /**
      * Gets rebase_bots
      *
      * @return bool
@@ -920,7 +994,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets rebase_bots
      *
-     * @param bool $rebase_bots Whether the signed-in user has turned on rebasing bot pull requests for this repo. A behind Dependabot or Renovate pull request gets the bot's own rebase, whatever the repo's automatic branch update setting says. Human, draft and release-please pull requests are not covered.
+     * @param bool $rebase_bots Whether rebasing bot pull requests is on for this repo: its own choice, else the default. A behind Dependabot or Renovate pull request gets the bot's own rebase, whatever the repo's automatic branch update setting says. Human, draft and release-please pull requests are not covered.
      *
      * @return self
      */
@@ -947,7 +1021,7 @@ class RepoStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets auto_update_branch
      *
-     * @param bool $auto_update_branch Whether the signed-in user has turned on automatic branch updates for this repo — any of its pull requests the background refresh finds behind its base branch gets updated the same way a manual \"Update branch\" click would. A Dependabot pull request gets its own rebase comment instead, and a Renovate one its own rebase label, mirroring their manual action buttons. A release-please pull request is always skipped by this background pass, so no unattended write lands on a release branch. The dashboard's manual \"Update branch\" button is still offered on it, since release-please has no rebase action of its own.
+     * @param bool $auto_update_branch Whether automatic branch updates are on for this repo (its own choice, else the default) — any of its pull requests the background refresh finds behind its base branch gets updated the same way a manual \"Update branch\" click would. A Dependabot pull request gets its own rebase comment instead, and a Renovate one its own rebase label, mirroring their manual action buttons. A release-please pull request is always skipped by this background pass, so no unattended write lands on a release branch. The dashboard's manual \"Update branch\" button is still offered on it, since release-please has no rebase action of its own.
      *
      * @return self
      */

@@ -168,6 +168,8 @@ src/Model/ReleaseCountsRepositoriesInner.php
 src/Model/ReleaseDetails.php
 src/Model/ReleaseForge.php
 src/Model/Releases.php
+src/Model/RepoDefaultRequest.php
+src/Model/RepoDefaults.php
 src/Model/RepoIgnoreRequest.php
 src/Model/RepoStatus.php
 src/Model/ReviewState.php

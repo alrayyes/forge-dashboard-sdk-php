@@ -80,6 +80,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'pull_requests' => '\ForgeDashboard\Generated\Model\PullRequest[]',
         'issues' => '\ForgeDashboard\Generated\Model\Issue[]',
         'repos' => '\ForgeDashboard\Generated\Model\RepoStatus[]',
+        'repo_defaults' => '\ForgeDashboard\Generated\Model\RepoDefaults',
         'webhook_origin_problem' => 'string'
     ];
 
@@ -114,6 +115,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'pull_requests' => null,
         'issues' => null,
         'repos' => null,
+        'repo_defaults' => null,
         'webhook_origin_problem' => null
     ];
 
@@ -146,6 +148,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'pull_requests' => false,
         'issues' => false,
         'repos' => false,
+        'repo_defaults' => false,
         'webhook_origin_problem' => false
     ];
 
@@ -258,6 +261,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'pull_requests' => 'pullRequests',
         'issues' => 'issues',
         'repos' => 'repos',
+        'repo_defaults' => 'repoDefaults',
         'webhook_origin_problem' => 'webhookOriginProblem'
     ];
 
@@ -290,6 +294,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'pull_requests' => 'setPullRequests',
         'issues' => 'setIssues',
         'repos' => 'setRepos',
+        'repo_defaults' => 'setRepoDefaults',
         'webhook_origin_problem' => 'setWebhookOriginProblem'
     ];
 
@@ -322,6 +327,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'pull_requests' => 'getPullRequests',
         'issues' => 'getIssues',
         'repos' => 'getRepos',
+        'repo_defaults' => 'getRepoDefaults',
         'webhook_origin_problem' => 'getWebhookOriginProblem'
     ];
 
@@ -405,6 +411,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('pull_requests', $data ?? [], null);
         $this->setIfExists('issues', $data ?? [], null);
         $this->setIfExists('repos', $data ?? [], null);
+        $this->setIfExists('repo_defaults', $data ?? [], null);
         $this->setIfExists('webhook_origin_problem', $data ?? [], null);
     }
 
@@ -510,6 +517,9 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['repos'] === null) {
             $invalidProperties[] = "'repos' can't be null";
+        }
+        if ($this->container['repo_defaults'] === null) {
+            $invalidProperties[] = "'repo_defaults' can't be null";
         }
         return $invalidProperties;
     }
@@ -1159,6 +1169,33 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable repos cannot be null');
         }
         $this->container['repos'] = $repos;
+
+        return $this;
+    }
+
+    /**
+     * Gets repo_defaults
+     *
+     * @return \ForgeDashboard\Generated\Model\RepoDefaults
+     */
+    public function getRepoDefaults()
+    {
+        return $this->container['repo_defaults'];
+    }
+
+    /**
+     * Sets repo_defaults
+     *
+     * @param \ForgeDashboard\Generated\Model\RepoDefaults $repo_defaults repo_defaults
+     *
+     * @return self
+     */
+    public function setRepoDefaults($repo_defaults)
+    {
+        if (is_null($repo_defaults)) {
+            throw new \InvalidArgumentException('non-nullable repo_defaults cannot be null');
+        }
+        $this->container['repo_defaults'] = $repo_defaults;
 
         return $this;
     }
