@@ -114,6 +114,9 @@ jobs:
         run: vendor/bin/pint --test
       - name: PHPStan
         run: vendor/bin/phpstan analyse --memory-limit=512M
+      # Report only: lists dead code and fails only if the run broke.
+      - name: dead code (report only)
+        run: scripts/dead-code.sh
       - name: PHPMD
         run: composer phpmd
       - name: Rector
