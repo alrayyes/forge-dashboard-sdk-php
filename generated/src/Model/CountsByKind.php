@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * CountsByKind Class Doc Comment
  *
  * @category Class
- * @description The board&#39;s numbers by the data they count, so a client decides where each is shown. Pull requests are grouped by their &#x60;kind&#x60;, and leave out ignored repos, drafts and hidden pull requests whatever &#x60;includeDrafts&#x60; and &#x60;includeHidden&#x60; ask for. Always present, with zeros when there is nothing. Main branches aren&#39;t counted: a client counts the rows. &#x60;leakedSecrets&#x60; is the one fact about them: how many open leaked secrets the followed repositories have, for the key on the Branches link. It is a count only; the alerts are served to a signed-in session alone, and MCP&#39;s &#x60;get_dashboard&#x60; sends zero.
+ * @description The board&#39;s numbers by the data they count, so a client decides where each is shown. Pull requests are grouped by their &#x60;kind&#x60;, and leave out ignored repos, drafts and hidden pull requests whatever &#x60;includeDrafts&#x60; and &#x60;includeHidden&#x60; ask for. Always present, with zeros when there is nothing. Main branches aren&#39;t counted: a client counts the rows. &#x60;leakedSecrets&#x60; is the one fact about them: how many open leaked secrets the followed repositories have, for the key on the Branches link. It is a count only; the alerts are served to a signed-in session alone, and MCP&#39;s &#x60;get_dashboard&#x60; sends zero. &#x60;milestones&#x60; is how many milestones are open.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -62,7 +62,8 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         'dependency' => '\ForgeDashboard\Generated\Model\NavPullRequestCount',
         'release' => '\ForgeDashboard\Generated\Model\NavPullRequestCount',
         'issues' => '\ForgeDashboard\Generated\Model\NavIssueCount',
-        'leaked_secrets' => 'int'
+        'leaked_secrets' => 'int',
+        'milestones' => '\ForgeDashboard\Generated\Model\NavIssueCount'
     ];
 
     /**
@@ -77,7 +78,8 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         'dependency' => null,
         'release' => null,
         'issues' => null,
-        'leaked_secrets' => null
+        'leaked_secrets' => null,
+        'milestones' => null
     ];
 
     /**
@@ -90,7 +92,8 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         'dependency' => false,
         'release' => false,
         'issues' => false,
-        'leaked_secrets' => false
+        'leaked_secrets' => false,
+        'milestones' => false
     ];
 
     /**
@@ -183,7 +186,8 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         'dependency' => 'dependency',
         'release' => 'release',
         'issues' => 'issues',
-        'leaked_secrets' => 'leakedSecrets'
+        'leaked_secrets' => 'leakedSecrets',
+        'milestones' => 'milestones'
     ];
 
     /**
@@ -196,7 +200,8 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         'dependency' => 'setDependency',
         'release' => 'setRelease',
         'issues' => 'setIssues',
-        'leaked_secrets' => 'setLeakedSecrets'
+        'leaked_secrets' => 'setLeakedSecrets',
+        'milestones' => 'setMilestones'
     ];
 
     /**
@@ -209,7 +214,8 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         'dependency' => 'getDependency',
         'release' => 'getRelease',
         'issues' => 'getIssues',
-        'leaked_secrets' => 'getLeakedSecrets'
+        'leaked_secrets' => 'getLeakedSecrets',
+        'milestones' => 'getMilestones'
     ];
 
     /**
@@ -274,6 +280,7 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('release', $data ?? [], null);
         $this->setIfExists('issues', $data ?? [], null);
         $this->setIfExists('leaked_secrets', $data ?? [], null);
+        $this->setIfExists('milestones', $data ?? [], null);
     }
 
     /**
@@ -472,6 +479,33 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['leaked_secrets'] = $leaked_secrets;
+
+        return $this;
+    }
+
+    /**
+     * Gets milestones
+     *
+     * @return \ForgeDashboard\Generated\Model\NavIssueCount|null
+     */
+    public function getMilestones()
+    {
+        return $this->container['milestones'];
+    }
+
+    /**
+     * Sets milestones
+     *
+     * @param \ForgeDashboard\Generated\Model\NavIssueCount|null $milestones Open milestones across the followed repositories, the ones the milestones list holds: those of a repository ignored for pull requests are left out. Read from what the server already stores, so it costs the forge nothing. Absent while some repository is still unread and no open milestone is known, so a client shows no number rather than a zero it would have to take back.
+     *
+     * @return self
+     */
+    public function setMilestones($milestones)
+    {
+        if (is_null($milestones)) {
+            throw new \InvalidArgumentException('non-nullable milestones cannot be null');
+        }
+        $this->container['milestones'] = $milestones;
 
         return $this;
     }
