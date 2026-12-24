@@ -975,7 +975,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets blockers
      *
-     * @param \ForgeDashboard\Generated\Model\IssueLink[]|null $blockers The open issues blocking this one, at most the first 50. A closed blocker blocks nothing and is left out. Left out when nothing open blocks the issue, for a pull request, and on a forge without issue dependencies (Forgejo, for now).
+     * @param \ForgeDashboard\Generated\Model\IssueLink[]|null $blockers The open issues blocking this one, at most the first 50. A closed blocker blocks nothing and is left out. Left out when nothing open blocks the issue, for a pull request, and in a repository with dependencies turned off. On Forgejo, a blocker the token may not see is left out.
      *
      * @return self
      */

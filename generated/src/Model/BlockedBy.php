@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * BlockedBy Class Doc Comment
  *
  * @category Class
- * @description What still blocks an issue. Left out for an issue nothing open blocks, and for a forge without issue dependencies (Forgejo, for now). A blocker that is closed doesn&#39;t count. It comes with the issue list, so it costs the forge no request per issue.
+ * @description What still blocks an issue. Left out for an issue nothing open blocks, and in a repository with dependencies turned off. A blocker that is closed doesn&#39;t count. On GitHub it comes with the issue list. Forgejo takes a read per issue, kept while an issue without dependencies is unchanged.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
