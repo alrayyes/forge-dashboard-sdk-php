@@ -94,6 +94,7 @@ composer test              # Pest (runs on PHPUnit underneath)
 composer phpstan           # level 9, generated/ excluded
 vendor/bin/pint --test     # formatting check
 composer rector:lint       # mechanical-upgrade check, dry run
+composer dead-code         # unused code, report only
 composer normalize:lint
 composer audit
 scripts/hook-tool.sh gitleaks git --redact --no-banner   # whole history, as CI does
@@ -128,6 +129,15 @@ FORGE_DASHBOARD_BASE_URL=http://localhost:4010 composer test:contract
 It's a separate CI job and composer script from `composer test`, not part
 of `lefthook run pre-push` -- Docker isn't guaranteed available in every
 environment that runs the unit suite, and this one needs it.
+
+## Dead code
+
+`composer dead-code` runs
+[dead-code-detector](https://github.com/shipmonk-rnd/dead-code-detector) over
+PHPStan, with `phpstan-dead-code.neon`. It's report only: this is a library, so
+its public API has no caller but the tests and shows up in the list. A finding
+never fails CI. A run that didn't finish does. The extension is kept out of the
+gating `composer phpstan` run by `composer.json`'s `extra` section.
 
 ## Commits and releases
 
