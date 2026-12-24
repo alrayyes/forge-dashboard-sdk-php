@@ -71,6 +71,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_sign_in_enabled' => 'bool',
         'github_login' => 'string',
         'forgejo_login' => 'string',
+        'forgejo_avatar_url' => 'string',
+        'github_avatar_url' => 'string',
         'webhook_configured' => 'bool',
         'renovate_rebase_label' => 'string',
         'renovate_authors' => 'string[]',
@@ -105,6 +107,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_sign_in_enabled' => null,
         'github_login' => null,
         'forgejo_login' => null,
+        'forgejo_avatar_url' => 'uri',
+        'github_avatar_url' => 'uri',
         'webhook_configured' => null,
         'renovate_rebase_label' => null,
         'renovate_authors' => null,
@@ -137,6 +141,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_sign_in_enabled' => false,
         'github_login' => false,
         'forgejo_login' => false,
+        'forgejo_avatar_url' => false,
+        'github_avatar_url' => false,
         'webhook_configured' => false,
         'renovate_rebase_label' => false,
         'renovate_authors' => false,
@@ -249,6 +255,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_sign_in_enabled' => 'githubSignInEnabled',
         'github_login' => 'githubLogin',
         'forgejo_login' => 'forgejoLogin',
+        'forgejo_avatar_url' => 'forgejoAvatarUrl',
+        'github_avatar_url' => 'githubAvatarUrl',
         'webhook_configured' => 'webhookConfigured',
         'renovate_rebase_label' => 'renovateRebaseLabel',
         'renovate_authors' => 'renovateAuthors',
@@ -281,6 +289,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_sign_in_enabled' => 'setGithubSignInEnabled',
         'github_login' => 'setGithubLogin',
         'forgejo_login' => 'setForgejoLogin',
+        'forgejo_avatar_url' => 'setForgejoAvatarUrl',
+        'github_avatar_url' => 'setGithubAvatarUrl',
         'webhook_configured' => 'setWebhookConfigured',
         'renovate_rebase_label' => 'setRenovateRebaseLabel',
         'renovate_authors' => 'setRenovateAuthors',
@@ -313,6 +323,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_sign_in_enabled' => 'getGithubSignInEnabled',
         'github_login' => 'getGithubLogin',
         'forgejo_login' => 'getForgejoLogin',
+        'forgejo_avatar_url' => 'getForgejoAvatarUrl',
+        'github_avatar_url' => 'getGithubAvatarUrl',
         'webhook_configured' => 'getWebhookConfigured',
         'renovate_rebase_label' => 'getRenovateRebaseLabel',
         'renovate_authors' => 'getRenovateAuthors',
@@ -413,6 +425,8 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('github_sign_in_enabled', $data ?? [], null);
         $this->setIfExists('github_login', $data ?? [], null);
         $this->setIfExists('forgejo_login', $data ?? [], null);
+        $this->setIfExists('forgejo_avatar_url', $data ?? [], null);
+        $this->setIfExists('github_avatar_url', $data ?? [], null);
         $this->setIfExists('webhook_configured', $data ?? [], null);
         $this->setIfExists('renovate_rebase_label', $data ?? [], null);
         $this->setIfExists('renovate_authors', $data ?? [], null);
@@ -884,6 +898,60 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable forgejo_login cannot be null');
         }
         $this->container['forgejo_login'] = $forgejo_login;
+
+        return $this;
+    }
+
+    /**
+     * Gets forgejo_avatar_url
+     *
+     * @return string|null
+     */
+    public function getForgejoAvatarUrl()
+    {
+        return $this->container['forgejo_avatar_url'];
+    }
+
+    /**
+     * Sets forgejo_avatar_url
+     *
+     * @param string|null $forgejo_avatar_url Where the linked Forgejo account's picture is, as the instance gave it. Load it through `GET /api/v1/images?kind=avatar`. Absent when no account is linked, and until the address has been read.
+     *
+     * @return self
+     */
+    public function setForgejoAvatarUrl($forgejo_avatar_url)
+    {
+        if (is_null($forgejo_avatar_url)) {
+            throw new \InvalidArgumentException('non-nullable forgejo_avatar_url cannot be null');
+        }
+        $this->container['forgejo_avatar_url'] = $forgejo_avatar_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets github_avatar_url
+     *
+     * @return string|null
+     */
+    public function getGithubAvatarUrl()
+    {
+        return $this->container['github_avatar_url'];
+    }
+
+    /**
+     * Sets github_avatar_url
+     *
+     * @param string|null $github_avatar_url `forgejoAvatarUrl` for the linked GitHub account.
+     *
+     * @return self
+     */
+    public function setGithubAvatarUrl($github_avatar_url)
+    {
+        if (is_null($github_avatar_url)) {
+            throw new \InvalidArgumentException('non-nullable github_avatar_url cannot be null');
+        }
+        $this->container['github_avatar_url'] = $github_avatar_url;
 
         return $this;
     }

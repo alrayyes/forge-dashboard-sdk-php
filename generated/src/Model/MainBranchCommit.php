@@ -63,6 +63,8 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'string',
         'subject' => 'string',
         'author' => 'string',
+        'author_avatar_url' => 'string',
+        'author_url' => 'string',
         'committed_at' => '\DateTime'
     ];
 
@@ -79,6 +81,8 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => null,
         'subject' => null,
         'author' => null,
+        'author_avatar_url' => null,
+        'author_url' => null,
         'committed_at' => 'date-time'
     ];
 
@@ -93,6 +97,8 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => false,
         'subject' => false,
         'author' => false,
+        'author_avatar_url' => false,
+        'author_url' => false,
         'committed_at' => true
     ];
 
@@ -187,6 +193,8 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'url',
         'subject' => 'subject',
         'author' => 'author',
+        'author_avatar_url' => 'authorAvatarUrl',
+        'author_url' => 'authorUrl',
         'committed_at' => 'committedAt'
     ];
 
@@ -201,6 +209,8 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'setUrl',
         'subject' => 'setSubject',
         'author' => 'setAuthor',
+        'author_avatar_url' => 'setAuthorAvatarUrl',
+        'author_url' => 'setAuthorUrl',
         'committed_at' => 'setCommittedAt'
     ];
 
@@ -215,6 +225,8 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'getUrl',
         'subject' => 'getSubject',
         'author' => 'getAuthor',
+        'author_avatar_url' => 'getAuthorAvatarUrl',
+        'author_url' => 'getAuthorUrl',
         'committed_at' => 'getCommittedAt'
     ];
 
@@ -280,6 +292,8 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('subject', $data ?? [], null);
         $this->setIfExists('author', $data ?? [], null);
+        $this->setIfExists('author_avatar_url', $data ?? [], null);
+        $this->setIfExists('author_url', $data ?? [], null);
         $this->setIfExists('committed_at', $data ?? [], null);
     }
 
@@ -468,6 +482,60 @@ class MainBranchCommit implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable author cannot be null');
         }
         $this->container['author'] = $author;
+
+        return $this;
+    }
+
+    /**
+     * Gets author_avatar_url
+     *
+     * @return string|null
+     */
+    public function getAuthorAvatarUrl()
+    {
+        return $this->container['author_avatar_url'];
+    }
+
+    /**
+     * Sets author_avatar_url
+     *
+     * @param string|null $author_avatar_url The forge's own avatar URL for the author of this commit, passed through unchanged. The page loads it through GET /api/v1/images. Empty when the forge gives no picture.
+     *
+     * @return self
+     */
+    public function setAuthorAvatarUrl($author_avatar_url)
+    {
+        if (is_null($author_avatar_url)) {
+            throw new \InvalidArgumentException('non-nullable author_avatar_url cannot be null');
+        }
+        $this->container['author_avatar_url'] = $author_avatar_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets author_url
+     *
+     * @return string|null
+     */
+    public function getAuthorUrl()
+    {
+        return $this->container['author_url'];
+    }
+
+    /**
+     * Sets author_url
+     *
+     * @param string|null $author_url The author's profile page on the forge, built by the server from the forge's own web address. Empty when no account matched the commit, so a client never has to guess a link from a name.
+     *
+     * @return self
+     */
+    public function setAuthorUrl($author_url)
+    {
+        if (is_null($author_url)) {
+            throw new \InvalidArgumentException('non-nullable author_url cannot be null');
+        }
+        $this->container['author_url'] = $author_url;
 
         return $this;
     }
