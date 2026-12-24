@@ -129,6 +129,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**ignoreRepo**](docs/Api/DashboardApi.md#ignorerepo) | **POST** /api/v1/repos/ignore | Hide one tracked repo&#39;s pull requests, issues, or both from the dashboard and Insights
 *DashboardApi* | [**listAdvisories**](docs/Api/DashboardApi.md#listadvisories) | **GET** /api/v1/main-branches/advisories | List a repository&#39;s open dependency advisories in full, on demand
 *DashboardApi* | [**listClosedIssues**](docs/Api/DashboardApi.md#listclosedissues) | **GET** /api/v1/issues/closed | List the issues closed in the last 90 days
+*DashboardApi* | [**listClosedPullRequests**](docs/Api/DashboardApi.md#listclosedpullrequests) | **GET** /api/v1/pull-requests/closed | List the pull requests closed in the last 90 days
 *DashboardApi* | [**listMilestones**](docs/Api/DashboardApi.md#listmilestones) | **GET** /api/v1/milestones | List the milestones of every repository, open and closed
 *DashboardApi* | [**listReleases**](docs/Api/DashboardApi.md#listreleases) | **GET** /api/v1/releases | List the published releases of every repository
 *DashboardApi* | [**listServerEvents**](docs/Api/DashboardApi.md#listserverevents) | **GET** /api/v1/server-events | What the server did, newest page first
@@ -216,6 +217,8 @@ Class | Method | HTTP request | Description
 - [CheckStatus](docs/Model/CheckStatus.md)
 - [ClosedIssue](docs/Model/ClosedIssue.md)
 - [ClosedIssues](docs/Model/ClosedIssues.md)
+- [ClosedPullRequest](docs/Model/ClosedPullRequest.md)
+- [ClosedPullRequests](docs/Model/ClosedPullRequests.md)
 - [ClosingIssue](docs/Model/ClosingIssue.md)
 - [ConnectionAuthorizeResponse](docs/Model/ConnectionAuthorizeResponse.md)
 - [CountsByKind](docs/Model/CountsByKind.md)

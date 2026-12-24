@@ -54,6 +54,8 @@ src/Model/CheckLogAvailability.php
 src/Model/CheckStatus.php
 src/Model/ClosedIssue.php
 src/Model/ClosedIssues.php
+src/Model/ClosedPullRequest.php
+src/Model/ClosedPullRequests.php
 src/Model/ClosingIssue.php
 src/Model/ConnectionAuthorizeResponse.php
 src/Model/CountsByKind.php

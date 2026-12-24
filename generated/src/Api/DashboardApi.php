@@ -128,6 +128,9 @@ class DashboardApi
         'listClosedIssues' => [
             'application/json',
         ],
+        'listClosedPullRequests' => [
+            'application/json',
+        ],
         'listMilestones' => [
             'application/json',
         ],
@@ -5936,6 +5939,286 @@ class DashboardApi
         $multipart = false;
 
 
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listClosedPullRequests
+     *
+     * List the pull requests closed in the last 90 days
+     *
+     * @param  string|null $if_none_match The &#x60;ETag&#x60; of the list already held. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClosedPullRequests'] to see the possible values for this operation
+     *
+     * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ForgeDashboard\Generated\Model\ClosedPullRequests|\ForgeDashboard\Generated\Model\Error
+     */
+    public function listClosedPullRequests($if_none_match = null, string $contentType = self::contentTypes['listClosedPullRequests'][0])
+    {
+        list($response) = $this->listClosedPullRequestsWithHttpInfo($if_none_match, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listClosedPullRequestsWithHttpInfo
+     *
+     * List the pull requests closed in the last 90 days
+     *
+     * @param  string|null $if_none_match The &#x60;ETag&#x60; of the list already held. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClosedPullRequests'] to see the possible values for this operation
+     *
+     * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ForgeDashboard\Generated\Model\ClosedPullRequests|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listClosedPullRequestsWithHttpInfo($if_none_match = null, string $contentType = self::contentTypes['listClosedPullRequests'][0])
+    {
+        $request = $this->listClosedPullRequestsRequest($if_none_match, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\ClosedPullRequests',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\ForgeDashboard\Generated\Model\ClosedPullRequests',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\ClosedPullRequests',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listClosedPullRequestsAsync
+     *
+     * List the pull requests closed in the last 90 days
+     *
+     * @param  string|null $if_none_match The &#x60;ETag&#x60; of the list already held. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClosedPullRequests'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listClosedPullRequestsAsync($if_none_match = null, string $contentType = self::contentTypes['listClosedPullRequests'][0])
+    {
+        return $this->listClosedPullRequestsAsyncWithHttpInfo($if_none_match, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listClosedPullRequestsAsyncWithHttpInfo
+     *
+     * List the pull requests closed in the last 90 days
+     *
+     * @param  string|null $if_none_match The &#x60;ETag&#x60; of the list already held. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClosedPullRequests'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listClosedPullRequestsAsyncWithHttpInfo($if_none_match = null, string $contentType = self::contentTypes['listClosedPullRequests'][0])
+    {
+        $returnType = '\ForgeDashboard\Generated\Model\ClosedPullRequests';
+        $request = $this->listClosedPullRequestsRequest($if_none_match, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listClosedPullRequests'
+     *
+     * @param  string|null $if_none_match The &#x60;ETag&#x60; of the list already held. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClosedPullRequests'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listClosedPullRequestsRequest($if_none_match = null, string $contentType = self::contentTypes['listClosedPullRequests'][0])
+    {
+
+
+
+        $resourcePath = '/api/v1/pull-requests/closed';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($if_none_match !== null) {
+            $headerParams['If-None-Match'] = ObjectSerializer::toHeaderValue($if_none_match);
+        }
 
 
 
