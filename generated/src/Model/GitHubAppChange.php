@@ -59,7 +59,8 @@ class GitHubAppChange implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'status' => '\ForgeDashboard\Generated\Model\GitHubAppStatus',
         'sign_in_removed' => 'bool',
-        'revoked' => 'bool'
+        'revoked' => 'bool',
+        'webhook_failure' => 'string'
     ];
 
     /**
@@ -72,7 +73,8 @@ class GitHubAppChange implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'status' => null,
         'sign_in_removed' => null,
-        'revoked' => null
+        'revoked' => null,
+        'webhook_failure' => null
     ];
 
     /**
@@ -83,7 +85,8 @@ class GitHubAppChange implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'status' => false,
         'sign_in_removed' => false,
-        'revoked' => true
+        'revoked' => true,
+        'webhook_failure' => false
     ];
 
     /**
@@ -174,7 +177,8 @@ class GitHubAppChange implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'status' => 'status',
         'sign_in_removed' => 'signInRemoved',
-        'revoked' => 'revoked'
+        'revoked' => 'revoked',
+        'webhook_failure' => 'webhookFailure'
     ];
 
     /**
@@ -185,7 +189,8 @@ class GitHubAppChange implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'status' => 'setStatus',
         'sign_in_removed' => 'setSignInRemoved',
-        'revoked' => 'setRevoked'
+        'revoked' => 'setRevoked',
+        'webhook_failure' => 'setWebhookFailure'
     ];
 
     /**
@@ -196,7 +201,8 @@ class GitHubAppChange implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'status' => 'getStatus',
         'sign_in_removed' => 'getSignInRemoved',
-        'revoked' => 'getRevoked'
+        'revoked' => 'getRevoked',
+        'webhook_failure' => 'getWebhookFailure'
     ];
 
     /**
@@ -259,6 +265,7 @@ class GitHubAppChange implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('sign_in_removed', $data ?? [], null);
         $this->setIfExists('revoked', $data ?? [], null);
+        $this->setIfExists('webhook_failure', $data ?? [], null);
     }
 
     /**
@@ -396,6 +403,33 @@ class GitHubAppChange implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['revoked'] = $revoked;
+
+        return $this;
+    }
+
+    /**
+     * Gets webhook_failure
+     *
+     * @return string|null
+     */
+    public function getWebhookFailure()
+    {
+        return $this->container['webhook_failure'];
+    }
+
+    /**
+     * Sets webhook_failure
+     *
+     * @param string|null $webhook_failure Present on a save that asked for the webhook when GitHub did not take it; the app is saved all the same. A fixed category, never GitHub's own words, since those can echo the private key. `bad_credentials`: GitHub did not accept the key or App ID (401). `not_found`: GitHub did not find the app or refused it (403, 404). `unavailable`: GitHub failed (5xx). `network`: GitHub did not answer. `other`: anything else. A client treats a value it doesn't know as `other`.
+     *
+     * @return self
+     */
+    public function setWebhookFailure($webhook_failure)
+    {
+        if (is_null($webhook_failure)) {
+            throw new \InvalidArgumentException('non-nullable webhook_failure cannot be null');
+        }
+        $this->container['webhook_failure'] = $webhook_failure;
 
         return $this;
     }
