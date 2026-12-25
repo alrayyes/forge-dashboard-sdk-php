@@ -65,7 +65,8 @@ class StartMergeStackJob409Response implements ModelInterface, ArrayAccess, \Jso
         'request_id' => 'string',
         'merged_by' => 'string',
         'merged_at' => '\DateTime',
-        'field' => 'string'
+        'field' => 'string',
+        'held_until' => '\DateTime'
     ];
 
     /**
@@ -84,7 +85,8 @@ class StartMergeStackJob409Response implements ModelInterface, ArrayAccess, \Jso
         'request_id' => null,
         'merged_by' => null,
         'merged_at' => 'date-time',
-        'field' => null
+        'field' => null,
+        'held_until' => 'date-time'
     ];
 
     /**
@@ -101,7 +103,8 @@ class StartMergeStackJob409Response implements ModelInterface, ArrayAccess, \Jso
         'request_id' => false,
         'merged_by' => false,
         'merged_at' => false,
-        'field' => false
+        'field' => false,
+        'held_until' => false
     ];
 
     /**
@@ -198,7 +201,8 @@ class StartMergeStackJob409Response implements ModelInterface, ArrayAccess, \Jso
         'request_id' => 'requestId',
         'merged_by' => 'mergedBy',
         'merged_at' => 'mergedAt',
-        'field' => 'field'
+        'field' => 'field',
+        'held_until' => 'heldUntil'
     ];
 
     /**
@@ -215,7 +219,8 @@ class StartMergeStackJob409Response implements ModelInterface, ArrayAccess, \Jso
         'request_id' => 'setRequestId',
         'merged_by' => 'setMergedBy',
         'merged_at' => 'setMergedAt',
-        'field' => 'setField'
+        'field' => 'setField',
+        'held_until' => 'setHeldUntil'
     ];
 
     /**
@@ -232,7 +237,8 @@ class StartMergeStackJob409Response implements ModelInterface, ArrayAccess, \Jso
         'request_id' => 'getRequestId',
         'merged_by' => 'getMergedBy',
         'merged_at' => 'getMergedAt',
-        'field' => 'getField'
+        'field' => 'getField',
+        'held_until' => 'getHeldUntil'
     ];
 
     /**
@@ -301,6 +307,7 @@ class StartMergeStackJob409Response implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('merged_by', $data ?? [], null);
         $this->setIfExists('merged_at', $data ?? [], null);
         $this->setIfExists('field', $data ?? [], null);
+        $this->setIfExists('held_until', $data ?? [], null);
     }
 
     /**
@@ -402,7 +409,7 @@ class StartMergeStackJob409Response implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets code
      *
-     * @param string $code A stable name for the refusal, present where a client acts on it. `passkey_required` means the session began with a forge sign-in, which can't disconnect a forge, add a passkey while one is registered, or remove the last one. `last_way_in` means the change would leave no way to sign in, and `ways_in_unreadable` that the ways in couldn't be read, so the change is worth trying again. `stream_unknown` means the stream a watch named is gone, as after a restart: open a new stream and watch again. `installation_permission` is a read a GitHub App installation answered Not Found, because it has not accepted a permission the board needs, or its permissions could not be read. `error` names the account and, where known, each permission with what it needs and has.
+     * @param string $code A stable name for the refusal, present where a client acts on it. `passkey_required` means the session began with a forge sign-in, which can't disconnect a forge, add a passkey while one is registered, or remove the last one. `last_way_in` means the change would leave no way to sign in, and `ways_in_unreadable` that the ways in couldn't be read, so the change is worth trying again. `stream_unknown` means the stream a watch named is gone, as after a restart: open a new stream and watch again. `installation_permission` is a read a GitHub App installation answered Not Found, because it has not accepted a permission the board needs, or its permissions could not be read. `error` names the account and, where known, each permission with what it needs and has. `setup_held` means another browser is setting the board up, and `setup_code_required` that a reset board wants its setup code.
      *
      * @return self
      */
@@ -608,6 +615,33 @@ class StartMergeStackJob409Response implements ModelInterface, ArrayAccess, \Jso
             throw new \InvalidArgumentException('non-nullable field cannot be null');
         }
         $this->container['field'] = $field;
+
+        return $this;
+    }
+
+    /**
+     * Gets held_until
+     *
+     * @return \DateTime|null
+     */
+    public function getHeldUntil()
+    {
+        return $this->container['held_until'];
+    }
+
+    /**
+     * Sets held_until
+     *
+     * @param \DateTime|null $held_until With `setup_held`, when known, the time the other browser's hold ends.
+     *
+     * @return self
+     */
+    public function setHeldUntil($held_until)
+    {
+        if (is_null($held_until)) {
+            throw new \InvalidArgumentException('non-nullable held_until cannot be null');
+        }
+        $this->container['held_until'] = $held_until;
 
         return $this;
     }

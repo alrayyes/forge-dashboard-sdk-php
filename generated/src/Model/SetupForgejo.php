@@ -64,6 +64,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked' => 'bool',
         'account' => 'string',
         'repository_count' => 'int',
+        'registered' => 'bool',
         'reachable' => 'bool',
         'choices' => '\ForgeDashboard\Generated\Model\SetupForgejoChoices'
     ];
@@ -83,6 +84,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked' => null,
         'account' => null,
         'repository_count' => null,
+        'registered' => null,
         'reachable' => null,
         'choices' => null
     ];
@@ -100,6 +102,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked' => false,
         'account' => false,
         'repository_count' => false,
+        'registered' => false,
         'reachable' => false,
         'choices' => true
     ];
@@ -197,6 +200,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked' => 'linked',
         'account' => 'account',
         'repository_count' => 'repositoryCount',
+        'registered' => 'registered',
         'reachable' => 'reachable',
         'choices' => 'choices'
     ];
@@ -214,6 +218,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked' => 'setLinked',
         'account' => 'setAccount',
         'repository_count' => 'setRepositoryCount',
+        'registered' => 'setRegistered',
         'reachable' => 'setReachable',
         'choices' => 'setChoices'
     ];
@@ -231,6 +236,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         'linked' => 'getLinked',
         'account' => 'getAccount',
         'repository_count' => 'getRepositoryCount',
+        'registered' => 'getRegistered',
         'reachable' => 'getReachable',
         'choices' => 'getChoices'
     ];
@@ -299,6 +305,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('linked', $data ?? [], null);
         $this->setIfExists('account', $data ?? [], null);
         $this->setIfExists('repository_count', $data ?? [], null);
+        $this->setIfExists('registered', $data ?? [], null);
         $this->setIfExists('reachable', $data ?? [], null);
         $this->setIfExists('choices', $data ?? [], null);
     }
@@ -565,6 +572,33 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['repository_count'] = $repository_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets registered
+     *
+     * @return bool|null
+     */
+    public function getRegistered()
+    {
+        return $this->container['registered'];
+    }
+
+    /**
+     * Sets registered
+     *
+     * @param bool|null $registered True for the browser holding the setup of a board that already has a Forgejo OAuth app saved, as after a reset. Absent otherwise.
+     *
+     * @return self
+     */
+    public function setRegistered($registered)
+    {
+        if (is_null($registered)) {
+            throw new \InvalidArgumentException('non-nullable registered cannot be null');
+        }
+        $this->container['registered'] = $registered;
 
         return $this;
     }

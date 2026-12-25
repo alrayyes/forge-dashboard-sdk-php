@@ -61,6 +61,7 @@ class RateLimitedError implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => 'string',
         'field' => 'string',
         'code' => 'string',
+        'held_until' => '\DateTime',
         'resets_at' => '\DateTime'
     ];
 
@@ -75,6 +76,7 @@ class RateLimitedError implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => null,
         'field' => null,
         'code' => null,
+        'held_until' => 'date-time',
         'resets_at' => 'date-time'
     ];
 
@@ -87,6 +89,7 @@ class RateLimitedError implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => false,
         'field' => false,
         'code' => false,
+        'held_until' => false,
         'resets_at' => false
     ];
 
@@ -179,6 +182,7 @@ class RateLimitedError implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => 'error',
         'field' => 'field',
         'code' => 'code',
+        'held_until' => 'heldUntil',
         'resets_at' => 'resetsAt'
     ];
 
@@ -191,6 +195,7 @@ class RateLimitedError implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => 'setError',
         'field' => 'setField',
         'code' => 'setCode',
+        'held_until' => 'setHeldUntil',
         'resets_at' => 'setResetsAt'
     ];
 
@@ -203,6 +208,7 @@ class RateLimitedError implements ModelInterface, ArrayAccess, \JsonSerializable
         'error' => 'getError',
         'field' => 'getField',
         'code' => 'getCode',
+        'held_until' => 'getHeldUntil',
         'resets_at' => 'getResetsAt'
     ];
 
@@ -266,6 +272,7 @@ class RateLimitedError implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('error', $data ?? [], null);
         $this->setIfExists('field', $data ?? [], null);
         $this->setIfExists('code', $data ?? [], null);
+        $this->setIfExists('held_until', $data ?? [], null);
         $this->setIfExists('resets_at', $data ?? [], null);
     }
 
@@ -381,7 +388,7 @@ class RateLimitedError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets code
      *
-     * @param string|null $code A stable name for the refusal, present where a client acts on it. `passkey_required` means the session began with a forge sign-in, which can't disconnect a forge, add a passkey while one is registered, or remove the last one. `last_way_in` means the change would leave no way to sign in, and `ways_in_unreadable` that the ways in couldn't be read, so the change is worth trying again. `stream_unknown` means the stream a watch named is gone, as after a restart: open a new stream and watch again. `installation_permission` is a read a GitHub App installation answered Not Found, because it has not accepted a permission the board needs, or its permissions could not be read. `error` names the account and, where known, each permission with what it needs and has.
+     * @param string|null $code A stable name for the refusal, present where a client acts on it. `passkey_required` means the session began with a forge sign-in, which can't disconnect a forge, add a passkey while one is registered, or remove the last one. `last_way_in` means the change would leave no way to sign in, and `ways_in_unreadable` that the ways in couldn't be read, so the change is worth trying again. `stream_unknown` means the stream a watch named is gone, as after a restart: open a new stream and watch again. `installation_permission` is a read a GitHub App installation answered Not Found, because it has not accepted a permission the board needs, or its permissions could not be read. `error` names the account and, where known, each permission with what it needs and has. `setup_held` means another browser is setting the board up, and `setup_code_required` that a reset board wants its setup code.
      *
      * @return self
      */
@@ -391,6 +398,33 @@ class RateLimitedError implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable code cannot be null');
         }
         $this->container['code'] = $code;
+
+        return $this;
+    }
+
+    /**
+     * Gets held_until
+     *
+     * @return \DateTime|null
+     */
+    public function getHeldUntil()
+    {
+        return $this->container['held_until'];
+    }
+
+    /**
+     * Sets held_until
+     *
+     * @param \DateTime|null $held_until With `setup_held`, when known, the time the other browser's hold ends.
+     *
+     * @return self
+     */
+    public function setHeldUntil($held_until)
+    {
+        if (is_null($held_until)) {
+            throw new \InvalidArgumentException('non-nullable held_until cannot be null');
+        }
+        $this->container['held_until'] = $held_until;
 
         return $this;
     }

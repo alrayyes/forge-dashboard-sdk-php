@@ -59,7 +59,8 @@ class SetupResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'github' => '\ForgeDashboard\Generated\Model\SetupGitHub',
         'forgejo' => '\ForgeDashboard\Generated\Model\SetupForgejo',
-        'refreshed' => 'bool'
+        'refreshed' => 'bool',
+        'holding' => 'bool'
     ];
 
     /**
@@ -72,7 +73,8 @@ class SetupResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'github' => null,
         'forgejo' => null,
-        'refreshed' => null
+        'refreshed' => null,
+        'holding' => null
     ];
 
     /**
@@ -83,7 +85,8 @@ class SetupResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'github' => false,
         'forgejo' => false,
-        'refreshed' => false
+        'refreshed' => false,
+        'holding' => false
     ];
 
     /**
@@ -174,7 +177,8 @@ class SetupResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'github' => 'github',
         'forgejo' => 'forgejo',
-        'refreshed' => 'refreshed'
+        'refreshed' => 'refreshed',
+        'holding' => 'holding'
     ];
 
     /**
@@ -185,7 +189,8 @@ class SetupResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'github' => 'setGithub',
         'forgejo' => 'setForgejo',
-        'refreshed' => 'setRefreshed'
+        'refreshed' => 'setRefreshed',
+        'holding' => 'setHolding'
     ];
 
     /**
@@ -196,7 +201,8 @@ class SetupResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'github' => 'getGithub',
         'forgejo' => 'getForgejo',
-        'refreshed' => 'getRefreshed'
+        'refreshed' => 'getRefreshed',
+        'holding' => 'getHolding'
     ];
 
     /**
@@ -259,6 +265,7 @@ class SetupResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('github', $data ?? [], null);
         $this->setIfExists('forgejo', $data ?? [], null);
         $this->setIfExists('refreshed', $data ?? [], null);
+        $this->setIfExists('holding', $data ?? [], null);
     }
 
     /**
@@ -389,6 +396,33 @@ class SetupResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable refreshed cannot be null');
         }
         $this->container['refreshed'] = $refreshed;
+
+        return $this;
+    }
+
+    /**
+     * Gets holding
+     *
+     * @return bool|null
+     */
+    public function getHolding()
+    {
+        return $this->container['holding'];
+    }
+
+    /**
+     * Sets holding
+     *
+     * @param bool|null $holding True on a board with no owner, for the browser that holds its setup. Absent otherwise.
+     *
+     * @return self
+     */
+    public function setHolding($holding)
+    {
+        if (is_null($holding)) {
+            throw new \InvalidArgumentException('non-nullable holding cannot be null');
+        }
+        $this->container['holding'] = $holding;
 
         return $this;
     }
