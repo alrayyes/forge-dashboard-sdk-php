@@ -12,7 +12,7 @@
     "require": {
         "php": ">=8.2",
         "ext-json": "*",
-        "guzzlehttp/guzzle": "8.6.4"
+        "guzzlehttp/guzzle": "8.8.1"
     },
     "require-dev": {
         "ergebnis/composer-normalize": "2.59.0",
@@ -20,10 +20,10 @@
         "pestphp/pest": "3.8.7",
         "phpmd/phpmd": "3.0.0",
         "phpstan/extension-installer": "1.4.4",
-        "phpstan/phpstan": "2.4.0",
+        "phpstan/phpstan": "2.4.1",
         "phpstan/phpstan-phpunit": "2.1.11",
         "phpunit/phpunit": "11.5.56",
-        "rector/rector": "2.9.6",
+        "rector/rector": "2.9.7",
         "roave/security-advisories": "dev-latest",
         "shipmonk/dead-code-detector": "1.6.1"
     },
