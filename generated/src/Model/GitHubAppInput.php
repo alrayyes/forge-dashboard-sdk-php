@@ -268,7 +268,7 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('webhook', $data ?? [], false);
+        $this->setIfExists('webhook', $data ?? [], null);
         $this->setIfExists('app_id', $data ?? [], null);
         $this->setIfExists('client_id', $data ?? [], null);
         $this->setIfExists('client_secret', $data ?? [], null);
@@ -302,14 +302,11 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['app_id'] === null) {
-            $invalidProperties[] = "'app_id' can't be null";
-        }
-        if (($this->container['app_id'] > 9007199254740991)) {
+        if (!is_null($this->container['app_id']) && ($this->container['app_id'] > 9007199254740991)) {
             $invalidProperties[] = "invalid value for 'app_id', must be smaller than or equal to 9007199254740991.";
         }
 
-        if (($this->container['app_id'] < 1)) {
+        if (!is_null($this->container['app_id']) && ($this->container['app_id'] < 1)) {
             $invalidProperties[] = "invalid value for 'app_id', must be bigger than or equal to 1.";
         }
 
@@ -320,10 +317,7 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "invalid value for 'client_id', the character length must be smaller than or equal to 255.";
         }
 
-        if ($this->container['client_secret'] === null) {
-            $invalidProperties[] = "'client_secret' can't be null";
-        }
-        if ((mb_strlen($this->container['client_secret']) > 1024)) {
+        if (!is_null($this->container['client_secret']) && (mb_strlen($this->container['client_secret']) > 1024)) {
             $invalidProperties[] = "invalid value for 'client_secret', the character length must be smaller than or equal to 1024.";
         }
 
@@ -362,7 +356,7 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets webhook
      *
-     * @param bool|null $webhook Whether to point the app's webhook at this board (`PATCH /app/hook/config`) with the board's own webhook secret. Left out or false, nothing changes on GitHub. With a board address GitHub can't reach (`publicAddress` false) nothing is sent and the app reports `webhook: not_set`. The app's \"Active\" switch is not part of that API: the person ticks it on GitHub.
+     * @param bool|null $webhook Whether to point the app's webhook at this board (`PATCH /app/hook/config`) with the board's own webhook secret. Left out, it is true when `appId` is left out too, and false when `appId` is sent. False changes nothing on GitHub. With a board address GitHub can't reach (`publicAddress` false) nothing is sent and the app reports `webhook: not_set`. The app's \"Active\" switch is not part of that API: the person ticks it on GitHub.
      *
      * @return self
      */
@@ -379,7 +373,7 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets app_id
      *
-     * @return int
+     * @return int|null
      */
     public function getAppId()
     {
@@ -389,7 +383,7 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets app_id
      *
-     * @param int $app_id The numeric App ID from the app's settings page.
+     * @param int|null $app_id The numeric App ID from the app's settings page. Left out, it is read from GitHub.
      *
      * @return self
      */
@@ -444,7 +438,7 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets client_secret
      *
-     * @return string
+     * @return string|null
      */
     public function getClientSecret()
     {
@@ -454,7 +448,7 @@ class GitHubAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets client_secret
      *
-     * @param string $client_secret client_secret
+     * @param string|null $client_secret Left out, the secret saved for the same app is kept. An empty string is refused.
      *
      * @return self
      */
