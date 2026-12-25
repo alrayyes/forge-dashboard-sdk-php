@@ -135,6 +135,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**listServerEvents**](docs/Api/DashboardApi.md#listserverevents) | **GET** /api/v1/server-events | What the server did, newest page first
 *DashboardApi* | [**refreshDashboard**](docs/Api/DashboardApi.md#refreshdashboard) | **POST** /api/v1/dashboard/refresh | Trigger an immediate refresh of the signed-in user&#39;s own dashboard
 *DashboardApi* | [**rerunMainBranchChecks**](docs/Api/DashboardApi.md#rerunmainbranchchecks) | **POST** /api/v1/main-branches/rerun-checks | Rerun only the failed jobs of a repository&#39;s default-branch pipeline, on the signed-in user&#39;s behalf
+*DashboardApi* | [**setPageAutoUpdate**](docs/Api/DashboardApi.md#setpageautoupdate) | **PUT** /api/v1/pull-requests/auto-update/pages | Keep every pull request on one page up to date
 *DashboardApi* | [**setRepoDefault**](docs/Api/DashboardApi.md#setrepodefault) | **PUT** /api/v1/repos/defaults | Set the default for one per-repo automation control
 *DashboardApi* | [**unignoreRepo**](docs/Api/DashboardApi.md#unignorerepo) | **POST** /api/v1/repos/unignore | Stop ignoring one tracked repo
 *HealthApi* | [**getStatus**](docs/Api/HealthApi.md#getstatus) | **GET** /api/v1/status | Whether the service is starting, ready or stopping
@@ -298,6 +299,8 @@ Class | Method | HTTP request | Description
 - [NavCounts](docs/Model/NavCounts.md)
 - [NavIssueCount](docs/Model/NavIssueCount.md)
 - [NavPullRequestCount](docs/Model/NavPullRequestCount.md)
+- [PageAutoUpdate](docs/Model/PageAutoUpdate.md)
+- [PageAutoUpdateRequest](docs/Model/PageAutoUpdateRequest.md)
 - [Person](docs/Model/Person.md)
 - [PollCost](docs/Model/PollCost.md)
 - [ProviderStatus](docs/Model/ProviderStatus.md)

@@ -81,6 +81,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'issues' => '\ForgeDashboard\Generated\Model\Issue[]',
         'repos' => '\ForgeDashboard\Generated\Model\RepoStatus[]',
         'repo_defaults' => '\ForgeDashboard\Generated\Model\RepoDefaults',
+        'page_auto_update' => '\ForgeDashboard\Generated\Model\PageAutoUpdate',
         'webhook_origin_problem' => 'string'
     ];
 
@@ -116,6 +117,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'issues' => null,
         'repos' => null,
         'repo_defaults' => null,
+        'page_auto_update' => null,
         'webhook_origin_problem' => null
     ];
 
@@ -149,6 +151,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'issues' => false,
         'repos' => false,
         'repo_defaults' => false,
+        'page_auto_update' => false,
         'webhook_origin_problem' => false
     ];
 
@@ -262,6 +265,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'issues' => 'issues',
         'repos' => 'repos',
         'repo_defaults' => 'repoDefaults',
+        'page_auto_update' => 'pageAutoUpdate',
         'webhook_origin_problem' => 'webhookOriginProblem'
     ];
 
@@ -295,6 +299,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'issues' => 'setIssues',
         'repos' => 'setRepos',
         'repo_defaults' => 'setRepoDefaults',
+        'page_auto_update' => 'setPageAutoUpdate',
         'webhook_origin_problem' => 'setWebhookOriginProblem'
     ];
 
@@ -328,6 +333,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'issues' => 'getIssues',
         'repos' => 'getRepos',
         'repo_defaults' => 'getRepoDefaults',
+        'page_auto_update' => 'getPageAutoUpdate',
         'webhook_origin_problem' => 'getWebhookOriginProblem'
     ];
 
@@ -412,6 +418,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('issues', $data ?? [], null);
         $this->setIfExists('repos', $data ?? [], null);
         $this->setIfExists('repo_defaults', $data ?? [], null);
+        $this->setIfExists('page_auto_update', $data ?? [], null);
         $this->setIfExists('webhook_origin_problem', $data ?? [], null);
     }
 
@@ -520,6 +527,9 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['repo_defaults'] === null) {
             $invalidProperties[] = "'repo_defaults' can't be null";
+        }
+        if ($this->container['page_auto_update'] === null) {
+            $invalidProperties[] = "'page_auto_update' can't be null";
         }
         return $invalidProperties;
     }
@@ -1196,6 +1206,33 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable repo_defaults cannot be null');
         }
         $this->container['repo_defaults'] = $repo_defaults;
+
+        return $this;
+    }
+
+    /**
+     * Gets page_auto_update
+     *
+     * @return \ForgeDashboard\Generated\Model\PageAutoUpdate
+     */
+    public function getPageAutoUpdate()
+    {
+        return $this->container['page_auto_update'];
+    }
+
+    /**
+     * Sets page_auto_update
+     *
+     * @param \ForgeDashboard\Generated\Model\PageAutoUpdate $page_auto_update page_auto_update
+     *
+     * @return self
+     */
+    public function setPageAutoUpdate($page_auto_update)
+    {
+        if (is_null($page_auto_update)) {
+            throw new \InvalidArgumentException('non-nullable page_auto_update cannot be null');
+        }
+        $this->container['page_auto_update'] = $page_auto_update;
 
         return $this;
     }
