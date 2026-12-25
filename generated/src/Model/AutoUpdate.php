@@ -250,6 +250,7 @@ class AutoUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     public const SOURCE_REPO = 'repo';
     public const SOURCE_PULL_REQUEST = 'pullRequest';
     public const SOURCE_AUTO_MERGE = 'autoMerge';
+    public const SOURCE_PAGE = 'page';
 
     /**
      * Gets allowable values of the enum
@@ -262,6 +263,7 @@ class AutoUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
             self::SOURCE_REPO,
             self::SOURCE_PULL_REQUEST,
             self::SOURCE_AUTO_MERGE,
+            self::SOURCE_PAGE,
         ];
     }
 
@@ -386,7 +388,7 @@ class AutoUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets source
      *
-     * @param string $source `repo` when the pull request follows its repo's setting, `pullRequest` when the user chose for this one, `autoMerge` when nothing else turned it on but auto-merge is waiting for the branch to be up to date.
+     * @param string $source `repo` when the pull request follows its repo's setting, `pullRequest` when the user chose for this one, `autoMerge` when nothing else turned it on but auto-merge is waiting for the branch to be up to date, `page` when its page's setting covers it, whatever the other two say (PUT /api/v1/pull-requests/auto-update/pages).
      *
      * @return self
      */

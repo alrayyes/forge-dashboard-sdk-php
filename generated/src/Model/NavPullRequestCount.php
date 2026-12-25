@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * NavPullRequestCount Class Doc Comment
  *
  * @category Class
- * @description The numbers for one group of pull requests. &#x60;running&#x60;, &#x60;queued&#x60;, &#x60;failed&#x60;, &#x60;passed&#x60;, &#x60;cancelled&#x60;, &#x60;noChecks&#x60; and &#x60;awaitingApproval&#x60; split &#x60;total&#x60;: each pull request is in exactly one of them, so they add up to it. &#x60;behindBase&#x60; and &#x60;inConflict&#x60; are not parts of &#x60;total&#x60;. They are facts about the same pull requests, so a client can mark the group that holds one. A draft, a hidden pull request and an empty one (behind only) are counted nowhere. All ten are always present.
+ * @description The numbers for one group of pull requests. &#x60;running&#x60;, &#x60;queued&#x60;, &#x60;failed&#x60;, &#x60;passed&#x60;, &#x60;cancelled&#x60;, &#x60;noChecks&#x60; and &#x60;awaitingApproval&#x60; split &#x60;total&#x60;: each pull request is in exactly one of them, so they add up to it. &#x60;behindBase&#x60; and &#x60;inConflict&#x60; are not parts of &#x60;total&#x60;. They are facts about the same pull requests, so a client can mark the group that holds one. A draft, a hidden pull request and an empty one (behind only) are counted nowhere. All ten are always present; &#x60;failedRunning&#x60; is left out when zero.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -62,6 +62,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'running' => 'int',
         'queued' => 'int',
         'failed' => 'int',
+        'failed_running' => 'int',
         'passed' => 'int',
         'cancelled' => 'int',
         'no_checks' => 'int',
@@ -82,6 +83,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'running' => null,
         'queued' => null,
         'failed' => null,
+        'failed_running' => null,
         'passed' => null,
         'cancelled' => null,
         'no_checks' => null,
@@ -100,6 +102,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'running' => false,
         'queued' => false,
         'failed' => false,
+        'failed_running' => false,
         'passed' => false,
         'cancelled' => false,
         'no_checks' => false,
@@ -198,6 +201,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'running' => 'running',
         'queued' => 'queued',
         'failed' => 'failed',
+        'failed_running' => 'failedRunning',
         'passed' => 'passed',
         'cancelled' => 'cancelled',
         'no_checks' => 'noChecks',
@@ -216,6 +220,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'running' => 'setRunning',
         'queued' => 'setQueued',
         'failed' => 'setFailed',
+        'failed_running' => 'setFailedRunning',
         'passed' => 'setPassed',
         'cancelled' => 'setCancelled',
         'no_checks' => 'setNoChecks',
@@ -234,6 +239,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'running' => 'getRunning',
         'queued' => 'getQueued',
         'failed' => 'getFailed',
+        'failed_running' => 'getFailedRunning',
         'passed' => 'getPassed',
         'cancelled' => 'getCancelled',
         'no_checks' => 'getNoChecks',
@@ -303,6 +309,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('running', $data ?? [], null);
         $this->setIfExists('queued', $data ?? [], null);
         $this->setIfExists('failed', $data ?? [], null);
+        $this->setIfExists('failed_running', $data ?? [], null);
         $this->setIfExists('passed', $data ?? [], null);
         $this->setIfExists('cancelled', $data ?? [], null);
         $this->setIfExists('no_checks', $data ?? [], null);
@@ -364,6 +371,10 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         }
         if (($this->container['failed'] < 0)) {
             $invalidProperties[] = "invalid value for 'failed', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['failed_running']) && ($this->container['failed_running'] < 1)) {
+            $invalidProperties[] = "invalid value for 'failed_running', must be bigger than or equal to 1.";
         }
 
         if ($this->container['passed'] === null) {
@@ -543,6 +554,37 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         }
 
         $this->container['failed'] = $failed;
+
+        return $this;
+    }
+
+    /**
+     * Gets failed_running
+     *
+     * @return int|null
+     */
+    public function getFailedRunning()
+    {
+        return $this->container['failed_running'];
+    }
+
+    /**
+     * Sets failed_running
+     *
+     * @param int|null $failed_running How many of the `failed` ones still have a check running or waiting. Not a part of `total`. Left out when there are none.
+     *
+     * @return self
+     */
+    public function setFailedRunning($failed_running)
+    {
+        if (is_null($failed_running)) {
+            throw new \InvalidArgumentException('non-nullable failed_running cannot be null');
+        }
+        if (($failed_running < 1)) {
+            throw new \InvalidArgumentException('invalid value for $failed_running when calling NavPullRequestCount., must be bigger than or equal to 1.');
+        }
+
+        $this->container['failed_running'] = $failed_running;
 
         return $this;
     }

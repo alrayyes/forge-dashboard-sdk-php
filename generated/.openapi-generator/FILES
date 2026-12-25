@@ -135,6 +135,8 @@ src/Model/ModelInterface.php
 src/Model/NavCounts.php
 src/Model/NavIssueCount.php
 src/Model/NavPullRequestCount.php
+src/Model/PageAutoUpdate.php
+src/Model/PageAutoUpdateRequest.php
 src/Model/Person.php
 src/Model/PollCost.php
 src/Model/ProviderStatus.php
