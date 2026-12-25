@@ -33,7 +33,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * SignInReturnTo Class Doc Comment
  *
  * @category Class
- * @description The page a sign-in comes back to: &#x60;setup&#x60; is the first-login page (&#x60;/setup&#x60;), &#x60;settings&#x60; is Settings, Connections (&#x60;/settings.html#connections&#x60;). Omitted means &#x60;setup&#x60;. A name from this list, never an address; any other value is refused with 400.
+ * @description The page a sign-in comes back to: &#x60;setup&#x60; is the first-login page (&#x60;/setup&#x60;), &#x60;settings&#x60; is Settings, Connections (&#x60;/settings.html#connections&#x60;), &#x60;account&#x60; is the Account page (&#x60;/account.html&#x60;). Creating a GitHub App is Settings&#39; job, so there &#x60;account&#x60; ends as &#x60;settings&#x60; does. Omitted means &#x60;setup&#x60;. A name from this list, never an address; any other value is refused with 400.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -47,6 +47,8 @@ class SignInReturnTo
 
     public const SETTINGS = 'settings';
 
+    public const ACCOUNT = 'account';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -55,7 +57,8 @@ class SignInReturnTo
     {
         return [
             self::SETUP,
-            self::SETTINGS
+            self::SETTINGS,
+            self::ACCOUNT
         ];
     }
 }
