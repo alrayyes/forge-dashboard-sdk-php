@@ -1,6 +1,16 @@
 version: 2
 updates:
   - package-ecosystem: composer
+    # Grouped, or every transitive bump is its own pull request.
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+      major:
+        update-types: [major]
+    # Version updates cover direct dependencies only by default, which
+    # leaves the transitive ones to age until an advisory names them.
+    allow:
+      - dependency-type: all
     directory: /
     schedule:
       interval: weekly
@@ -9,6 +19,8 @@ updates:
       # ships whether or not it's security-relevant, so fix: cuts a patch
       # the same way any other fix does (rules/releases.md).
       prefix: fix
+      # Development dependencies never ship, so their bumps must not release.
+      prefix-development: chore
 
   - package-ecosystem: bun
     directory: /
