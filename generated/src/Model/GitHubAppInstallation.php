@@ -59,6 +59,7 @@ class GitHubAppInstallation implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $openAPITypes = [
         'id' => 'int',
         'account_login' => 'string',
+        'settings_url' => 'string',
         'missing_permissions' => '\ForgeDashboard\Generated\Model\GitHubAppPermission[]'
     ];
 
@@ -72,6 +73,7 @@ class GitHubAppInstallation implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $openAPIFormats = [
         'id' => 'int64',
         'account_login' => null,
+        'settings_url' => null,
         'missing_permissions' => null
     ];
 
@@ -83,6 +85,7 @@ class GitHubAppInstallation implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static array $openAPINullables = [
         'id' => false,
         'account_login' => false,
+        'settings_url' => false,
         'missing_permissions' => true
     ];
 
@@ -174,6 +177,7 @@ class GitHubAppInstallation implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $attributeMap = [
         'id' => 'id',
         'account_login' => 'accountLogin',
+        'settings_url' => 'settingsUrl',
         'missing_permissions' => 'missingPermissions'
     ];
 
@@ -185,6 +189,7 @@ class GitHubAppInstallation implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $setters = [
         'id' => 'setId',
         'account_login' => 'setAccountLogin',
+        'settings_url' => 'setSettingsUrl',
         'missing_permissions' => 'setMissingPermissions'
     ];
 
@@ -196,6 +201,7 @@ class GitHubAppInstallation implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $getters = [
         'id' => 'getId',
         'account_login' => 'getAccountLogin',
+        'settings_url' => 'getSettingsUrl',
         'missing_permissions' => 'getMissingPermissions'
     ];
 
@@ -258,6 +264,7 @@ class GitHubAppInstallation implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('account_login', $data ?? [], null);
+        $this->setIfExists('settings_url', $data ?? [], null);
         $this->setIfExists('missing_permissions', $data ?? [], null);
     }
 
@@ -293,6 +300,9 @@ class GitHubAppInstallation implements ModelInterface, ArrayAccess, \JsonSeriali
         }
         if ($this->container['account_login'] === null) {
             $invalidProperties[] = "'account_login' can't be null";
+        }
+        if ($this->container['settings_url'] === null) {
+            $invalidProperties[] = "'settings_url' can't be null";
         }
         if ($this->container['missing_permissions'] === null && !$this->isNullableSetToNull('missing_permissions')) {
             $invalidProperties[] = "'missing_permissions' is required";
@@ -362,6 +372,33 @@ class GitHubAppInstallation implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable account_login cannot be null');
         }
         $this->container['account_login'] = $account_login;
+
+        return $this;
+    }
+
+    /**
+     * Gets settings_url
+     *
+     * @return string
+     */
+    public function getSettingsUrl()
+    {
+        return $this->container['settings_url'];
+    }
+
+    /**
+     * Sets settings_url
+     *
+     * @param string $settings_url The installation's settings page on GitHub, where a permission change is accepted; empty when the installation could not be read.
+     *
+     * @return self
+     */
+    public function setSettingsUrl($settings_url)
+    {
+        if (is_null($settings_url)) {
+            throw new \InvalidArgumentException('non-nullable settings_url cannot be null');
+        }
+        $this->container['settings_url'] = $settings_url;
 
         return $this;
     }

@@ -64,6 +64,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'string',
         'owner' => 'string',
         'settings_url' => 'string',
+        'permissions_url' => 'string',
         'missing_permissions' => '\ForgeDashboard\Generated\Model\GitHubAppPermission[]',
         'installations' => '\ForgeDashboard\Generated\Model\GitHubAppInstallation[]',
         'webhook' => 'string'
@@ -84,6 +85,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => null,
         'owner' => null,
         'settings_url' => null,
+        'permissions_url' => null,
         'missing_permissions' => null,
         'installations' => null,
         'webhook' => null
@@ -102,6 +104,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => false,
         'owner' => false,
         'settings_url' => false,
+        'permissions_url' => false,
         'missing_permissions' => true,
         'installations' => false,
         'webhook' => false
@@ -200,6 +203,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'name',
         'owner' => 'owner',
         'settings_url' => 'settingsUrl',
+        'permissions_url' => 'permissionsUrl',
         'missing_permissions' => 'missingPermissions',
         'installations' => 'installations',
         'webhook' => 'webhook'
@@ -218,6 +222,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'setName',
         'owner' => 'setOwner',
         'settings_url' => 'setSettingsUrl',
+        'permissions_url' => 'setPermissionsUrl',
         'missing_permissions' => 'setMissingPermissions',
         'installations' => 'setInstallations',
         'webhook' => 'setWebhook'
@@ -236,6 +241,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'getName',
         'owner' => 'getOwner',
         'settings_url' => 'getSettingsUrl',
+        'permissions_url' => 'getPermissionsUrl',
         'missing_permissions' => 'getMissingPermissions',
         'installations' => 'getInstallations',
         'webhook' => 'getWebhook'
@@ -322,6 +328,7 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('owner', $data ?? [], null);
         $this->setIfExists('settings_url', $data ?? [], null);
+        $this->setIfExists('permissions_url', $data ?? [], null);
         $this->setIfExists('missing_permissions', $data ?? [], null);
         $this->setIfExists('installations', $data ?? [], null);
         $this->setIfExists('webhook', $data ?? [], null);
@@ -374,6 +381,9 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['settings_url'] === null) {
             $invalidProperties[] = "'settings_url' can't be null";
+        }
+        if ($this->container['permissions_url'] === null) {
+            $invalidProperties[] = "'permissions_url' can't be null";
         }
         if ($this->container['missing_permissions'] === null && !$this->isNullableSetToNull('missing_permissions')) {
             $invalidProperties[] = "'missing_permissions' is required";
@@ -593,6 +603,33 @@ class GitHubApp implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable settings_url cannot be null');
         }
         $this->container['settings_url'] = $settings_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets permissions_url
+     *
+     * @return string
+     */
+    public function getPermissionsUrl()
+    {
+        return $this->container['permissions_url'];
+    }
+
+    /**
+     * Sets permissions_url
+     *
+     * @param string $permissions_url Where the app's owner changes its permissions on GitHub, under the organization when one owns the app; empty when the slug or the kind of owner is unknown.
+     *
+     * @return self
+     */
+    public function setPermissionsUrl($permissions_url)
+    {
+        if (is_null($permissions_url)) {
+            throw new \InvalidArgumentException('non-nullable permissions_url cannot be null');
+        }
+        $this->container['permissions_url'] = $permissions_url;
 
         return $this;
     }
