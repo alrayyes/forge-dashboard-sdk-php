@@ -6307,15 +6307,21 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge|null $forge forge (optional)
      * @param  string|null $repository \&quot;owner/repo\&quot;. Only that repository&#39;s milestones. (optional)
      * @param  string|null $state Only milestones in this state. Both when absent. (optional)
+     * @param  string|null $due &#x60;overdue&#x60;, &#x60;soon&#x60; (the next 14 days) or &#x60;none&#x60; (no due date). &#x60;overdue&#x60; and &#x60;soon&#x60; need &#x60;today&#x60;. (optional)
+     * @param  \DateTime|null $today The reader&#39;s calendar date. (optional)
+     * @param  string|null $q Text to find, ignoring case and surrounding space, in the title, repository or description. (optional)
+     * @param  string|null $sort &#x60;due&#x60; lists the soonest due date first and no date last, &#x60;progress&#x60; the largest share of closed issues first, &#x60;updated&#x60; the last changed first and &#x60;repo&#x60; by repository name. A tie goes by repository name, then number. A page is sorted by &#x60;due&#x60; when this is absent. Without a page, an absent &#x60;sort&#x60; orders by forge, repository, then number. (optional)
+     * @param  int|null $page The page, from 1. A page past the last gives the last, and &#x60;page&#x60; in the reply says which it is. (optional)
+     * @param  int|null $per_page Milestones per page, 25 when only &#x60;page&#x60; is given. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listMilestones'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \ForgeDashboard\Generated\Model\MilestoneList|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error
      */
-    public function listMilestones($forge = null, $repository = null, $state = null, string $contentType = self::contentTypes['listMilestones'][0])
+    public function listMilestones($forge = null, $repository = null, $state = null, $due = null, $today = null, $q = null, $sort = null, $page = null, $per_page = null, string $contentType = self::contentTypes['listMilestones'][0])
     {
-        list($response) = $this->listMilestonesWithHttpInfo($forge, $repository, $state, $contentType);
+        list($response) = $this->listMilestonesWithHttpInfo($forge, $repository, $state, $due, $today, $q, $sort, $page, $per_page, $contentType);
         return $response;
     }
 
@@ -6327,15 +6333,21 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge|null $forge (optional)
      * @param  string|null $repository \&quot;owner/repo\&quot;. Only that repository&#39;s milestones. (optional)
      * @param  string|null $state Only milestones in this state. Both when absent. (optional)
+     * @param  string|null $due &#x60;overdue&#x60;, &#x60;soon&#x60; (the next 14 days) or &#x60;none&#x60; (no due date). &#x60;overdue&#x60; and &#x60;soon&#x60; need &#x60;today&#x60;. (optional)
+     * @param  \DateTime|null $today The reader&#39;s calendar date. (optional)
+     * @param  string|null $q Text to find, ignoring case and surrounding space, in the title, repository or description. (optional)
+     * @param  string|null $sort &#x60;due&#x60; lists the soonest due date first and no date last, &#x60;progress&#x60; the largest share of closed issues first, &#x60;updated&#x60; the last changed first and &#x60;repo&#x60; by repository name. A tie goes by repository name, then number. A page is sorted by &#x60;due&#x60; when this is absent. Without a page, an absent &#x60;sort&#x60; orders by forge, repository, then number. (optional)
+     * @param  int|null $page The page, from 1. A page past the last gives the last, and &#x60;page&#x60; in the reply says which it is. (optional)
+     * @param  int|null $per_page Milestones per page, 25 when only &#x60;page&#x60; is given. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listMilestones'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \ForgeDashboard\Generated\Model\MilestoneList|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listMilestonesWithHttpInfo($forge = null, $repository = null, $state = null, string $contentType = self::contentTypes['listMilestones'][0])
+    public function listMilestonesWithHttpInfo($forge = null, $repository = null, $state = null, $due = null, $today = null, $q = null, $sort = null, $page = null, $per_page = null, string $contentType = self::contentTypes['listMilestones'][0])
     {
-        $request = $this->listMilestonesRequest($forge, $repository, $state, $contentType);
+        $request = $this->listMilestonesRequest($forge, $repository, $state, $due, $today, $q, $sort, $page, $per_page, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6456,14 +6468,20 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge|null $forge (optional)
      * @param  string|null $repository \&quot;owner/repo\&quot;. Only that repository&#39;s milestones. (optional)
      * @param  string|null $state Only milestones in this state. Both when absent. (optional)
+     * @param  string|null $due &#x60;overdue&#x60;, &#x60;soon&#x60; (the next 14 days) or &#x60;none&#x60; (no due date). &#x60;overdue&#x60; and &#x60;soon&#x60; need &#x60;today&#x60;. (optional)
+     * @param  \DateTime|null $today The reader&#39;s calendar date. (optional)
+     * @param  string|null $q Text to find, ignoring case and surrounding space, in the title, repository or description. (optional)
+     * @param  string|null $sort &#x60;due&#x60; lists the soonest due date first and no date last, &#x60;progress&#x60; the largest share of closed issues first, &#x60;updated&#x60; the last changed first and &#x60;repo&#x60; by repository name. A tie goes by repository name, then number. A page is sorted by &#x60;due&#x60; when this is absent. Without a page, an absent &#x60;sort&#x60; orders by forge, repository, then number. (optional)
+     * @param  int|null $page The page, from 1. A page past the last gives the last, and &#x60;page&#x60; in the reply says which it is. (optional)
+     * @param  int|null $per_page Milestones per page, 25 when only &#x60;page&#x60; is given. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listMilestones'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listMilestonesAsync($forge = null, $repository = null, $state = null, string $contentType = self::contentTypes['listMilestones'][0])
+    public function listMilestonesAsync($forge = null, $repository = null, $state = null, $due = null, $today = null, $q = null, $sort = null, $page = null, $per_page = null, string $contentType = self::contentTypes['listMilestones'][0])
     {
-        return $this->listMilestonesAsyncWithHttpInfo($forge, $repository, $state, $contentType)
+        return $this->listMilestonesAsyncWithHttpInfo($forge, $repository, $state, $due, $today, $q, $sort, $page, $per_page, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6479,15 +6497,21 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge|null $forge (optional)
      * @param  string|null $repository \&quot;owner/repo\&quot;. Only that repository&#39;s milestones. (optional)
      * @param  string|null $state Only milestones in this state. Both when absent. (optional)
+     * @param  string|null $due &#x60;overdue&#x60;, &#x60;soon&#x60; (the next 14 days) or &#x60;none&#x60; (no due date). &#x60;overdue&#x60; and &#x60;soon&#x60; need &#x60;today&#x60;. (optional)
+     * @param  \DateTime|null $today The reader&#39;s calendar date. (optional)
+     * @param  string|null $q Text to find, ignoring case and surrounding space, in the title, repository or description. (optional)
+     * @param  string|null $sort &#x60;due&#x60; lists the soonest due date first and no date last, &#x60;progress&#x60; the largest share of closed issues first, &#x60;updated&#x60; the last changed first and &#x60;repo&#x60; by repository name. A tie goes by repository name, then number. A page is sorted by &#x60;due&#x60; when this is absent. Without a page, an absent &#x60;sort&#x60; orders by forge, repository, then number. (optional)
+     * @param  int|null $page The page, from 1. A page past the last gives the last, and &#x60;page&#x60; in the reply says which it is. (optional)
+     * @param  int|null $per_page Milestones per page, 25 when only &#x60;page&#x60; is given. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listMilestones'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listMilestonesAsyncWithHttpInfo($forge = null, $repository = null, $state = null, string $contentType = self::contentTypes['listMilestones'][0])
+    public function listMilestonesAsyncWithHttpInfo($forge = null, $repository = null, $state = null, $due = null, $today = null, $q = null, $sort = null, $page = null, $per_page = null, string $contentType = self::contentTypes['listMilestones'][0])
     {
         $returnType = '\ForgeDashboard\Generated\Model\MilestoneList';
-        $request = $this->listMilestonesRequest($forge, $repository, $state, $contentType);
+        $request = $this->listMilestonesRequest($forge, $repository, $state, $due, $today, $q, $sort, $page, $per_page, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6531,17 +6555,38 @@ class DashboardApi
      * @param  \ForgeDashboard\Generated\Model\Forge|null $forge (optional)
      * @param  string|null $repository \&quot;owner/repo\&quot;. Only that repository&#39;s milestones. (optional)
      * @param  string|null $state Only milestones in this state. Both when absent. (optional)
+     * @param  string|null $due &#x60;overdue&#x60;, &#x60;soon&#x60; (the next 14 days) or &#x60;none&#x60; (no due date). &#x60;overdue&#x60; and &#x60;soon&#x60; need &#x60;today&#x60;. (optional)
+     * @param  \DateTime|null $today The reader&#39;s calendar date. (optional)
+     * @param  string|null $q Text to find, ignoring case and surrounding space, in the title, repository or description. (optional)
+     * @param  string|null $sort &#x60;due&#x60; lists the soonest due date first and no date last, &#x60;progress&#x60; the largest share of closed issues first, &#x60;updated&#x60; the last changed first and &#x60;repo&#x60; by repository name. A tie goes by repository name, then number. A page is sorted by &#x60;due&#x60; when this is absent. Without a page, an absent &#x60;sort&#x60; orders by forge, repository, then number. (optional)
+     * @param  int|null $page The page, from 1. A page past the last gives the last, and &#x60;page&#x60; in the reply says which it is. (optional)
+     * @param  int|null $per_page Milestones per page, 25 when only &#x60;page&#x60; is given. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listMilestones'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listMilestonesRequest($forge = null, $repository = null, $state = null, string $contentType = self::contentTypes['listMilestones'][0])
+    public function listMilestonesRequest($forge = null, $repository = null, $state = null, $due = null, $today = null, $q = null, $sort = null, $page = null, $per_page = null, string $contentType = self::contentTypes['listMilestones'][0])
     {
 
 
 
 
+
+
+
+
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling DashboardApi.listMilestones, must be bigger than or equal to 1.');
+        }
+        
+        if ($per_page !== null && $per_page > 100) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling DashboardApi.listMilestones, must be smaller than or equal to 100.');
+        }
+        if ($per_page !== null && $per_page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$per_page" when calling DashboardApi.listMilestones, must be bigger than or equal to 1.');
+        }
+        
 
         $resourcePath = '/api/v1/milestones';
         $formParams = [];
@@ -6573,6 +6618,60 @@ class DashboardApi
             $state,
             'state', // param base name
             'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $due,
+            'due', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $today,
+            'today', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $q,
+            'q', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $sort,
+            'sort', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $per_page,
+            'perPage', // param base name
+            'integer', // openApiType
             'form', // style
             true, // explode
             false // required

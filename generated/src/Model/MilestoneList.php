@@ -59,7 +59,12 @@ class MilestoneList implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'milestones' => '\ForgeDashboard\Generated\Model\ListedMilestone[]',
         'forges' => '\ForgeDashboard\Generated\Model\MilestoneForge[]',
-        'filling' => 'bool'
+        'filling' => 'bool',
+        'total' => 'int',
+        'all' => 'int',
+        'page' => 'int',
+        'per_page' => 'int',
+        'counts' => '\ForgeDashboard\Generated\Model\MilestoneCounts'
     ];
 
     /**
@@ -72,7 +77,12 @@ class MilestoneList implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'milestones' => null,
         'forges' => null,
-        'filling' => null
+        'filling' => null,
+        'total' => null,
+        'all' => null,
+        'page' => null,
+        'per_page' => null,
+        'counts' => null
     ];
 
     /**
@@ -83,7 +93,12 @@ class MilestoneList implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'milestones' => false,
         'forges' => false,
-        'filling' => false
+        'filling' => false,
+        'total' => false,
+        'all' => false,
+        'page' => false,
+        'per_page' => false,
+        'counts' => false
     ];
 
     /**
@@ -174,7 +189,12 @@ class MilestoneList implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'milestones' => 'milestones',
         'forges' => 'forges',
-        'filling' => 'filling'
+        'filling' => 'filling',
+        'total' => 'total',
+        'all' => 'all',
+        'page' => 'page',
+        'per_page' => 'perPage',
+        'counts' => 'counts'
     ];
 
     /**
@@ -185,7 +205,12 @@ class MilestoneList implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'milestones' => 'setMilestones',
         'forges' => 'setForges',
-        'filling' => 'setFilling'
+        'filling' => 'setFilling',
+        'total' => 'setTotal',
+        'all' => 'setAll',
+        'page' => 'setPage',
+        'per_page' => 'setPerPage',
+        'counts' => 'setCounts'
     ];
 
     /**
@@ -196,7 +221,12 @@ class MilestoneList implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'milestones' => 'getMilestones',
         'forges' => 'getForges',
-        'filling' => 'getFilling'
+        'filling' => 'getFilling',
+        'total' => 'getTotal',
+        'all' => 'getAll',
+        'page' => 'getPage',
+        'per_page' => 'getPerPage',
+        'counts' => 'getCounts'
     ];
 
     /**
@@ -259,6 +289,11 @@ class MilestoneList implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('milestones', $data ?? [], null);
         $this->setIfExists('forges', $data ?? [], null);
         $this->setIfExists('filling', $data ?? [], null);
+        $this->setIfExists('total', $data ?? [], null);
+        $this->setIfExists('all', $data ?? [], null);
+        $this->setIfExists('page', $data ?? [], null);
+        $this->setIfExists('per_page', $data ?? [], null);
+        $this->setIfExists('counts', $data ?? [], null);
     }
 
     /**
@@ -389,6 +424,141 @@ class MilestoneList implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable filling cannot be null');
         }
         $this->container['filling'] = $filling;
+
+        return $this;
+    }
+
+    /**
+     * Gets total
+     *
+     * @return int|null
+     */
+    public function getTotal()
+    {
+        return $this->container['total'];
+    }
+
+    /**
+     * Sets total
+     *
+     * @param int|null $total Milestones matching every filter. Only with a page.
+     *
+     * @return self
+     */
+    public function setTotal($total)
+    {
+        if (is_null($total)) {
+            throw new \InvalidArgumentException('non-nullable total cannot be null');
+        }
+        $this->container['total'] = $total;
+
+        return $this;
+    }
+
+    /**
+     * Gets all
+     *
+     * @return int|null
+     */
+    public function getAll()
+    {
+        return $this->container['all'];
+    }
+
+    /**
+     * Sets all
+     *
+     * @param int|null $all Milestones with no filter at all. Only with a page.
+     *
+     * @return self
+     */
+    public function setAll($all)
+    {
+        if (is_null($all)) {
+            throw new \InvalidArgumentException('non-nullable all cannot be null');
+        }
+        $this->container['all'] = $all;
+
+        return $this;
+    }
+
+    /**
+     * Gets page
+     *
+     * @return int|null
+     */
+    public function getPage()
+    {
+        return $this->container['page'];
+    }
+
+    /**
+     * Sets page
+     *
+     * @param int|null $page The page given. Only with a page.
+     *
+     * @return self
+     */
+    public function setPage($page)
+    {
+        if (is_null($page)) {
+            throw new \InvalidArgumentException('non-nullable page cannot be null');
+        }
+        $this->container['page'] = $page;
+
+        return $this;
+    }
+
+    /**
+     * Gets per_page
+     *
+     * @return int|null
+     */
+    public function getPerPage()
+    {
+        return $this->container['per_page'];
+    }
+
+    /**
+     * Sets per_page
+     *
+     * @param int|null $per_page Only with a page.
+     *
+     * @return self
+     */
+    public function setPerPage($per_page)
+    {
+        if (is_null($per_page)) {
+            throw new \InvalidArgumentException('non-nullable per_page cannot be null');
+        }
+        $this->container['per_page'] = $per_page;
+
+        return $this;
+    }
+
+    /**
+     * Gets counts
+     *
+     * @return \ForgeDashboard\Generated\Model\MilestoneCounts|null
+     */
+    public function getCounts()
+    {
+        return $this->container['counts'];
+    }
+
+    /**
+     * Sets counts
+     *
+     * @param \ForgeDashboard\Generated\Model\MilestoneCounts|null $counts counts
+     *
+     * @return self
+     */
+    public function setCounts($counts)
+    {
+        if (is_null($counts)) {
+            throw new \InvalidArgumentException('non-nullable counts cannot be null');
+        }
+        $this->container['counts'] = $counts;
 
         return $this;
     }
