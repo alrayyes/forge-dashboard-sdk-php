@@ -67,6 +67,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'close_reason_supported' => 'bool',
         'shipped_in' => '\ForgeDashboard\Generated\Model\ShippedRelease[]',
         'pull_request' => '\ForgeDashboard\Generated\Model\IssuePullRequest',
+        'time_spent_seconds' => 'int',
         'description' => '\ForgeDashboard\Generated\Model\DetailsBody',
         'comments' => '\ForgeDashboard\Generated\Model\DetailsComment[]',
         'comment_count' => 'int',
@@ -94,6 +95,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'close_reason_supported' => null,
         'shipped_in' => null,
         'pull_request' => null,
+        'time_spent_seconds' => 'int64',
         'description' => null,
         'comments' => null,
         'comment_count' => null,
@@ -119,6 +121,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'close_reason_supported' => false,
         'shipped_in' => false,
         'pull_request' => false,
+        'time_spent_seconds' => false,
         'description' => false,
         'comments' => false,
         'comment_count' => false,
@@ -224,6 +227,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'close_reason_supported' => 'closeReasonSupported',
         'shipped_in' => 'shippedIn',
         'pull_request' => 'pullRequest',
+        'time_spent_seconds' => 'timeSpentSeconds',
         'description' => 'description',
         'comments' => 'comments',
         'comment_count' => 'commentCount',
@@ -249,6 +253,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'close_reason_supported' => 'setCloseReasonSupported',
         'shipped_in' => 'setShippedIn',
         'pull_request' => 'setPullRequest',
+        'time_spent_seconds' => 'setTimeSpentSeconds',
         'description' => 'setDescription',
         'comments' => 'setComments',
         'comment_count' => 'setCommentCount',
@@ -274,6 +279,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'close_reason_supported' => 'getCloseReasonSupported',
         'shipped_in' => 'getShippedIn',
         'pull_request' => 'getPullRequest',
+        'time_spent_seconds' => 'getTimeSpentSeconds',
         'description' => 'getDescription',
         'comments' => 'getComments',
         'comment_count' => 'getCommentCount',
@@ -380,6 +386,7 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('close_reason_supported', $data ?? [], null);
         $this->setIfExists('shipped_in', $data ?? [], null);
         $this->setIfExists('pull_request', $data ?? [], null);
+        $this->setIfExists('time_spent_seconds', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('comments', $data ?? [], null);
         $this->setIfExists('comment_count', $data ?? [], null);
@@ -447,6 +454,10 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['shipped_in'] === null) {
             $invalidProperties[] = "'shipped_in' can't be null";
         }
+        if (!is_null($this->container['time_spent_seconds']) && ($this->container['time_spent_seconds'] < 1)) {
+            $invalidProperties[] = "invalid value for 'time_spent_seconds', must be bigger than or equal to 1.";
+        }
+
         if ($this->container['description'] === null) {
             $invalidProperties[] = "'description' can't be null";
         }
@@ -756,6 +767,37 @@ class IssueDetails implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable pull_request cannot be null');
         }
         $this->container['pull_request'] = $pull_request;
+
+        return $this;
+    }
+
+    /**
+     * Gets time_spent_seconds
+     *
+     * @return int|null
+     */
+    public function getTimeSpentSeconds()
+    {
+        return $this->container['time_spent_seconds'];
+    }
+
+    /**
+     * Sets time_spent_seconds
+     *
+     * @param int|null $time_spent_seconds The time logged on a Forgejo issue, added up, in seconds. Forgejo gives a token that can't write issues only its own entries, so the total is then its own time. Left out for a GitHub issue, which has no time tracking, for a pull request, on a repository with time tracking off, where no time is logged, where the entries go past 10 pages or couldn't be read, and on a `partial` answer.
+     *
+     * @return self
+     */
+    public function setTimeSpentSeconds($time_spent_seconds)
+    {
+        if (is_null($time_spent_seconds)) {
+            throw new \InvalidArgumentException('non-nullable time_spent_seconds cannot be null');
+        }
+        if (($time_spent_seconds < 1)) {
+            throw new \InvalidArgumentException('invalid value for $time_spent_seconds when calling IssueDetails., must be bigger than or equal to 1.');
+        }
+
+        $this->container['time_spent_seconds'] = $time_spent_seconds;
 
         return $this;
     }
