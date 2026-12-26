@@ -610,7 +610,7 @@ class MergeStackJob implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets merged
      *
-     * @param int $merged How many members have merged.
+     * @param int $merged How many members have merged. Below the length of `members` on a `done` job whose last member is only in the merge queue.
      *
      * @return self
      */
@@ -637,7 +637,7 @@ class MergeStackJob implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets status
      *
-     * @param string $status `queued` and `running` are live. `done` merged every member. `refused` changed nothing because the stack isn't one the job merges. `failed` stopped at a member for a reason a person has to act on; `code` and `message` say which.
+     * @param string $status `queued` and `running` are live. `done` merged every member, or put the last one in its merge queue, which `message` says. `refused` changed nothing because the stack isn't one the job merges. `failed` stopped at a member for a reason a person has to act on; `code` and `message` say which.
      *
      * @return self
      */
@@ -738,7 +738,7 @@ class MergeStackJob implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets message
      *
-     * @param string|null $message Plain words naming the member and the reason.
+     * @param string|null $message Plain words naming the member and the reason. A `done` job has one only when its last member is in the merge queue.
      *
      * @return self
      */

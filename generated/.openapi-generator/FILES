@@ -154,6 +154,7 @@ src/Model/PullRequestBotRebaseRequest.php
 src/Model/PullRequestChecks.php
 src/Model/PullRequestDetails.php
 src/Model/PullRequestHideRequest.php
+src/Model/PullRequestMergeQueued.php
 src/Model/PullRequestMergeRequest.php
 src/Model/PullRequestMergeResult.php
 src/Model/PullRequestMilestone.php
