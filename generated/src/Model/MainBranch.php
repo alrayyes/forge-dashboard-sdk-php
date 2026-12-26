@@ -73,6 +73,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => '\ForgeDashboard\Generated\Model\MainBranchRun[]',
         'latest_release' => '\ForgeDashboard\Generated\Model\MainBranchRelease',
         'unreleased' => '\ForgeDashboard\Generated\Model\MainBranchUnreleased',
+        'scheduled_failures' => '\ForgeDashboard\Generated\Model\ScheduledFailure[]',
         'deployments' => '\ForgeDashboard\Generated\Model\MainBranchDeployment[]',
         'registry_releases' => '\ForgeDashboard\Generated\Model\PublishedPackage[]',
         'stale_since' => '\DateTime',
@@ -106,6 +107,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => null,
         'latest_release' => null,
         'unreleased' => null,
+        'scheduled_failures' => null,
         'deployments' => null,
         'registry_releases' => null,
         'stale_since' => 'date-time',
@@ -137,6 +139,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => false,
         'latest_release' => true,
         'unreleased' => false,
+        'scheduled_failures' => false,
         'deployments' => false,
         'registry_releases' => false,
         'stale_since' => true,
@@ -248,6 +251,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => 'runs',
         'latest_release' => 'latestRelease',
         'unreleased' => 'unreleased',
+        'scheduled_failures' => 'scheduledFailures',
         'deployments' => 'deployments',
         'registry_releases' => 'registryReleases',
         'stale_since' => 'staleSince',
@@ -279,6 +283,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => 'setRuns',
         'latest_release' => 'setLatestRelease',
         'unreleased' => 'setUnreleased',
+        'scheduled_failures' => 'setScheduledFailures',
         'deployments' => 'setDeployments',
         'registry_releases' => 'setRegistryReleases',
         'stale_since' => 'setStaleSince',
@@ -310,6 +315,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'runs' => 'getRuns',
         'latest_release' => 'getLatestRelease',
         'unreleased' => 'getUnreleased',
+        'scheduled_failures' => 'getScheduledFailures',
         'deployments' => 'getDeployments',
         'registry_releases' => 'getRegistryReleases',
         'stale_since' => 'getStaleSince',
@@ -409,6 +415,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('runs', $data ?? [], null);
         $this->setIfExists('latest_release', $data ?? [], null);
         $this->setIfExists('unreleased', $data ?? [], null);
+        $this->setIfExists('scheduled_failures', $data ?? [], null);
         $this->setIfExists('deployments', $data ?? [], null);
         $this->setIfExists('registry_releases', $data ?? [], null);
         $this->setIfExists('stale_since', $data ?? [], null);
@@ -954,6 +961,33 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable unreleased cannot be null');
         }
         $this->container['unreleased'] = $unreleased;
+
+        return $this;
+    }
+
+    /**
+     * Gets scheduled_failures
+     *
+     * @return \ForgeDashboard\Generated\Model\ScheduledFailure[]|null
+     */
+    public function getScheduledFailures()
+    {
+        return $this->container['scheduled_failures'];
+    }
+
+    /**
+     * Sets scheduled_failures
+     *
+     * @param \ForgeDashboard\Generated\Model\ScheduledFailure[]|null $scheduled_failures Each scheduled workflow of the repository whose newest finished scheduled run failed, ordered by workflow. A later successful scheduled run of the same workflow removes its entry; a cancelled or skipped one changes nothing. The server learns them from workflow run webhooks and, on Forgejo, also from the runs list it already reads for the row, so they cost no forge request of their own. A GitHub repository with no webhook reports none. Absent when there are none.
+     *
+     * @return self
+     */
+    public function setScheduledFailures($scheduled_failures)
+    {
+        if (is_null($scheduled_failures)) {
+            throw new \InvalidArgumentException('non-nullable scheduled_failures cannot be null');
+        }
+        $this->container['scheduled_failures'] = $scheduled_failures;
 
         return $this;
     }

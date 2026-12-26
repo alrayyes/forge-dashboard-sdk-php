@@ -343,6 +343,7 @@ Class | Method | HTTP request | Description
 - [RepoIgnoreRequest](docs/Model/RepoIgnoreRequest.md)
 - [RepoStatus](docs/Model/RepoStatus.md)
 - [ReviewState](docs/Model/ReviewState.md)
+- [ScheduledFailure](docs/Model/ScheduledFailure.md)
 - [ServerEvent](docs/Model/ServerEvent.md)
 - [ServerEventFacets](docs/Model/ServerEventFacets.md)
 - [ServerEventKind](docs/Model/ServerEventKind.md)
