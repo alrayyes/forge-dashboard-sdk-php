@@ -155,11 +155,13 @@ Class | Method | HTTP request | Description
 *PullRequestsApi* | [**getPullRequestMergeState**](docs/Api/PullRequestsApi.md#getpullrequestmergestate) | **GET** /api/v1/pull-requests/merge-state | Say why a pull request is on a wait chip
 *PullRequestsApi* | [**getPullRequestRerunnable**](docs/Api/PullRequestsApi.md#getpullrequestrerunnable) | **GET** /api/v1/pull-requests/rerunnable | Say whether Rerun failed checks would find a job on one pull request, without rerunning anything
 *PullRequestsApi* | [**hidePullRequest**](docs/Api/PullRequestsApi.md#hidepullrequest) | **POST** /api/v1/pull-requests/hide | Hide one pull request from the signed-in user&#39;s dashboard
+*PullRequestsApi* | [**listRunnableWorkflows**](docs/Api/PullRequestsApi.md#listrunnableworkflows) | **GET** /api/v1/workflows | List a repository&#39;s workflows that can be run by hand
 *PullRequestsApi* | [**mergePullRequest**](docs/Api/PullRequestsApi.md#mergepullrequest) | **POST** /api/v1/pull-requests/merge | Merge one pull request, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**postPullRequestBotRebase**](docs/Api/PullRequestsApi.md#postpullrequestbotrebase) | **POST** /api/v1/pull-requests/bot-rebase | Ask the dependency bot that opened a pull request to rebase it or recreate it, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**reopenPullRequest**](docs/Api/PullRequestsApi.md#reopenpullrequest) | **POST** /api/v1/pull-requests/reopen | Reopen one pull request that was closed without merging, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**rerunPullRequestChecks**](docs/Api/PullRequestsApi.md#rerunpullrequestchecks) | **POST** /api/v1/pull-requests/rerun-checks | Rerun only the failed jobs of one pull request&#39;s checks, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**retryPullRequestAutoUpdate**](docs/Api/PullRequestsApi.md#retrypullrequestautoupdate) | **POST** /api/v1/pull-requests/auto-update/retry | Retry a failed automatic branch update
+*PullRequestsApi* | [**runWorkflow**](docs/Api/PullRequestsApi.md#runworkflow) | **POST** /api/v1/workflows/run | Run a workflow by hand, on the signed-in user&#39;s behalf
 *PullRequestsApi* | [**setPullRequestAutoUpdate**](docs/Api/PullRequestsApi.md#setpullrequestautoupdate) | **POST** /api/v1/pull-requests/auto-update | Turn the automatic branch update on or off for one pull request
 *PullRequestsApi* | [**unhidePullRequest**](docs/Api/PullRequestsApi.md#unhidepullrequest) | **POST** /api/v1/pull-requests/unhide | Bring a hidden pull request back onto the signed-in user&#39;s dashboard
 *PullRequestsApi* | [**updatePullRequestBranch**](docs/Api/PullRequestsApi.md#updatepullrequestbranch) | **POST** /api/v1/pull-requests/update-branch | Bring one pull request&#39;s branch up to date with its base, on the signed-in user&#39;s behalf
@@ -343,6 +345,9 @@ Class | Method | HTTP request | Description
 - [RepoIgnoreRequest](docs/Model/RepoIgnoreRequest.md)
 - [RepoStatus](docs/Model/RepoStatus.md)
 - [ReviewState](docs/Model/ReviewState.md)
+- [RunWorkflowRequest](docs/Model/RunWorkflowRequest.md)
+- [RunnableWorkflow](docs/Model/RunnableWorkflow.md)
+- [RunnableWorkflows](docs/Model/RunnableWorkflows.md)
 - [ScheduledFailure](docs/Model/ScheduledFailure.md)
 - [ServerEvent](docs/Model/ServerEvent.md)
 - [ServerEventFacets](docs/Model/ServerEventFacets.md)
@@ -372,6 +377,7 @@ Class | Method | HTTP request | Description
 - [WebhookFactComparison](docs/Model/WebhookFactComparison.md)
 - [WebhookFactFieldDifference](docs/Model/WebhookFactFieldDifference.md)
 - [WebhookFactStats](docs/Model/WebhookFactStats.md)
+- [WorkflowInput](docs/Model/WorkflowInput.md)
 
 ## Authorization
 
