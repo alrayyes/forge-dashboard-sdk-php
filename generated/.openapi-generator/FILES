@@ -184,7 +184,6 @@ src/Model/ServerEventFacets.php
 src/Model/ServerEventKind.php
 src/Model/ServerEventPage.php
 src/Model/SessionUser.php
-src/Model/SettingsRequest.php
 src/Model/SettingsResponse.php
 src/Model/SettingsSummary.php
 src/Model/SetupForgejo.php

@@ -174,7 +174,6 @@ Class | Method | HTTP request | Description
 *SettingsApi* | [**getSettings**](docs/Api/SettingsApi.md#getsettings) | **GET** /api/v1/settings | The signed-in user&#39;s own forge configuration
 *SettingsApi* | [**getSettingsSummary**](docs/Api/SettingsApi.md#getsettingssummary) | **GET** /api/v1/settings/summary | The signed-in user&#39;s settings, read without side effects
 *SettingsApi* | [**getSetup**](docs/Api/SettingsApi.md#getsetup) | **GET** /api/v1/setup | What the first-login setup page needs to draw itself
-*SettingsApi* | [**putSettings**](docs/Api/SettingsApi.md#putsettings) | **PUT** /api/v1/settings | Save the signed-in user&#39;s forge configuration
 *SettingsApi* | [**removeGitHubApp**](docs/Api/SettingsApi.md#removegithubapp) | **DELETE** /api/v1/connections/github/app | Remove the app saved in the board
 *SettingsApi* | [**saveGitHubApp**](docs/Api/SettingsApi.md#savegithubapp) | **PUT** /api/v1/connections/github/app | Save a GitHub App entered by hand
 *SettingsApi* | [**setInstallationShowOnBoard**](docs/Api/SettingsApi.md#setinstallationshowonboard) | **PUT** /api/v1/settings/installations/{id} | Show a saved GitHub App installation on the board, or hide it
@@ -349,7 +348,6 @@ Class | Method | HTTP request | Description
 - [ServerEventKind](docs/Model/ServerEventKind.md)
 - [ServerEventPage](docs/Model/ServerEventPage.md)
 - [SessionUser](docs/Model/SessionUser.md)
-- [SettingsRequest](docs/Model/SettingsRequest.md)
 - [SettingsResponse](docs/Model/SettingsResponse.md)
 - [SettingsSummary](docs/Model/SettingsSummary.md)
 - [SetupForgejo](docs/Model/SetupForgejo.md)
