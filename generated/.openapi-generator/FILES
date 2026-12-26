@@ -124,6 +124,10 @@ src/Model/MergeStackJob.php
 src/Model/MergeStackJobRequest.php
 src/Model/MergeStatus.php
 src/Model/Milestone.php
+src/Model/MilestoneCounts.php
+src/Model/MilestoneCountsDue.php
+src/Model/MilestoneCountsForge.php
+src/Model/MilestoneCountsState.php
 src/Model/MilestoneForge.php
 src/Model/MilestoneIssue.php
 src/Model/MilestoneIssueClosedBy.php
