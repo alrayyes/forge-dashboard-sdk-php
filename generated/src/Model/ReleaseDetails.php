@@ -65,6 +65,7 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'string',
         'published_at' => 'string',
         'prerelease' => 'bool',
+        'author' => '\ForgeDashboard\Generated\Model\Person',
         'notes' => '\ForgeDashboard\Generated\Model\DetailsBody'
     ];
 
@@ -83,6 +84,7 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => null,
         'published_at' => null,
         'prerelease' => null,
+        'author' => null,
         'notes' => null
     ];
 
@@ -99,6 +101,7 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => false,
         'published_at' => false,
         'prerelease' => false,
+        'author' => true,
         'notes' => false
     ];
 
@@ -195,6 +198,7 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'url',
         'published_at' => 'publishedAt',
         'prerelease' => 'prerelease',
+        'author' => 'author',
         'notes' => 'notes'
     ];
 
@@ -211,6 +215,7 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'setUrl',
         'published_at' => 'setPublishedAt',
         'prerelease' => 'setPrerelease',
+        'author' => 'setAuthor',
         'notes' => 'setNotes'
     ];
 
@@ -227,6 +232,7 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'getUrl',
         'published_at' => 'getPublishedAt',
         'prerelease' => 'getPrerelease',
+        'author' => 'getAuthor',
         'notes' => 'getNotes'
     ];
 
@@ -294,6 +300,7 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('published_at', $data ?? [], null);
         $this->setIfExists('prerelease', $data ?? [], null);
+        $this->setIfExists('author', $data ?? [], null);
         $this->setIfExists('notes', $data ?? [], null);
     }
 
@@ -338,6 +345,9 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['prerelease'] === null) {
             $invalidProperties[] = "'prerelease' can't be null";
+        }
+        if ($this->container['author'] === null && !$this->isNullableSetToNull('author')) {
+            $invalidProperties[] = "'author' is required";
         }
         if ($this->container['notes'] === null) {
             $invalidProperties[] = "'notes' can't be null";
@@ -542,6 +552,40 @@ class ReleaseDetails implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable prerelease cannot be null');
         }
         $this->container['prerelease'] = $prerelease;
+
+        return $this;
+    }
+
+    /**
+     * Gets author
+     *
+     * @return \ForgeDashboard\Generated\Model\Person|null
+     */
+    public function getAuthor()
+    {
+        return $this->container['author'];
+    }
+
+    /**
+     * Sets author
+     *
+     * @param \ForgeDashboard\Generated\Model\Person|null $author Who published it. Null when the forge names nobody, for example a deleted account.
+     *
+     * @return self
+     */
+    public function setAuthor($author)
+    {
+        if (is_null($author)) {
+            array_push($this->openAPINullablesSetToNull, 'author');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('author', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['author'] = $author;
 
         return $this;
     }
