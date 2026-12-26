@@ -3899,7 +3899,7 @@ class PullRequestsApi
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \ForgeDashboard\Generated\Model\PullRequestMergeResult|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\ActionError
+     * @return \ForgeDashboard\Generated\Model\PullRequestMergeResult|\ForgeDashboard\Generated\Model\PullRequestMergeQueued|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\ActionError
      */
     public function mergePullRequest($pull_request_merge_request, string $contentType = self::contentTypes['mergePullRequest'][0])
     {
@@ -3917,7 +3917,7 @@ class PullRequestsApi
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \ForgeDashboard\Generated\Model\PullRequestMergeResult|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\ActionError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \ForgeDashboard\Generated\Model\PullRequestMergeResult|\ForgeDashboard\Generated\Model\PullRequestMergeQueued|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\ActionError|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\ActionError, HTTP status code, HTTP response headers (array of strings)
      */
     public function mergePullRequestWithHttpInfo($pull_request_merge_request, string $contentType = self::contentTypes['mergePullRequest'][0])
     {
@@ -3950,6 +3950,12 @@ class PullRequestsApi
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\ForgeDashboard\Generated\Model\PullRequestMergeResult',
+                        $request,
+                        $response,
+                    );
+                case 202:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\PullRequestMergeQueued',
                         $request,
                         $response,
                     );
@@ -4029,6 +4035,14 @@ class PullRequestsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\ForgeDashboard\Generated\Model\PullRequestMergeResult',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 202:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\PullRequestMergeQueued',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

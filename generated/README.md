@@ -320,6 +320,7 @@ Class | Method | HTTP request | Description
 - [PullRequestChecks](docs/Model/PullRequestChecks.md)
 - [PullRequestDetails](docs/Model/PullRequestDetails.md)
 - [PullRequestHideRequest](docs/Model/PullRequestHideRequest.md)
+- [PullRequestMergeQueued](docs/Model/PullRequestMergeQueued.md)
 - [PullRequestMergeRequest](docs/Model/PullRequestMergeRequest.md)
 - [PullRequestMergeResult](docs/Model/PullRequestMergeResult.md)
 - [PullRequestMilestone](docs/Model/PullRequestMilestone.md)
