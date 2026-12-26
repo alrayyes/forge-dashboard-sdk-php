@@ -66,7 +66,6 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'first_refresh_done' => 'bool',
         'nav_counts' => '\ForgeDashboard\Generated\Model\NavCounts',
         'counts_by_kind' => '\ForgeDashboard\Generated\Model\CountsByKind',
-        'main_branch_page' => '\ForgeDashboard\Generated\Model\MainBranches',
         'main_branches' => '\ForgeDashboard\Generated\Model\MainBranches',
         'generated_at' => '\DateTime',
         'recently_started' => 'bool',
@@ -102,7 +101,6 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'first_refresh_done' => null,
         'nav_counts' => null,
         'counts_by_kind' => null,
-        'main_branch_page' => null,
         'main_branches' => null,
         'generated_at' => 'date-time',
         'recently_started' => null,
@@ -136,7 +134,6 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'first_refresh_done' => false,
         'nav_counts' => false,
         'counts_by_kind' => false,
-        'main_branch_page' => false,
         'main_branches' => false,
         'generated_at' => false,
         'recently_started' => false,
@@ -250,7 +247,6 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'first_refresh_done' => 'firstRefreshDone',
         'nav_counts' => 'navCounts',
         'counts_by_kind' => 'countsByKind',
-        'main_branch_page' => 'mainBranchPage',
         'main_branches' => 'mainBranches',
         'generated_at' => 'generatedAt',
         'recently_started' => 'recentlyStarted',
@@ -284,7 +280,6 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'first_refresh_done' => 'setFirstRefreshDone',
         'nav_counts' => 'setNavCounts',
         'counts_by_kind' => 'setCountsByKind',
-        'main_branch_page' => 'setMainBranchPage',
         'main_branches' => 'setMainBranches',
         'generated_at' => 'setGeneratedAt',
         'recently_started' => 'setRecentlyStarted',
@@ -318,7 +313,6 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'first_refresh_done' => 'getFirstRefreshDone',
         'nav_counts' => 'getNavCounts',
         'counts_by_kind' => 'getCountsByKind',
-        'main_branch_page' => 'getMainBranchPage',
         'main_branches' => 'getMainBranches',
         'generated_at' => 'getGeneratedAt',
         'recently_started' => 'getRecentlyStarted',
@@ -403,7 +397,6 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('first_refresh_done', $data ?? [], null);
         $this->setIfExists('nav_counts', $data ?? [], null);
         $this->setIfExists('counts_by_kind', $data ?? [], null);
-        $this->setIfExists('main_branch_page', $data ?? [], null);
         $this->setIfExists('main_branches', $data ?? [], null);
         $this->setIfExists('generated_at', $data ?? [], null);
         $this->setIfExists('recently_started', $data ?? [], null);
@@ -476,9 +469,6 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['counts_by_kind'] === null) {
             $invalidProperties[] = "'counts_by_kind' can't be null";
-        }
-        if ($this->container['main_branch_page'] === null) {
-            $invalidProperties[] = "'main_branch_page' can't be null";
         }
         if ($this->container['main_branches'] === null) {
             $invalidProperties[] = "'main_branches' can't be null";
@@ -789,33 +779,6 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable counts_by_kind cannot be null');
         }
         $this->container['counts_by_kind'] = $counts_by_kind;
-
-        return $this;
-    }
-
-    /**
-     * Gets main_branch_page
-     *
-     * @return \ForgeDashboard\Generated\Model\MainBranches
-     */
-    public function getMainBranchPage()
-    {
-        return $this->container['main_branch_page'];
-    }
-
-    /**
-     * Sets main_branch_page
-     *
-     * @param \ForgeDashboard\Generated\Model\MainBranches $main_branch_page `mainBranches` under an older name, kept while an open page still reads it. A new client reads `mainBranches`. The MCP `get_dashboard` tool leaves it out.
-     *
-     * @return self
-     */
-    public function setMainBranchPage($main_branch_page)
-    {
-        if (is_null($main_branch_page)) {
-            throw new \InvalidArgumentException('non-nullable main_branch_page cannot be null');
-        }
-        $this->container['main_branch_page'] = $main_branch_page;
 
         return $this;
     }
