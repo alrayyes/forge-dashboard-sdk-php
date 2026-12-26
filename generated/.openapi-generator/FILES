@@ -179,6 +179,7 @@ src/Model/RepoDefaults.php
 src/Model/RepoIgnoreRequest.php
 src/Model/RepoStatus.php
 src/Model/ReviewState.php
+src/Model/ScheduledFailure.php
 src/Model/ServerEvent.php
 src/Model/ServerEventFacets.php
 src/Model/ServerEventKind.php
