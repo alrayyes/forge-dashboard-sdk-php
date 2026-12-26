@@ -5744,15 +5744,16 @@ class DashboardApi
      *
      * List the issues closed in the last 90 days
      *
+     * @param  string|null $if_none_match The &#x60;ETag&#x60; of the list already held. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClosedIssues'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \ForgeDashboard\Generated\Model\ClosedIssues|\ForgeDashboard\Generated\Model\Error
      */
-    public function listClosedIssues(string $contentType = self::contentTypes['listClosedIssues'][0])
+    public function listClosedIssues($if_none_match = null, string $contentType = self::contentTypes['listClosedIssues'][0])
     {
-        list($response) = $this->listClosedIssuesWithHttpInfo($contentType);
+        list($response) = $this->listClosedIssuesWithHttpInfo($if_none_match, $contentType);
         return $response;
     }
 
@@ -5761,15 +5762,16 @@ class DashboardApi
      *
      * List the issues closed in the last 90 days
      *
+     * @param  string|null $if_none_match The &#x60;ETag&#x60; of the list already held. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClosedIssues'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \ForgeDashboard\Generated\Model\ClosedIssues|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listClosedIssuesWithHttpInfo(string $contentType = self::contentTypes['listClosedIssues'][0])
+    public function listClosedIssuesWithHttpInfo($if_none_match = null, string $contentType = self::contentTypes['listClosedIssues'][0])
     {
-        $request = $this->listClosedIssuesRequest($contentType);
+        $request = $this->listClosedIssuesRequest($if_none_match, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5859,14 +5861,15 @@ class DashboardApi
      *
      * List the issues closed in the last 90 days
      *
+     * @param  string|null $if_none_match The &#x60;ETag&#x60; of the list already held. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClosedIssues'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listClosedIssuesAsync(string $contentType = self::contentTypes['listClosedIssues'][0])
+    public function listClosedIssuesAsync($if_none_match = null, string $contentType = self::contentTypes['listClosedIssues'][0])
     {
-        return $this->listClosedIssuesAsyncWithHttpInfo($contentType)
+        return $this->listClosedIssuesAsyncWithHttpInfo($if_none_match, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5879,15 +5882,16 @@ class DashboardApi
      *
      * List the issues closed in the last 90 days
      *
+     * @param  string|null $if_none_match The &#x60;ETag&#x60; of the list already held. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClosedIssues'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listClosedIssuesAsyncWithHttpInfo(string $contentType = self::contentTypes['listClosedIssues'][0])
+    public function listClosedIssuesAsyncWithHttpInfo($if_none_match = null, string $contentType = self::contentTypes['listClosedIssues'][0])
     {
         $returnType = '\ForgeDashboard\Generated\Model\ClosedIssues';
-        $request = $this->listClosedIssuesRequest($contentType);
+        $request = $this->listClosedIssuesRequest($if_none_match, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5928,13 +5932,15 @@ class DashboardApi
     /**
      * Create request for operation 'listClosedIssues'
      *
+     * @param  string|null $if_none_match The &#x60;ETag&#x60; of the list already held. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listClosedIssues'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listClosedIssuesRequest(string $contentType = self::contentTypes['listClosedIssues'][0])
+    public function listClosedIssuesRequest($if_none_match = null, string $contentType = self::contentTypes['listClosedIssues'][0])
     {
+
 
 
         $resourcePath = '/api/v1/issues/closed';
@@ -5945,6 +5951,10 @@ class DashboardApi
         $multipart = false;
 
 
+        // header params
+        if ($if_none_match !== null) {
+            $headerParams['If-None-Match'] = ObjectSerializer::toHeaderValue($if_none_match);
+        }
 
 
 
