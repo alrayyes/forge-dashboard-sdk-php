@@ -436,7 +436,7 @@ class StartMergeStackJob409Response implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets message
      *
-     * @param string $message A short reason in plain words, safe to show a person, always. With `code: unknown` it is the forge's own sentence when that reads as one, \"The forge didn't answer. Try again in a moment.\" when the forge was unreachable (including a 502, 503 or 504), and \"The forge refused this action and gave no reason.\" otherwise. It never holds an internal prefix, an API path, a URL or JSON.
+     * @param string $message A short reason in plain words, safe to show a person, always. With `code: forge_refused` it is the forge's own sentence. With `code: unknown` it is one of this server's sentences, for example that the forge didn't answer (including a 502, 503 or 504), that the sign-in expired, that a repository, run or job wasn't found, that there is nothing to rerun, that the branch changed while updating, or that the forge refused and gave no reason. It never holds an internal prefix, an API path, a URL or JSON.
      *
      * @return self
      */

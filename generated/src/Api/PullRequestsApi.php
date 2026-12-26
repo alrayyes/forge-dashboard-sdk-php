@@ -104,6 +104,9 @@ class PullRequestsApi
         'hidePullRequest' => [
             'application/json',
         ],
+        'listRunnableWorkflows' => [
+            'application/json',
+        ],
         'mergePullRequest' => [
             'application/json',
         ],
@@ -117,6 +120,9 @@ class PullRequestsApi
             'application/json',
         ],
         'retryPullRequestAutoUpdate' => [
+            'application/json',
+        ],
+        'runWorkflow' => [
             'application/json',
         ],
         'setPullRequestAutoUpdate' => [
@@ -3481,6 +3487,409 @@ class PullRequestsApi
     }
 
     /**
+     * Operation listRunnableWorkflows
+     *
+     * List a repository&#39;s workflows that can be run by hand
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge forge (required)
+     * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
+     * @param  string|null $ref The branch or tag to read the workflow files from. Left out, the default branch. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listRunnableWorkflows'] to see the possible values for this operation
+     *
+     * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ForgeDashboard\Generated\Model\RunnableWorkflows|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\RateLimitedError|\ForgeDashboard\Generated\Model\Error
+     */
+    public function listRunnableWorkflows($forge, $full_name, $ref = null, string $contentType = self::contentTypes['listRunnableWorkflows'][0])
+    {
+        list($response) = $this->listRunnableWorkflowsWithHttpInfo($forge, $full_name, $ref, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation listRunnableWorkflowsWithHttpInfo
+     *
+     * List a repository&#39;s workflows that can be run by hand
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
+     * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
+     * @param  string|null $ref The branch or tag to read the workflow files from. Left out, the default branch. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listRunnableWorkflows'] to see the possible values for this operation
+     *
+     * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ForgeDashboard\Generated\Model\RunnableWorkflows|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\RateLimitedError|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listRunnableWorkflowsWithHttpInfo($forge, $full_name, $ref = null, string $contentType = self::contentTypes['listRunnableWorkflows'][0])
+    {
+        $request = $this->listRunnableWorkflowsRequest($forge, $full_name, $ref, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\RunnableWorkflows',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\RateLimitedError',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\ForgeDashboard\Generated\Model\RunnableWorkflows',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\RunnableWorkflows',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\RateLimitedError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listRunnableWorkflowsAsync
+     *
+     * List a repository&#39;s workflows that can be run by hand
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
+     * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
+     * @param  string|null $ref The branch or tag to read the workflow files from. Left out, the default branch. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listRunnableWorkflows'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listRunnableWorkflowsAsync($forge, $full_name, $ref = null, string $contentType = self::contentTypes['listRunnableWorkflows'][0])
+    {
+        return $this->listRunnableWorkflowsAsyncWithHttpInfo($forge, $full_name, $ref, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listRunnableWorkflowsAsyncWithHttpInfo
+     *
+     * List a repository&#39;s workflows that can be run by hand
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
+     * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
+     * @param  string|null $ref The branch or tag to read the workflow files from. Left out, the default branch. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listRunnableWorkflows'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listRunnableWorkflowsAsyncWithHttpInfo($forge, $full_name, $ref = null, string $contentType = self::contentTypes['listRunnableWorkflows'][0])
+    {
+        $returnType = '\ForgeDashboard\Generated\Model\RunnableWorkflows';
+        $request = $this->listRunnableWorkflowsRequest($forge, $full_name, $ref, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listRunnableWorkflows'
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
+     * @param  string $full_name \&quot;owner/repo\&quot;, matching a Repo.fullName from GET /api/v1/dashboard. (required)
+     * @param  string|null $ref The branch or tag to read the workflow files from. Left out, the default branch. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listRunnableWorkflows'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listRunnableWorkflowsRequest($forge, $full_name, $ref = null, string $contentType = self::contentTypes['listRunnableWorkflows'][0])
+    {
+
+        // verify the required parameter 'forge' is set
+        if ($forge === null || (is_array($forge) && count($forge) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $forge when calling listRunnableWorkflows'
+            );
+        }
+
+        // verify the required parameter 'full_name' is set
+        if ($full_name === null || (is_array($full_name) && count($full_name) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $full_name when calling listRunnableWorkflows'
+            );
+        }
+        if (strlen($full_name) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$full_name" when calling PullRequestsApi.listRunnableWorkflows, must be smaller than or equal to 255.');
+        }
+        
+        if ($ref !== null && strlen($ref) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$ref" when calling PullRequestsApi.listRunnableWorkflows, must be smaller than or equal to 255.');
+        }
+        
+
+        $resourcePath = '/api/v1/workflows';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $forge,
+            'forge', // param base name
+            'Forge', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $full_name,
+            'fullName', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $ref,
+            'ref', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation mergePullRequest
      *
      * Merge one pull request, on the signed-in user&#39;s behalf
@@ -4956,6 +5365,291 @@ class PullRequestsApi
                 }
             } else {
                 $httpBody = $pull_request_action_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation runWorkflow
+     *
+     * Run a workflow by hand, on the signed-in user&#39;s behalf
+     *
+     * @param  \ForgeDashboard\Generated\Model\RunWorkflowRequest $run_workflow_request run_workflow_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runWorkflow'] to see the possible values for this operation
+     *
+     * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return void
+     */
+    public function runWorkflow($run_workflow_request, string $contentType = self::contentTypes['runWorkflow'][0])
+    {
+        $this->runWorkflowWithHttpInfo($run_workflow_request, $contentType);
+    }
+
+    /**
+     * Operation runWorkflowWithHttpInfo
+     *
+     * Run a workflow by hand, on the signed-in user&#39;s behalf
+     *
+     * @param  \ForgeDashboard\Generated\Model\RunWorkflowRequest $run_workflow_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runWorkflow'] to see the possible values for this operation
+     *
+     * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function runWorkflowWithHttpInfo($run_workflow_request, string $contentType = self::contentTypes['runWorkflow'][0])
+    {
+        $request = $this->runWorkflowRequest($run_workflow_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            return [null, $statusCode, $response->getHeaders()];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\ActionError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\ActionError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\ActionError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\ActionError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\ActionError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation runWorkflowAsync
+     *
+     * Run a workflow by hand, on the signed-in user&#39;s behalf
+     *
+     * @param  \ForgeDashboard\Generated\Model\RunWorkflowRequest $run_workflow_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runWorkflow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function runWorkflowAsync($run_workflow_request, string $contentType = self::contentTypes['runWorkflow'][0])
+    {
+        return $this->runWorkflowAsyncWithHttpInfo($run_workflow_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation runWorkflowAsyncWithHttpInfo
+     *
+     * Run a workflow by hand, on the signed-in user&#39;s behalf
+     *
+     * @param  \ForgeDashboard\Generated\Model\RunWorkflowRequest $run_workflow_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runWorkflow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function runWorkflowAsyncWithHttpInfo($run_workflow_request, string $contentType = self::contentTypes['runWorkflow'][0])
+    {
+        $returnType = '';
+        $request = $this->runWorkflowRequest($run_workflow_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'runWorkflow'
+     *
+     * @param  \ForgeDashboard\Generated\Model\RunWorkflowRequest $run_workflow_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['runWorkflow'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function runWorkflowRequest($run_workflow_request, string $contentType = self::contentTypes['runWorkflow'][0])
+    {
+
+        // verify the required parameter 'run_workflow_request' is set
+        if ($run_workflow_request === null || (is_array($run_workflow_request) && count($run_workflow_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $run_workflow_request when calling runWorkflow'
+            );
+        }
+
+
+        $resourcePath = '/api/v1/workflows/run';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($run_workflow_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($run_workflow_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $run_workflow_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
