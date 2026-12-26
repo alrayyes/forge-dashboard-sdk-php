@@ -437,7 +437,7 @@ class SessionUser implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets kind
      *
-     * @param string $kind How the session began. A `forge` session started with a connected forge account and can't disconnect a forge or add a passkey while one is registered, or remove the last passkey. A request with a personal API token and no cookie reports `passkey`, since a token can do both.
+     * @param string $kind How the session began. A `forge` session started with a connected forge account and can't disconnect a forge or add a passkey while one is registered, or remove the last passkey. A request with a personal API token and no cookie reports `passkey`.
      *
      * @return self
      */
