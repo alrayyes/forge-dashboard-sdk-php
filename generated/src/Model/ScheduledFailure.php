@@ -58,6 +58,9 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
+        'hide_id' => 'string',
+        'hidden' => 'bool',
+        'hidden_until' => '\DateTime',
         'workflow' => 'string',
         'url' => 'string',
         'commit' => 'string',
@@ -72,6 +75,9 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'hide_id' => null,
+        'hidden' => null,
+        'hidden_until' => 'date-time',
         'workflow' => null,
         'url' => null,
         'commit' => null,
@@ -84,6 +90,9 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'hide_id' => false,
+        'hidden' => false,
+        'hidden_until' => false,
         'workflow' => false,
         'url' => false,
         'commit' => false,
@@ -176,6 +185,9 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'hide_id' => 'hideId',
+        'hidden' => 'hidden',
+        'hidden_until' => 'hiddenUntil',
         'workflow' => 'workflow',
         'url' => 'url',
         'commit' => 'commit',
@@ -188,6 +200,9 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'hide_id' => 'setHideId',
+        'hidden' => 'setHidden',
+        'hidden_until' => 'setHiddenUntil',
         'workflow' => 'setWorkflow',
         'url' => 'setUrl',
         'commit' => 'setCommit',
@@ -200,6 +215,9 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'hide_id' => 'getHideId',
+        'hidden' => 'getHidden',
+        'hidden_until' => 'getHiddenUntil',
         'workflow' => 'getWorkflow',
         'url' => 'getUrl',
         'commit' => 'getCommit',
@@ -263,6 +281,9 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('hide_id', $data ?? [], null);
+        $this->setIfExists('hidden', $data ?? [], null);
+        $this->setIfExists('hidden_until', $data ?? [], null);
         $this->setIfExists('workflow', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('commit', $data ?? [], null);
@@ -296,6 +317,9 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['hide_id'] === null) {
+            $invalidProperties[] = "'hide_id' can't be null";
+        }
         if ($this->container['workflow'] === null) {
             $invalidProperties[] = "'workflow' can't be null";
         }
@@ -322,6 +346,87 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets hide_id
+     *
+     * @return string
+     */
+    public function getHideId()
+    {
+        return $this->container['hide_id'];
+    }
+
+    /**
+     * Sets hide_id
+     *
+     * @param string $hide_id Names this workflow's streak of failures to POST /api/v1/needs-you/hide and /unhide, as kind `scheduledFailure`. It holds over later failed runs, and over cancelled and skipped ones. A failure after a run that passed has another one. Send it back as it is, and don't read anything into it.
+     *
+     * @return self
+     */
+    public function setHideId($hide_id)
+    {
+        if (is_null($hide_id)) {
+            throw new \InvalidArgumentException('non-nullable hide_id cannot be null');
+        }
+        $this->container['hide_id'] = $hide_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets hidden
+     *
+     * @return bool|null
+     */
+    public function getHidden()
+    {
+        return $this->container['hidden'];
+    }
+
+    /**
+     * Sets hidden
+     *
+     * @param bool|null $hidden True while this item is hidden. Absent otherwise.
+     *
+     * @return self
+     */
+    public function setHidden($hidden)
+    {
+        if (is_null($hidden)) {
+            throw new \InvalidArgumentException('non-nullable hidden cannot be null');
+        }
+        $this->container['hidden'] = $hidden;
+
+        return $this;
+    }
+
+    /**
+     * Gets hidden_until
+     *
+     * @return \DateTime|null
+     */
+    public function getHiddenUntil()
+    {
+        return $this->container['hidden_until'];
+    }
+
+    /**
+     * Sets hidden_until
+     *
+     * @param \DateTime|null $hidden_until When the hide ends by itself. Absent when it has no end.
+     *
+     * @return self
+     */
+    public function setHiddenUntil($hidden_until)
+    {
+        if (is_null($hidden_until)) {
+            throw new \InvalidArgumentException('non-nullable hidden_until cannot be null');
+        }
+        $this->container['hidden_until'] = $hidden_until;
+
+        return $this;
+    }
 
     /**
      * Gets workflow
