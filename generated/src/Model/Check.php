@@ -66,6 +66,9 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'string',
         'job_id' => 'int',
         'run_id' => 'int',
+        'approvable' => 'bool',
+        'head_sha' => 'string',
+        'head_owner' => 'string',
         'run_name' => 'string',
         'run_number' => 'int',
         'workflow' => 'string',
@@ -97,6 +100,9 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => null,
         'job_id' => null,
         'run_id' => null,
+        'approvable' => null,
+        'head_sha' => null,
+        'head_owner' => null,
         'run_name' => null,
         'run_number' => null,
         'workflow' => null,
@@ -126,6 +132,9 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => false,
         'job_id' => false,
         'run_id' => false,
+        'approvable' => false,
+        'head_sha' => false,
+        'head_owner' => false,
         'run_name' => false,
         'run_number' => false,
         'workflow' => false,
@@ -235,6 +244,9 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'url',
         'job_id' => 'jobId',
         'run_id' => 'runId',
+        'approvable' => 'approvable',
+        'head_sha' => 'headSha',
+        'head_owner' => 'headOwner',
         'run_name' => 'runName',
         'run_number' => 'runNumber',
         'workflow' => 'workflow',
@@ -264,6 +276,9 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'setUrl',
         'job_id' => 'setJobId',
         'run_id' => 'setRunId',
+        'approvable' => 'setApprovable',
+        'head_sha' => 'setHeadSha',
+        'head_owner' => 'setHeadOwner',
         'run_name' => 'setRunName',
         'run_number' => 'setRunNumber',
         'workflow' => 'setWorkflow',
@@ -293,6 +308,9 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'getUrl',
         'job_id' => 'getJobId',
         'run_id' => 'getRunId',
+        'approvable' => 'getApprovable',
+        'head_sha' => 'getHeadSha',
+        'head_owner' => 'getHeadOwner',
         'run_name' => 'getRunName',
         'run_number' => 'getRunNumber',
         'workflow' => 'getWorkflow',
@@ -388,6 +406,9 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('job_id', $data ?? [], null);
         $this->setIfExists('run_id', $data ?? [], null);
+        $this->setIfExists('approvable', $data ?? [], null);
+        $this->setIfExists('head_sha', $data ?? [], null);
+        $this->setIfExists('head_owner', $data ?? [], null);
         $this->setIfExists('run_name', $data ?? [], null);
         $this->setIfExists('run_number', $data ?? [], null);
         $this->setIfExists('workflow', $data ?? [], null);
@@ -699,7 +720,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets run_id
      *
-     * @param int|null $run_id The Actions workflow run this job belongs to, to pass to `POST /api/v1/checks/cancel-run`. Present on every Actions job, finished or not; only a job that is queued or running has anything left to cancel, which a client reads from `status`. A third-party check and a legacy commit status have none.  A Forgejo run whose jobs couldn't be read is listed as one check named for the run, with a `runId` and no `jobId`. A client treats a check with a `runId` and no `jobId` as the run itself, not as a job of it, and doesn't list its name among the run's jobs.
+     * @param int|null $run_id The Actions workflow run this job belongs to, to pass to `POST /api/v1/checks/cancel-run`. Present on every Actions job, finished or not; only a job that is queued or running has anything left to cancel, which a client reads from `status`. A third-party check and a legacy commit status have none. A GitHub workflow held for approval has one and no `jobId`, to pass to `POST /api/v1/checks/approve-run`.  A Forgejo run whose jobs couldn't be read is listed as one check named for the run, with a `runId` and no `jobId`. A client treats a check with a `runId` and no `jobId` as the run itself, not as a job of it, and doesn't list its name among the run's jobs.
      *
      * @return self
      */
@@ -713,6 +734,87 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['run_id'] = $run_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets approvable
+     *
+     * @return bool|null
+     */
+    public function getApprovable()
+    {
+        return $this->container['approvable'];
+    }
+
+    /**
+     * Sets approvable
+     *
+     * @param bool|null $approvable Present and true when the check is a run waiting for an approval that `POST /api/v1/checks/approve-run` can give. A client decides on this, not on the forge.
+     *
+     * @return self
+     */
+    public function setApprovable($approvable)
+    {
+        if (is_null($approvable)) {
+            throw new \InvalidArgumentException('non-nullable approvable cannot be null');
+        }
+        $this->container['approvable'] = $approvable;
+
+        return $this;
+    }
+
+    /**
+     * Gets head_sha
+     *
+     * @return string|null
+     */
+    public function getHeadSha()
+    {
+        return $this->container['head_sha'];
+    }
+
+    /**
+     * Sets head_sha
+     *
+     * @param string|null $head_sha The commit an `approvable` check's run is for, which can be older than the row's. Send it back as `expectedHeadSha`. Absent on every other check.
+     *
+     * @return self
+     */
+    public function setHeadSha($head_sha)
+    {
+        if (is_null($head_sha)) {
+            throw new \InvalidArgumentException('non-nullable head_sha cannot be null');
+        }
+        $this->container['head_sha'] = $head_sha;
+
+        return $this;
+    }
+
+    /**
+     * Gets head_owner
+     *
+     * @return string|null
+     */
+    public function getHeadOwner()
+    {
+        return $this->container['head_owner'];
+    }
+
+    /**
+     * Sets head_owner
+     *
+     * @param string|null $head_owner The owner of the repository that commit is in, a fork's owner for a fork's run, so a client can compare `base...headOwner:headSha`. Absent on every other check.
+     *
+     * @return self
+     */
+    public function setHeadOwner($head_owner)
+    {
+        if (is_null($head_owner)) {
+            throw new \InvalidArgumentException('non-nullable head_owner cannot be null');
+        }
+        $this->container['head_owner'] = $head_owner;
 
         return $this;
     }
