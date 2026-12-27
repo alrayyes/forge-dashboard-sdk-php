@@ -2072,7 +2072,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets awaiting_workflow_approval
      *
-     * @param bool $awaiting_workflow_approval True when GitHub is holding a workflow run on the head commit until someone approves it: its rollup counts a check run as ACTION_REQUIRED. Those runs also keep `ci` at failure when nothing else is running, so a client reads this to say \"waiting for approval\" rather than \"check failed\". It can be true while `ci` is pending (other runs are going) or failing for another reason too. Always present; false on Forgejo, which has no such state.
+     * @param bool $awaiting_workflow_approval True when GitHub is holding a workflow run on the head commit until someone approves it (its rollup counts a check run as ACTION_REQUIRED), or a job of it waits for a deployment review. Those runs also keep `ci` at failure when nothing else is running, so a client reads this to say \"waiting for approval\" rather than \"check failed\". It can be true while `ci` is pending (other runs are going) or failing for another reason too. Always present; false on Forgejo, which has no such state.
      *
      * @return self
      */
