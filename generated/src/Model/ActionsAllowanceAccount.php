@@ -60,6 +60,7 @@ class ActionsAllowanceAccount implements ModelInterface, ArrayAccess, \JsonSeria
         'account' => 'string',
         'status' => 'string',
         'plan_reason' => 'string',
+        'approval_needed' => 'bool',
         'plan' => 'string',
         'included_usd' => 'float',
         'used_usd' => 'float',
@@ -78,6 +79,7 @@ class ActionsAllowanceAccount implements ModelInterface, ArrayAccess, \JsonSeria
         'account' => null,
         'status' => null,
         'plan_reason' => null,
+        'approval_needed' => null,
         'plan' => null,
         'included_usd' => null,
         'used_usd' => null,
@@ -94,6 +96,7 @@ class ActionsAllowanceAccount implements ModelInterface, ArrayAccess, \JsonSeria
         'account' => false,
         'status' => false,
         'plan_reason' => false,
+        'approval_needed' => false,
         'plan' => false,
         'included_usd' => false,
         'used_usd' => false,
@@ -190,6 +193,7 @@ class ActionsAllowanceAccount implements ModelInterface, ArrayAccess, \JsonSeria
         'account' => 'account',
         'status' => 'status',
         'plan_reason' => 'planReason',
+        'approval_needed' => 'approvalNeeded',
         'plan' => 'plan',
         'included_usd' => 'includedUsd',
         'used_usd' => 'usedUsd',
@@ -206,6 +210,7 @@ class ActionsAllowanceAccount implements ModelInterface, ArrayAccess, \JsonSeria
         'account' => 'setAccount',
         'status' => 'setStatus',
         'plan_reason' => 'setPlanReason',
+        'approval_needed' => 'setApprovalNeeded',
         'plan' => 'setPlan',
         'included_usd' => 'setIncludedUsd',
         'used_usd' => 'setUsedUsd',
@@ -222,6 +227,7 @@ class ActionsAllowanceAccount implements ModelInterface, ArrayAccess, \JsonSeria
         'account' => 'getAccount',
         'status' => 'getStatus',
         'plan_reason' => 'getPlanReason',
+        'approval_needed' => 'getApprovalNeeded',
         'plan' => 'getPlan',
         'included_usd' => 'getIncludedUsd',
         'used_usd' => 'getUsedUsd',
@@ -329,6 +335,7 @@ class ActionsAllowanceAccount implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('account', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('plan_reason', $data ?? [], null);
+        $this->setIfExists('approval_needed', $data ?? [], null);
         $this->setIfExists('plan', $data ?? [], null);
         $this->setIfExists('included_usd', $data ?? [], null);
         $this->setIfExists('used_usd', $data ?? [], null);
@@ -499,6 +506,33 @@ class ActionsAllowanceAccount implements ModelInterface, ArrayAccess, \JsonSeria
             );
         }
         $this->container['plan_reason'] = $plan_reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets approval_needed
+     *
+     * @return bool|null
+     */
+    public function getApprovalNeeded()
+    {
+        return $this->container['approval_needed'];
+    }
+
+    /**
+     * Sets approval_needed
+     *
+     * @param bool|null $approval_needed Only with `not_allowed`, and only for the linked account: the App asks for the account permission Plan and GitHub refused the read all the same. The person has to authorize the App again, by linking the account again. GitHub sends no email about it.
+     *
+     * @return self
+     */
+    public function setApprovalNeeded($approval_needed)
+    {
+        if (is_null($approval_needed)) {
+            throw new \InvalidArgumentException('non-nullable approval_needed cannot be null');
+        }
+        $this->container['approval_needed'] = $approval_needed;
 
         return $this;
     }
