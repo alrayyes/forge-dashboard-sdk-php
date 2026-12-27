@@ -314,6 +314,8 @@ Class | Method | HTTP request | Description
 - [NavCounts](docs/Model/NavCounts.md)
 - [NavIssueCount](docs/Model/NavIssueCount.md)
 - [NavPullRequestCount](docs/Model/NavPullRequestCount.md)
+- [NeedsYouCount](docs/Model/NeedsYouCount.md)
+- [NeedsYouList](docs/Model/NeedsYouList.md)
 - [PageAutoUpdate](docs/Model/PageAutoUpdate.md)
 - [PageAutoUpdateRequest](docs/Model/PageAutoUpdateRequest.md)
 - [Person](docs/Model/Person.md)
