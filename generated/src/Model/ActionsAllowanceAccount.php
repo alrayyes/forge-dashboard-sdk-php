@@ -442,7 +442,7 @@ class ActionsAllowanceAccount implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets status
      *
-     * @param string $status `ok` has every figure. `plan_unknown` has what was used and no allowance, for the reason in `planReason`. `not_allowed`: the App or the installation lacks the permission, or GitHub refused. `older_billing`: GitHub has no usage report for the account, as for one not on the enhanced billing platform. `no_answer`: GitHub could not be asked. `personal_account`: not read for a person's account.
+     * @param string $status `ok` has every figure. `plan_unknown` has what was used and no allowance, for the reason in `planReason`. `not_allowed`: the App or the installation lacks the permission, or GitHub refused. `older_billing`: GitHub has no usage report for the account, as for one not on the enhanced billing platform. `no_answer`: GitHub could not be asked. `personal_account`: a person's account that isn't the linked GitHub account, or whose link needs signing in again.
      *
      * @return self
      */
