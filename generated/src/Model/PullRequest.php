@@ -87,6 +87,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'head_branch' => 'string',
         'cross_repository' => 'bool',
         'stack' => '\ForgeDashboard\Generated\Model\StackPosition',
+        'merge_queue_place' => '\ForgeDashboard\Generated\Model\MergeQueuePlace',
         'stacked_on' => '\ForgeDashboard\Generated\Model\StackRef',
         'stack_children' => 'int[]',
         'bot_request' => '\ForgeDashboard\Generated\Model\BotRequest',
@@ -173,6 +174,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'head_branch' => null,
         'cross_repository' => null,
         'stack' => null,
+        'merge_queue_place' => null,
         'stacked_on' => null,
         'stack_children' => null,
         'bot_request' => null,
@@ -257,6 +259,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'head_branch' => false,
         'cross_repository' => false,
         'stack' => true,
+        'merge_queue_place' => false,
         'stacked_on' => true,
         'stack_children' => false,
         'bot_request' => true,
@@ -421,6 +424,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'head_branch' => 'headBranch',
         'cross_repository' => 'crossRepository',
         'stack' => 'stack',
+        'merge_queue_place' => 'mergeQueuePlace',
         'stacked_on' => 'stackedOn',
         'stack_children' => 'stackChildren',
         'bot_request' => 'botRequest',
@@ -505,6 +509,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'head_branch' => 'setHeadBranch',
         'cross_repository' => 'setCrossRepository',
         'stack' => 'setStack',
+        'merge_queue_place' => 'setMergeQueuePlace',
         'stacked_on' => 'setStackedOn',
         'stack_children' => 'setStackChildren',
         'bot_request' => 'setBotRequest',
@@ -589,6 +594,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'head_branch' => 'getHeadBranch',
         'cross_repository' => 'getCrossRepository',
         'stack' => 'getStack',
+        'merge_queue_place' => 'getMergeQueuePlace',
         'stacked_on' => 'getStackedOn',
         'stack_children' => 'getStackChildren',
         'bot_request' => 'getBotRequest',
@@ -762,6 +768,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('head_branch', $data ?? [], null);
         $this->setIfExists('cross_repository', $data ?? [], null);
         $this->setIfExists('stack', $data ?? [], null);
+        $this->setIfExists('merge_queue_place', $data ?? [], null);
         $this->setIfExists('stacked_on', $data ?? [], null);
         $this->setIfExists('stack_children', $data ?? [], null);
         $this->setIfExists('bot_request', $data ?? [], null);
@@ -1865,6 +1872,33 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['stack'] = $stack;
+
+        return $this;
+    }
+
+    /**
+     * Gets merge_queue_place
+     *
+     * @return \ForgeDashboard\Generated\Model\MergeQueuePlace|null
+     */
+    public function getMergeQueuePlace()
+    {
+        return $this->container['merge_queue_place'];
+    }
+
+    /**
+     * Sets merge_queue_place
+     *
+     * @param \ForgeDashboard\Generated\Model\MergeQueuePlace|null $merge_queue_place merge_queue_place
+     *
+     * @return self
+     */
+    public function setMergeQueuePlace($merge_queue_place)
+    {
+        if (is_null($merge_queue_place)) {
+            throw new \InvalidArgumentException('non-nullable merge_queue_place cannot be null');
+        }
+        $this->container['merge_queue_place'] = $merge_queue_place;
 
         return $this;
     }

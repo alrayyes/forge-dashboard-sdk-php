@@ -295,6 +295,7 @@ Class | Method | HTTP request | Description
 - [MemoryStats](docs/Model/MemoryStats.md)
 - [MentionedIssue](docs/Model/MentionedIssue.md)
 - [MergeFacts](docs/Model/MergeFacts.md)
+- [MergeQueuePlace](docs/Model/MergeQueuePlace.md)
 - [MergeStackJob](docs/Model/MergeStackJob.md)
 - [MergeStackJobRequest](docs/Model/MergeStackJobRequest.md)
 - [MergeStatus](docs/Model/MergeStatus.md)

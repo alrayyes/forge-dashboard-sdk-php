@@ -125,6 +125,7 @@ src/Model/MemoryRuntime.php
 src/Model/MemoryStats.php
 src/Model/MentionedIssue.php
 src/Model/MergeFacts.php
+src/Model/MergeQueuePlace.php
 src/Model/MergeStackJob.php
 src/Model/MergeStackJobRequest.php
 src/Model/MergeStatus.php
