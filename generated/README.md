@@ -130,6 +130,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**listAdvisories**](docs/Api/DashboardApi.md#listadvisories) | **GET** /api/v1/main-branches/advisories | List a repository&#39;s open dependency advisories in full, on demand
 *DashboardApi* | [**listClosedIssues**](docs/Api/DashboardApi.md#listclosedissues) | **GET** /api/v1/issues/closed | List the issues closed in the last 90 days
 *DashboardApi* | [**listClosedPullRequests**](docs/Api/DashboardApi.md#listclosedpullrequests) | **GET** /api/v1/pull-requests/closed | List the pull requests closed in the last 90 days
+*DashboardApi* | [**listForgeNotifications**](docs/Api/DashboardApi.md#listforgenotifications) | **GET** /api/v1/forge-notifications | The unread forge notifications that need the account
 *DashboardApi* | [**listMilestones**](docs/Api/DashboardApi.md#listmilestones) | **GET** /api/v1/milestones | List the milestones of every repository, open and closed
 *DashboardApi* | [**listReleases**](docs/Api/DashboardApi.md#listreleases) | **GET** /api/v1/releases | List the published releases of every repository
 *DashboardApi* | [**listServerEvents**](docs/Api/DashboardApi.md#listserverevents) | **GET** /api/v1/server-events | What the server did, newest page first
@@ -244,6 +245,8 @@ Class | Method | HTTP request | Description
 - [ForgeFailure](docs/Model/ForgeFailure.md)
 - [ForgeHealth](docs/Model/ForgeHealth.md)
 - [ForgeHealthBlocksInner](docs/Model/ForgeHealthBlocksInner.md)
+- [ForgeNotification](docs/Model/ForgeNotification.md)
+- [ForgeNotifications](docs/Model/ForgeNotifications.md)
 - [ForgejoInstanceCheck](docs/Model/ForgejoInstanceCheck.md)
 - [GetPullRequestRerunnable200Response](docs/Model/GetPullRequestRerunnable200Response.md)
 - [GitHubApp](docs/Model/GitHubApp.md)

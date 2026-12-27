@@ -66,6 +66,7 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_o_auth_connected' => 'bool',
         'forgejo_o_auth_needs_sign_in' => 'bool',
         'github_o_auth_needs_sign_in' => 'bool',
+        'forgejo_notifications' => 'bool',
         'forgejo_sign_in_enabled' => 'bool',
         'github_sign_in_enabled' => 'bool',
         'github_login' => 'string',
@@ -101,6 +102,7 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_o_auth_connected' => null,
         'forgejo_o_auth_needs_sign_in' => null,
         'github_o_auth_needs_sign_in' => null,
+        'forgejo_notifications' => null,
         'forgejo_sign_in_enabled' => null,
         'github_sign_in_enabled' => null,
         'github_login' => null,
@@ -134,6 +136,7 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_o_auth_connected' => false,
         'forgejo_o_auth_needs_sign_in' => false,
         'github_o_auth_needs_sign_in' => false,
+        'forgejo_notifications' => false,
         'forgejo_sign_in_enabled' => false,
         'github_sign_in_enabled' => false,
         'github_login' => false,
@@ -247,6 +250,7 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_o_auth_connected' => 'githubOAuthConnected',
         'forgejo_o_auth_needs_sign_in' => 'forgejoOAuthNeedsSignIn',
         'github_o_auth_needs_sign_in' => 'githubOAuthNeedsSignIn',
+        'forgejo_notifications' => 'forgejoNotifications',
         'forgejo_sign_in_enabled' => 'forgejoSignInEnabled',
         'github_sign_in_enabled' => 'githubSignInEnabled',
         'github_login' => 'githubLogin',
@@ -280,6 +284,7 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_o_auth_connected' => 'setGithubOAuthConnected',
         'forgejo_o_auth_needs_sign_in' => 'setForgejoOAuthNeedsSignIn',
         'github_o_auth_needs_sign_in' => 'setGithubOAuthNeedsSignIn',
+        'forgejo_notifications' => 'setForgejoNotifications',
         'forgejo_sign_in_enabled' => 'setForgejoSignInEnabled',
         'github_sign_in_enabled' => 'setGithubSignInEnabled',
         'github_login' => 'setGithubLogin',
@@ -313,6 +318,7 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         'github_o_auth_connected' => 'getGithubOAuthConnected',
         'forgejo_o_auth_needs_sign_in' => 'getForgejoOAuthNeedsSignIn',
         'github_o_auth_needs_sign_in' => 'getGithubOAuthNeedsSignIn',
+        'forgejo_notifications' => 'getForgejoNotifications',
         'forgejo_sign_in_enabled' => 'getForgejoSignInEnabled',
         'github_sign_in_enabled' => 'getGithubSignInEnabled',
         'github_login' => 'getGithubLogin',
@@ -414,6 +420,7 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('github_o_auth_connected', $data ?? [], null);
         $this->setIfExists('forgejo_o_auth_needs_sign_in', $data ?? [], null);
         $this->setIfExists('github_o_auth_needs_sign_in', $data ?? [], null);
+        $this->setIfExists('forgejo_notifications', $data ?? [], null);
         $this->setIfExists('forgejo_sign_in_enabled', $data ?? [], null);
         $this->setIfExists('github_sign_in_enabled', $data ?? [], null);
         $this->setIfExists('github_login', $data ?? [], null);
@@ -753,6 +760,33 @@ class SettingsSummary implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable github_o_auth_needs_sign_in cannot be null');
         }
         $this->container['github_o_auth_needs_sign_in'] = $github_o_auth_needs_sign_in;
+
+        return $this;
+    }
+
+    /**
+     * Gets forgejo_notifications
+     *
+     * @return bool|null
+     */
+    public function getForgejoNotifications()
+    {
+        return $this->container['forgejo_notifications'];
+    }
+
+    /**
+     * Sets forgejo_notifications
+     *
+     * @param bool|null $forgejo_notifications forgejo_notifications
+     *
+     * @return self
+     */
+    public function setForgejoNotifications($forgejo_notifications)
+    {
+        if (is_null($forgejo_notifications)) {
+            throw new \InvalidArgumentException('non-nullable forgejo_notifications cannot be null');
+        }
+        $this->container['forgejo_notifications'] = $forgejo_notifications;
 
         return $this;
     }
