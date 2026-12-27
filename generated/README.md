@@ -115,6 +115,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**disableRebaseBots**](docs/Api/DashboardApi.md#disablerebasebots) | **POST** /api/v1/repos/rebase-bots/disable | Stop rebasing Dependabot and Renovate pull requests for one tracked repo
 *DashboardApi* | [**enableAutoUpdateBranch**](docs/Api/DashboardApi.md#enableautoupdatebranch) | **POST** /api/v1/repos/auto-update-branch/enable | Turn on automatic branch updates for one tracked repo
 *DashboardApi* | [**enableRebaseBots**](docs/Api/DashboardApi.md#enablerebasebots) | **POST** /api/v1/repos/rebase-bots/enable | Rebase Dependabot and Renovate pull requests for one tracked repo
+*DashboardApi* | [**getActionsAllowance**](docs/Api/DashboardApi.md#getactionsallowance) | **GET** /api/v1/actions-allowance | What is left of this month&#39;s included GitHub Actions use
 *DashboardApi* | [**getCheckLog**](docs/Api/DashboardApi.md#getchecklog) | **GET** /api/v1/checks/log | Read the output of one CI job, on demand
 *DashboardApi* | [**getDashboard**](docs/Api/DashboardApi.md#getdashboard) | **GET** /api/v1/dashboard | The aggregated view
 *DashboardApi* | [**getForgeApiStats**](docs/Api/DashboardApi.md#getforgeapistats) | **GET** /api/v1/stats/forge-api | How many forge API calls the dashboard has spent, and on what
@@ -188,6 +189,8 @@ Class | Method | HTTP request | Description
 
 - [ActionError](docs/Model/ActionError.md)
 - [ActionLock](docs/Model/ActionLock.md)
+- [ActionsAllowance](docs/Model/ActionsAllowance.md)
+- [ActionsAllowanceAccount](docs/Model/ActionsAllowanceAccount.md)
 - [Advisories](docs/Model/Advisories.md)
 - [AdvisoryCVSS](docs/Model/AdvisoryCVSS.md)
 - [AdvisoryEPSS](docs/Model/AdvisoryEPSS.md)

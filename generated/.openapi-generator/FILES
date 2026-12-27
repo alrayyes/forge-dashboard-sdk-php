@@ -20,6 +20,8 @@ src/FormDataProcessor.php
 src/HeaderSelector.php
 src/Model/ActionError.php
 src/Model/ActionLock.php
+src/Model/ActionsAllowance.php
+src/Model/ActionsAllowanceAccount.php
 src/Model/Advisories.php
 src/Model/AdvisoryCVSS.php
 src/Model/AdvisoryEPSS.php
