@@ -751,7 +751,7 @@ class Check implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets approvable
      *
-     * @param bool|null $approvable Present and true when the check is a run waiting for an approval that `POST /api/v1/checks/approve-run` can give. A client decides on this, not on the forge.
+     * @param bool|null $approvable Present and true when the check is a held run, or a job waiting for a deployment review, that `POST /api/v1/checks/approve-run` can approve. With a `jobId` it is a deployment. A client decides on this, not on the forge.
      *
      * @return self
      */
