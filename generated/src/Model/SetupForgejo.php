@@ -423,7 +423,7 @@ class SetupForgejo implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets scopes
      *
-     * @param string[] $scopes The permissions the dashboard asks for, as Forgejo names them.
+     * @param string[] $scopes The permissions the next sign-in asks for, as Forgejo names them. `read:notification` is among them only once it was granted.
      *
      * @return self
      */
