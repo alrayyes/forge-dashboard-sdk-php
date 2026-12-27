@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * CountsByKind Class Doc Comment
  *
  * @category Class
- * @description The board&#39;s numbers by the data they count, so a client decides where each is shown. Pull requests are grouped by their &#x60;kind&#x60;, and leave out ignored repos, drafts and hidden pull requests whatever &#x60;includeDrafts&#x60; and &#x60;includeHidden&#x60; ask for. Always present, with zeros when there is nothing. Main branches aren&#39;t counted: a client counts the rows. &#x60;leakedSecrets&#x60; is the one fact about them: how many open leaked secrets the followed repositories have, for the key on the Branches link. It is a count only; the alerts are served to a signed-in session alone, and MCP&#39;s &#x60;get_dashboard&#x60; sends zero. &#x60;milestones&#x60; is how many milestones are open.
+ * @description The board&#39;s numbers by the data they count, so a client decides where each is shown. Pull requests are grouped by their &#x60;kind&#x60;, and leave out ignored repos, drafts and hidden pull requests whatever &#x60;includeDrafts&#x60; and &#x60;includeHidden&#x60; ask for. Always present, with zeros when there is nothing. Main branches aren&#39;t counted: a client counts the rows, apart from the failed runs and deployments in &#x60;needsYou&#x60;. &#x60;leakedSecrets&#x60; is the one fact about them: how many open leaked secrets the followed repositories have, for the key on the Branches link. It is a count only; the alerts are served to a signed-in session alone, and MCP&#39;s &#x60;get_dashboard&#x60; sends zero. &#x60;milestones&#x60; is how many milestones are open.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -58,6 +58,7 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
+        'needs_you' => '\ForgeDashboard\Generated\Model\NeedsYouCount',
         'regular' => '\ForgeDashboard\Generated\Model\NavPullRequestCount',
         'dependency' => '\ForgeDashboard\Generated\Model\NavPullRequestCount',
         'release' => '\ForgeDashboard\Generated\Model\NavPullRequestCount',
@@ -74,6 +75,7 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'needs_you' => null,
         'regular' => null,
         'dependency' => null,
         'release' => null,
@@ -88,6 +90,7 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'needs_you' => false,
         'regular' => false,
         'dependency' => false,
         'release' => false,
@@ -182,6 +185,7 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'needs_you' => 'needsYou',
         'regular' => 'regular',
         'dependency' => 'dependency',
         'release' => 'release',
@@ -196,6 +200,7 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'needs_you' => 'setNeedsYou',
         'regular' => 'setRegular',
         'dependency' => 'setDependency',
         'release' => 'setRelease',
@@ -210,6 +215,7 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'needs_you' => 'getNeedsYou',
         'regular' => 'getRegular',
         'dependency' => 'getDependency',
         'release' => 'getRelease',
@@ -275,6 +281,7 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('needs_you', $data ?? [], null);
         $this->setIfExists('regular', $data ?? [], null);
         $this->setIfExists('dependency', $data ?? [], null);
         $this->setIfExists('release', $data ?? [], null);
@@ -343,6 +350,33 @@ class CountsByKind implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets needs_you
+     *
+     * @return \ForgeDashboard\Generated\Model\NeedsYouCount|null
+     */
+    public function getNeedsYou()
+    {
+        return $this->container['needs_you'];
+    }
+
+    /**
+     * Sets needs_you
+     *
+     * @param \ForgeDashboard\Generated\Model\NeedsYouCount|null $needs_you needs_you
+     *
+     * @return self
+     */
+    public function setNeedsYou($needs_you)
+    {
+        if (is_null($needs_you)) {
+            throw new \InvalidArgumentException('non-nullable needs_you cannot be null');
+        }
+        $this->container['needs_you'] = $needs_you;
+
+        return $this;
+    }
 
     /**
      * Gets regular
