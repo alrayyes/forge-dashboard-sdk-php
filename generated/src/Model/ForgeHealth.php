@@ -60,6 +60,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'forge' => '\ForgeDashboard\Generated\Model\Forge',
         'reachable' => 'bool',
         'starting' => 'bool',
+        'starting_reason' => 'string',
         'cause' => 'string',
         'rows_read_at' => '\DateTime',
         'refresh_held_until' => '\DateTime',
@@ -90,6 +91,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'forge' => null,
         'reachable' => null,
         'starting' => null,
+        'starting_reason' => null,
         'cause' => null,
         'rows_read_at' => 'date-time',
         'refresh_held_until' => 'date-time',
@@ -118,6 +120,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'forge' => false,
         'reachable' => false,
         'starting' => false,
+        'starting_reason' => false,
         'cause' => false,
         'rows_read_at' => false,
         'refresh_held_until' => false,
@@ -226,6 +229,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'forge' => 'forge',
         'reachable' => 'reachable',
         'starting' => 'starting',
+        'starting_reason' => 'startingReason',
         'cause' => 'cause',
         'rows_read_at' => 'rowsReadAt',
         'refresh_held_until' => 'refreshHeldUntil',
@@ -254,6 +258,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'forge' => 'setForge',
         'reachable' => 'setReachable',
         'starting' => 'setStarting',
+        'starting_reason' => 'setStartingReason',
         'cause' => 'setCause',
         'rows_read_at' => 'setRowsReadAt',
         'refresh_held_until' => 'setRefreshHeldUntil',
@@ -282,6 +287,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         'forge' => 'getForge',
         'reachable' => 'getReachable',
         'starting' => 'getStarting',
+        'starting_reason' => 'getStartingReason',
         'cause' => 'getCause',
         'rows_read_at' => 'getRowsReadAt',
         'refresh_held_until' => 'getRefreshHeldUntil',
@@ -342,8 +348,23 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const STARTING_REASON_SERVER_START = 'server_start';
+    public const STARTING_REASON_RECONNECT = 'reconnect';
     public const CAUSE_STARTING = 'starting';
     public const CAUSE_SLOW = 'slow';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getStartingReasonAllowableValues()
+    {
+        return [
+            self::STARTING_REASON_SERVER_START,
+            self::STARTING_REASON_RECONNECT,
+        ];
+    }
 
     /**
      * Gets allowable values of the enum
@@ -376,6 +397,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('forge', $data ?? [], null);
         $this->setIfExists('reachable', $data ?? [], null);
         $this->setIfExists('starting', $data ?? [], null);
+        $this->setIfExists('starting_reason', $data ?? [], null);
         $this->setIfExists('cause', $data ?? [], null);
         $this->setIfExists('rows_read_at', $data ?? [], null);
         $this->setIfExists('refresh_held_until', $data ?? [], null);
@@ -428,6 +450,15 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['reachable'] === null) {
             $invalidProperties[] = "'reachable' can't be null";
         }
+        $allowedValues = $this->getStartingReasonAllowableValues();
+        if (!is_null($this->container['starting_reason']) && !in_array($this->container['starting_reason'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'starting_reason', must be one of '%s'",
+                $this->container['starting_reason'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         $allowedValues = $this->getCauseAllowableValues();
         if (!is_null($this->container['cause']) && !in_array($this->container['cause'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -541,7 +572,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets starting
      *
-     * @param bool|null $starting True while the rows shown for this forge are the ones the last run saved and no fetch from the forge has answered in time since the app started. `reachable` is then false and errorKind is absent: it is not in error, it has not been heard from. A first fetch that passes the scheduled deadline of three minutes, and a pass skipped behind it, leave this entry as it is, and the late answer is dropped. A refresh a person asked for stops waiting after one minute, but the fetch runs on and this entry stays until it answers. The first fetch that answers within the scheduled deadline replaces it. When three passes in a row have gone unanswered, counting deadline and skipped passes together, the flag and the \"starting\" cause go, and errorKind is \"unreachable\", with the saved rows and staleSince kept. While it is true a client says \"starting up, showing data from 3 minutes ago\", and never \"unreachable\".
+     * @param bool|null $starting True while the rows shown for this forge are the ones the last run saved and no fetch from the forge has answered in time since the server started, or since it began reading the forge again (see `startingReason`). `reachable` is then false and errorKind is absent: it is not in error, it has not been heard from. A first fetch that passes the scheduled deadline of three minutes, and a pass skipped behind it, leave this entry as it is, and the late answer is dropped. A refresh a person asked for stops waiting after one minute, but the fetch runs on and this entry stays until it answers. The first fetch that answers within the scheduled deadline replaces it. When three passes in a row have gone unanswered, counting deadline and skipped passes together, the flag and the \"starting\" cause go, and errorKind is \"unreachable\", with the saved rows and staleSince kept. While it is true a client says \"starting up, showing data from 3 minutes ago\", and never \"unreachable\".
      *
      * @return self
      */
@@ -551,6 +582,43 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable starting cannot be null');
         }
         $this->container['starting'] = $starting;
+
+        return $this;
+    }
+
+    /**
+     * Gets starting_reason
+     *
+     * @return string|null
+     */
+    public function getStartingReason()
+    {
+        return $this->container['starting_reason'];
+    }
+
+    /**
+     * Sets starting_reason
+     *
+     * @param string|null $starting_reason Why the forge has not been heard from, present only while `starting` is true. \"server_start\" means the server has just started. \"reconnect\" means the server kept running and is reading the forge again, after a forge was connected or its settings changed. A settings change reads every forge again, so each one with saved rows that has not answered yet says \"reconnect\". A client words the two differently, and treats the rows and their actions the same way for both.
+     *
+     * @return self
+     */
+    public function setStartingReason($starting_reason)
+    {
+        if (is_null($starting_reason)) {
+            throw new \InvalidArgumentException('non-nullable starting_reason cannot be null');
+        }
+        $allowedValues = $this->getStartingReasonAllowableValues();
+        if (!in_array($starting_reason, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'starting_reason', must be one of '%s'",
+                    $starting_reason,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['starting_reason'] = $starting_reason;
 
         return $this;
     }
@@ -568,7 +636,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets cause
      *
-     * @param string|null $cause Why the rows shown for this forge are not from the latest read, while the forge is not down. \"starting\" is the same fact as the `starting` flag, and goes when that flag does: the rows are the ones the last run saved and no fetch from the forge has answered in time since the app started. \"slow\" means the forge has not answered yet and is not counted as down. Either a refresh a person asked for stopped waiting after one minute and the fetch is still running, which counts as no miss, or a fetch hit the scheduled deadline of three minutes and the forge is held until three passes in a row have missed. The last good rows are held and the forge is still reachable. A forge never read before can be \"slow\" with no rows while its first fetch runs on. It then has no `rowsReadAt`, and a client must not read the missing rows as closed or gone, or offer actions for it. A fetch that runs on is applied as soon as it answers. Otherwise any later pass that does not miss clears the cause, including one that holds a 5xx or does not ask because the rate limit is spent or at its reserve. Absent when the rows are current, and when the forge is shown as down (see errorKind). A client words it, \"slow to answer\" or \"starting up\", and does not call the rows live.
+     * @param string|null $cause Why the rows shown for this forge are not from the latest read, while the forge is not down. \"starting\" is the same fact as the `starting` flag, and goes when that flag does: the rows are the ones the last run saved and no fetch from the forge has answered in time, for the reason `startingReason` gives. \"slow\" means the forge has not answered yet and is not counted as down. Either a refresh a person asked for stopped waiting after one minute and the fetch is still running, which counts as no miss, or a fetch hit the scheduled deadline of three minutes and the forge is held until three passes in a row have missed. The last good rows are held and the forge is still reachable. A forge never read before can be \"slow\" with no rows while its first fetch runs on. It then has no `rowsReadAt`, and a client must not read the missing rows as closed or gone, or offer actions for it. A fetch that runs on is applied as soon as it answers. Otherwise any later pass that does not miss clears the cause, including one that holds a 5xx or does not ask because the rate limit is spent or at its reserve. Absent when the rows are current, and when the forge is shown as down (see errorKind). A client words it, \"slow to answer\" or \"starting up\", and does not call the rows live.
      *
      * @return self
      */
@@ -659,7 +727,7 @@ class ForgeHealth implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets stale_since
      *
-     * @param \DateTime|null $stale_since Present when the last refresh against this forge failed, or the forge has not been asked yet since the app started (see starting), and the pull requests, issues and repos in the response are the last good ones, fetched at this time, instead of none. Cleared, with the forge reading as reachable again, once a webhook refresh has made every repo of the forge current, even while full refreshes keep failing. Absent when the data is current, and for a forge that has never fetched successfully, which has nothing to show. A hung forge does not hold back the others: a scheduled refresh waits three minutes for it and a refresh a person asked for waits one. Only the three minutes count against the forge. A fetch the person's refresh stopped waiting for runs on up to that limit, and the forge is not asked again meanwhile. A client can say \"unreachable, showing data from 3 minutes ago\".
+     * @param \DateTime|null $stale_since Present when the last refresh against this forge failed, or the forge has not been asked yet (see starting and startingReason), and the pull requests, issues and repos in the response are the last good ones, fetched at this time, instead of none. Cleared, with the forge reading as reachable again, once a webhook refresh has made every repo of the forge current, even while full refreshes keep failing. Absent when the data is current, and for a forge that has never fetched successfully, which has nothing to show. A hung forge does not hold back the others: a scheduled refresh waits three minutes for it and a refresh a person asked for waits one. Only the three minutes count against the forge. A fetch the person's refresh stopped waiting for runs on up to that limit, and the forge is not asked again meanwhile. A client can say \"unreachable, showing data from 3 minutes ago\".
      *
      * @return self
      */
