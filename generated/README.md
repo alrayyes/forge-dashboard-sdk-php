@@ -125,6 +125,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**getMilestoneIssues**](docs/Api/DashboardApi.md#getmilestoneissues) | **GET** /api/v1/milestones/{forge}/{owner}/{repo}/{number}/issues | Read one milestone&#39;s issues, open and closed, on demand
 *DashboardApi* | [**getReferenceStates**](docs/Api/DashboardApi.md#getreferencestates) | **POST** /api/v1/references/states | Read what the dashboard already knows of the state of many issues and pull requests
 *DashboardApi* | [**getReleaseDetails**](docs/Api/DashboardApi.md#getreleasedetails) | **GET** /api/v1/releases/details | Read a published release&#39;s title and notes, on demand
+*DashboardApi* | [**getScheduledRunFailedJobs**](docs/Api/DashboardApi.md#getscheduledrunfailedjobs) | **GET** /api/v1/checks/scheduled-run | List the failed jobs of a failed scheduled run, on demand
 *DashboardApi* | [**getServerEventFacets**](docs/Api/DashboardApi.md#getservereventfacets) | **GET** /api/v1/server-events/facets | What each filter of the server events would keep
 *DashboardApi* | [**getWebhookFactStats**](docs/Api/DashboardApi.md#getwebhookfactstats) | **GET** /api/v1/stats/webhook-facts | How often reads agreed and differed with webhook facts
 *DashboardApi* | [**ignoreRepo**](docs/Api/DashboardApi.md#ignorerepo) | **POST** /api/v1/repos/ignore | Hide one tracked repo&#39;s pull requests, issues, or both from the dashboard and Insights
@@ -239,6 +240,7 @@ Class | Method | HTTP request | Description
 - [Error](docs/Model/Error.md)
 - [FacetCountsInner](docs/Model/FacetCountsInner.md)
 - [FailedInstallation](docs/Model/FailedInstallation.md)
+- [FailedJob](docs/Model/FailedJob.md)
 - [Forge](docs/Model/Forge.md)
 - [ForgeApiBucket](docs/Model/ForgeApiBucket.md)
 - [ForgeApiBudget](docs/Model/ForgeApiBudget.md)
@@ -356,6 +358,7 @@ Class | Method | HTTP request | Description
 - [RunnableWorkflow](docs/Model/RunnableWorkflow.md)
 - [RunnableWorkflows](docs/Model/RunnableWorkflows.md)
 - [ScheduledFailure](docs/Model/ScheduledFailure.md)
+- [ScheduledRunFailedJobs](docs/Model/ScheduledRunFailedJobs.md)
 - [ServerEvent](docs/Model/ServerEvent.md)
 - [ServerEventFacets](docs/Model/ServerEventFacets.md)
 - [ServerEventKind](docs/Model/ServerEventKind.md)
