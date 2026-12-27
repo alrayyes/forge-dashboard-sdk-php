@@ -70,6 +70,7 @@ src/Model/DiskCache.php
 src/Model/Error.php
 src/Model/FacetCountsInner.php
 src/Model/FailedInstallation.php
+src/Model/FailedJob.php
 src/Model/Forge.php
 src/Model/ForgeApiBucket.php
 src/Model/ForgeApiBudget.php
@@ -188,6 +189,7 @@ src/Model/RunWorkflowRequest.php
 src/Model/RunnableWorkflow.php
 src/Model/RunnableWorkflows.php
 src/Model/ScheduledFailure.php
+src/Model/ScheduledRunFailedJobs.php
 src/Model/ServerEvent.php
 src/Model/ServerEventFacets.php
 src/Model/ServerEventKind.php
