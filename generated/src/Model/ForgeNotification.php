@@ -63,6 +63,7 @@ class ForgeNotification implements ModelInterface, ArrayAccess, \JsonSerializabl
         'title' => 'string',
         'url' => 'string',
         'kind' => 'string',
+        'kinds' => 'string[]',
         'is_pull_request' => 'bool',
         'at' => '\DateTime',
         'hide_id' => 'string',
@@ -84,6 +85,7 @@ class ForgeNotification implements ModelInterface, ArrayAccess, \JsonSerializabl
         'title' => null,
         'url' => 'uri',
         'kind' => null,
+        'kinds' => null,
         'is_pull_request' => null,
         'at' => 'date-time',
         'hide_id' => null,
@@ -103,6 +105,7 @@ class ForgeNotification implements ModelInterface, ArrayAccess, \JsonSerializabl
         'title' => false,
         'url' => false,
         'kind' => false,
+        'kinds' => false,
         'is_pull_request' => false,
         'at' => false,
         'hide_id' => false,
@@ -202,6 +205,7 @@ class ForgeNotification implements ModelInterface, ArrayAccess, \JsonSerializabl
         'title' => 'title',
         'url' => 'url',
         'kind' => 'kind',
+        'kinds' => 'kinds',
         'is_pull_request' => 'isPullRequest',
         'at' => 'at',
         'hide_id' => 'hideId',
@@ -221,6 +225,7 @@ class ForgeNotification implements ModelInterface, ArrayAccess, \JsonSerializabl
         'title' => 'setTitle',
         'url' => 'setUrl',
         'kind' => 'setKind',
+        'kinds' => 'setKinds',
         'is_pull_request' => 'setIsPullRequest',
         'at' => 'setAt',
         'hide_id' => 'setHideId',
@@ -240,6 +245,7 @@ class ForgeNotification implements ModelInterface, ArrayAccess, \JsonSerializabl
         'title' => 'getTitle',
         'url' => 'getUrl',
         'kind' => 'getKind',
+        'kinds' => 'getKinds',
         'is_pull_request' => 'getIsPullRequest',
         'at' => 'getAt',
         'hide_id' => 'getHideId',
@@ -291,6 +297,9 @@ class ForgeNotification implements ModelInterface, ArrayAccess, \JsonSerializabl
     public const KIND_MENTION = 'mention';
     public const KIND_ASSIGNED = 'assigned';
     public const KIND_REVIEW_REQUEST = 'reviewRequest';
+    public const KINDS_MENTION = 'mention';
+    public const KINDS_ASSIGNED = 'assigned';
+    public const KINDS_REVIEW_REQUEST = 'reviewRequest';
 
     /**
      * Gets allowable values of the enum
@@ -303,6 +312,20 @@ class ForgeNotification implements ModelInterface, ArrayAccess, \JsonSerializabl
             self::KIND_MENTION,
             self::KIND_ASSIGNED,
             self::KIND_REVIEW_REQUEST,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getKindsAllowableValues()
+    {
+        return [
+            self::KINDS_MENTION,
+            self::KINDS_ASSIGNED,
+            self::KINDS_REVIEW_REQUEST,
         ];
     }
 
@@ -327,6 +350,7 @@ class ForgeNotification implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('title', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('kind', $data ?? [], null);
+        $this->setIfExists('kinds', $data ?? [], null);
         $this->setIfExists('is_pull_request', $data ?? [], null);
         $this->setIfExists('at', $data ?? [], null);
         $this->setIfExists('hide_id', $data ?? [], null);
@@ -388,6 +412,9 @@ class ForgeNotification implements ModelInterface, ArrayAccess, \JsonSerializabl
             );
         }
 
+        if ($this->container['kinds'] === null) {
+            $invalidProperties[] = "'kinds' can't be null";
+        }
         if ($this->container['is_pull_request'] === null) {
             $invalidProperties[] = "'is_pull_request' can't be null";
         }
@@ -577,6 +604,42 @@ class ForgeNotification implements ModelInterface, ArrayAccess, \JsonSerializabl
             );
         }
         $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
+     * Gets kinds
+     *
+     * @return string[]
+     */
+    public function getKinds()
+    {
+        return $this->container['kinds'];
+    }
+
+    /**
+     * Sets kinds
+     *
+     * @param string[] $kinds Every reason that holds, in the order review request, assigned, mention. It includes `kind`.
+     *
+     * @return self
+     */
+    public function setKinds($kinds)
+    {
+        if (is_null($kinds)) {
+            throw new \InvalidArgumentException('non-nullable kinds cannot be null');
+        }
+        $allowedValues = $this->getKindsAllowableValues();
+        if (array_diff($kinds, $allowedValues)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'kinds', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['kinds'] = $kinds;
 
         return $this;
     }
