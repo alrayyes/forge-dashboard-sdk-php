@@ -67,6 +67,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'short_label' => 'string',
         'brand_mark' => 'string',
         'notification_marks' => 'bool',
+        'actions_allowance' => 'bool',
         'rate_limit_kind' => 'string',
         'badge_tone' => 'string'
     ];
@@ -88,6 +89,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'short_label' => null,
         'brand_mark' => null,
         'notification_marks' => null,
+        'actions_allowance' => null,
         'rate_limit_kind' => null,
         'badge_tone' => null
     ];
@@ -107,6 +109,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'short_label' => false,
         'brand_mark' => true,
         'notification_marks' => false,
+        'actions_allowance' => false,
         'rate_limit_kind' => false,
         'badge_tone' => false
     ];
@@ -206,6 +209,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'short_label' => 'shortLabel',
         'brand_mark' => 'brandMark',
         'notification_marks' => 'notificationMarks',
+        'actions_allowance' => 'actionsAllowance',
         'rate_limit_kind' => 'rateLimitKind',
         'badge_tone' => 'badgeTone'
     ];
@@ -225,6 +229,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'short_label' => 'setShortLabel',
         'brand_mark' => 'setBrandMark',
         'notification_marks' => 'setNotificationMarks',
+        'actions_allowance' => 'setActionsAllowance',
         'rate_limit_kind' => 'setRateLimitKind',
         'badge_tone' => 'setBadgeTone'
     ];
@@ -244,6 +249,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'short_label' => 'getShortLabel',
         'brand_mark' => 'getBrandMark',
         'notification_marks' => 'getNotificationMarks',
+        'actions_allowance' => 'getActionsAllowance',
         'rate_limit_kind' => 'getRateLimitKind',
         'badge_tone' => 'getBadgeTone'
     ];
@@ -333,6 +339,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('short_label', $data ?? [], null);
         $this->setIfExists('brand_mark', $data ?? [], null);
         $this->setIfExists('notification_marks', $data ?? [], null);
+        $this->setIfExists('actions_allowance', $data ?? [], null);
         $this->setIfExists('rate_limit_kind', $data ?? [], null);
         $this->setIfExists('badge_tone', $data ?? [], null);
     }
@@ -658,6 +665,33 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable notification_marks cannot be null');
         }
         $this->container['notification_marks'] = $notification_marks;
+
+        return $this;
+    }
+
+    /**
+     * Gets actions_allowance
+     *
+     * @return bool|null
+     */
+    public function getActionsAllowance()
+    {
+        return $this->container['actions_allowance'];
+    }
+
+    /**
+     * Sets actions_allowance
+     *
+     * @param bool|null $actions_allowance Whether accounts on this forge can have a monthly Actions allowance, so that `GET /api/v1/actions-allowance` may answer with one. A client holds a place for it while it reads only when a connected forge says `true`. Optional so a client written before it still reads the object; the server always sends it.
+     *
+     * @return self
+     */
+    public function setActionsAllowance($actions_allowance)
+    {
+        if (is_null($actions_allowance)) {
+            throw new \InvalidArgumentException('non-nullable actions_allowance cannot be null');
+        }
+        $this->container['actions_allowance'] = $actions_allowance;
 
         return $this;
     }
