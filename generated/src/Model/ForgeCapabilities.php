@@ -66,6 +66,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => 'string',
         'short_label' => 'string',
         'brand_mark' => 'string',
+        'notification_marks' => 'bool',
         'rate_limit_kind' => 'string',
         'badge_tone' => 'string'
     ];
@@ -86,6 +87,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => null,
         'short_label' => null,
         'brand_mark' => null,
+        'notification_marks' => null,
         'rate_limit_kind' => null,
         'badge_tone' => null
     ];
@@ -104,6 +106,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => false,
         'short_label' => false,
         'brand_mark' => true,
+        'notification_marks' => false,
         'rate_limit_kind' => false,
         'badge_tone' => false
     ];
@@ -202,6 +205,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => 'label',
         'short_label' => 'shortLabel',
         'brand_mark' => 'brandMark',
+        'notification_marks' => 'notificationMarks',
         'rate_limit_kind' => 'rateLimitKind',
         'badge_tone' => 'badgeTone'
     ];
@@ -220,6 +224,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => 'setLabel',
         'short_label' => 'setShortLabel',
         'brand_mark' => 'setBrandMark',
+        'notification_marks' => 'setNotificationMarks',
         'rate_limit_kind' => 'setRateLimitKind',
         'badge_tone' => 'setBadgeTone'
     ];
@@ -238,6 +243,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'label' => 'getLabel',
         'short_label' => 'getShortLabel',
         'brand_mark' => 'getBrandMark',
+        'notification_marks' => 'getNotificationMarks',
         'rate_limit_kind' => 'getRateLimitKind',
         'badge_tone' => 'getBadgeTone'
     ];
@@ -326,6 +332,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('label', $data ?? [], null);
         $this->setIfExists('short_label', $data ?? [], null);
         $this->setIfExists('brand_mark', $data ?? [], null);
+        $this->setIfExists('notification_marks', $data ?? [], null);
         $this->setIfExists('rate_limit_kind', $data ?? [], null);
         $this->setIfExists('badge_tone', $data ?? [], null);
     }
@@ -624,6 +631,33 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
             }
         }
         $this->container['brand_mark'] = $brand_mark;
+
+        return $this;
+    }
+
+    /**
+     * Gets notification_marks
+     *
+     * @return bool|null
+     */
+    public function getNotificationMarks()
+    {
+        return $this->container['notification_marks'];
+    }
+
+    /**
+     * Sets notification_marks
+     *
+     * @param bool|null $notification_marks Whether this forge's notifications can mark a pull request or issue as needing the account. A client doesn't offer to filter to what needs you when no connected forge says `true`. Optional so a client written before it still reads the object; the server always sends it.
+     *
+     * @return self
+     */
+    public function setNotificationMarks($notification_marks)
+    {
+        if (is_null($notification_marks)) {
+            throw new \InvalidArgumentException('non-nullable notification_marks cannot be null');
+        }
+        $this->container['notification_marks'] = $notification_marks;
 
         return $this;
     }
