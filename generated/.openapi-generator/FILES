@@ -59,6 +59,7 @@ src/Model/ClosedIssues.php
 src/Model/ClosedPullRequest.php
 src/Model/ClosedPullRequests.php
 src/Model/ClosingIssue.php
+src/Model/ConnectedForge.php
 src/Model/ConnectionAuthorizeResponse.php
 src/Model/CountsByKind.php
 src/Model/Dashboard.php
@@ -91,6 +92,7 @@ src/Model/GitHubAppInstallation.php
 src/Model/GitHubAppManifestRequest.php
 src/Model/GitHubAppManifestStart.php
 src/Model/GitHubAppPermission.php
+src/Model/GitHubAppReplacement.php
 src/Model/GitHubAppStatus.php
 src/Model/GitHubAppStatusUrls.php
 src/Model/HiddenDraftCounts.php

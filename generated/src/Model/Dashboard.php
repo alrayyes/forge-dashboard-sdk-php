@@ -75,6 +75,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'hidden_drafts_by_kind' => '\ForgeDashboard\Generated\Model\HiddenDraftsByKind',
         'hidden_pull_requests' => 'int',
         'forges' => '\ForgeDashboard\Generated\Model\ForgeHealth[]',
+        'connected_forges' => '\ForgeDashboard\Generated\Model\ConnectedForge[]',
         'shared_failure' => '\ForgeDashboard\Generated\Model\SharedFailure',
         'pull_requests' => '\ForgeDashboard\Generated\Model\PullRequest[]',
         'issues' => '\ForgeDashboard\Generated\Model\Issue[]',
@@ -110,6 +111,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'hidden_drafts_by_kind' => null,
         'hidden_pull_requests' => null,
         'forges' => null,
+        'connected_forges' => null,
         'shared_failure' => null,
         'pull_requests' => null,
         'issues' => null,
@@ -143,6 +145,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'hidden_drafts_by_kind' => false,
         'hidden_pull_requests' => false,
         'forges' => false,
+        'connected_forges' => false,
         'shared_failure' => false,
         'pull_requests' => false,
         'issues' => false,
@@ -256,6 +259,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'hidden_drafts_by_kind' => 'hiddenDraftsByKind',
         'hidden_pull_requests' => 'hiddenPullRequests',
         'forges' => 'forges',
+        'connected_forges' => 'connectedForges',
         'shared_failure' => 'sharedFailure',
         'pull_requests' => 'pullRequests',
         'issues' => 'issues',
@@ -289,6 +293,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'hidden_drafts_by_kind' => 'setHiddenDraftsByKind',
         'hidden_pull_requests' => 'setHiddenPullRequests',
         'forges' => 'setForges',
+        'connected_forges' => 'setConnectedForges',
         'shared_failure' => 'setSharedFailure',
         'pull_requests' => 'setPullRequests',
         'issues' => 'setIssues',
@@ -322,6 +327,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         'hidden_drafts_by_kind' => 'getHiddenDraftsByKind',
         'hidden_pull_requests' => 'getHiddenPullRequests',
         'forges' => 'getForges',
+        'connected_forges' => 'getConnectedForges',
         'shared_failure' => 'getSharedFailure',
         'pull_requests' => 'getPullRequests',
         'issues' => 'getIssues',
@@ -406,6 +412,7 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('hidden_drafts_by_kind', $data ?? [], null);
         $this->setIfExists('hidden_pull_requests', $data ?? [], null);
         $this->setIfExists('forges', $data ?? [], null);
+        $this->setIfExists('connected_forges', $data ?? [], null);
         $this->setIfExists('shared_failure', $data ?? [], null);
         $this->setIfExists('pull_requests', $data ?? [], null);
         $this->setIfExists('issues', $data ?? [], null);
@@ -1034,6 +1041,33 @@ class Dashboard implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable forges cannot be null');
         }
         $this->container['forges'] = $forges;
+
+        return $this;
+    }
+
+    /**
+     * Gets connected_forges
+     *
+     * @return \ForgeDashboard\Generated\Model\ConnectedForge[]|null
+     */
+    public function getConnectedForges()
+    {
+        return $this->container['connected_forges'];
+    }
+
+    /**
+     * Sets connected_forges
+     *
+     * @param \ForgeDashboard\Generated\Model\ConnectedForge[]|null $connected_forges Every forge the user is connected to, with what it can do, also one `forges` has no entry for yet: a webhook or a stored list can show a forge's rows before its first full read. A client takes a forge's label and `brandMark` from here as well as from `forges`. It says nothing about health. Always present on GET /api/v1/dashboard; the stream's `board` event leaves it out.
+     *
+     * @return self
+     */
+    public function setConnectedForges($connected_forges)
+    {
+        if (is_null($connected_forges)) {
+            throw new \InvalidArgumentException('non-nullable connected_forges cannot be null');
+        }
+        $this->container['connected_forges'] = $connected_forges;
 
         return $this;
     }

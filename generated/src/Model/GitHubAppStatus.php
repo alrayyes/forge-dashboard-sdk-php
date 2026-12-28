@@ -57,6 +57,7 @@ class GitHubAppStatus implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
+        'replacement' => '\ForgeDashboard\Generated\Model\GitHubAppReplacement',
         'app' => '\ForgeDashboard\Generated\Model\GitHubApp',
         'can_save' => 'bool',
         'saved_unreadable' => 'bool',
@@ -72,6 +73,7 @@ class GitHubAppStatus implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'replacement' => null,
         'app' => null,
         'can_save' => null,
         'saved_unreadable' => null,
@@ -85,6 +87,7 @@ class GitHubAppStatus implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'replacement' => true,
         'app' => true,
         'can_save' => false,
         'saved_unreadable' => false,
@@ -178,6 +181,7 @@ class GitHubAppStatus implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
+        'replacement' => 'replacement',
         'app' => 'app',
         'can_save' => 'canSave',
         'saved_unreadable' => 'savedUnreadable',
@@ -191,6 +195,7 @@ class GitHubAppStatus implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
+        'replacement' => 'setReplacement',
         'app' => 'setApp',
         'can_save' => 'setCanSave',
         'saved_unreadable' => 'setSavedUnreadable',
@@ -204,6 +209,7 @@ class GitHubAppStatus implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
+        'replacement' => 'getReplacement',
         'app' => 'getApp',
         'can_save' => 'getCanSave',
         'saved_unreadable' => 'getSavedUnreadable',
@@ -268,6 +274,7 @@ class GitHubAppStatus implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('replacement', $data ?? [], null);
         $this->setIfExists('app', $data ?? [], null);
         $this->setIfExists('can_save', $data ?? [], null);
         $this->setIfExists('saved_unreadable', $data ?? [], null);
@@ -302,6 +309,9 @@ class GitHubAppStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['replacement'] === null && !$this->isNullableSetToNull('replacement')) {
+            $invalidProperties[] = "'replacement' is required";
+        }
         if ($this->container['app'] === null && !$this->isNullableSetToNull('app')) {
             $invalidProperties[] = "'app' is required";
         }
@@ -331,6 +341,40 @@ class GitHubAppStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets replacement
+     *
+     * @return \ForgeDashboard\Generated\Model\GitHubAppReplacement|null
+     */
+    public function getReplacement()
+    {
+        return $this->container['replacement'];
+    }
+
+    /**
+     * Sets replacement
+     *
+     * @param \ForgeDashboard\Generated\Model\GitHubAppReplacement|null $replacement An unfinished replacement of the saved app, or null.
+     *
+     * @return self
+     */
+    public function setReplacement($replacement)
+    {
+        if (is_null($replacement)) {
+            array_push($this->openAPINullablesSetToNull, 'replacement');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('replacement', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['replacement'] = $replacement;
+
+        return $this;
+    }
 
     /**
      * Gets app
