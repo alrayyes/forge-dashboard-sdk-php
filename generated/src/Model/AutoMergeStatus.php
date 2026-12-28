@@ -60,7 +60,8 @@ class AutoMergeStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'state' => 'string',
         'code' => 'string',
-        'message' => 'string'
+        'message' => 'string',
+        'notice' => '\ForgeDashboard\Generated\Model\Notice'
     ];
 
     /**
@@ -73,7 +74,8 @@ class AutoMergeStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'state' => null,
         'code' => null,
-        'message' => null
+        'message' => null,
+        'notice' => null
     ];
 
     /**
@@ -84,7 +86,8 @@ class AutoMergeStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'state' => false,
         'code' => false,
-        'message' => false
+        'message' => false,
+        'notice' => false
     ];
 
     /**
@@ -175,7 +178,8 @@ class AutoMergeStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'state' => 'state',
         'code' => 'code',
-        'message' => 'message'
+        'message' => 'message',
+        'notice' => 'notice'
     ];
 
     /**
@@ -186,7 +190,8 @@ class AutoMergeStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'state' => 'setState',
         'code' => 'setCode',
-        'message' => 'setMessage'
+        'message' => 'setMessage',
+        'notice' => 'setNotice'
     ];
 
     /**
@@ -197,7 +202,8 @@ class AutoMergeStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'state' => 'getState',
         'code' => 'getCode',
-        'message' => 'getMessage'
+        'message' => 'getMessage',
+        'notice' => 'getNotice'
     ];
 
     /**
@@ -275,6 +281,7 @@ class AutoMergeStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('code', $data ?? [], null);
         $this->setIfExists('message', $data ?? [], null);
+        $this->setIfExists('notice', $data ?? [], null);
     }
 
     /**
@@ -421,6 +428,33 @@ class AutoMergeStatus implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable message cannot be null');
         }
         $this->container['message'] = $message;
+
+        return $this;
+    }
+
+    /**
+     * Gets notice
+     *
+     * @return \ForgeDashboard\Generated\Model\Notice|null
+     */
+    public function getNotice()
+    {
+        return $this->container['notice'];
+    }
+
+    /**
+     * Sets notice
+     *
+     * @param \ForgeDashboard\Generated\Model\Notice|null $notice The reason as a row's box, on a `stopped` status that has short words for it. Absent otherwise, and the row then shows its pill and `message`.
+     *
+     * @return self
+     */
+    public function setNotice($notice)
+    {
+        if (is_null($notice)) {
+            throw new \InvalidArgumentException('non-nullable notice cannot be null');
+        }
+        $this->container['notice'] = $notice;
 
         return $this;
     }

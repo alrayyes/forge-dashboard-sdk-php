@@ -149,6 +149,7 @@ src/Model/NavIssueCount.php
 src/Model/NavPullRequestCount.php
 src/Model/NeedsYouCount.php
 src/Model/NeedsYouList.php
+src/Model/Notice.php
 src/Model/PageAutoUpdate.php
 src/Model/PageAutoUpdateRequest.php
 src/Model/Person.php
