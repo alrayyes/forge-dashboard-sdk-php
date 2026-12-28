@@ -318,6 +318,7 @@ Class | Method | HTTP request | Description
 - [NavPullRequestCount](docs/Model/NavPullRequestCount.md)
 - [NeedsYouCount](docs/Model/NeedsYouCount.md)
 - [NeedsYouList](docs/Model/NeedsYouList.md)
+- [Notice](docs/Model/Notice.md)
 - [PageAutoUpdate](docs/Model/PageAutoUpdate.md)
 - [PageAutoUpdateRequest](docs/Model/PageAutoUpdateRequest.md)
 - [Person](docs/Model/Person.md)

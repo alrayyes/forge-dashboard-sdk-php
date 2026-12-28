@@ -63,7 +63,8 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
         'since' => '\DateTime',
         'next' => 'string',
         'reason' => 'string',
-        'action' => 'string'
+        'action' => 'string',
+        'notice' => '\ForgeDashboard\Generated\Model\Notice'
     ];
 
     /**
@@ -79,7 +80,8 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
         'since' => 'date-time',
         'next' => null,
         'reason' => null,
-        'action' => null
+        'action' => null,
+        'notice' => null
     ];
 
     /**
@@ -93,7 +95,8 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
         'since' => false,
         'next' => false,
         'reason' => false,
-        'action' => false
+        'action' => false,
+        'notice' => false
     ];
 
     /**
@@ -187,7 +190,8 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
         'since' => 'since',
         'next' => 'next',
         'reason' => 'reason',
-        'action' => 'action'
+        'action' => 'action',
+        'notice' => 'notice'
     ];
 
     /**
@@ -201,7 +205,8 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
         'since' => 'setSince',
         'next' => 'setNext',
         'reason' => 'setReason',
-        'action' => 'setAction'
+        'action' => 'setAction',
+        'notice' => 'setNotice'
     ];
 
     /**
@@ -215,7 +220,8 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
         'since' => 'getSince',
         'next' => 'getNext',
         'reason' => 'getReason',
-        'action' => 'getAction'
+        'action' => 'getAction',
+        'notice' => 'getNotice'
     ];
 
     /**
@@ -281,6 +287,7 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('next', $data ?? [], null);
         $this->setIfExists('reason', $data ?? [], null);
         $this->setIfExists('action', $data ?? [], null);
+        $this->setIfExists('notice', $data ?? [], null);
     }
 
     /**
@@ -489,6 +496,33 @@ class PullRequestStatus implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable action cannot be null');
         }
         $this->container['action'] = $action;
+
+        return $this;
+    }
+
+    /**
+     * Gets notice
+     *
+     * @return \ForgeDashboard\Generated\Model\Notice|null
+     */
+    public function getNotice()
+    {
+        return $this->container['notice'];
+    }
+
+    /**
+     * Sets notice
+     *
+     * @param \ForgeDashboard\Generated\Model\Notice|null $notice The reason as a row's box: an empty pull request, a stacked one, one the forge blocks, one whose only run was cancelled and one waiting for approval. Absent for every other reason, and a client then shows `message` and `next`.
+     *
+     * @return self
+     */
+    public function setNotice($notice)
+    {
+        if (is_null($notice)) {
+            throw new \InvalidArgumentException('non-nullable notice cannot be null');
+        }
+        $this->container['notice'] = $notice;
 
         return $this;
     }

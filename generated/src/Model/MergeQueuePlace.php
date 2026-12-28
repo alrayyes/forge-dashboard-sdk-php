@@ -61,6 +61,7 @@ class MergeQueuePlace implements ModelInterface, ArrayAccess, \JsonSerializable
         'state' => 'string',
         'position' => 'int',
         'unmergeable' => 'bool',
+        'notice' => '\ForgeDashboard\Generated\Model\Notice',
         'reason' => 'string'
     ];
 
@@ -75,6 +76,7 @@ class MergeQueuePlace implements ModelInterface, ArrayAccess, \JsonSerializable
         'state' => null,
         'position' => null,
         'unmergeable' => null,
+        'notice' => null,
         'reason' => null
     ];
 
@@ -87,6 +89,7 @@ class MergeQueuePlace implements ModelInterface, ArrayAccess, \JsonSerializable
         'state' => false,
         'position' => false,
         'unmergeable' => false,
+        'notice' => false,
         'reason' => false
     ];
 
@@ -179,6 +182,7 @@ class MergeQueuePlace implements ModelInterface, ArrayAccess, \JsonSerializable
         'state' => 'state',
         'position' => 'position',
         'unmergeable' => 'unmergeable',
+        'notice' => 'notice',
         'reason' => 'reason'
     ];
 
@@ -191,6 +195,7 @@ class MergeQueuePlace implements ModelInterface, ArrayAccess, \JsonSerializable
         'state' => 'setState',
         'position' => 'setPosition',
         'unmergeable' => 'setUnmergeable',
+        'notice' => 'setNotice',
         'reason' => 'setReason'
     ];
 
@@ -203,6 +208,7 @@ class MergeQueuePlace implements ModelInterface, ArrayAccess, \JsonSerializable
         'state' => 'getState',
         'position' => 'getPosition',
         'unmergeable' => 'getUnmergeable',
+        'notice' => 'getNotice',
         'reason' => 'getReason'
     ];
 
@@ -281,6 +287,7 @@ class MergeQueuePlace implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('position', $data ?? [], null);
         $this->setIfExists('unmergeable', $data ?? [], null);
+        $this->setIfExists('notice', $data ?? [], null);
         $this->setIfExists('reason', $data ?? [], null);
     }
 
@@ -425,6 +432,33 @@ class MergeQueuePlace implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable unmergeable cannot be null');
         }
         $this->container['unmergeable'] = $unmergeable;
+
+        return $this;
+    }
+
+    /**
+     * Gets notice
+     *
+     * @return \ForgeDashboard\Generated\Model\Notice|null
+     */
+    public function getNotice()
+    {
+        return $this->container['notice'];
+    }
+
+    /**
+     * Sets notice
+     *
+     * @param \ForgeDashboard\Generated\Model\Notice|null $notice Why a dropped pull request left, as a row's box. Absent while queued.
+     *
+     * @return self
+     */
+    public function setNotice($notice)
+    {
+        if (is_null($notice)) {
+            throw new \InvalidArgumentException('non-nullable notice cannot be null');
+        }
+        $this->container['notice'] = $notice;
 
         return $this;
     }

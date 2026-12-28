@@ -124,6 +124,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'allowed_actions' => '\ForgeDashboard\Generated\Model\AllowedAction[]',
         'status' => '\ForgeDashboard\Generated\Model\PullRequestStatus',
         'auto_merge' => '\ForgeDashboard\Generated\Model\AutoMergeStatus',
+        'conflict_notice' => '\ForgeDashboard\Generated\Model\Notice',
         'hidden' => 'bool',
         'hidden_until' => '\DateTime',
         'ready_to_merge' => 'bool',
@@ -211,6 +212,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'allowed_actions' => null,
         'status' => null,
         'auto_merge' => null,
+        'conflict_notice' => null,
         'hidden' => null,
         'hidden_until' => 'date-time',
         'ready_to_merge' => null,
@@ -296,6 +298,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'allowed_actions' => false,
         'status' => true,
         'auto_merge' => false,
+        'conflict_notice' => false,
         'hidden' => false,
         'hidden_until' => false,
         'ready_to_merge' => false,
@@ -461,6 +464,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'allowed_actions' => 'allowedActions',
         'status' => 'status',
         'auto_merge' => 'autoMerge',
+        'conflict_notice' => 'conflictNotice',
         'hidden' => 'hidden',
         'hidden_until' => 'hiddenUntil',
         'ready_to_merge' => 'readyToMerge',
@@ -546,6 +550,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'allowed_actions' => 'setAllowedActions',
         'status' => 'setStatus',
         'auto_merge' => 'setAutoMerge',
+        'conflict_notice' => 'setConflictNotice',
         'hidden' => 'setHidden',
         'hidden_until' => 'setHiddenUntil',
         'ready_to_merge' => 'setReadyToMerge',
@@ -631,6 +636,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'allowed_actions' => 'getAllowedActions',
         'status' => 'getStatus',
         'auto_merge' => 'getAutoMerge',
+        'conflict_notice' => 'getConflictNotice',
         'hidden' => 'getHidden',
         'hidden_until' => 'getHiddenUntil',
         'ready_to_merge' => 'getReadyToMerge',
@@ -805,6 +811,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('allowed_actions', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('auto_merge', $data ?? [], null);
+        $this->setIfExists('conflict_notice', $data ?? [], null);
         $this->setIfExists('hidden', $data ?? [], null);
         $this->setIfExists('hidden_until', $data ?? [], null);
         $this->setIfExists('ready_to_merge', $data ?? [], null);
@@ -2948,6 +2955,33 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable auto_merge cannot be null');
         }
         $this->container['auto_merge'] = $auto_merge;
+
+        return $this;
+    }
+
+    /**
+     * Gets conflict_notice
+     *
+     * @return \ForgeDashboard\Generated\Model\Notice|null
+     */
+    public function getConflictNotice()
+    {
+        return $this->container['conflict_notice'];
+    }
+
+    /**
+     * Sets conflict_notice
+     *
+     * @param \ForgeDashboard\Generated\Model\Notice|null $conflict_notice The row's box for a conflict the forge hasn't confirmed. Present only then, beside `status`, which says something else while the forge isn't answering.
+     *
+     * @return self
+     */
+    public function setConflictNotice($conflict_notice)
+    {
+        if (is_null($conflict_notice)) {
+            throw new \InvalidArgumentException('non-nullable conflict_notice cannot be null');
+        }
+        $this->container['conflict_notice'] = $conflict_notice;
 
         return $this;
     }
