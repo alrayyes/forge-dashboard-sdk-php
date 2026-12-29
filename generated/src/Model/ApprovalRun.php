@@ -64,6 +64,8 @@ class ApprovalRun implements ModelInterface, ArrayAccess, \JsonSerializable
         'head_sha' => 'string',
         'head_owner' => 'string',
         'deployment' => 'bool',
+        'environments' => 'string[]',
+        'tag' => 'string',
         'since' => '\DateTime'
     ];
 
@@ -81,6 +83,8 @@ class ApprovalRun implements ModelInterface, ArrayAccess, \JsonSerializable
         'head_sha' => null,
         'head_owner' => null,
         'deployment' => null,
+        'environments' => null,
+        'tag' => null,
         'since' => 'date-time'
     ];
 
@@ -96,6 +100,8 @@ class ApprovalRun implements ModelInterface, ArrayAccess, \JsonSerializable
         'head_sha' => false,
         'head_owner' => false,
         'deployment' => false,
+        'environments' => false,
+        'tag' => false,
         'since' => false
     ];
 
@@ -191,6 +197,8 @@ class ApprovalRun implements ModelInterface, ArrayAccess, \JsonSerializable
         'head_sha' => 'headSha',
         'head_owner' => 'headOwner',
         'deployment' => 'deployment',
+        'environments' => 'environments',
+        'tag' => 'tag',
         'since' => 'since'
     ];
 
@@ -206,6 +214,8 @@ class ApprovalRun implements ModelInterface, ArrayAccess, \JsonSerializable
         'head_sha' => 'setHeadSha',
         'head_owner' => 'setHeadOwner',
         'deployment' => 'setDeployment',
+        'environments' => 'setEnvironments',
+        'tag' => 'setTag',
         'since' => 'setSince'
     ];
 
@@ -221,6 +231,8 @@ class ApprovalRun implements ModelInterface, ArrayAccess, \JsonSerializable
         'head_sha' => 'getHeadSha',
         'head_owner' => 'getHeadOwner',
         'deployment' => 'getDeployment',
+        'environments' => 'getEnvironments',
+        'tag' => 'getTag',
         'since' => 'getSince'
     ];
 
@@ -287,6 +299,8 @@ class ApprovalRun implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('head_sha', $data ?? [], null);
         $this->setIfExists('head_owner', $data ?? [], null);
         $this->setIfExists('deployment', $data ?? [], null);
+        $this->setIfExists('environments', $data ?? [], null);
+        $this->setIfExists('tag', $data ?? [], null);
         $this->setIfExists('since', $data ?? [], null);
     }
 
@@ -390,7 +404,7 @@ class ApprovalRun implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets name
      *
-     * @param string $name The workflow's name, as the run gives it.
+     * @param string $name The workflow's name, as the run gives it. A deployment's line says \"Deployment\" when the commit's runs list doesn't name its run.
      *
      * @return self
      */
@@ -508,6 +522,60 @@ class ApprovalRun implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable deployment cannot be null');
         }
         $this->container['deployment'] = $deployment;
+
+        return $this;
+    }
+
+    /**
+     * Gets environments
+     *
+     * @return string[]|null
+     */
+    public function getEnvironments()
+    {
+        return $this->container['environments'];
+    }
+
+    /**
+     * Sets environments
+     *
+     * @param string[]|null $environments The environments of this run you can approve, by name. Approving the run approves them all. Absent when `deployment` is false.
+     *
+     * @return self
+     */
+    public function setEnvironments($environments)
+    {
+        if (is_null($environments)) {
+            throw new \InvalidArgumentException('non-nullable environments cannot be null');
+        }
+        $this->container['environments'] = $environments;
+
+        return $this;
+    }
+
+    /**
+     * Gets tag
+     *
+     * @return string|null
+     */
+    public function getTag()
+    {
+        return $this->container['tag'];
+    }
+
+    /**
+     * Sets tag
+     *
+     * @param string|null $tag The tag the waiting deployment is of. Set only under `deploymentApprovals`, and absent when it isn't of a tag.
+     *
+     * @return self
+     */
+    public function setTag($tag)
+    {
+        if (is_null($tag)) {
+            throw new \InvalidArgumentException('non-nullable tag cannot be null');
+        }
+        $this->container['tag'] = $tag;
 
         return $this;
     }
