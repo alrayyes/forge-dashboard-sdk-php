@@ -74,6 +74,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => '\ForgeDashboard\Generated\Model\MainBranchRelease',
         'unreleased' => '\ForgeDashboard\Generated\Model\MainBranchUnreleased',
         'scheduled_failures' => '\ForgeDashboard\Generated\Model\ScheduledFailure[]',
+        'missed_schedules' => '\ForgeDashboard\Generated\Model\MissedScheduledRun[]',
         'approval' => '\ForgeDashboard\Generated\Model\Approval',
         'deployment_approvals' => '\ForgeDashboard\Generated\Model\Approval[]',
         'deployments' => '\ForgeDashboard\Generated\Model\MainBranchDeployment[]',
@@ -112,6 +113,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => null,
         'unreleased' => null,
         'scheduled_failures' => null,
+        'missed_schedules' => null,
         'approval' => null,
         'deployment_approvals' => null,
         'deployments' => null,
@@ -148,6 +150,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => true,
         'unreleased' => false,
         'scheduled_failures' => false,
+        'missed_schedules' => false,
         'approval' => false,
         'deployment_approvals' => false,
         'deployments' => false,
@@ -264,6 +267,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => 'latestRelease',
         'unreleased' => 'unreleased',
         'scheduled_failures' => 'scheduledFailures',
+        'missed_schedules' => 'missedSchedules',
         'approval' => 'approval',
         'deployment_approvals' => 'deploymentApprovals',
         'deployments' => 'deployments',
@@ -300,6 +304,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => 'setLatestRelease',
         'unreleased' => 'setUnreleased',
         'scheduled_failures' => 'setScheduledFailures',
+        'missed_schedules' => 'setMissedSchedules',
         'approval' => 'setApproval',
         'deployment_approvals' => 'setDeploymentApprovals',
         'deployments' => 'setDeployments',
@@ -336,6 +341,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => 'getLatestRelease',
         'unreleased' => 'getUnreleased',
         'scheduled_failures' => 'getScheduledFailures',
+        'missed_schedules' => 'getMissedSchedules',
         'approval' => 'getApproval',
         'deployment_approvals' => 'getDeploymentApprovals',
         'deployments' => 'getDeployments',
@@ -455,6 +461,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('latest_release', $data ?? [], null);
         $this->setIfExists('unreleased', $data ?? [], null);
         $this->setIfExists('scheduled_failures', $data ?? [], null);
+        $this->setIfExists('missed_schedules', $data ?? [], null);
         $this->setIfExists('approval', $data ?? [], null);
         $this->setIfExists('deployment_approvals', $data ?? [], null);
         $this->setIfExists('deployments', $data ?? [], null);
@@ -1040,6 +1047,33 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable scheduled_failures cannot be null');
         }
         $this->container['scheduled_failures'] = $scheduled_failures;
+
+        return $this;
+    }
+
+    /**
+     * Gets missed_schedules
+     *
+     * @return \ForgeDashboard\Generated\Model\MissedScheduledRun[]|null
+     */
+    public function getMissedSchedules()
+    {
+        return $this->container['missed_schedules'];
+    }
+
+    /**
+     * Sets missed_schedules
+     *
+     * @param \ForgeDashboard\Generated\Model\MissedScheduledRun[]|null $missed_schedules Each scheduled workflow of the repository that has stopped starting runs, ordered by workflow. It goes by the last read of the workflow's newest scheduled run, so it costs no forge request of its own. Absent when there are none.
+     *
+     * @return self
+     */
+    public function setMissedSchedules($missed_schedules)
+    {
+        if (is_null($missed_schedules)) {
+            throw new \InvalidArgumentException('non-nullable missed_schedules cannot be null');
+        }
+        $this->container['missed_schedules'] = $missed_schedules;
 
         return $this;
     }
