@@ -62,6 +62,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'hidden' => 'bool',
         'hidden_until' => '\DateTime',
         'workflow' => 'string',
+        'name' => 'string',
         'url' => 'string',
         'commit' => 'string',
         'finished_at' => '\DateTime',
@@ -80,6 +81,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'hidden' => null,
         'hidden_until' => 'date-time',
         'workflow' => null,
+        'name' => null,
         'url' => null,
         'commit' => null,
         'finished_at' => 'date-time',
@@ -96,6 +98,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'hidden' => false,
         'hidden_until' => false,
         'workflow' => false,
+        'name' => false,
         'url' => false,
         'commit' => false,
         'finished_at' => true,
@@ -192,6 +195,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'hidden' => 'hidden',
         'hidden_until' => 'hiddenUntil',
         'workflow' => 'workflow',
+        'name' => 'name',
         'url' => 'url',
         'commit' => 'commit',
         'finished_at' => 'finishedAt',
@@ -208,6 +212,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'hidden' => 'setHidden',
         'hidden_until' => 'setHiddenUntil',
         'workflow' => 'setWorkflow',
+        'name' => 'setName',
         'url' => 'setUrl',
         'commit' => 'setCommit',
         'finished_at' => 'setFinishedAt',
@@ -224,6 +229,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'hidden' => 'getHidden',
         'hidden_until' => 'getHiddenUntil',
         'workflow' => 'getWorkflow',
+        'name' => 'getName',
         'url' => 'getUrl',
         'commit' => 'getCommit',
         'finished_at' => 'getFinishedAt',
@@ -291,6 +297,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('hidden', $data ?? [], null);
         $this->setIfExists('hidden_until', $data ?? [], null);
         $this->setIfExists('workflow', $data ?? [], null);
+        $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('commit', $data ?? [], null);
         $this->setIfExists('finished_at', $data ?? [], null);
@@ -329,6 +336,9 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['workflow'] === null) {
             $invalidProperties[] = "'workflow' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
         }
         if ($this->container['url'] === null) {
             $invalidProperties[] = "'url' can't be null";
@@ -458,6 +468,33 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable workflow cannot be null');
         }
         $this->container['workflow'] = $workflow;
+
+        return $this;
+    }
+
+    /**
+     * Gets name
+     *
+     * @return string
+     */
+    public function getName()
+    {
+        return $this->container['name'];
+    }
+
+    /**
+     * Sets name
+     *
+     * @param string $name The workflow's name. Its file name while the server hasn't read the repository's workflows.
+     *
+     * @return self
+     */
+    public function setName($name)
+    {
+        if (is_null($name)) {
+            throw new \InvalidArgumentException('non-nullable name cannot be null');
+        }
+        $this->container['name'] = $name;
 
         return $this;
     }
