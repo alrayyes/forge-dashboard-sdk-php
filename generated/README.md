@@ -119,6 +119,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**getActionsAllowance**](docs/Api/DashboardApi.md#getactionsallowance) | **GET** /api/v1/actions-allowance | What is left of this month&#39;s included GitHub Actions use
 *DashboardApi* | [**getCheckLog**](docs/Api/DashboardApi.md#getchecklog) | **GET** /api/v1/checks/log | Read the output of one CI job, on demand
 *DashboardApi* | [**getDashboard**](docs/Api/DashboardApi.md#getdashboard) | **GET** /api/v1/dashboard | The aggregated view
+*DashboardApi* | [**getDeploymentHistory**](docs/Api/DashboardApi.md#getdeploymenthistory) | **GET** /api/v1/environments/deployments | List one environment&#39;s recent deployments, on demand
 *DashboardApi* | [**getForgeApiStats**](docs/Api/DashboardApi.md#getforgeapistats) | **GET** /api/v1/stats/forge-api | How many forge API calls the dashboard has spent, and on what
 *DashboardApi* | [**getIssueDetails**](docs/Api/DashboardApi.md#getissuedetails) | **GET** /api/v1/issues/details | Read an issue&#39;s description, comments and reactions, on demand
 *DashboardApi* | [**getMainBranches**](docs/Api/DashboardApi.md#getmainbranches) | **GET** /api/v1/main-branches | The CI status of every tracked repository&#39;s default branch
@@ -238,6 +239,8 @@ Class | Method | HTTP request | Description
 - [CountsByKind](docs/Model/CountsByKind.md)
 - [Dashboard](docs/Model/Dashboard.md)
 - [DeploymentAttempt](docs/Model/DeploymentAttempt.md)
+- [DeploymentHistory](docs/Model/DeploymentHistory.md)
+- [DeploymentHistoryEntry](docs/Model/DeploymentHistoryEntry.md)
 - [DetailsBody](docs/Model/DetailsBody.md)
 - [DetailsComment](docs/Model/DetailsComment.md)
 - [DetailsStale](docs/Model/DetailsStale.md)
