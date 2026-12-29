@@ -66,7 +66,9 @@ class DeploymentAttempt implements ModelInterface, ArrayAccess, \JsonSerializabl
         'run_url' => 'string',
         'address' => 'string',
         'state' => 'string',
-        'can_approve' => 'bool'
+        'can_approve' => 'bool',
+        'cannot_approve' => 'string',
+        'environments' => 'string[]'
     ];
 
     /**
@@ -86,7 +88,9 @@ class DeploymentAttempt implements ModelInterface, ArrayAccess, \JsonSerializabl
         'run_url' => null,
         'address' => null,
         'state' => null,
-        'can_approve' => null
+        'can_approve' => null,
+        'cannot_approve' => null,
+        'environments' => null
     ];
 
     /**
@@ -104,7 +108,9 @@ class DeploymentAttempt implements ModelInterface, ArrayAccess, \JsonSerializabl
         'run_url' => false,
         'address' => false,
         'state' => false,
-        'can_approve' => false
+        'can_approve' => false,
+        'cannot_approve' => false,
+        'environments' => false
     ];
 
     /**
@@ -202,7 +208,9 @@ class DeploymentAttempt implements ModelInterface, ArrayAccess, \JsonSerializabl
         'run_url' => 'runUrl',
         'address' => 'address',
         'state' => 'state',
-        'can_approve' => 'canApprove'
+        'can_approve' => 'canApprove',
+        'cannot_approve' => 'cannotApprove',
+        'environments' => 'environments'
     ];
 
     /**
@@ -220,7 +228,9 @@ class DeploymentAttempt implements ModelInterface, ArrayAccess, \JsonSerializabl
         'run_url' => 'setRunUrl',
         'address' => 'setAddress',
         'state' => 'setState',
-        'can_approve' => 'setCanApprove'
+        'can_approve' => 'setCanApprove',
+        'cannot_approve' => 'setCannotApprove',
+        'environments' => 'setEnvironments'
     ];
 
     /**
@@ -238,7 +248,9 @@ class DeploymentAttempt implements ModelInterface, ArrayAccess, \JsonSerializabl
         'run_url' => 'getRunUrl',
         'address' => 'getAddress',
         'state' => 'getState',
-        'can_approve' => 'getCanApprove'
+        'can_approve' => 'getCanApprove',
+        'cannot_approve' => 'getCannotApprove',
+        'environments' => 'getEnvironments'
     ];
 
     /**
@@ -285,6 +297,9 @@ class DeploymentAttempt implements ModelInterface, ArrayAccess, \JsonSerializabl
     public const STATE_RUNNING = 'running';
     public const STATE_WAITING = 'waiting';
     public const STATE_APPROVAL = 'approval';
+    public const CANNOT_APPROVE_NO_LINKED_ACCOUNT = 'no_linked_account';
+    public const CANNOT_APPROVE_MISSING_PERMISSION = 'missing_permission';
+    public const CANNOT_APPROVE_NOT_REVIEWER = 'not_reviewer';
 
     /**
      * Gets allowable values of the enum
@@ -297,6 +312,20 @@ class DeploymentAttempt implements ModelInterface, ArrayAccess, \JsonSerializabl
             self::STATE_RUNNING,
             self::STATE_WAITING,
             self::STATE_APPROVAL,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getCannotApproveAllowableValues()
+    {
+        return [
+            self::CANNOT_APPROVE_NO_LINKED_ACCOUNT,
+            self::CANNOT_APPROVE_MISSING_PERMISSION,
+            self::CANNOT_APPROVE_NOT_REVIEWER,
         ];
     }
 
@@ -325,6 +354,8 @@ class DeploymentAttempt implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('address', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('can_approve', $data ?? [], null);
+        $this->setIfExists('cannot_approve', $data ?? [], null);
+        $this->setIfExists('environments', $data ?? [], null);
     }
 
     /**
@@ -368,6 +399,15 @@ class DeploymentAttempt implements ModelInterface, ArrayAccess, \JsonSerializabl
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'state', must be one of '%s'",
                 $this->container['state'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getCannotApproveAllowableValues();
+        if (!is_null($this->container['cannot_approve']) && !in_array($this->container['cannot_approve'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'cannot_approve', must be one of '%s'",
+                $this->container['cannot_approve'],
                 implode("', '", $allowedValues)
             );
         }
@@ -653,7 +693,7 @@ class DeploymentAttempt implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets can_approve
      *
-     * @param bool|null $can_approve True when you are one of the reviewers it waits for. Absent otherwise.
+     * @param bool|null $can_approve True when you can approve it here: you are one of the reviewers it waits for and nothing else is in the way. Absent otherwise. To approve, send runId and fullSha (as expectedHeadSha) to POST /api/v1/checks/approve-run.
      *
      * @return self
      */
@@ -663,6 +703,70 @@ class DeploymentAttempt implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable can_approve cannot be null');
         }
         $this->container['can_approve'] = $can_approve;
+
+        return $this;
+    }
+
+    /**
+     * Gets cannot_approve
+     *
+     * @return string|null
+     */
+    public function getCannotApprove()
+    {
+        return $this->container['cannot_approve'];
+    }
+
+    /**
+     * Sets cannot_approve
+     *
+     * @param string|null $cannot_approve Why canApprove is false, on an \"approval\" attempt. Absent otherwise. \"no_linked_account\": the server uses a GitHub App and you have not linked your account, so it can't tell whether you are a reviewer. \"missing_permission\": the App installation lacks Deployments write. A newly accepted permission counts once GitHub's webhook for it arrives, else within an hour. \"not_reviewer\": you are not one of the required reviewers.
+     *
+     * @return self
+     */
+    public function setCannotApprove($cannot_approve)
+    {
+        if (is_null($cannot_approve)) {
+            throw new \InvalidArgumentException('non-nullable cannot_approve cannot be null');
+        }
+        $allowedValues = $this->getCannotApproveAllowableValues();
+        if (!in_array($cannot_approve, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'cannot_approve', must be one of '%s'",
+                    $cannot_approve,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['cannot_approve'] = $cannot_approve;
+
+        return $this;
+    }
+
+    /**
+     * Gets environments
+     *
+     * @return string[]|null
+     */
+    public function getEnvironments()
+    {
+        return $this->container['environments'];
+    }
+
+    /**
+     * Sets environments
+     *
+     * @param string[]|null $environments Every environment of this run that one approval deploys to, by name, this one among them: approval covers the whole run. Present only when canApprove is true.
+     *
+     * @return self
+     */
+    public function setEnvironments($environments)
+    {
+        if (is_null($environments)) {
+            throw new \InvalidArgumentException('non-nullable environments cannot be null');
+        }
+        $this->container['environments'] = $environments;
 
         return $this;
     }
