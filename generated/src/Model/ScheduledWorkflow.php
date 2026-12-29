@@ -71,7 +71,8 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run_reason' => '\ForgeDashboard\Generated\Model\ScheduleReason',
         'last_run_read_at' => '\DateTime',
         'last_run' => '\ForgeDashboard\Generated\Model\ScheduleRun',
-        'failing_since' => '\DateTime'
+        'failing_since' => '\DateTime',
+        'missed' => '\ForgeDashboard\Generated\Model\MissedSchedule'
     ];
 
     /**
@@ -96,7 +97,8 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run_reason' => null,
         'last_run_read_at' => 'date-time',
         'last_run' => null,
-        'failing_since' => 'date-time'
+        'failing_since' => 'date-time',
+        'missed' => null
     ];
 
     /**
@@ -119,7 +121,8 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run_reason' => false,
         'last_run_read_at' => true,
         'last_run' => true,
-        'failing_since' => true
+        'failing_since' => true,
+        'missed' => true
     ];
 
     /**
@@ -222,7 +225,8 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run_reason' => 'lastRunReason',
         'last_run_read_at' => 'lastRunReadAt',
         'last_run' => 'lastRun',
-        'failing_since' => 'failingSince'
+        'failing_since' => 'failingSince',
+        'missed' => 'missed'
     ];
 
     /**
@@ -245,7 +249,8 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run_reason' => 'setLastRunReason',
         'last_run_read_at' => 'setLastRunReadAt',
         'last_run' => 'setLastRun',
-        'failing_since' => 'setFailingSince'
+        'failing_since' => 'setFailingSince',
+        'missed' => 'setMissed'
     ];
 
     /**
@@ -268,7 +273,8 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run_reason' => 'getLastRunReason',
         'last_run_read_at' => 'getLastRunReadAt',
         'last_run' => 'getLastRun',
-        'failing_since' => 'getFailingSince'
+        'failing_since' => 'getFailingSince',
+        'missed' => 'getMissed'
     ];
 
     /**
@@ -381,6 +387,7 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('last_run_read_at', $data ?? [], null);
         $this->setIfExists('last_run', $data ?? [], null);
         $this->setIfExists('failing_since', $data ?? [], null);
+        $this->setIfExists('missed', $data ?? [], null);
     }
 
     /**
@@ -469,6 +476,9 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
         if ($this->container['failing_since'] === null && !$this->isNullableSetToNull('failing_since')) {
             $invalidProperties[] = "'failing_since' is required";
+        }
+        if ($this->container['missed'] === null && !$this->isNullableSetToNull('missed')) {
+            $invalidProperties[] = "'missed' is required";
         }
         return $invalidProperties;
     }
@@ -934,6 +944,40 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
             }
         }
         $this->container['failing_since'] = $failing_since;
+
+        return $this;
+    }
+
+    /**
+     * Gets missed
+     *
+     * @return \ForgeDashboard\Generated\Model\MissedSchedule|null
+     */
+    public function getMissed()
+    {
+        return $this->container['missed'];
+    }
+
+    /**
+     * Sets missed
+     *
+     * @param \ForgeDashboard\Generated\Model\MissedSchedule|null $missed Set when a run that was due more than two hours ago never started, as of `lastRunReadAt`. Due times since the last scheduled run was made are counted, and none before `since`. A run started by hand, or a rerun, changes nothing. Null otherwise, and always null when `lastRunStatus` is `unknown`, the workflow is turned off, a run waits for approval, or a line has an `error`. Forgejo doesn't say whether a workflow is turned off, so a missed one there may be.
+     *
+     * @return self
+     */
+    public function setMissed($missed)
+    {
+        if (is_null($missed)) {
+            array_push($this->openAPINullablesSetToNull, 'missed');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('missed', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['missed'] = $missed;
 
         return $this;
     }
