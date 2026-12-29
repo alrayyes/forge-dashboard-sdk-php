@@ -991,7 +991,7 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets rerun
      *
-     * @param \ForgeDashboard\Generated\Model\ScheduledRerun|null $rerun Whether the failed run held for this workflow can be rerun with POST /api/v1/scheduled-workflows/rerun-checks. Null when no failed run is held, or when lastRun passed.
+     * @param \ForgeDashboard\Generated\Model\ScheduledRerun|null $rerun Whether the failed run held for this workflow can be rerun with POST /api/v1/scheduled-workflows/rerun-checks. Null when no failed run is held, or when lastRun passed and is newer than it: a higher run id, or the same run finished later. An older pass hides nothing.
      *
      * @return self
      */
