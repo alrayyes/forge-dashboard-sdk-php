@@ -96,6 +96,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'requested_reviewer_logins' => 'string[]',
         'awaiting_workflow_approval' => 'bool',
         'run_awaiting_approval' => '\ForgeDashboard\Generated\Model\ApprovalWait',
+        'approval' => '\ForgeDashboard\Generated\Model\Approval',
         'rechecking' => 'bool',
         'checks_incomplete' => 'bool',
         'pending_checks' => 'string[]',
@@ -184,6 +185,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'requested_reviewer_logins' => null,
         'awaiting_workflow_approval' => null,
         'run_awaiting_approval' => null,
+        'approval' => null,
         'rechecking' => null,
         'checks_incomplete' => null,
         'pending_checks' => null,
@@ -270,6 +272,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'requested_reviewer_logins' => false,
         'awaiting_workflow_approval' => false,
         'run_awaiting_approval' => false,
+        'approval' => false,
         'rechecking' => false,
         'checks_incomplete' => false,
         'pending_checks' => false,
@@ -436,6 +439,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'requested_reviewer_logins' => 'requestedReviewerLogins',
         'awaiting_workflow_approval' => 'awaitingWorkflowApproval',
         'run_awaiting_approval' => 'runAwaitingApproval',
+        'approval' => 'approval',
         'rechecking' => 'rechecking',
         'checks_incomplete' => 'checksIncomplete',
         'pending_checks' => 'pendingChecks',
@@ -522,6 +526,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'requested_reviewer_logins' => 'setRequestedReviewerLogins',
         'awaiting_workflow_approval' => 'setAwaitingWorkflowApproval',
         'run_awaiting_approval' => 'setRunAwaitingApproval',
+        'approval' => 'setApproval',
         'rechecking' => 'setRechecking',
         'checks_incomplete' => 'setChecksIncomplete',
         'pending_checks' => 'setPendingChecks',
@@ -608,6 +613,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'requested_reviewer_logins' => 'getRequestedReviewerLogins',
         'awaiting_workflow_approval' => 'getAwaitingWorkflowApproval',
         'run_awaiting_approval' => 'getRunAwaitingApproval',
+        'approval' => 'getApproval',
         'rechecking' => 'getRechecking',
         'checks_incomplete' => 'getChecksIncomplete',
         'pending_checks' => 'getPendingChecks',
@@ -783,6 +789,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('requested_reviewer_logins', $data ?? [], null);
         $this->setIfExists('awaiting_workflow_approval', $data ?? [], null);
         $this->setIfExists('run_awaiting_approval', $data ?? [], null);
+        $this->setIfExists('approval', $data ?? [], null);
         $this->setIfExists('rechecking', $data ?? [], null);
         $this->setIfExists('checks_incomplete', $data ?? [], null);
         $this->setIfExists('pending_checks', $data ?? [], null);
@@ -2150,6 +2157,33 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable run_awaiting_approval cannot be null');
         }
         $this->container['run_awaiting_approval'] = $run_awaiting_approval;
+
+        return $this;
+    }
+
+    /**
+     * Gets approval
+     *
+     * @return \ForgeDashboard\Generated\Model\Approval|null
+     */
+    public function getApproval()
+    {
+        return $this->container['approval'];
+    }
+
+    /**
+     * Sets approval
+     *
+     * @param \ForgeDashboard\Generated\Model\Approval|null $approval The runs of the head commit the linked user can approve. Present exactly when the pull request has a \"Needs you\" approval line, so it also says the row has a wait to approve. Absent otherwise, and on Forgejo.
+     *
+     * @return self
+     */
+    public function setApproval($approval)
+    {
+        if (is_null($approval)) {
+            throw new \InvalidArgumentException('non-nullable approval cannot be null');
+        }
+        $this->container['approval'] = $approval;
 
         return $this;
     }

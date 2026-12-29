@@ -208,6 +208,8 @@ Class | Method | HTTP request | Description
 - [AdvisoryWeakness](docs/Model/AdvisoryWeakness.md)
 - [AllowedAction](docs/Model/AllowedAction.md)
 - [AllowedActionBlocked](docs/Model/AllowedActionBlocked.md)
+- [Approval](docs/Model/Approval.md)
+- [ApprovalRun](docs/Model/ApprovalRun.md)
 - [ApprovalWait](docs/Model/ApprovalWait.md)
 - [AuthMethodForge](docs/Model/AuthMethodForge.md)
 - [AuthMethods](docs/Model/AuthMethods.md)

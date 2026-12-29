@@ -334,7 +334,7 @@ class NeedsYouCount implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets total
      *
-     * @param int $total Open lines, hidden and dismissed ones left out.
+     * @param int $total Open lines, hidden and dismissed ones left out. Each pull request and default branch with an `approval` is one line, drafts too.
      *
      * @return self
      */
@@ -365,7 +365,7 @@ class NeedsYouCount implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets urgent
      *
-     * @param int $urgent The open lines that report something broken or exposed. A forge notification and an access token running out only warn.
+     * @param int $urgent The open lines that report something broken or exposed, or a run held up until you approve it. A forge notification and an access token running out only warn.
      *
      * @return self
      */
