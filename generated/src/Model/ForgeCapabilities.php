@@ -68,6 +68,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'brand_mark' => 'string',
         'notification_marks' => 'bool',
         'actions_allowance' => 'bool',
+        'deployments' => 'bool',
         'rate_limit_kind' => 'string',
         'badge_tone' => 'string'
     ];
@@ -90,6 +91,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'brand_mark' => null,
         'notification_marks' => null,
         'actions_allowance' => null,
+        'deployments' => null,
         'rate_limit_kind' => null,
         'badge_tone' => null
     ];
@@ -110,6 +112,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'brand_mark' => true,
         'notification_marks' => false,
         'actions_allowance' => false,
+        'deployments' => false,
         'rate_limit_kind' => false,
         'badge_tone' => false
     ];
@@ -210,6 +213,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'brand_mark' => 'brandMark',
         'notification_marks' => 'notificationMarks',
         'actions_allowance' => 'actionsAllowance',
+        'deployments' => 'deployments',
         'rate_limit_kind' => 'rateLimitKind',
         'badge_tone' => 'badgeTone'
     ];
@@ -230,6 +234,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'brand_mark' => 'setBrandMark',
         'notification_marks' => 'setNotificationMarks',
         'actions_allowance' => 'setActionsAllowance',
+        'deployments' => 'setDeployments',
         'rate_limit_kind' => 'setRateLimitKind',
         'badge_tone' => 'setBadgeTone'
     ];
@@ -250,6 +255,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         'brand_mark' => 'getBrandMark',
         'notification_marks' => 'getNotificationMarks',
         'actions_allowance' => 'getActionsAllowance',
+        'deployments' => 'getDeployments',
         'rate_limit_kind' => 'getRateLimitKind',
         'badge_tone' => 'getBadgeTone'
     ];
@@ -340,6 +346,7 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('brand_mark', $data ?? [], null);
         $this->setIfExists('notification_marks', $data ?? [], null);
         $this->setIfExists('actions_allowance', $data ?? [], null);
+        $this->setIfExists('deployments', $data ?? [], null);
         $this->setIfExists('rate_limit_kind', $data ?? [], null);
         $this->setIfExists('badge_tone', $data ?? [], null);
     }
@@ -692,6 +699,33 @@ class ForgeCapabilities implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable actions_allowance cannot be null');
         }
         $this->container['actions_allowance'] = $actions_allowance;
+
+        return $this;
+    }
+
+    /**
+     * Gets deployments
+     *
+     * @return bool|null
+     */
+    public function getDeployments()
+    {
+        return $this->container['deployments'];
+    }
+
+    /**
+     * Sets deployments
+     *
+     * @param bool|null $deployments Whether this forge records deployments to environments, which a repository's row in `mainBranches` then lists in `environments`. A client offers its view of environments only when a connected forge says `true`, even while none has one. Optional so a client written before it still reads the object; the server always sends it.
+     *
+     * @return self
+     */
+    public function setDeployments($deployments)
+    {
+        if (is_null($deployments)) {
+            throw new \InvalidArgumentException('non-nullable deployments cannot be null');
+        }
+        $this->container['deployments'] = $deployments;
 
         return $this;
     }

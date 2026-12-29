@@ -5442,7 +5442,7 @@ class DashboardApi
      *
      * @param  \ForgeDashboard\Generated\Model\Forge $forge forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot; of the repository the workflow is in. (required)
-     * @param  string $workflow Matching a ScheduledWorkflow.file. (required)
+     * @param  string $workflow Matching a ScheduledWorkflow.workflow. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getScheduledRunChecks'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
@@ -5462,7 +5462,7 @@ class DashboardApi
      *
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot; of the repository the workflow is in. (required)
-     * @param  string $workflow Matching a ScheduledWorkflow.file. (required)
+     * @param  string $workflow Matching a ScheduledWorkflow.workflow. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getScheduledRunChecks'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
@@ -5661,7 +5661,7 @@ class DashboardApi
      *
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot; of the repository the workflow is in. (required)
-     * @param  string $workflow Matching a ScheduledWorkflow.file. (required)
+     * @param  string $workflow Matching a ScheduledWorkflow.workflow. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getScheduledRunChecks'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -5684,7 +5684,7 @@ class DashboardApi
      *
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot; of the repository the workflow is in. (required)
-     * @param  string $workflow Matching a ScheduledWorkflow.file. (required)
+     * @param  string $workflow Matching a ScheduledWorkflow.workflow. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getScheduledRunChecks'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
@@ -5736,7 +5736,7 @@ class DashboardApi
      *
      * @param  \ForgeDashboard\Generated\Model\Forge $forge (required)
      * @param  string $full_name \&quot;owner/repo\&quot; of the repository the workflow is in. (required)
-     * @param  string $workflow Matching a ScheduledWorkflow.file. (required)
+     * @param  string $workflow Matching a ScheduledWorkflow.workflow. (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getScheduledRunChecks'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
