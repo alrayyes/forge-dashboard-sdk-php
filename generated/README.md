@@ -111,6 +111,7 @@ Class | Method | HTTP request | Description
 *AuthApi* | [**beginAuthOAuth**](docs/Api/AuthApi.md#beginauthoauth) | **POST** /api/v1/auth/oauth/{forge}/begin | Start signing in with a connected forge account
 *AuthApi* | [**getAuthMethods**](docs/Api/AuthApi.md#getauthmethods) | **GET** /api/v1/auth/methods | Which ways of signing in the login page can offer
 *AuthApi* | [**getSession**](docs/Api/AuthApi.md#getsession) | **GET** /api/v1/auth/session | Who, if anyone, the current session cookie belongs to
+*DashboardApi* | [**closeMilestone**](docs/Api/DashboardApi.md#closemilestone) | **POST** /api/v1/milestones/close | Close one milestone, on the signed-in user&#39;s behalf
 *DashboardApi* | [**disableAutoUpdateBranch**](docs/Api/DashboardApi.md#disableautoupdatebranch) | **POST** /api/v1/repos/auto-update-branch/disable | Turn off automatic branch updates for one tracked repo
 *DashboardApi* | [**disableRebaseBots**](docs/Api/DashboardApi.md#disablerebasebots) | **POST** /api/v1/repos/rebase-bots/disable | Stop rebasing Dependabot and Renovate pull requests for one tracked repo
 *DashboardApi* | [**enableAutoUpdateBranch**](docs/Api/DashboardApi.md#enableautoupdatebranch) | **POST** /api/v1/repos/auto-update-branch/enable | Turn on automatic branch updates for one tracked repo
@@ -137,6 +138,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**listReleases**](docs/Api/DashboardApi.md#listreleases) | **GET** /api/v1/releases | List the published releases of every repository
 *DashboardApi* | [**listServerEvents**](docs/Api/DashboardApi.md#listserverevents) | **GET** /api/v1/server-events | What the server did, newest page first
 *DashboardApi* | [**refreshDashboard**](docs/Api/DashboardApi.md#refreshdashboard) | **POST** /api/v1/dashboard/refresh | Trigger an immediate refresh of the signed-in user&#39;s own dashboard
+*DashboardApi* | [**reopenMilestone**](docs/Api/DashboardApi.md#reopenmilestone) | **POST** /api/v1/milestones/reopen | Reopen one closed milestone, on the signed-in user&#39;s behalf
 *DashboardApi* | [**rerunMainBranchChecks**](docs/Api/DashboardApi.md#rerunmainbranchchecks) | **POST** /api/v1/main-branches/rerun-checks | Rerun only the failed jobs of a repository&#39;s default-branch pipeline, on the signed-in user&#39;s behalf
 *DashboardApi* | [**setPageAutoUpdate**](docs/Api/DashboardApi.md#setpageautoupdate) | **PUT** /api/v1/pull-requests/auto-update/pages | Keep every pull request on one page up to date
 *DashboardApi* | [**setRepoDefault**](docs/Api/DashboardApi.md#setrepodefault) | **PUT** /api/v1/repos/defaults | Set the default for one per-repo automation control
@@ -302,6 +304,7 @@ Class | Method | HTTP request | Description
 - [MergeStackJobRequest](docs/Model/MergeStackJobRequest.md)
 - [MergeStatus](docs/Model/MergeStatus.md)
 - [Milestone](docs/Model/Milestone.md)
+- [MilestoneActionRequest](docs/Model/MilestoneActionRequest.md)
 - [MilestoneCounts](docs/Model/MilestoneCounts.md)
 - [MilestoneCountsDue](docs/Model/MilestoneCountsDue.md)
 - [MilestoneCountsForge](docs/Model/MilestoneCountsForge.md)
