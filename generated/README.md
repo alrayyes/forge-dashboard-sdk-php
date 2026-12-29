@@ -377,6 +377,7 @@ Class | Method | HTTP request | Description
 - [RepoIgnoreRequest](docs/Model/RepoIgnoreRequest.md)
 - [RepoStatus](docs/Model/RepoStatus.md)
 - [ReviewState](docs/Model/ReviewState.md)
+- [RunByHand](docs/Model/RunByHand.md)
 - [RunWorkflowRequest](docs/Model/RunWorkflowRequest.md)
 - [RunnableWorkflow](docs/Model/RunnableWorkflow.md)
 - [RunnableWorkflows](docs/Model/RunnableWorkflows.md)

@@ -73,7 +73,9 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run' => '\ForgeDashboard\Generated\Model\ScheduleRun',
         'failing_since' => '\DateTime',
         'rerun' => '\ForgeDashboard\Generated\Model\ScheduledRerun',
-        'missed' => '\ForgeDashboard\Generated\Model\MissedSchedule'
+        'missed' => '\ForgeDashboard\Generated\Model\MissedSchedule',
+        'run_by_hand' => '\ForgeDashboard\Generated\Model\RunByHand',
+        'last_run_by_hand' => '\ForgeDashboard\Generated\Model\ScheduleRun'
     ];
 
     /**
@@ -100,7 +102,9 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run' => null,
         'failing_since' => 'date-time',
         'rerun' => null,
-        'missed' => null
+        'missed' => null,
+        'run_by_hand' => null,
+        'last_run_by_hand' => null
     ];
 
     /**
@@ -125,7 +129,9 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run' => true,
         'failing_since' => true,
         'rerun' => true,
-        'missed' => true
+        'missed' => true,
+        'run_by_hand' => true,
+        'last_run_by_hand' => true
     ];
 
     /**
@@ -230,7 +236,9 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run' => 'lastRun',
         'failing_since' => 'failingSince',
         'rerun' => 'rerun',
-        'missed' => 'missed'
+        'missed' => 'missed',
+        'run_by_hand' => 'runByHand',
+        'last_run_by_hand' => 'lastRunByHand'
     ];
 
     /**
@@ -255,7 +263,9 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run' => 'setLastRun',
         'failing_since' => 'setFailingSince',
         'rerun' => 'setRerun',
-        'missed' => 'setMissed'
+        'missed' => 'setMissed',
+        'run_by_hand' => 'setRunByHand',
+        'last_run_by_hand' => 'setLastRunByHand'
     ];
 
     /**
@@ -280,7 +290,9 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run' => 'getLastRun',
         'failing_since' => 'getFailingSince',
         'rerun' => 'getRerun',
-        'missed' => 'getMissed'
+        'missed' => 'getMissed',
+        'run_by_hand' => 'getRunByHand',
+        'last_run_by_hand' => 'getLastRunByHand'
     ];
 
     /**
@@ -395,6 +407,8 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('failing_since', $data ?? [], null);
         $this->setIfExists('rerun', $data ?? [], null);
         $this->setIfExists('missed', $data ?? [], null);
+        $this->setIfExists('run_by_hand', $data ?? [], null);
+        $this->setIfExists('last_run_by_hand', $data ?? [], null);
     }
 
     /**
@@ -489,6 +503,12 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
         if ($this->container['missed'] === null && !$this->isNullableSetToNull('missed')) {
             $invalidProperties[] = "'missed' is required";
+        }
+        if ($this->container['run_by_hand'] === null && !$this->isNullableSetToNull('run_by_hand')) {
+            $invalidProperties[] = "'run_by_hand' is required";
+        }
+        if ($this->container['last_run_by_hand'] === null && !$this->isNullableSetToNull('last_run_by_hand')) {
+            $invalidProperties[] = "'last_run_by_hand' is required";
         }
         return $invalidProperties;
     }
@@ -1022,6 +1042,74 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
             }
         }
         $this->container['missed'] = $missed;
+
+        return $this;
+    }
+
+    /**
+     * Gets run_by_hand
+     *
+     * @return \ForgeDashboard\Generated\Model\RunByHand|null
+     */
+    public function getRunByHand()
+    {
+        return $this->container['run_by_hand'];
+    }
+
+    /**
+     * Sets run_by_hand
+     *
+     * @param \ForgeDashboard\Generated\Model\RunByHand|null $run_by_hand Whether to offer a run by hand, with `POST /api/v1/workflows/run`. Set when `missed` is set, or `lastRunStatus` is `none`. Null otherwise.
+     *
+     * @return self
+     */
+    public function setRunByHand($run_by_hand)
+    {
+        if (is_null($run_by_hand)) {
+            array_push($this->openAPINullablesSetToNull, 'run_by_hand');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('run_by_hand', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['run_by_hand'] = $run_by_hand;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_run_by_hand
+     *
+     * @return \ForgeDashboard\Generated\Model\ScheduleRun|null
+     */
+    public function getLastRunByHand()
+    {
+        return $this->container['last_run_by_hand'];
+    }
+
+    /**
+     * Sets last_run_by_hand
+     *
+     * @param \ForgeDashboard\Generated\Model\ScheduleRun|null $last_run_by_hand The newest run started by hand (the `workflow_dispatch` event) since `missed.firstDueAt`, or since `since` when no schedule has run it. It doesn't end a miss: only a scheduled run does. It is collected in the background like `lastRun`, so a run just started shows up to five minutes later. Null when there is none, and whenever `runByHand` is null. A turned off workflow has none. On Forgejo it is looked for among the workflow's newest 150 runs.
+     *
+     * @return self
+     */
+    public function setLastRunByHand($last_run_by_hand)
+    {
+        if (is_null($last_run_by_hand)) {
+            array_push($this->openAPINullablesSetToNull, 'last_run_by_hand');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('last_run_by_hand', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['last_run_by_hand'] = $last_run_by_hand;
 
         return $this;
     }
