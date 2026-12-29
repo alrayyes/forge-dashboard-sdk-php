@@ -127,6 +127,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**getReferenceStates**](docs/Api/DashboardApi.md#getreferencestates) | **POST** /api/v1/references/states | Read what the dashboard already knows of the state of many issues and pull requests
 *DashboardApi* | [**getReleaseDetails**](docs/Api/DashboardApi.md#getreleasedetails) | **GET** /api/v1/releases/details | Read a published release&#39;s title and notes, on demand
 *DashboardApi* | [**getScheduledRunFailedJobs**](docs/Api/DashboardApi.md#getscheduledrunfailedjobs) | **GET** /api/v1/checks/scheduled-run | List the failed jobs of a failed scheduled run, on demand
+*DashboardApi* | [**getScheduledWorkflows**](docs/Api/DashboardApi.md#getscheduledworkflows) | **GET** /api/v1/scheduled-workflows | List every scheduled workflow with its last and next run
 *DashboardApi* | [**getServerEventFacets**](docs/Api/DashboardApi.md#getservereventfacets) | **GET** /api/v1/server-events/facets | What each filter of the server events would keep
 *DashboardApi* | [**getWebhookFactStats**](docs/Api/DashboardApi.md#getwebhookfactstats) | **GET** /api/v1/stats/webhook-facts | How often reads agreed and differed with webhook facts
 *DashboardApi* | [**ignoreRepo**](docs/Api/DashboardApi.md#ignorerepo) | **POST** /api/v1/repos/ignore | Hide one tracked repo&#39;s pull requests, issues, or both from the dashboard and Insights
@@ -366,8 +367,13 @@ Class | Method | HTTP request | Description
 - [RunWorkflowRequest](docs/Model/RunWorkflowRequest.md)
 - [RunnableWorkflow](docs/Model/RunnableWorkflow.md)
 - [RunnableWorkflows](docs/Model/RunnableWorkflows.md)
+- [ScheduleLine](docs/Model/ScheduleLine.md)
+- [ScheduleReason](docs/Model/ScheduleReason.md)
+- [ScheduleRun](docs/Model/ScheduleRun.md)
 - [ScheduledFailure](docs/Model/ScheduledFailure.md)
 - [ScheduledRunFailedJobs](docs/Model/ScheduledRunFailedJobs.md)
+- [ScheduledWorkflow](docs/Model/ScheduledWorkflow.md)
+- [ScheduledWorkflows](docs/Model/ScheduledWorkflows.md)
 - [ServerEvent](docs/Model/ServerEvent.md)
 - [ServerEventFacets](docs/Model/ServerEventFacets.md)
 - [ServerEventKind](docs/Model/ServerEventKind.md)
@@ -389,6 +395,7 @@ Class | Method | HTTP request | Description
 - [StartMergeStackJob409Response](docs/Model/StartMergeStackJob409Response.md)
 - [Status](docs/Model/Status.md)
 - [SubIssueProgress](docs/Model/SubIssueProgress.md)
+- [UnreadScheduleRepository](docs/Model/UnreadScheduleRepository.md)
 - [UpdateRequest](docs/Model/UpdateRequest.md)
 - [VerifyForgejoInstanceRequest](docs/Model/VerifyForgejoInstanceRequest.md)
 - [Version](docs/Model/Version.md)

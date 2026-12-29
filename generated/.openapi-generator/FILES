@@ -195,8 +195,13 @@ src/Model/ReviewState.php
 src/Model/RunWorkflowRequest.php
 src/Model/RunnableWorkflow.php
 src/Model/RunnableWorkflows.php
+src/Model/ScheduleLine.php
+src/Model/ScheduleReason.php
+src/Model/ScheduleRun.php
 src/Model/ScheduledFailure.php
 src/Model/ScheduledRunFailedJobs.php
+src/Model/ScheduledWorkflow.php
+src/Model/ScheduledWorkflows.php
 src/Model/ServerEvent.php
 src/Model/ServerEventFacets.php
 src/Model/ServerEventKind.php
@@ -218,6 +223,7 @@ src/Model/StartGitHubConnectionRequest.php
 src/Model/StartMergeStackJob409Response.php
 src/Model/Status.php
 src/Model/SubIssueProgress.php
+src/Model/UnreadScheduleRepository.php
 src/Model/UpdateRequest.php
 src/Model/VerifyForgejoInstanceRequest.php
 src/Model/Version.php
