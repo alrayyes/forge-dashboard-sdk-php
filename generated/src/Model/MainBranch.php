@@ -76,6 +76,8 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'scheduled_failures' => '\ForgeDashboard\Generated\Model\ScheduledFailure[]',
         'deployments' => '\ForgeDashboard\Generated\Model\MainBranchDeployment[]',
         'registry_releases' => '\ForgeDashboard\Generated\Model\PublishedPackage[]',
+        'environments' => '\ForgeDashboard\Generated\Model\Environments',
+        'environments_error' => 'string',
         'stale_since' => '\DateTime',
         'advisories' => '\ForgeDashboard\Generated\Model\Advisories',
         'rechecking' => 'bool',
@@ -110,6 +112,8 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'scheduled_failures' => null,
         'deployments' => null,
         'registry_releases' => null,
+        'environments' => null,
+        'environments_error' => null,
         'stale_since' => 'date-time',
         'advisories' => null,
         'rechecking' => null,
@@ -142,6 +146,8 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'scheduled_failures' => false,
         'deployments' => false,
         'registry_releases' => false,
+        'environments' => false,
+        'environments_error' => false,
         'stale_since' => true,
         'advisories' => false,
         'rechecking' => false,
@@ -254,6 +260,8 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'scheduled_failures' => 'scheduledFailures',
         'deployments' => 'deployments',
         'registry_releases' => 'registryReleases',
+        'environments' => 'environments',
+        'environments_error' => 'environmentsError',
         'stale_since' => 'staleSince',
         'advisories' => 'advisories',
         'rechecking' => 'rechecking',
@@ -286,6 +294,8 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'scheduled_failures' => 'setScheduledFailures',
         'deployments' => 'setDeployments',
         'registry_releases' => 'setRegistryReleases',
+        'environments' => 'setEnvironments',
+        'environments_error' => 'setEnvironmentsError',
         'stale_since' => 'setStaleSince',
         'advisories' => 'setAdvisories',
         'rechecking' => 'setRechecking',
@@ -318,6 +328,8 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'scheduled_failures' => 'getScheduledFailures',
         'deployments' => 'getDeployments',
         'registry_releases' => 'getRegistryReleases',
+        'environments' => 'getEnvironments',
+        'environments_error' => 'getEnvironmentsError',
         'stale_since' => 'getStaleSince',
         'advisories' => 'getAdvisories',
         'rechecking' => 'getRechecking',
@@ -367,9 +379,24 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const ENVIRONMENTS_ERROR_FORBIDDEN = 'forbidden';
+    public const ENVIRONMENTS_ERROR_UNREADABLE = 'unreadable';
     public const VISIBILITY__PUBLIC = 'public';
     public const VISIBILITY__PRIVATE = 'private';
     public const VISIBILITY_INTERNAL = 'internal';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getEnvironmentsErrorAllowableValues()
+    {
+        return [
+            self::ENVIRONMENTS_ERROR_FORBIDDEN,
+            self::ENVIRONMENTS_ERROR_UNREADABLE,
+        ];
+    }
 
     /**
      * Gets allowable values of the enum
@@ -418,6 +445,8 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('scheduled_failures', $data ?? [], null);
         $this->setIfExists('deployments', $data ?? [], null);
         $this->setIfExists('registry_releases', $data ?? [], null);
+        $this->setIfExists('environments', $data ?? [], null);
+        $this->setIfExists('environments_error', $data ?? [], null);
         $this->setIfExists('stale_since', $data ?? [], null);
         $this->setIfExists('advisories', $data ?? [], null);
         $this->setIfExists('rechecking', $data ?? [], null);
@@ -493,6 +522,15 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['latest_release'] === null && !$this->isNullableSetToNull('latest_release')) {
             $invalidProperties[] = "'latest_release' is required";
         }
+        $allowedValues = $this->getEnvironmentsErrorAllowableValues();
+        if (!is_null($this->container['environments_error']) && !in_array($this->container['environments_error'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'environments_error', must be one of '%s'",
+                $this->container['environments_error'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['stale_since'] === null && !$this->isNullableSetToNull('stale_since')) {
             $invalidProperties[] = "'stale_since' is required";
         }
@@ -1042,6 +1080,70 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable registry_releases cannot be null');
         }
         $this->container['registry_releases'] = $registry_releases;
+
+        return $this;
+    }
+
+    /**
+     * Gets environments
+     *
+     * @return \ForgeDashboard\Generated\Model\Environments|null
+     */
+    public function getEnvironments()
+    {
+        return $this->container['environments'];
+    }
+
+    /**
+     * Sets environments
+     *
+     * @param \ForgeDashboard\Generated\Model\Environments|null $environments What is live, failed, waiting and running in each deployment environment. Absent when the repository has none, when the read was refused and for a Forgejo row. Kept with the row, so reading it costs no forge request.
+     *
+     * @return self
+     */
+    public function setEnvironments($environments)
+    {
+        if (is_null($environments)) {
+            throw new \InvalidArgumentException('non-nullable environments cannot be null');
+        }
+        $this->container['environments'] = $environments;
+
+        return $this;
+    }
+
+    /**
+     * Gets environments_error
+     *
+     * @return string|null
+     */
+    public function getEnvironmentsError()
+    {
+        return $this->container['environments_error'];
+    }
+
+    /**
+     * Sets environments_error
+     *
+     * @param string|null $environments_error Why `environments` is missing or old. \"forbidden\" means the token or the App may not read this repository's deployments. \"unreadable\" means the read failed, and `environments` then holds the last answer, when there is one. Absent otherwise.
+     *
+     * @return self
+     */
+    public function setEnvironmentsError($environments_error)
+    {
+        if (is_null($environments_error)) {
+            throw new \InvalidArgumentException('non-nullable environments_error cannot be null');
+        }
+        $allowedValues = $this->getEnvironmentsErrorAllowableValues();
+        if (!in_array($environments_error, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'environments_error', must be one of '%s'",
+                    $environments_error,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['environments_error'] = $environments_error;
 
         return $this;
     }
