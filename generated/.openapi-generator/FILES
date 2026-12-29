@@ -206,6 +206,8 @@ src/Model/ScheduleLine.php
 src/Model/ScheduleReason.php
 src/Model/ScheduleRun.php
 src/Model/ScheduledFailure.php
+src/Model/ScheduledRerun.php
+src/Model/ScheduledRerunRequest.php
 src/Model/ScheduledRunFailedJobs.php
 src/Model/ScheduledWorkflow.php
 src/Model/ScheduledWorkflows.php

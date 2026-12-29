@@ -141,6 +141,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**refreshDashboard**](docs/Api/DashboardApi.md#refreshdashboard) | **POST** /api/v1/dashboard/refresh | Trigger an immediate refresh of the signed-in user&#39;s own dashboard
 *DashboardApi* | [**reopenMilestone**](docs/Api/DashboardApi.md#reopenmilestone) | **POST** /api/v1/milestones/reopen | Reopen one closed milestone, on the signed-in user&#39;s behalf
 *DashboardApi* | [**rerunMainBranchChecks**](docs/Api/DashboardApi.md#rerunmainbranchchecks) | **POST** /api/v1/main-branches/rerun-checks | Rerun only the failed jobs of a repository&#39;s default-branch pipeline, on the signed-in user&#39;s behalf
+*DashboardApi* | [**rerunScheduledRunChecks**](docs/Api/DashboardApi.md#rerunscheduledrunchecks) | **POST** /api/v1/scheduled-workflows/rerun-checks | Rerun the failed jobs of a failed scheduled run, on the signed-in user&#39;s behalf
 *DashboardApi* | [**setPageAutoUpdate**](docs/Api/DashboardApi.md#setpageautoupdate) | **PUT** /api/v1/pull-requests/auto-update/pages | Keep every pull request on one page up to date
 *DashboardApi* | [**setRepoDefault**](docs/Api/DashboardApi.md#setrepodefault) | **PUT** /api/v1/repos/defaults | Set the default for one per-repo automation control
 *DashboardApi* | [**unignoreRepo**](docs/Api/DashboardApi.md#unignorerepo) | **POST** /api/v1/repos/unignore | Stop ignoring one tracked repo
@@ -378,6 +379,8 @@ Class | Method | HTTP request | Description
 - [ScheduleReason](docs/Model/ScheduleReason.md)
 - [ScheduleRun](docs/Model/ScheduleRun.md)
 - [ScheduledFailure](docs/Model/ScheduledFailure.md)
+- [ScheduledRerun](docs/Model/ScheduledRerun.md)
+- [ScheduledRerunRequest](docs/Model/ScheduledRerunRequest.md)
 - [ScheduledRunFailedJobs](docs/Model/ScheduledRunFailedJobs.md)
 - [ScheduledWorkflow](docs/Model/ScheduledWorkflow.md)
 - [ScheduledWorkflows](docs/Model/ScheduledWorkflows.md)

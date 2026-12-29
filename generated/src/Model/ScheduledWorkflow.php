@@ -72,6 +72,7 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run_read_at' => '\DateTime',
         'last_run' => '\ForgeDashboard\Generated\Model\ScheduleRun',
         'failing_since' => '\DateTime',
+        'rerun' => '\ForgeDashboard\Generated\Model\ScheduledRerun',
         'missed' => '\ForgeDashboard\Generated\Model\MissedSchedule'
     ];
 
@@ -98,6 +99,7 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run_read_at' => 'date-time',
         'last_run' => null,
         'failing_since' => 'date-time',
+        'rerun' => null,
         'missed' => null
     ];
 
@@ -122,6 +124,7 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run_read_at' => true,
         'last_run' => true,
         'failing_since' => true,
+        'rerun' => true,
         'missed' => true
     ];
 
@@ -226,6 +229,7 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run_read_at' => 'lastRunReadAt',
         'last_run' => 'lastRun',
         'failing_since' => 'failingSince',
+        'rerun' => 'rerun',
         'missed' => 'missed'
     ];
 
@@ -250,6 +254,7 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run_read_at' => 'setLastRunReadAt',
         'last_run' => 'setLastRun',
         'failing_since' => 'setFailingSince',
+        'rerun' => 'setRerun',
         'missed' => 'setMissed'
     ];
 
@@ -274,6 +279,7 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         'last_run_read_at' => 'getLastRunReadAt',
         'last_run' => 'getLastRun',
         'failing_since' => 'getFailingSince',
+        'rerun' => 'getRerun',
         'missed' => 'getMissed'
     ];
 
@@ -387,6 +393,7 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('last_run_read_at', $data ?? [], null);
         $this->setIfExists('last_run', $data ?? [], null);
         $this->setIfExists('failing_since', $data ?? [], null);
+        $this->setIfExists('rerun', $data ?? [], null);
         $this->setIfExists('missed', $data ?? [], null);
     }
 
@@ -476,6 +483,9 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
         if ($this->container['failing_since'] === null && !$this->isNullableSetToNull('failing_since')) {
             $invalidProperties[] = "'failing_since' is required";
+        }
+        if ($this->container['rerun'] === null && !$this->isNullableSetToNull('rerun')) {
+            $invalidProperties[] = "'rerun' is required";
         }
         if ($this->container['missed'] === null && !$this->isNullableSetToNull('missed')) {
             $invalidProperties[] = "'missed' is required";
@@ -944,6 +954,40 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
             }
         }
         $this->container['failing_since'] = $failing_since;
+
+        return $this;
+    }
+
+    /**
+     * Gets rerun
+     *
+     * @return \ForgeDashboard\Generated\Model\ScheduledRerun|null
+     */
+    public function getRerun()
+    {
+        return $this->container['rerun'];
+    }
+
+    /**
+     * Sets rerun
+     *
+     * @param \ForgeDashboard\Generated\Model\ScheduledRerun|null $rerun Whether the failed run held for this workflow can be rerun with POST /api/v1/scheduled-workflows/rerun-checks. Null when no failed run is held, or when lastRun passed.
+     *
+     * @return self
+     */
+    public function setRerun($rerun)
+    {
+        if (is_null($rerun)) {
+            array_push($this->openAPINullablesSetToNull, 'rerun');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('rerun', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['rerun'] = $rerun;
 
         return $this;
     }
