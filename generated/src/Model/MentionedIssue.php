@@ -65,7 +65,8 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'string',
         'page_url' => 'string',
         'tracked' => 'bool',
-        'title' => 'string'
+        'title' => 'string',
+        'kind' => 'string'
     ];
 
     /**
@@ -83,7 +84,8 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'uri',
         'page_url' => null,
         'tracked' => null,
-        'title' => null
+        'title' => null,
+        'kind' => null
     ];
 
     /**
@@ -99,7 +101,8 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => false,
         'page_url' => false,
         'tracked' => false,
-        'title' => false
+        'title' => false,
+        'kind' => false
     ];
 
     /**
@@ -195,7 +198,8 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'url',
         'page_url' => 'pageUrl',
         'tracked' => 'tracked',
-        'title' => 'title'
+        'title' => 'title',
+        'kind' => 'kind'
     ];
 
     /**
@@ -211,7 +215,8 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'setUrl',
         'page_url' => 'setPageUrl',
         'tracked' => 'setTracked',
-        'title' => 'setTitle'
+        'title' => 'setTitle',
+        'kind' => 'setKind'
     ];
 
     /**
@@ -227,7 +232,8 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'getUrl',
         'page_url' => 'getPageUrl',
         'tracked' => 'getTracked',
-        'title' => 'getTitle'
+        'title' => 'getTitle',
+        'kind' => 'getKind'
     ];
 
     /**
@@ -271,6 +277,21 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const KIND_ISSUE = 'issue';
+    public const KIND_PULL_REQUEST = 'pullRequest';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getKindAllowableValues()
+    {
+        return [
+            self::KIND_ISSUE,
+            self::KIND_PULL_REQUEST,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -295,6 +316,7 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('page_url', $data ?? [], null);
         $this->setIfExists('tracked', $data ?? [], null);
         $this->setIfExists('title', $data ?? [], null);
+        $this->setIfExists('kind', $data ?? [], null);
     }
 
     /**
@@ -349,6 +371,15 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['tracked'] === null) {
             $invalidProperties[] = "'tracked' can't be null";
         }
+        $allowedValues = $this->getKindAllowableValues();
+        if (!is_null($this->container['kind']) && !in_array($this->container['kind'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'kind', must be one of '%s'",
+                $this->container['kind'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -580,6 +611,43 @@ class MentionedIssue implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable title cannot be null');
         }
         $this->container['title'] = $title;
+
+        return $this;
+    }
+
+    /**
+     * Gets kind
+     *
+     * @return string|null
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string|null $kind What the number points at, when the board holds it. Left out when it does not, since the address is written the same for both.
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        if (is_null($kind)) {
+            throw new \InvalidArgumentException('non-nullable kind cannot be null');
+        }
+        $allowedValues = $this->getKindAllowableValues();
+        if (!in_array($kind, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'kind', must be one of '%s'",
+                    $kind,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['kind'] = $kind;
 
         return $this;
     }
