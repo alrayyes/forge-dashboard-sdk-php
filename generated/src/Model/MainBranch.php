@@ -75,6 +75,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'unreleased' => '\ForgeDashboard\Generated\Model\MainBranchUnreleased',
         'scheduled_failures' => '\ForgeDashboard\Generated\Model\ScheduledFailure[]',
         'approval' => '\ForgeDashboard\Generated\Model\Approval',
+        'deployment_approvals' => '\ForgeDashboard\Generated\Model\Approval[]',
         'deployments' => '\ForgeDashboard\Generated\Model\MainBranchDeployment[]',
         'registry_releases' => '\ForgeDashboard\Generated\Model\PublishedPackage[]',
         'environments' => '\ForgeDashboard\Generated\Model\Environments',
@@ -112,6 +113,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'unreleased' => null,
         'scheduled_failures' => null,
         'approval' => null,
+        'deployment_approvals' => null,
         'deployments' => null,
         'registry_releases' => null,
         'environments' => null,
@@ -147,6 +149,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'unreleased' => false,
         'scheduled_failures' => false,
         'approval' => false,
+        'deployment_approvals' => false,
         'deployments' => false,
         'registry_releases' => false,
         'environments' => false,
@@ -262,6 +265,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'unreleased' => 'unreleased',
         'scheduled_failures' => 'scheduledFailures',
         'approval' => 'approval',
+        'deployment_approvals' => 'deploymentApprovals',
         'deployments' => 'deployments',
         'registry_releases' => 'registryReleases',
         'environments' => 'environments',
@@ -297,6 +301,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'unreleased' => 'setUnreleased',
         'scheduled_failures' => 'setScheduledFailures',
         'approval' => 'setApproval',
+        'deployment_approvals' => 'setDeploymentApprovals',
         'deployments' => 'setDeployments',
         'registry_releases' => 'setRegistryReleases',
         'environments' => 'setEnvironments',
@@ -332,6 +337,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'unreleased' => 'getUnreleased',
         'scheduled_failures' => 'getScheduledFailures',
         'approval' => 'getApproval',
+        'deployment_approvals' => 'getDeploymentApprovals',
         'deployments' => 'getDeployments',
         'registry_releases' => 'getRegistryReleases',
         'environments' => 'getEnvironments',
@@ -450,6 +456,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('unreleased', $data ?? [], null);
         $this->setIfExists('scheduled_failures', $data ?? [], null);
         $this->setIfExists('approval', $data ?? [], null);
+        $this->setIfExists('deployment_approvals', $data ?? [], null);
         $this->setIfExists('deployments', $data ?? [], null);
         $this->setIfExists('registry_releases', $data ?? [], null);
         $this->setIfExists('environments', $data ?? [], null);
@@ -1060,6 +1067,33 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable approval cannot be null');
         }
         $this->container['approval'] = $approval;
+
+        return $this;
+    }
+
+    /**
+     * Gets deployment_approvals
+     *
+     * @return \ForgeDashboard\Generated\Model\Approval[]|null
+     */
+    public function getDeploymentApprovals()
+    {
+        return $this->container['deployment_approvals'];
+    }
+
+    /**
+     * Sets deployment_approvals
+     *
+     * @param \ForgeDashboard\Generated\Model\Approval[]|null $deployment_approvals One \"Needs you\" line for each run with a waiting deployment the linked user can approve, whatever branch or tag started it, newest first, each with exactly one run. A run already on `approval` here or on a pull request's is left out, so nothing is listed twice. Found among the newest 50 deployments, at most 20 runs a repository. Needs the Deployments permission and, with a GitHub App, a linked account. Absent when there are none, and on Forgejo.
+     *
+     * @return self
+     */
+    public function setDeploymentApprovals($deployment_approvals)
+    {
+        if (is_null($deployment_approvals)) {
+            throw new \InvalidArgumentException('non-nullable deployment_approvals cannot be null');
+        }
+        $this->container['deployment_approvals'] = $deployment_approvals;
 
         return $this;
     }
