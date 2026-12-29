@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * ClosingIssue Class Doc Comment
  *
  * @category Class
- * @description One issue a pull request will close when it merges.
+ * @description One issue a pull request will close when it merges. On Forgejo the number comes from a closing keyword in the description, so it can name a pull request; &#x60;kind&#x60; says which.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -64,7 +64,8 @@ class ClosingIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'number' => 'int',
         'url' => 'string',
         'page_url' => 'string',
-        'title' => 'string'
+        'title' => 'string',
+        'kind' => 'string'
     ];
 
     /**
@@ -81,7 +82,8 @@ class ClosingIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'number' => null,
         'url' => 'uri',
         'page_url' => null,
-        'title' => null
+        'title' => null,
+        'kind' => null
     ];
 
     /**
@@ -96,7 +98,8 @@ class ClosingIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'number' => false,
         'url' => false,
         'page_url' => false,
-        'title' => false
+        'title' => false,
+        'kind' => false
     ];
 
     /**
@@ -191,7 +194,8 @@ class ClosingIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'number' => 'number',
         'url' => 'url',
         'page_url' => 'pageUrl',
-        'title' => 'title'
+        'title' => 'title',
+        'kind' => 'kind'
     ];
 
     /**
@@ -206,7 +210,8 @@ class ClosingIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'number' => 'setNumber',
         'url' => 'setUrl',
         'page_url' => 'setPageUrl',
-        'title' => 'setTitle'
+        'title' => 'setTitle',
+        'kind' => 'setKind'
     ];
 
     /**
@@ -221,7 +226,8 @@ class ClosingIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         'number' => 'getNumber',
         'url' => 'getUrl',
         'page_url' => 'getPageUrl',
-        'title' => 'getTitle'
+        'title' => 'getTitle',
+        'kind' => 'getKind'
     ];
 
     /**
@@ -265,6 +271,21 @@ class ClosingIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const KIND_ISSUE = 'issue';
+    public const KIND_PULL_REQUEST = 'pullRequest';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getKindAllowableValues()
+    {
+        return [
+            self::KIND_ISSUE,
+            self::KIND_PULL_REQUEST,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -288,6 +309,7 @@ class ClosingIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('page_url', $data ?? [], null);
         $this->setIfExists('title', $data ?? [], null);
+        $this->setIfExists('kind', $data ?? [], null);
     }
 
     /**
@@ -339,6 +361,15 @@ class ClosingIssue implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['page_url'] === null) {
             $invalidProperties[] = "'page_url' can't be null";
         }
+        $allowedValues = $this->getKindAllowableValues();
+        if (!is_null($this->container['kind']) && !in_array($this->container['kind'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'kind', must be one of '%s'",
+                $this->container['kind'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -543,6 +574,43 @@ class ClosingIssue implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable title cannot be null');
         }
         $this->container['title'] = $title;
+
+        return $this;
+    }
+
+    /**
+     * Gets kind
+     *
+     * @return string|null
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string|null $kind What the number points at. Always `issue` on GitHub, which closes issues only. On Forgejo, left out when the board does not hold the target, since it could be either.
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        if (is_null($kind)) {
+            throw new \InvalidArgumentException('non-nullable kind cannot be null');
+        }
+        $allowedValues = $this->getKindAllowableValues();
+        if (!in_array($kind, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'kind', must be one of '%s'",
+                    $kind,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['kind'] = $kind;
 
         return $this;
     }
