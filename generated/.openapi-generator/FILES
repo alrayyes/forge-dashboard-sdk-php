@@ -150,6 +150,7 @@ src/Model/MilestoneIssueLink.php
 src/Model/MilestoneIssues.php
 src/Model/MilestoneIssuesMilestone.php
 src/Model/MilestoneList.php
+src/Model/MissedSchedule.php
 src/Model/ModelInterface.php
 src/Model/NavCounts.php
 src/Model/NavIssueCount.php

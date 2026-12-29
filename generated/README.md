@@ -323,6 +323,7 @@ Class | Method | HTTP request | Description
 - [MilestoneIssues](docs/Model/MilestoneIssues.md)
 - [MilestoneIssuesMilestone](docs/Model/MilestoneIssuesMilestone.md)
 - [MilestoneList](docs/Model/MilestoneList.md)
+- [MissedSchedule](docs/Model/MissedSchedule.md)
 - [NavCounts](docs/Model/NavCounts.md)
 - [NavIssueCount](docs/Model/NavIssueCount.md)
 - [NavPullRequestCount](docs/Model/NavPullRequestCount.md)
