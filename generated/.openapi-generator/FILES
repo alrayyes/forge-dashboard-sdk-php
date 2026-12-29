@@ -203,6 +203,7 @@ src/Model/RepoDefaults.php
 src/Model/RepoIgnoreRequest.php
 src/Model/RepoStatus.php
 src/Model/ReviewState.php
+src/Model/RunByHand.php
 src/Model/RunWorkflowRequest.php
 src/Model/RunnableWorkflow.php
 src/Model/RunnableWorkflows.php
