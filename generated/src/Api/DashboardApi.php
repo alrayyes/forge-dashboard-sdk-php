@@ -98,6 +98,9 @@ class DashboardApi
         'getDashboard' => [
             'application/json',
         ],
+        'getDeploymentHistory' => [
+            'application/json',
+        ],
         'getForgeApiStats' => [
             'application/json',
         ],
@@ -2511,6 +2514,418 @@ class DashboardApi
         if ($x_background_read !== null) {
             $headerParams['X-Background-Read'] = ObjectSerializer::toHeaderValue($x_background_read);
         }
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getDeploymentHistory
+     *
+     * List one environment&#39;s recent deployments, on demand
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge Only &#x60;github&#x60; has deployments. (required)
+     * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
+     * @param  string $environment Matching an Environment.name from GET /api/v1/main-branches. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDeploymentHistory'] to see the possible values for this operation
+     *
+     * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ForgeDashboard\Generated\Model\DeploymentHistory|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\RateLimitedError|\ForgeDashboard\Generated\Model\Error
+     */
+    public function getDeploymentHistory($forge, $full_name, $environment, string $contentType = self::contentTypes['getDeploymentHistory'][0])
+    {
+        list($response) = $this->getDeploymentHistoryWithHttpInfo($forge, $full_name, $environment, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getDeploymentHistoryWithHttpInfo
+     *
+     * List one environment&#39;s recent deployments, on demand
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge Only &#x60;github&#x60; has deployments. (required)
+     * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
+     * @param  string $environment Matching an Environment.name from GET /api/v1/main-branches. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDeploymentHistory'] to see the possible values for this operation
+     *
+     * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ForgeDashboard\Generated\Model\DeploymentHistory|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\RateLimitedError|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getDeploymentHistoryWithHttpInfo($forge, $full_name, $environment, string $contentType = self::contentTypes['getDeploymentHistory'][0])
+    {
+        $request = $this->getDeploymentHistoryRequest($forge, $full_name, $environment, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\DeploymentHistory',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\RateLimitedError',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\ForgeDashboard\Generated\Model\DeploymentHistory',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\DeploymentHistory',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\RateLimitedError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ForgeDashboard\Generated\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getDeploymentHistoryAsync
+     *
+     * List one environment&#39;s recent deployments, on demand
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge Only &#x60;github&#x60; has deployments. (required)
+     * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
+     * @param  string $environment Matching an Environment.name from GET /api/v1/main-branches. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDeploymentHistory'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getDeploymentHistoryAsync($forge, $full_name, $environment, string $contentType = self::contentTypes['getDeploymentHistory'][0])
+    {
+        return $this->getDeploymentHistoryAsyncWithHttpInfo($forge, $full_name, $environment, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getDeploymentHistoryAsyncWithHttpInfo
+     *
+     * List one environment&#39;s recent deployments, on demand
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge Only &#x60;github&#x60; has deployments. (required)
+     * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
+     * @param  string $environment Matching an Environment.name from GET /api/v1/main-branches. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDeploymentHistory'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getDeploymentHistoryAsyncWithHttpInfo($forge, $full_name, $environment, string $contentType = self::contentTypes['getDeploymentHistory'][0])
+    {
+        $returnType = '\ForgeDashboard\Generated\Model\DeploymentHistory';
+        $request = $this->getDeploymentHistoryRequest($forge, $full_name, $environment, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getDeploymentHistory'
+     *
+     * @param  \ForgeDashboard\Generated\Model\Forge $forge Only &#x60;github&#x60; has deployments. (required)
+     * @param  string $full_name \&quot;owner/repo\&quot;, matching a MainBranch.fullName from GET /api/v1/main-branches. (required)
+     * @param  string $environment Matching an Environment.name from GET /api/v1/main-branches. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getDeploymentHistory'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getDeploymentHistoryRequest($forge, $full_name, $environment, string $contentType = self::contentTypes['getDeploymentHistory'][0])
+    {
+
+        // verify the required parameter 'forge' is set
+        if ($forge === null || (is_array($forge) && count($forge) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $forge when calling getDeploymentHistory'
+            );
+        }
+
+        // verify the required parameter 'full_name' is set
+        if ($full_name === null || (is_array($full_name) && count($full_name) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $full_name when calling getDeploymentHistory'
+            );
+        }
+        if (strlen($full_name) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$full_name" when calling DashboardApi.getDeploymentHistory, must be smaller than or equal to 255.');
+        }
+        
+        // verify the required parameter 'environment' is set
+        if ($environment === null || (is_array($environment) && count($environment) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $environment when calling getDeploymentHistory'
+            );
+        }
+        if (strlen($environment) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$environment" when calling DashboardApi.getDeploymentHistory, must be smaller than or equal to 255.');
+        }
+        if (strlen($environment) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$environment" when calling DashboardApi.getDeploymentHistory, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/api/v1/environments/deployments';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $forge,
+            'forge', // param base name
+            'Forge', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $full_name,
+            'fullName', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $environment,
+            'environment', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
 
 
 
