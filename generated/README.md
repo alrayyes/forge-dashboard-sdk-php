@@ -127,6 +127,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**getMilestoneIssues**](docs/Api/DashboardApi.md#getmilestoneissues) | **GET** /api/v1/milestones/{forge}/{owner}/{repo}/{number}/issues | Read one milestone&#39;s issues, open and closed, on demand
 *DashboardApi* | [**getReferenceStates**](docs/Api/DashboardApi.md#getreferencestates) | **POST** /api/v1/references/states | Read what the dashboard already knows of the state of many issues and pull requests
 *DashboardApi* | [**getReleaseDetails**](docs/Api/DashboardApi.md#getreleasedetails) | **GET** /api/v1/releases/details | Read a published release&#39;s title and notes, on demand
+*DashboardApi* | [**getScheduledRunChecks**](docs/Api/DashboardApi.md#getscheduledrunchecks) | **GET** /api/v1/checks/scheduled-run/checks | List every job of a workflow&#39;s last scheduled run, on demand
 *DashboardApi* | [**getScheduledRunFailedJobs**](docs/Api/DashboardApi.md#getscheduledrunfailedjobs) | **GET** /api/v1/checks/scheduled-run | List the failed jobs of a failed scheduled run, on demand
 *DashboardApi* | [**getScheduledWorkflows**](docs/Api/DashboardApi.md#getscheduledworkflows) | **GET** /api/v1/scheduled-workflows | List every scheduled workflow with its last and next run
 *DashboardApi* | [**getServerEventFacets**](docs/Api/DashboardApi.md#getservereventfacets) | **GET** /api/v1/server-events/facets | What each filter of the server events would keep
@@ -282,6 +283,7 @@ Class | Method | HTTP request | Description
 - [GitHubAppStatusUrls](docs/Model/GitHubAppStatusUrls.md)
 - [HiddenDraftCounts](docs/Model/HiddenDraftCounts.md)
 - [HiddenDraftsByKind](docs/Model/HiddenDraftsByKind.md)
+- [InactiveSchedule](docs/Model/InactiveSchedule.md)
 - [InstallationShowRequest](docs/Model/InstallationShowRequest.md)
 - [InstallationShowResponse](docs/Model/InstallationShowResponse.md)
 - [Issue](docs/Model/Issue.md)
@@ -388,6 +390,7 @@ Class | Method | HTTP request | Description
 - [ScheduledFailure](docs/Model/ScheduledFailure.md)
 - [ScheduledRerun](docs/Model/ScheduledRerun.md)
 - [ScheduledRerunRequest](docs/Model/ScheduledRerunRequest.md)
+- [ScheduledRunChecks](docs/Model/ScheduledRunChecks.md)
 - [ScheduledRunFailedJobs](docs/Model/ScheduledRunFailedJobs.md)
 - [ScheduledWorkflow](docs/Model/ScheduledWorkflow.md)
 - [ScheduledWorkflows](docs/Model/ScheduledWorkflows.md)

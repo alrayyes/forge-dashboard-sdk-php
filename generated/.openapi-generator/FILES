@@ -107,6 +107,7 @@ src/Model/GitHubAppStatus.php
 src/Model/GitHubAppStatusUrls.php
 src/Model/HiddenDraftCounts.php
 src/Model/HiddenDraftsByKind.php
+src/Model/InactiveSchedule.php
 src/Model/InstallationShowRequest.php
 src/Model/InstallationShowResponse.php
 src/Model/Issue.php
@@ -214,6 +215,7 @@ src/Model/ScheduleRun.php
 src/Model/ScheduledFailure.php
 src/Model/ScheduledRerun.php
 src/Model/ScheduledRerunRequest.php
+src/Model/ScheduledRunChecks.php
 src/Model/ScheduledRunFailedJobs.php
 src/Model/ScheduledWorkflow.php
 src/Model/ScheduledWorkflows.php

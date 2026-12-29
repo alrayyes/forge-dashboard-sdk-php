@@ -75,6 +75,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'unreleased' => '\ForgeDashboard\Generated\Model\MainBranchUnreleased',
         'scheduled_failures' => '\ForgeDashboard\Generated\Model\ScheduledFailure[]',
         'missed_schedules' => '\ForgeDashboard\Generated\Model\MissedScheduledRun[]',
+        'inactive_schedules' => '\ForgeDashboard\Generated\Model\InactiveSchedule[]',
         'approval' => '\ForgeDashboard\Generated\Model\Approval',
         'deployment_approvals' => '\ForgeDashboard\Generated\Model\Approval[]',
         'deployments' => '\ForgeDashboard\Generated\Model\MainBranchDeployment[]',
@@ -114,6 +115,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'unreleased' => null,
         'scheduled_failures' => null,
         'missed_schedules' => null,
+        'inactive_schedules' => null,
         'approval' => null,
         'deployment_approvals' => null,
         'deployments' => null,
@@ -151,6 +153,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'unreleased' => false,
         'scheduled_failures' => false,
         'missed_schedules' => false,
+        'inactive_schedules' => false,
         'approval' => false,
         'deployment_approvals' => false,
         'deployments' => false,
@@ -268,6 +271,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'unreleased' => 'unreleased',
         'scheduled_failures' => 'scheduledFailures',
         'missed_schedules' => 'missedSchedules',
+        'inactive_schedules' => 'inactiveSchedules',
         'approval' => 'approval',
         'deployment_approvals' => 'deploymentApprovals',
         'deployments' => 'deployments',
@@ -305,6 +309,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'unreleased' => 'setUnreleased',
         'scheduled_failures' => 'setScheduledFailures',
         'missed_schedules' => 'setMissedSchedules',
+        'inactive_schedules' => 'setInactiveSchedules',
         'approval' => 'setApproval',
         'deployment_approvals' => 'setDeploymentApprovals',
         'deployments' => 'setDeployments',
@@ -342,6 +347,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'unreleased' => 'getUnreleased',
         'scheduled_failures' => 'getScheduledFailures',
         'missed_schedules' => 'getMissedSchedules',
+        'inactive_schedules' => 'getInactiveSchedules',
         'approval' => 'getApproval',
         'deployment_approvals' => 'getDeploymentApprovals',
         'deployments' => 'getDeployments',
@@ -462,6 +468,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('unreleased', $data ?? [], null);
         $this->setIfExists('scheduled_failures', $data ?? [], null);
         $this->setIfExists('missed_schedules', $data ?? [], null);
+        $this->setIfExists('inactive_schedules', $data ?? [], null);
         $this->setIfExists('approval', $data ?? [], null);
         $this->setIfExists('deployment_approvals', $data ?? [], null);
         $this->setIfExists('deployments', $data ?? [], null);
@@ -1074,6 +1081,33 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable missed_schedules cannot be null');
         }
         $this->container['missed_schedules'] = $missed_schedules;
+
+        return $this;
+    }
+
+    /**
+     * Gets inactive_schedules
+     *
+     * @return \ForgeDashboard\Generated\Model\InactiveSchedule[]|null
+     */
+    public function getInactiveSchedules()
+    {
+        return $this->container['inactive_schedules'];
+    }
+
+    /**
+     * Sets inactive_schedules
+     *
+     * @param \ForgeDashboard\Generated\Model\InactiveSchedule[]|null $inactive_schedules Each scheduled workflow of the repository that GitHub turned off for inactivity, ordered by workflow. One turned off by hand, or in a fork, isn't listed: `state` on GET /api/v1/scheduled-workflows says which it is. It goes by the list of workflows the server already reads, so it costs no forge request of its own. Absent when there are none.
+     *
+     * @return self
+     */
+    public function setInactiveSchedules($inactive_schedules)
+    {
+        if (is_null($inactive_schedules)) {
+            throw new \InvalidArgumentException('non-nullable inactive_schedules cannot be null');
+        }
+        $this->container['inactive_schedules'] = $inactive_schedules;
 
         return $this;
     }

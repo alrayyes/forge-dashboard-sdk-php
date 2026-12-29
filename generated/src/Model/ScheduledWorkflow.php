@@ -700,7 +700,7 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets state
      *
-     * @param string $state Whether the forge runs it. GitHub turns a workflow off after a stretch of inactivity, by hand, or in a fork. Forgejo's API has no workflow state, so it is `unknown` there.
+     * @param string $state Whether the forge runs it. GitHub turns a workflow off after a stretch of inactivity, by hand, or in a fork. Forgejo's API has no workflow state, so it is `unknown` there. A `disabledInactivity` one is also listed under Needs you, as `inactiveSchedules` on GET /api/v1/main-branches.
      *
      * @return self
      */
