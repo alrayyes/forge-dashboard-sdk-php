@@ -64,7 +64,8 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'workflow' => 'string',
         'url' => 'string',
         'commit' => 'string',
-        'finished_at' => '\DateTime'
+        'finished_at' => '\DateTime',
+        'rerun' => '\ForgeDashboard\Generated\Model\ScheduledRerun'
     ];
 
     /**
@@ -81,7 +82,8 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'workflow' => null,
         'url' => null,
         'commit' => null,
-        'finished_at' => 'date-time'
+        'finished_at' => 'date-time',
+        'rerun' => null
     ];
 
     /**
@@ -96,7 +98,8 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'workflow' => false,
         'url' => false,
         'commit' => false,
-        'finished_at' => true
+        'finished_at' => true,
+        'rerun' => false
     ];
 
     /**
@@ -191,7 +194,8 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'workflow' => 'workflow',
         'url' => 'url',
         'commit' => 'commit',
-        'finished_at' => 'finishedAt'
+        'finished_at' => 'finishedAt',
+        'rerun' => 'rerun'
     ];
 
     /**
@@ -206,7 +210,8 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'workflow' => 'setWorkflow',
         'url' => 'setUrl',
         'commit' => 'setCommit',
-        'finished_at' => 'setFinishedAt'
+        'finished_at' => 'setFinishedAt',
+        'rerun' => 'setRerun'
     ];
 
     /**
@@ -221,7 +226,8 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'workflow' => 'getWorkflow',
         'url' => 'getUrl',
         'commit' => 'getCommit',
-        'finished_at' => 'getFinishedAt'
+        'finished_at' => 'getFinishedAt',
+        'rerun' => 'getRerun'
     ];
 
     /**
@@ -288,6 +294,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('commit', $data ?? [], null);
         $this->setIfExists('finished_at', $data ?? [], null);
+        $this->setIfExists('rerun', $data ?? [], null);
     }
 
     /**
@@ -539,6 +546,33 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['finished_at'] = $finished_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets rerun
+     *
+     * @return \ForgeDashboard\Generated\Model\ScheduledRerun|null
+     */
+    public function getRerun()
+    {
+        return $this->container['rerun'];
+    }
+
+    /**
+     * Sets rerun
+     *
+     * @param \ForgeDashboard\Generated\Model\ScheduledRerun|null $rerun rerun
+     *
+     * @return self
+     */
+    public function setRerun($rerun)
+    {
+        if (is_null($rerun)) {
+            throw new \InvalidArgumentException('non-nullable rerun cannot be null');
+        }
+        $this->container['rerun'] = $rerun;
 
         return $this;
     }
