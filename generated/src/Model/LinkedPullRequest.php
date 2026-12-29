@@ -678,7 +678,7 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets queued_only
      *
-     * @param bool|null $queued_only The same fact as `PullRequest.queuedOnly`, so a pill can say a pipeline waits for a runner without opening the pull request: true when `ci` reads `pending`, no check runs, and every unfinished check is known to be queued. False when anything runs, when a run is held for approval, and when the forge does not say which waits are queued. `ci` is unchanged beside it. Always sent; a client that may talk to an older server reads a missing one as false.
+     * @param bool|null $queued_only The same fact as `PullRequest.queuedOnly`, so a pill can say a pipeline waits for a runner without opening the pull request: true when `ci` reads `pending`, no check runs, and every unfinished check is known to be queued, whether or not some have finished. False when anything runs or has failed, when a run is held for approval, and when the forge does not say which waits are queued. `ci` is unchanged beside it. Always sent; a client that may talk to an older server reads a missing one as false.
      *
      * @return self
      */

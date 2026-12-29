@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * NavPullRequestCount Class Doc Comment
  *
  * @category Class
- * @description The numbers for one group of pull requests. &#x60;running&#x60;, &#x60;queued&#x60;, &#x60;failed&#x60;, &#x60;passed&#x60;, &#x60;cancelled&#x60;, &#x60;noChecks&#x60; and &#x60;awaitingApproval&#x60; split &#x60;total&#x60;: each pull request is in exactly one of them, so they add up to it. &#x60;behindBase&#x60; and &#x60;inConflict&#x60; are not parts of &#x60;total&#x60;. They are facts about the same pull requests, so a client can mark the group that holds one. A draft, a hidden pull request and an empty one (behind only) are counted nowhere. All ten are always present; &#x60;failedRunning&#x60; is left out when zero.
+ * @description The numbers for one group of pull requests. &#x60;running&#x60;, &#x60;queued&#x60;, &#x60;failed&#x60;, &#x60;passed&#x60;, &#x60;cancelled&#x60;, &#x60;noChecks&#x60; and &#x60;awaitingApproval&#x60; split &#x60;total&#x60;: each pull request is in exactly one of them, so they add up to it. &#x60;behindBase&#x60; and &#x60;inConflict&#x60; are not parts of &#x60;total&#x60;. They are facts about the same pull requests, so a client can mark the group that holds one. A draft, a hidden pull request and an empty one (behind only) are counted nowhere. All ten are always present; &#x60;failedRunning&#x60; and &#x60;queuedStarted&#x60; are left out when zero.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -61,6 +61,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'total' => 'int',
         'running' => 'int',
         'queued' => 'int',
+        'queued_started' => 'int',
         'failed' => 'int',
         'failed_running' => 'int',
         'passed' => 'int',
@@ -82,6 +83,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'total' => null,
         'running' => null,
         'queued' => null,
+        'queued_started' => null,
         'failed' => null,
         'failed_running' => null,
         'passed' => null,
@@ -101,6 +103,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'total' => false,
         'running' => false,
         'queued' => false,
+        'queued_started' => false,
         'failed' => false,
         'failed_running' => false,
         'passed' => false,
@@ -200,6 +203,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'total' => 'total',
         'running' => 'running',
         'queued' => 'queued',
+        'queued_started' => 'queuedStarted',
         'failed' => 'failed',
         'failed_running' => 'failedRunning',
         'passed' => 'passed',
@@ -219,6 +223,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'total' => 'setTotal',
         'running' => 'setRunning',
         'queued' => 'setQueued',
+        'queued_started' => 'setQueuedStarted',
         'failed' => 'setFailed',
         'failed_running' => 'setFailedRunning',
         'passed' => 'setPassed',
@@ -238,6 +243,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         'total' => 'getTotal',
         'running' => 'getRunning',
         'queued' => 'getQueued',
+        'queued_started' => 'getQueuedStarted',
         'failed' => 'getFailed',
         'failed_running' => 'getFailedRunning',
         'passed' => 'getPassed',
@@ -308,6 +314,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('total', $data ?? [], null);
         $this->setIfExists('running', $data ?? [], null);
         $this->setIfExists('queued', $data ?? [], null);
+        $this->setIfExists('queued_started', $data ?? [], null);
         $this->setIfExists('failed', $data ?? [], null);
         $this->setIfExists('failed_running', $data ?? [], null);
         $this->setIfExists('passed', $data ?? [], null);
@@ -364,6 +371,10 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         }
         if (($this->container['queued'] < 0)) {
             $invalidProperties[] = "invalid value for 'queued', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['queued_started']) && ($this->container['queued_started'] < 1)) {
+            $invalidProperties[] = "invalid value for 'queued_started', must be bigger than or equal to 1.";
         }
 
         if ($this->container['failed'] === null) {
@@ -509,7 +520,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets queued
      *
-     * @param int $queued How many of them have pending CI whose checks all wait for a runner (`queuedOnly`).
+     * @param int $queued How many of them have pending CI that only waits for a runner (`queuedOnly`).
      *
      * @return self
      */
@@ -523,6 +534,37 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
         }
 
         $this->container['queued'] = $queued;
+
+        return $this;
+    }
+
+    /**
+     * Gets queued_started
+     *
+     * @return int|null
+     */
+    public function getQueuedStarted()
+    {
+        return $this->container['queued_started'];
+    }
+
+    /**
+     * Sets queued_started
+     *
+     * @param int|null $queued_started How many of the `queued` ones have a check already passed. Not a part of `total`. Left out when there are none.
+     *
+     * @return self
+     */
+    public function setQueuedStarted($queued_started)
+    {
+        if (is_null($queued_started)) {
+            throw new \InvalidArgumentException('non-nullable queued_started cannot be null');
+        }
+        if (($queued_started < 1)) {
+            throw new \InvalidArgumentException('invalid value for $queued_started when calling NavPullRequestCount., must be bigger than or equal to 1.');
+        }
+
+        $this->container['queued_started'] = $queued_started;
 
         return $this;
     }
