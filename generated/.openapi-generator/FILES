@@ -33,6 +33,8 @@ src/Model/AdvisoryState.php
 src/Model/AdvisoryWeakness.php
 src/Model/AllowedAction.php
 src/Model/AllowedActionBlocked.php
+src/Model/Approval.php
+src/Model/ApprovalRun.php
 src/Model/ApprovalWait.php
 src/Model/AuthMethodForge.php
 src/Model/AuthMethods.php

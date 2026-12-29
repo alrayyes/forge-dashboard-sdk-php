@@ -74,6 +74,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => '\ForgeDashboard\Generated\Model\MainBranchRelease',
         'unreleased' => '\ForgeDashboard\Generated\Model\MainBranchUnreleased',
         'scheduled_failures' => '\ForgeDashboard\Generated\Model\ScheduledFailure[]',
+        'approval' => '\ForgeDashboard\Generated\Model\Approval',
         'deployments' => '\ForgeDashboard\Generated\Model\MainBranchDeployment[]',
         'registry_releases' => '\ForgeDashboard\Generated\Model\PublishedPackage[]',
         'environments' => '\ForgeDashboard\Generated\Model\Environments',
@@ -110,6 +111,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => null,
         'unreleased' => null,
         'scheduled_failures' => null,
+        'approval' => null,
         'deployments' => null,
         'registry_releases' => null,
         'environments' => null,
@@ -144,6 +146,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => true,
         'unreleased' => false,
         'scheduled_failures' => false,
+        'approval' => false,
         'deployments' => false,
         'registry_releases' => false,
         'environments' => false,
@@ -258,6 +261,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => 'latestRelease',
         'unreleased' => 'unreleased',
         'scheduled_failures' => 'scheduledFailures',
+        'approval' => 'approval',
         'deployments' => 'deployments',
         'registry_releases' => 'registryReleases',
         'environments' => 'environments',
@@ -292,6 +296,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => 'setLatestRelease',
         'unreleased' => 'setUnreleased',
         'scheduled_failures' => 'setScheduledFailures',
+        'approval' => 'setApproval',
         'deployments' => 'setDeployments',
         'registry_releases' => 'setRegistryReleases',
         'environments' => 'setEnvironments',
@@ -326,6 +331,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         'latest_release' => 'getLatestRelease',
         'unreleased' => 'getUnreleased',
         'scheduled_failures' => 'getScheduledFailures',
+        'approval' => 'getApproval',
         'deployments' => 'getDeployments',
         'registry_releases' => 'getRegistryReleases',
         'environments' => 'getEnvironments',
@@ -443,6 +449,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('latest_release', $data ?? [], null);
         $this->setIfExists('unreleased', $data ?? [], null);
         $this->setIfExists('scheduled_failures', $data ?? [], null);
+        $this->setIfExists('approval', $data ?? [], null);
         $this->setIfExists('deployments', $data ?? [], null);
         $this->setIfExists('registry_releases', $data ?? [], null);
         $this->setIfExists('environments', $data ?? [], null);
@@ -1026,6 +1033,33 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable scheduled_failures cannot be null');
         }
         $this->container['scheduled_failures'] = $scheduled_failures;
+
+        return $this;
+    }
+
+    /**
+     * Gets approval
+     *
+     * @return \ForgeDashboard\Generated\Model\Approval|null
+     */
+    public function getApproval()
+    {
+        return $this->container['approval'];
+    }
+
+    /**
+     * Sets approval
+     *
+     * @param \ForgeDashboard\Generated\Model\Approval|null $approval The runs of the newest commit the linked user can approve. Present exactly when the branch has a \"Needs you\" approval line. Absent otherwise, and on Forgejo.
+     *
+     * @return self
+     */
+    public function setApproval($approval)
+    {
+        if (is_null($approval)) {
+            throw new \InvalidArgumentException('non-nullable approval cannot be null');
+        }
+        $this->container['approval'] = $approval;
 
         return $this;
     }
