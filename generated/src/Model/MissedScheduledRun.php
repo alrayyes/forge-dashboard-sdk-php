@@ -63,6 +63,7 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'url' => 'string',
         'state' => 'string',
         'last_run_at' => '\DateTime',
+        'last_run_url' => 'string',
         'first_due_at' => '\DateTime',
         'due_count' => 'int',
         'hide_id' => 'string',
@@ -84,6 +85,7 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'url' => null,
         'state' => null,
         'last_run_at' => 'date-time',
+        'last_run_url' => null,
         'first_due_at' => 'date-time',
         'due_count' => null,
         'hide_id' => null,
@@ -103,6 +105,7 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'url' => false,
         'state' => false,
         'last_run_at' => true,
+        'last_run_url' => true,
         'first_due_at' => false,
         'due_count' => false,
         'hide_id' => false,
@@ -202,6 +205,7 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'url' => 'url',
         'state' => 'state',
         'last_run_at' => 'lastRunAt',
+        'last_run_url' => 'lastRunUrl',
         'first_due_at' => 'firstDueAt',
         'due_count' => 'dueCount',
         'hide_id' => 'hideId',
@@ -221,6 +225,7 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'url' => 'setUrl',
         'state' => 'setState',
         'last_run_at' => 'setLastRunAt',
+        'last_run_url' => 'setLastRunUrl',
         'first_due_at' => 'setFirstDueAt',
         'due_count' => 'setDueCount',
         'hide_id' => 'setHideId',
@@ -240,6 +245,7 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'url' => 'getUrl',
         'state' => 'getState',
         'last_run_at' => 'getLastRunAt',
+        'last_run_url' => 'getLastRunUrl',
         'first_due_at' => 'getFirstDueAt',
         'due_count' => 'getDueCount',
         'hide_id' => 'getHideId',
@@ -331,6 +337,7 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('last_run_at', $data ?? [], null);
+        $this->setIfExists('last_run_url', $data ?? [], null);
         $this->setIfExists('first_due_at', $data ?? [], null);
         $this->setIfExists('due_count', $data ?? [], null);
         $this->setIfExists('hide_id', $data ?? [], null);
@@ -389,6 +396,9 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
 
         if ($this->container['last_run_at'] === null && !$this->isNullableSetToNull('last_run_at')) {
             $invalidProperties[] = "'last_run_at' is required";
+        }
+        if ($this->container['last_run_url'] === null && !$this->isNullableSetToNull('last_run_url')) {
+            $invalidProperties[] = "'last_run_url' is required";
         }
         if ($this->container['first_due_at'] === null) {
             $invalidProperties[] = "'first_due_at' can't be null";
@@ -573,6 +583,40 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
             }
         }
         $this->container['last_run_at'] = $last_run_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_run_url
+     *
+     * @return string|null
+     */
+    public function getLastRunUrl()
+    {
+        return $this->container['last_run_url'];
+    }
+
+    /**
+     * Sets last_run_url
+     *
+     * @param string|null $last_run_url The forge's page for the last scheduled run that started, the `lastRun.url` of GET /api/v1/scheduled-workflows. Null when there never was one.
+     *
+     * @return self
+     */
+    public function setLastRunUrl($last_run_url)
+    {
+        if (is_null($last_run_url)) {
+            array_push($this->openAPINullablesSetToNull, 'last_run_url');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('last_run_url', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['last_run_url'] = $last_run_url;
 
         return $this;
     }
