@@ -69,7 +69,8 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'hide_id' => 'string',
         'hidden' => 'bool',
         'hidden_until' => '\DateTime',
-        'run_by_hand' => '\ForgeDashboard\Generated\Model\RunByHand'
+        'run_by_hand' => '\ForgeDashboard\Generated\Model\RunByHand',
+        'last_run_by_hand' => '\ForgeDashboard\Generated\Model\ScheduleRun'
     ];
 
     /**
@@ -91,7 +92,8 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'hide_id' => null,
         'hidden' => null,
         'hidden_until' => 'date-time',
-        'run_by_hand' => null
+        'run_by_hand' => null,
+        'last_run_by_hand' => null
     ];
 
     /**
@@ -111,7 +113,8 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'hide_id' => false,
         'hidden' => false,
         'hidden_until' => false,
-        'run_by_hand' => false
+        'run_by_hand' => false,
+        'last_run_by_hand' => true
     ];
 
     /**
@@ -211,7 +214,8 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'hide_id' => 'hideId',
         'hidden' => 'hidden',
         'hidden_until' => 'hiddenUntil',
-        'run_by_hand' => 'runByHand'
+        'run_by_hand' => 'runByHand',
+        'last_run_by_hand' => 'lastRunByHand'
     ];
 
     /**
@@ -231,7 +235,8 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'hide_id' => 'setHideId',
         'hidden' => 'setHidden',
         'hidden_until' => 'setHiddenUntil',
-        'run_by_hand' => 'setRunByHand'
+        'run_by_hand' => 'setRunByHand',
+        'last_run_by_hand' => 'setLastRunByHand'
     ];
 
     /**
@@ -251,7 +256,8 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         'hide_id' => 'getHideId',
         'hidden' => 'getHidden',
         'hidden_until' => 'getHiddenUntil',
-        'run_by_hand' => 'getRunByHand'
+        'run_by_hand' => 'getRunByHand',
+        'last_run_by_hand' => 'getLastRunByHand'
     ];
 
     /**
@@ -344,6 +350,7 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('hidden', $data ?? [], null);
         $this->setIfExists('hidden_until', $data ?? [], null);
         $this->setIfExists('run_by_hand', $data ?? [], null);
+        $this->setIfExists('last_run_by_hand', $data ?? [], null);
     }
 
     /**
@@ -419,6 +426,9 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
         }
         if ($this->container['run_by_hand'] === null) {
             $invalidProperties[] = "'run_by_hand' can't be null";
+        }
+        if ($this->container['last_run_by_hand'] === null && !$this->isNullableSetToNull('last_run_by_hand')) {
+            $invalidProperties[] = "'last_run_by_hand' is required";
         }
         return $invalidProperties;
     }
@@ -786,6 +796,40 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable run_by_hand cannot be null');
         }
         $this->container['run_by_hand'] = $run_by_hand;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_run_by_hand
+     *
+     * @return \ForgeDashboard\Generated\Model\ScheduleRun|null
+     */
+    public function getLastRunByHand()
+    {
+        return $this->container['last_run_by_hand'];
+    }
+
+    /**
+     * Sets last_run_by_hand
+     *
+     * @param \ForgeDashboard\Generated\Model\ScheduleRun|null $last_run_by_hand The newest run started by hand since `firstDueAt`, the `lastRunByHand` of GET /api/v1/scheduled-workflows. A run just started shows up to five minutes later. Null when there is none. It doesn't end the miss.
+     *
+     * @return self
+     */
+    public function setLastRunByHand($last_run_by_hand)
+    {
+        if (is_null($last_run_by_hand)) {
+            array_push($this->openAPINullablesSetToNull, 'last_run_by_hand');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('last_run_by_hand', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['last_run_by_hand'] = $last_run_by_hand;
 
         return $this;
     }
