@@ -66,6 +66,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'string',
         'commit' => 'string',
         'finished_at' => '\DateTime',
+        'last_run_by_hand' => '\ForgeDashboard\Generated\Model\ScheduleRun',
         'rerun' => '\ForgeDashboard\Generated\Model\ScheduledRerun'
     ];
 
@@ -85,6 +86,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => null,
         'commit' => null,
         'finished_at' => 'date-time',
+        'last_run_by_hand' => null,
         'rerun' => null
     ];
 
@@ -102,6 +104,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => false,
         'commit' => false,
         'finished_at' => true,
+        'last_run_by_hand' => true,
         'rerun' => false
     ];
 
@@ -199,6 +202,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'url',
         'commit' => 'commit',
         'finished_at' => 'finishedAt',
+        'last_run_by_hand' => 'lastRunByHand',
         'rerun' => 'rerun'
     ];
 
@@ -216,6 +220,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'setUrl',
         'commit' => 'setCommit',
         'finished_at' => 'setFinishedAt',
+        'last_run_by_hand' => 'setLastRunByHand',
         'rerun' => 'setRerun'
     ];
 
@@ -233,6 +238,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'getUrl',
         'commit' => 'getCommit',
         'finished_at' => 'getFinishedAt',
+        'last_run_by_hand' => 'getLastRunByHand',
         'rerun' => 'getRerun'
     ];
 
@@ -301,6 +307,7 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('commit', $data ?? [], null);
         $this->setIfExists('finished_at', $data ?? [], null);
+        $this->setIfExists('last_run_by_hand', $data ?? [], null);
         $this->setIfExists('rerun', $data ?? [], null);
     }
 
@@ -348,6 +355,9 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['finished_at'] === null && !$this->isNullableSetToNull('finished_at')) {
             $invalidProperties[] = "'finished_at' is required";
+        }
+        if ($this->container['last_run_by_hand'] === null && !$this->isNullableSetToNull('last_run_by_hand')) {
+            $invalidProperties[] = "'last_run_by_hand' is required";
         }
         return $invalidProperties;
     }
@@ -583,6 +593,40 @@ class ScheduledFailure implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['finished_at'] = $finished_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_run_by_hand
+     *
+     * @return \ForgeDashboard\Generated\Model\ScheduleRun|null
+     */
+    public function getLastRunByHand()
+    {
+        return $this->container['last_run_by_hand'];
+    }
+
+    /**
+     * Sets last_run_by_hand
+     *
+     * @param \ForgeDashboard\Generated\Model\ScheduleRun|null $last_run_by_hand The newest run started by hand (the `workflow_dispatch` event) on the default branch since this run finished, or since a newer failure of the workflow. A passing one doesn't clear the failure: only a scheduled run or a rerun does. It is collected in the background, so it shows up to five minutes later. Null when there is none, or `finishedAt` is null. On Forgejo it is looked for among the workflow's newest 150 runs.
+     *
+     * @return self
+     */
+    public function setLastRunByHand($last_run_by_hand)
+    {
+        if (is_null($last_run_by_hand)) {
+            array_push($this->openAPINullablesSetToNull, 'last_run_by_hand');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('last_run_by_hand', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['last_run_by_hand'] = $last_run_by_hand;
 
         return $this;
     }

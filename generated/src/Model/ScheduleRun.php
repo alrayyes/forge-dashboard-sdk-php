@@ -62,7 +62,8 @@ class ScheduleRun implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'string',
         'commit' => 'string',
         'started_at' => '\DateTime',
-        'finished_at' => '\DateTime'
+        'finished_at' => '\DateTime',
+        'branch' => 'string'
     ];
 
     /**
@@ -78,7 +79,8 @@ class ScheduleRun implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => null,
         'commit' => null,
         'started_at' => 'date-time',
-        'finished_at' => 'date-time'
+        'finished_at' => 'date-time',
+        'branch' => null
     ];
 
     /**
@@ -92,7 +94,8 @@ class ScheduleRun implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => false,
         'commit' => false,
         'started_at' => true,
-        'finished_at' => true
+        'finished_at' => true,
+        'branch' => false
     ];
 
     /**
@@ -186,7 +189,8 @@ class ScheduleRun implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'url',
         'commit' => 'commit',
         'started_at' => 'startedAt',
-        'finished_at' => 'finishedAt'
+        'finished_at' => 'finishedAt',
+        'branch' => 'branch'
     ];
 
     /**
@@ -200,7 +204,8 @@ class ScheduleRun implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'setUrl',
         'commit' => 'setCommit',
         'started_at' => 'setStartedAt',
-        'finished_at' => 'setFinishedAt'
+        'finished_at' => 'setFinishedAt',
+        'branch' => 'setBranch'
     ];
 
     /**
@@ -214,7 +219,8 @@ class ScheduleRun implements ModelInterface, ArrayAccess, \JsonSerializable
         'url' => 'getUrl',
         'commit' => 'getCommit',
         'started_at' => 'getStartedAt',
-        'finished_at' => 'getFinishedAt'
+        'finished_at' => 'getFinishedAt',
+        'branch' => 'getBranch'
     ];
 
     /**
@@ -307,6 +313,7 @@ class ScheduleRun implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('commit', $data ?? [], null);
         $this->setIfExists('started_at', $data ?? [], null);
         $this->setIfExists('finished_at', $data ?? [], null);
+        $this->setIfExists('branch', $data ?? [], null);
     }
 
     /**
@@ -560,6 +567,33 @@ class ScheduleRun implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['finished_at'] = $finished_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets branch
+     *
+     * @return string|null
+     */
+    public function getBranch()
+    {
+        return $this->container['branch'];
+    }
+
+    /**
+     * Sets branch
+     *
+     * @param string|null $branch The branch a run by hand ran on, always the default branch. Set on `lastRunByHand` only.
+     *
+     * @return self
+     */
+    public function setBranch($branch)
+    {
+        if (is_null($branch)) {
+            throw new \InvalidArgumentException('non-nullable branch cannot be null');
+        }
+        $this->container['branch'] = $branch;
 
         return $this;
     }
