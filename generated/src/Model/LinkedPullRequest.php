@@ -68,7 +68,8 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'checks' => '\ForgeDashboard\Generated\Model\CheckCounts',
         'awaiting_workflow_approval' => 'bool',
         'checks_incomplete' => 'bool',
-        'queued_only' => 'bool'
+        'queued_only' => 'bool',
+        'failing_ci' => 'bool'
     ];
 
     /**
@@ -89,7 +90,8 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'checks' => null,
         'awaiting_workflow_approval' => null,
         'checks_incomplete' => null,
-        'queued_only' => null
+        'queued_only' => null,
+        'failing_ci' => null
     ];
 
     /**
@@ -108,7 +110,8 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'checks' => false,
         'awaiting_workflow_approval' => false,
         'checks_incomplete' => false,
-        'queued_only' => false
+        'queued_only' => false,
+        'failing_ci' => false
     ];
 
     /**
@@ -207,7 +210,8 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'checks' => 'checks',
         'awaiting_workflow_approval' => 'awaitingWorkflowApproval',
         'checks_incomplete' => 'checksIncomplete',
-        'queued_only' => 'queuedOnly'
+        'queued_only' => 'queuedOnly',
+        'failing_ci' => 'failingCi'
     ];
 
     /**
@@ -226,7 +230,8 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'checks' => 'setChecks',
         'awaiting_workflow_approval' => 'setAwaitingWorkflowApproval',
         'checks_incomplete' => 'setChecksIncomplete',
-        'queued_only' => 'setQueuedOnly'
+        'queued_only' => 'setQueuedOnly',
+        'failing_ci' => 'setFailingCi'
     ];
 
     /**
@@ -245,7 +250,8 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'checks' => 'getChecks',
         'awaiting_workflow_approval' => 'getAwaitingWorkflowApproval',
         'checks_incomplete' => 'getChecksIncomplete',
-        'queued_only' => 'getQueuedOnly'
+        'queued_only' => 'getQueuedOnly',
+        'failing_ci' => 'getFailingCi'
     ];
 
     /**
@@ -316,6 +322,7 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('awaiting_workflow_approval', $data ?? [], null);
         $this->setIfExists('checks_incomplete', $data ?? [], null);
         $this->setIfExists('queued_only', $data ?? [], null);
+        $this->setIfExists('failing_ci', $data ?? [], null);
     }
 
     /**
@@ -624,7 +631,7 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets awaiting_workflow_approval
      *
-     * @param bool $awaiting_workflow_approval The same flag as on the pull request itself: true when GitHub is holding a workflow run on the head commit until someone approves it. A client says \"waiting for approval\" rather than \"check failed\" while it is true. Always present; false on Forgejo.
+     * @param bool $awaiting_workflow_approval The same flag as on the pull request itself: true when GitHub is holding a workflow run on the head commit until someone approves it. A client says \"waiting for approval\" rather than \"check failed\" while it is true and `failingCi` is not. Always present; false on Forgejo.
      *
      * @return self
      */
@@ -688,6 +695,33 @@ class LinkedPullRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable queued_only cannot be null');
         }
         $this->container['queued_only'] = $queued_only;
+
+        return $this;
+    }
+
+    /**
+     * Gets failing_ci
+     *
+     * @return bool|null
+     */
+    public function getFailingCi()
+    {
+        return $this->container['failing_ci'];
+    }
+
+    /**
+     * Sets failing_ci
+     *
+     * @param bool|null $failing_ci The same fact as `PullRequest.failingCi`: true when `ci` reads `failure` and the cause isn't only a run held for approval. A client says the failure rather than \"waiting for approval\" while it is true, even with `awaitingWorkflowApproval` also true. Always sent; a client that may talk to an older server, which can't say, keeps showing the held run.
+     *
+     * @return self
+     */
+    public function setFailingCi($failing_ci)
+    {
+        if (is_null($failing_ci)) {
+            throw new \InvalidArgumentException('non-nullable failing_ci cannot be null');
+        }
+        $this->container['failing_ci'] = $failing_ci;
 
         return $this;
     }
