@@ -120,6 +120,7 @@ Class | Method | HTTP request | Description
 *DashboardApi* | [**getCheckLog**](docs/Api/DashboardApi.md#getchecklog) | **GET** /api/v1/checks/log | Read the output of one CI job, on demand
 *DashboardApi* | [**getDashboard**](docs/Api/DashboardApi.md#getdashboard) | **GET** /api/v1/dashboard | The aggregated view
 *DashboardApi* | [**getDeploymentHistory**](docs/Api/DashboardApi.md#getdeploymenthistory) | **GET** /api/v1/environments/deployments | List one environment&#39;s recent deployments, on demand
+*DashboardApi* | [**getDeploymentRunChecks**](docs/Api/DashboardApi.md#getdeploymentrunchecks) | **GET** /api/v1/checks/deployment-run/checks | List every job of the run behind a deployment, on demand
 *DashboardApi* | [**getForgeApiStats**](docs/Api/DashboardApi.md#getforgeapistats) | **GET** /api/v1/stats/forge-api | How many forge API calls the dashboard has spent, and on what
 *DashboardApi* | [**getIssueDetails**](docs/Api/DashboardApi.md#getissuedetails) | **GET** /api/v1/issues/details | Read an issue&#39;s description, comments and reactions, on demand
 *DashboardApi* | [**getMainBranches**](docs/Api/DashboardApi.md#getmainbranches) | **GET** /api/v1/main-branches | The CI status of every tracked repository&#39;s default branch
@@ -244,6 +245,8 @@ Class | Method | HTTP request | Description
 - [DeploymentAttempt](docs/Model/DeploymentAttempt.md)
 - [DeploymentHistory](docs/Model/DeploymentHistory.md)
 - [DeploymentHistoryEntry](docs/Model/DeploymentHistoryEntry.md)
+- [DeploymentRunChecks](docs/Model/DeploymentRunChecks.md)
+- [DeploymentRunChecksRun](docs/Model/DeploymentRunChecksRun.md)
 - [DetailsBody](docs/Model/DetailsBody.md)
 - [DetailsComment](docs/Model/DetailsComment.md)
 - [DetailsStale](docs/Model/DetailsStale.md)

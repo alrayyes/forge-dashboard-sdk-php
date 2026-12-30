@@ -68,6 +68,8 @@ src/Model/Dashboard.php
 src/Model/DeploymentAttempt.php
 src/Model/DeploymentHistory.php
 src/Model/DeploymentHistoryEntry.php
+src/Model/DeploymentRunChecks.php
+src/Model/DeploymentRunChecksRun.php
 src/Model/DetailsBody.php
 src/Model/DetailsComment.php
 src/Model/DetailsStale.php
