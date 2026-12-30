@@ -1025,7 +1025,7 @@ class ScheduledWorkflow implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets missed
      *
-     * @param \ForgeDashboard\Generated\Model\MissedSchedule|null $missed Set when a run that was due more than two hours ago never started, as of `lastRunReadAt`. Due times since the last scheduled run was made are counted, and none before `since`. A run started by hand, or a rerun, changes nothing. Null otherwise, and always null when `lastRunStatus` is `unknown`, the workflow is turned off, a run waits for approval, or a line has an `error`. Forgejo doesn't say whether a workflow is turned off, so a missed one there may be.
+     * @param \ForgeDashboard\Generated\Model\MissedSchedule|null $missed Set when a run that was due more than 24 hours ago on GitHub (which starts scheduled runs hours late), or two hours on Forgejo, never started, as of `lastRunReadAt`. Due times since the last scheduled run was made are counted, and none before `since`. A run started by hand, or a rerun, changes nothing. Null otherwise, and always null when `lastRunStatus` is `unknown`, the workflow is turned off, a run waits for approval, or a line has an `error`. Forgejo doesn't say whether a workflow is turned off, so a missed one there may be.
      *
      * @return self
      */
