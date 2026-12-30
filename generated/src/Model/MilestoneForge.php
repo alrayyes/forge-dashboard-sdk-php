@@ -59,7 +59,8 @@ class MilestoneForge implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'forge' => '\ForgeDashboard\Generated\Model\Forge',
         'readable' => 'bool',
-        'last_read_at' => '\DateTime'
+        'last_read_at' => '\DateTime',
+        'pushed' => 'bool'
     ];
 
     /**
@@ -72,7 +73,8 @@ class MilestoneForge implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'forge' => null,
         'readable' => null,
-        'last_read_at' => 'date-time'
+        'last_read_at' => 'date-time',
+        'pushed' => null
     ];
 
     /**
@@ -83,7 +85,8 @@ class MilestoneForge implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'forge' => false,
         'readable' => false,
-        'last_read_at' => false
+        'last_read_at' => false,
+        'pushed' => false
     ];
 
     /**
@@ -174,7 +177,8 @@ class MilestoneForge implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'forge' => 'forge',
         'readable' => 'readable',
-        'last_read_at' => 'lastReadAt'
+        'last_read_at' => 'lastReadAt',
+        'pushed' => 'pushed'
     ];
 
     /**
@@ -185,7 +189,8 @@ class MilestoneForge implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'forge' => 'setForge',
         'readable' => 'setReadable',
-        'last_read_at' => 'setLastReadAt'
+        'last_read_at' => 'setLastReadAt',
+        'pushed' => 'setPushed'
     ];
 
     /**
@@ -196,7 +201,8 @@ class MilestoneForge implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'forge' => 'getForge',
         'readable' => 'getReadable',
-        'last_read_at' => 'getLastReadAt'
+        'last_read_at' => 'getLastReadAt',
+        'pushed' => 'getPushed'
     ];
 
     /**
@@ -259,6 +265,7 @@ class MilestoneForge implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('forge', $data ?? [], null);
         $this->setIfExists('readable', $data ?? [], null);
         $this->setIfExists('last_read_at', $data ?? [], null);
+        $this->setIfExists('pushed', $data ?? [], null);
     }
 
     /**
@@ -386,6 +393,33 @@ class MilestoneForge implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable last_read_at cannot be null');
         }
         $this->container['last_read_at'] = $last_read_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets pushed
+     *
+     * @return bool|null
+     */
+    public function getPushed()
+    {
+        return $this->container['pushed'];
+    }
+
+    /**
+     * Sets pushed
+     *
+     * @param bool|null $pushed True when this kind of forge can tell the server about every milestone change, so the stream's `milestones` event covers it. It says what the forge is able to do, not that a webhook is set up or working here. False: a change on the forge sends no event until the list is read again, so a client showing the list reads it on a timer. Optional so a client written before it still reads the object; the server always sends it.
+     *
+     * @return self
+     */
+    public function setPushed($pushed)
+    {
+        if (is_null($pushed)) {
+            throw new \InvalidArgumentException('non-nullable pushed cannot be null');
+        }
+        $this->container['pushed'] = $pushed;
 
         return $this;
     }
