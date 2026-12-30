@@ -365,7 +365,7 @@ class NeedsYouCount implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets urgent
      *
-     * @param int $urgent The open lines that report something broken or exposed, or a run held up until you approve it. A forge notification and an access token running out only warn.
+     * @param int $urgent The open lines that report something broken or exposed. A forge notification, an access token running out, a missed scheduled run, an inactive schedule and a run waiting for approval only warn: they count in `total` and not here.
      *
      * @return self
      */
