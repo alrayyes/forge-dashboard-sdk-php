@@ -813,7 +813,7 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets last_run_by_hand
      *
-     * @param \ForgeDashboard\Generated\Model\ScheduleRun|null $last_run_by_hand The newest run started by hand since `firstDueAt`, the `lastRunByHand` of GET /api/v1/scheduled-workflows. A run just started shows up to five minutes later. Null when there is none. It doesn't end the miss.
+     * @param \ForgeDashboard\Generated\Model\ScheduleRun|null $last_run_by_hand The newest run started by hand on the default branch since `firstDueAt`, the `lastRunByHand` of GET /api/v1/scheduled-workflows. A run just started shows up to five minutes later. Null when there is none. It doesn't end the miss.
      *
      * @return self
      */
