@@ -1071,7 +1071,7 @@ class MainBranch implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets missed_schedules
      *
-     * @param \ForgeDashboard\Generated\Model\MissedScheduledRun[]|null $missed_schedules Each scheduled workflow of the repository that has stopped starting runs, ordered by workflow. It goes by the last read of the workflow's newest scheduled run, so it costs no forge request of its own. Absent when there are none.
+     * @param \ForgeDashboard\Generated\Model\MissedScheduledRun[]|null $missed_schedules Each scheduled workflow of the repository that has stopped starting runs, ordered by workflow. It goes by the last read of the workflow's newest scheduled run, so it costs no forge request of its own. One whose newest run by hand since the miss passed is left out. Absent when there are none.
      *
      * @return self
      */

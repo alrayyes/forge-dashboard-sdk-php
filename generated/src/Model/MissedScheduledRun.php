@@ -35,7 +35,7 @@ use \ForgeDashboard\Generated\ObjectSerializer;
  * MissedScheduledRun Class Doc Comment
  *
  * @category Class
- * @description A scheduled workflow that has stopped starting runs: the same finding as &#x60;missed&#x60; on GET /api/v1/scheduled-workflows. No notification is sent.
+ * @description A scheduled workflow that has stopped starting runs: the same finding as &#x60;missed&#x60; on GET /api/v1/scheduled-workflows. One is left out, and out of the needs-you counts, once the newest run by hand on the default branch since &#x60;firstDueAt&#x60; has passed, though the schedule still hasn&#39;t fired. No notification is sent.
  * @package  ForgeDashboard\Generated
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -813,7 +813,7 @@ class MissedScheduledRun implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets last_run_by_hand
      *
-     * @param \ForgeDashboard\Generated\Model\ScheduleRun|null $last_run_by_hand The newest run started by hand on the default branch since `firstDueAt`, the `lastRunByHand` of GET /api/v1/scheduled-workflows. A run just started shows up to five minutes later. Null when there is none. It doesn't end the miss.
+     * @param \ForgeDashboard\Generated\Model\ScheduleRun|null $last_run_by_hand The newest run started by hand on the default branch since `firstDueAt`, the `lastRunByHand` of GET /api/v1/scheduled-workflows. A run just started shows up to five minutes later. Null when there is none. It doesn't end the miss. A passing one takes the line off this list.
      *
      * @return self
      */
