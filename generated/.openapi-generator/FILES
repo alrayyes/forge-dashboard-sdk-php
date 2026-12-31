@@ -62,7 +62,6 @@ src/Model/ClosedPullRequest.php
 src/Model/ClosedPullRequests.php
 src/Model/ClosingIssue.php
 src/Model/ConnectedForge.php
-src/Model/ConnectionAuthorizeResponse.php
 src/Model/CountsByKind.php
 src/Model/Dashboard.php
 src/Model/DeploymentAttempt.php
@@ -73,7 +72,6 @@ src/Model/DeploymentRunChecksRun.php
 src/Model/DetailsBody.php
 src/Model/DetailsComment.php
 src/Model/DetailsStale.php
-src/Model/DisconnectGitHub200Response.php
 src/Model/DiskCache.php
 src/Model/Environment.php
 src/Model/EnvironmentDeployment.php
@@ -110,8 +108,6 @@ src/Model/GitHubAppStatusUrls.php
 src/Model/HiddenDraftCounts.php
 src/Model/HiddenDraftsByKind.php
 src/Model/InactiveSchedule.php
-src/Model/InstallationShowRequest.php
-src/Model/InstallationShowResponse.php
 src/Model/Issue.php
 src/Model/IssueActionRequest.php
 src/Model/IssueCloseRequest.php
@@ -238,7 +234,6 @@ src/Model/ShippedRelease.php
 src/Model/SignInReturnTo.php
 src/Model/StackPosition.php
 src/Model/StackRef.php
-src/Model/StartGitHubConnectionRequest.php
 src/Model/StartMergeStackJob409Response.php
 src/Model/Status.php
 src/Model/SubIssueProgress.php
