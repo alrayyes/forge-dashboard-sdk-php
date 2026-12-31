@@ -178,19 +178,14 @@ Class | Method | HTTP request | Description
 *QueuedActionsApi* | [**cancelQueuedAction**](docs/Api/QueuedActionsApi.md#cancelqueuedaction) | **DELETE** /api/v1/queued-actions/{id} | Cancel a queued action, or clear a finished one from the list
 *QueuedActionsApi* | [**listQueuedActions**](docs/Api/QueuedActionsApi.md#listqueuedactions) | **GET** /api/v1/queued-actions | List the signed-in user&#39;s queued actions, waiting and recently finished
 *QueuedActionsApi* | [**queueAction**](docs/Api/QueuedActionsApi.md#queueaction) | **POST** /api/v1/queued-actions | Queue a safe action to run when a rate-limited forge resets
-*SettingsApi* | [**disconnectGitHub**](docs/Api/SettingsApi.md#disconnectgithub) | **DELETE** /api/v1/connections/github | Unlink the GitHub account
 *SettingsApi* | [**finishGitHubAppManifest**](docs/Api/SettingsApi.md#finishgithubappmanifest) | **GET** /api/v1/connections/github/app/created | GitHub&#39;s redirect back after the app is created
-*SettingsApi* | [**finishGitHubConnection**](docs/Api/SettingsApi.md#finishgithubconnection) | **GET** /api/v1/connections/github/callback | GitHub&#39;s redirect back after consent
-*SettingsApi* | [**finishGitHubInstallation**](docs/Api/SettingsApi.md#finishgithubinstallation) | **GET** /api/v1/connections/github/installed | GitHub&#39;s redirect back after the App is installed or changed
 *SettingsApi* | [**getGitHubApp**](docs/Api/SettingsApi.md#getgithubapp) | **GET** /api/v1/connections/github/app | The GitHub App in effect
 *SettingsApi* | [**getSettings**](docs/Api/SettingsApi.md#getsettings) | **GET** /api/v1/settings | The signed-in user&#39;s own forge configuration
 *SettingsApi* | [**getSettingsSummary**](docs/Api/SettingsApi.md#getsettingssummary) | **GET** /api/v1/settings/summary | The signed-in user&#39;s settings, read without side effects
 *SettingsApi* | [**getSetup**](docs/Api/SettingsApi.md#getsetup) | **GET** /api/v1/setup | What the first-login setup page needs to draw itself
 *SettingsApi* | [**removeGitHubApp**](docs/Api/SettingsApi.md#removegithubapp) | **DELETE** /api/v1/connections/github/app | Remove the app saved in the board
 *SettingsApi* | [**saveGitHubApp**](docs/Api/SettingsApi.md#savegithubapp) | **PUT** /api/v1/connections/github/app | Save a GitHub App entered by hand
-*SettingsApi* | [**setInstallationShowOnBoard**](docs/Api/SettingsApi.md#setinstallationshowonboard) | **PUT** /api/v1/settings/installations/{id} | Show a saved GitHub App installation on the board, or hide it
 *SettingsApi* | [**startGitHubAppManifest**](docs/Api/SettingsApi.md#startgithubappmanifest) | **POST** /api/v1/connections/github/app/manifest | Start creating the GitHub App with GitHub&#39;s manifest flow
-*SettingsApi* | [**startGitHubConnection**](docs/Api/SettingsApi.md#startgithubconnection) | **POST** /api/v1/connections/github | Start linking a GitHub account through the GitHub App
 *SettingsApi* | [**verifyForgejoInstance**](docs/Api/SettingsApi.md#verifyforgejoinstance) | **POST** /api/v1/setup/forgejo-instance | Check that an address is a reachable Forgejo
 
 ## Models
@@ -239,7 +234,6 @@ Class | Method | HTTP request | Description
 - [ClosedPullRequests](docs/Model/ClosedPullRequests.md)
 - [ClosingIssue](docs/Model/ClosingIssue.md)
 - [ConnectedForge](docs/Model/ConnectedForge.md)
-- [ConnectionAuthorizeResponse](docs/Model/ConnectionAuthorizeResponse.md)
 - [CountsByKind](docs/Model/CountsByKind.md)
 - [Dashboard](docs/Model/Dashboard.md)
 - [DeploymentAttempt](docs/Model/DeploymentAttempt.md)
@@ -250,7 +244,6 @@ Class | Method | HTTP request | Description
 - [DetailsBody](docs/Model/DetailsBody.md)
 - [DetailsComment](docs/Model/DetailsComment.md)
 - [DetailsStale](docs/Model/DetailsStale.md)
-- [DisconnectGitHub200Response](docs/Model/DisconnectGitHub200Response.md)
 - [DiskCache](docs/Model/DiskCache.md)
 - [Environment](docs/Model/Environment.md)
 - [EnvironmentDeployment](docs/Model/EnvironmentDeployment.md)
@@ -287,8 +280,6 @@ Class | Method | HTTP request | Description
 - [HiddenDraftCounts](docs/Model/HiddenDraftCounts.md)
 - [HiddenDraftsByKind](docs/Model/HiddenDraftsByKind.md)
 - [InactiveSchedule](docs/Model/InactiveSchedule.md)
-- [InstallationShowRequest](docs/Model/InstallationShowRequest.md)
-- [InstallationShowResponse](docs/Model/InstallationShowResponse.md)
 - [Issue](docs/Model/Issue.md)
 - [IssueActionRequest](docs/Model/IssueActionRequest.md)
 - [IssueCloseRequest](docs/Model/IssueCloseRequest.md)
@@ -414,7 +405,6 @@ Class | Method | HTTP request | Description
 - [SignInReturnTo](docs/Model/SignInReturnTo.md)
 - [StackPosition](docs/Model/StackPosition.md)
 - [StackRef](docs/Model/StackRef.md)
-- [StartGitHubConnectionRequest](docs/Model/StartGitHubConnectionRequest.md)
 - [StartMergeStackJob409Response](docs/Model/StartMergeStackJob409Response.md)
 - [Status](docs/Model/Status.md)
 - [SubIssueProgress](docs/Model/SubIssueProgress.md)
