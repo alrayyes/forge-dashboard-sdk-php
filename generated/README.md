@@ -416,6 +416,7 @@ Class | Method | HTTP request | Description
 - [WebhookFactComparison](docs/Model/WebhookFactComparison.md)
 - [WebhookFactFieldDifference](docs/Model/WebhookFactFieldDifference.md)
 - [WebhookFactStats](docs/Model/WebhookFactStats.md)
+- [WebhookFactSubsetCount](docs/Model/WebhookFactSubsetCount.md)
 - [WorkflowInput](docs/Model/WorkflowInput.md)
 
 ## Authorization
