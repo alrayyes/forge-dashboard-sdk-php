@@ -61,7 +61,9 @@ class WebhookFactComparison implements ModelInterface, ArrayAccess, \JsonSeriali
         'kind' => 'string',
         'agreed' => 'int',
         'differed' => 'int',
-        'differed_fields' => '\ForgeDashboard\Generated\Model\WebhookFactFieldDifference[]'
+        'differed_fields' => '\ForgeDashboard\Generated\Model\WebhookFactFieldDifference[]',
+        'pull_request_heads' => '\ForgeDashboard\Generated\Model\WebhookFactSubsetCount',
+        'pull_request_bases' => '\ForgeDashboard\Generated\Model\WebhookFactSubsetCount'
     ];
 
     /**
@@ -76,7 +78,9 @@ class WebhookFactComparison implements ModelInterface, ArrayAccess, \JsonSeriali
         'kind' => null,
         'agreed' => null,
         'differed' => null,
-        'differed_fields' => null
+        'differed_fields' => null,
+        'pull_request_heads' => null,
+        'pull_request_bases' => null
     ];
 
     /**
@@ -89,7 +93,9 @@ class WebhookFactComparison implements ModelInterface, ArrayAccess, \JsonSeriali
         'kind' => false,
         'agreed' => false,
         'differed' => false,
-        'differed_fields' => false
+        'differed_fields' => false,
+        'pull_request_heads' => false,
+        'pull_request_bases' => false
     ];
 
     /**
@@ -182,7 +188,9 @@ class WebhookFactComparison implements ModelInterface, ArrayAccess, \JsonSeriali
         'kind' => 'kind',
         'agreed' => 'agreed',
         'differed' => 'differed',
-        'differed_fields' => 'differedFields'
+        'differed_fields' => 'differedFields',
+        'pull_request_heads' => 'pullRequestHeads',
+        'pull_request_bases' => 'pullRequestBases'
     ];
 
     /**
@@ -195,7 +203,9 @@ class WebhookFactComparison implements ModelInterface, ArrayAccess, \JsonSeriali
         'kind' => 'setKind',
         'agreed' => 'setAgreed',
         'differed' => 'setDiffered',
-        'differed_fields' => 'setDifferedFields'
+        'differed_fields' => 'setDifferedFields',
+        'pull_request_heads' => 'setPullRequestHeads',
+        'pull_request_bases' => 'setPullRequestBases'
     ];
 
     /**
@@ -208,7 +218,9 @@ class WebhookFactComparison implements ModelInterface, ArrayAccess, \JsonSeriali
         'kind' => 'getKind',
         'agreed' => 'getAgreed',
         'differed' => 'getDiffered',
-        'differed_fields' => 'getDifferedFields'
+        'differed_fields' => 'getDifferedFields',
+        'pull_request_heads' => 'getPullRequestHeads',
+        'pull_request_bases' => 'getPullRequestBases'
     ];
 
     /**
@@ -273,6 +285,8 @@ class WebhookFactComparison implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('agreed', $data ?? [], null);
         $this->setIfExists('differed', $data ?? [], null);
         $this->setIfExists('differed_fields', $data ?? [], null);
+        $this->setIfExists('pull_request_heads', $data ?? [], null);
+        $this->setIfExists('pull_request_bases', $data ?? [], null);
     }
 
     /**
@@ -487,6 +501,60 @@ class WebhookFactComparison implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable differed_fields cannot be null');
         }
         $this->container['differed_fields'] = $differed_fields;
+
+        return $this;
+    }
+
+    /**
+     * Gets pull_request_heads
+     *
+     * @return \ForgeDashboard\Generated\Model\WebhookFactSubsetCount|null
+     */
+    public function getPullRequestHeads()
+    {
+        return $this->container['pull_request_heads'];
+    }
+
+    /**
+     * Sets pull_request_heads
+     *
+     * @param \ForgeDashboard\Generated\Model\WebhookFactSubsetCount|null $pull_request_heads Of kind `push` only: pushes compared with a pull request's head, one per push. Trust in marking by head rests on these alone. Absent until one was compared.
+     *
+     * @return self
+     */
+    public function setPullRequestHeads($pull_request_heads)
+    {
+        if (is_null($pull_request_heads)) {
+            throw new \InvalidArgumentException('non-nullable pull_request_heads cannot be null');
+        }
+        $this->container['pull_request_heads'] = $pull_request_heads;
+
+        return $this;
+    }
+
+    /**
+     * Gets pull_request_bases
+     *
+     * @return \ForgeDashboard\Generated\Model\WebhookFactSubsetCount|null
+     */
+    public function getPullRequestBases()
+    {
+        return $this->container['pull_request_bases'];
+    }
+
+    /**
+     * Sets pull_request_bases
+     *
+     * @param \ForgeDashboard\Generated\Model\WebhookFactSubsetCount|null $pull_request_bases The same for pushes compared with a pull request's base commit.
+     *
+     * @return self
+     */
+    public function setPullRequestBases($pull_request_bases)
+    {
+        if (is_null($pull_request_bases)) {
+            throw new \InvalidArgumentException('non-nullable pull_request_bases cannot be null');
+        }
+        $this->container['pull_request_bases'] = $pull_request_bases;
 
         return $this;
     }
