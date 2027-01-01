@@ -6739,15 +6739,16 @@ class DashboardApi
      *
      * List every scheduled workflow with its last and next run
      *
+     * @param  string|null $x_background_read Any value says the read is the page&#39;s own timed refresh of its data, not something a person asked for. Such a read does not count as use of the dashboard, so a tab nobody is looking at cannot keep the scheduled refresh running by polling. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getScheduledWorkflows'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \ForgeDashboard\Generated\Model\ScheduledWorkflows|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error
      */
-    public function getScheduledWorkflows(string $contentType = self::contentTypes['getScheduledWorkflows'][0])
+    public function getScheduledWorkflows($x_background_read = null, string $contentType = self::contentTypes['getScheduledWorkflows'][0])
     {
-        list($response) = $this->getScheduledWorkflowsWithHttpInfo($contentType);
+        list($response) = $this->getScheduledWorkflowsWithHttpInfo($x_background_read, $contentType);
         return $response;
     }
 
@@ -6756,15 +6757,16 @@ class DashboardApi
      *
      * List every scheduled workflow with its last and next run
      *
+     * @param  string|null $x_background_read Any value says the read is the page&#39;s own timed refresh of its data, not something a person asked for. Such a read does not count as use of the dashboard, so a tab nobody is looking at cannot keep the scheduled refresh running by polling. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getScheduledWorkflows'] to see the possible values for this operation
      *
      * @throws \ForgeDashboard\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \ForgeDashboard\Generated\Model\ScheduledWorkflows|\ForgeDashboard\Generated\Model\Error|\ForgeDashboard\Generated\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getScheduledWorkflowsWithHttpInfo(string $contentType = self::contentTypes['getScheduledWorkflows'][0])
+    public function getScheduledWorkflowsWithHttpInfo($x_background_read = null, string $contentType = self::contentTypes['getScheduledWorkflows'][0])
     {
-        $request = $this->getScheduledWorkflowsRequest($contentType);
+        $request = $this->getScheduledWorkflowsRequest($x_background_read, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6868,14 +6870,15 @@ class DashboardApi
      *
      * List every scheduled workflow with its last and next run
      *
+     * @param  string|null $x_background_read Any value says the read is the page&#39;s own timed refresh of its data, not something a person asked for. Such a read does not count as use of the dashboard, so a tab nobody is looking at cannot keep the scheduled refresh running by polling. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getScheduledWorkflows'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getScheduledWorkflowsAsync(string $contentType = self::contentTypes['getScheduledWorkflows'][0])
+    public function getScheduledWorkflowsAsync($x_background_read = null, string $contentType = self::contentTypes['getScheduledWorkflows'][0])
     {
-        return $this->getScheduledWorkflowsAsyncWithHttpInfo($contentType)
+        return $this->getScheduledWorkflowsAsyncWithHttpInfo($x_background_read, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6888,15 +6891,16 @@ class DashboardApi
      *
      * List every scheduled workflow with its last and next run
      *
+     * @param  string|null $x_background_read Any value says the read is the page&#39;s own timed refresh of its data, not something a person asked for. Such a read does not count as use of the dashboard, so a tab nobody is looking at cannot keep the scheduled refresh running by polling. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getScheduledWorkflows'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getScheduledWorkflowsAsyncWithHttpInfo(string $contentType = self::contentTypes['getScheduledWorkflows'][0])
+    public function getScheduledWorkflowsAsyncWithHttpInfo($x_background_read = null, string $contentType = self::contentTypes['getScheduledWorkflows'][0])
     {
         $returnType = '\ForgeDashboard\Generated\Model\ScheduledWorkflows';
-        $request = $this->getScheduledWorkflowsRequest($contentType);
+        $request = $this->getScheduledWorkflowsRequest($x_background_read, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6937,13 +6941,15 @@ class DashboardApi
     /**
      * Create request for operation 'getScheduledWorkflows'
      *
+     * @param  string|null $x_background_read Any value says the read is the page&#39;s own timed refresh of its data, not something a person asked for. Such a read does not count as use of the dashboard, so a tab nobody is looking at cannot keep the scheduled refresh running by polling. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getScheduledWorkflows'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getScheduledWorkflowsRequest(string $contentType = self::contentTypes['getScheduledWorkflows'][0])
+    public function getScheduledWorkflowsRequest($x_background_read = null, string $contentType = self::contentTypes['getScheduledWorkflows'][0])
     {
+
 
 
         $resourcePath = '/api/v1/scheduled-workflows';
@@ -6954,6 +6960,10 @@ class DashboardApi
         $multipart = false;
 
 
+        // header params
+        if ($x_background_read !== null) {
+            $headerParams['X-Background-Read'] = ObjectSerializer::toHeaderValue($x_background_read);
+        }
 
 
 
