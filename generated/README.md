@@ -334,6 +334,7 @@ Class | Method | HTTP request | Description
 - [NeedsYouList](docs/Model/NeedsYouList.md)
 - [Notice](docs/Model/Notice.md)
 - [PageAutoUpdate](docs/Model/PageAutoUpdate.md)
+- [PageAutoUpdateOutcome](docs/Model/PageAutoUpdateOutcome.md)
 - [PageAutoUpdateRequest](docs/Model/PageAutoUpdateRequest.md)
 - [Person](docs/Model/Person.md)
 - [PollCost](docs/Model/PollCost.md)

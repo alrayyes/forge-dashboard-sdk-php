@@ -163,6 +163,7 @@ src/Model/NeedsYouCount.php
 src/Model/NeedsYouList.php
 src/Model/Notice.php
 src/Model/PageAutoUpdate.php
+src/Model/PageAutoUpdateOutcome.php
 src/Model/PageAutoUpdateRequest.php
 src/Model/Person.php
 src/Model/PollCost.php

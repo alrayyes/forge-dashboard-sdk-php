@@ -90,6 +90,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'merge_queue_place' => '\ForgeDashboard\Generated\Model\MergeQueuePlace',
         'stacked_on' => '\ForgeDashboard\Generated\Model\StackRef',
         'stack_children' => 'int[]',
+        'auto_rebase_requested_at' => '\DateTime',
         'bot_request' => '\ForgeDashboard\Generated\Model\BotRequest',
         'update_request' => '\ForgeDashboard\Generated\Model\UpdateRequest',
         'queued' => '\ForgeDashboard\Generated\Model\QueuedAction',
@@ -179,6 +180,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'merge_queue_place' => null,
         'stacked_on' => null,
         'stack_children' => null,
+        'auto_rebase_requested_at' => 'date-time',
         'bot_request' => null,
         'update_request' => null,
         'queued' => null,
@@ -266,6 +268,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'merge_queue_place' => false,
         'stacked_on' => true,
         'stack_children' => false,
+        'auto_rebase_requested_at' => false,
         'bot_request' => true,
         'update_request' => true,
         'queued' => true,
@@ -433,6 +436,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'merge_queue_place' => 'mergeQueuePlace',
         'stacked_on' => 'stackedOn',
         'stack_children' => 'stackChildren',
+        'auto_rebase_requested_at' => 'autoRebaseRequestedAt',
         'bot_request' => 'botRequest',
         'update_request' => 'updateRequest',
         'queued' => 'queued',
@@ -520,6 +524,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'merge_queue_place' => 'setMergeQueuePlace',
         'stacked_on' => 'setStackedOn',
         'stack_children' => 'setStackChildren',
+        'auto_rebase_requested_at' => 'setAutoRebaseRequestedAt',
         'bot_request' => 'setBotRequest',
         'update_request' => 'setUpdateRequest',
         'queued' => 'setQueued',
@@ -607,6 +612,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'merge_queue_place' => 'getMergeQueuePlace',
         'stacked_on' => 'getStackedOn',
         'stack_children' => 'getStackChildren',
+        'auto_rebase_requested_at' => 'getAutoRebaseRequestedAt',
         'bot_request' => 'getBotRequest',
         'update_request' => 'getUpdateRequest',
         'queued' => 'getQueued',
@@ -783,6 +789,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('merge_queue_place', $data ?? [], null);
         $this->setIfExists('stacked_on', $data ?? [], null);
         $this->setIfExists('stack_children', $data ?? [], null);
+        $this->setIfExists('auto_rebase_requested_at', $data ?? [], null);
         $this->setIfExists('bot_request', $data ?? [], null);
         $this->setIfExists('update_request', $data ?? [], null);
         $this->setIfExists('queued', $data ?? [], null);
@@ -1974,6 +1981,33 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable stack_children cannot be null');
         }
         $this->container['stack_children'] = $stack_children;
+
+        return $this;
+    }
+
+    /**
+     * Gets auto_rebase_requested_at
+     *
+     * @return \DateTime|null
+     */
+    public function getAutoRebaseRequestedAt()
+    {
+        return $this->container['auto_rebase_requested_at'];
+    }
+
+    /**
+     * Sets auto_rebase_requested_at
+     *
+     * @param \DateTime|null $auto_rebase_requested_at When the auto-update pass last asked Dependabot to rebase this pull request. Present while it is still behind and nothing has been pushed since. Held in memory per account: a server restart forgets it.
+     *
+     * @return self
+     */
+    public function setAutoRebaseRequestedAt($auto_rebase_requested_at)
+    {
+        if (is_null($auto_rebase_requested_at)) {
+            throw new \InvalidArgumentException('non-nullable auto_rebase_requested_at cannot be null');
+        }
+        $this->container['auto_rebase_requested_at'] = $auto_rebase_requested_at;
 
         return $this;
     }
