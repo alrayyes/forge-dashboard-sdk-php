@@ -768,7 +768,7 @@ class NavPullRequestCount implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets behind_base
      *
-     * @param int $behind_base How many of them are behind their base branch with something left to merge (`outOfDate`) and have CI that is not failing. Any kind of pull request counts, on every page. Not a part of `total`: it is the sum of the pull requests' `navBehind`.
+     * @param int $behind_base How many of them are behind their base branch with something left to merge (`outOfDate`), are not in conflict with it and have CI that is not failing. Any kind of pull request counts, on every page. A conflicting one is in `inConflict` only. Not a part of `total`: it is the sum of the pull requests' `navBehind`.
      *
      * @return self
      */
