@@ -1,5 +1,12 @@
 # Changelog
 
+## [38.0.6](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v38.0.5...v38.0.6) (2027-01-02)
+
+
+### Bug Fixes
+
+* bump the major group across 1 directory with 8 updates ([#1247](https://github.com/alrayyes/forge-dashboard-sdk-php/issues/1247)) ([b11fe62](https://github.com/alrayyes/forge-dashboard-sdk-php/commit/b11fe6263020c4819629d2337edf2af9ae938615))
+
 ## [38.0.5](https://github.com/alrayyes/forge-dashboard-sdk-php/compare/v38.0.4...v38.0.5) (2027-01-02)
 
 
