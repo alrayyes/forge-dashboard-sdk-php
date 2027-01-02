@@ -3229,7 +3229,7 @@ class PullRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets nav_behind
      *
-     * @param bool $nav_behind True when this pull request is in its page's `behindBase` nav count: behind its base branch with something left to merge, CI not failing, not a draft, not hidden. Always present.
+     * @param bool $nav_behind True when this pull request is in its page's `behindBase` nav count: behind its base branch with something left to merge, not in conflict with it, CI not failing, not a draft, not hidden. Always present.
      *
      * @return self
      */
